@@ -3,478 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Engenharia de Requisitos · Estudo</title>
-<meta name="description" content="Curso completo de Engenharia de Requisitos e UML: teoria por módulos, editor de diagramas UML com correção automática, 120+ questões objetivas, discursivas com resposta-modelo, simulado com tempo, vídeos em português e resumo.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Crect x='7' y='5' width='18' height='22' rx='3' fill='none' stroke='%23ffb347' stroke-width='2.4'/%3E%3Cpath d='M11 11h10M11 16h10M11 21h6' stroke='%23ffb347' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Engenharia de Requisitos · Estudos UVV</title>
+<meta name="description" content="Curso de Engenharia de Requisitos e UML: 16 módulos em aulas curtas, laboratório UML com correção automática, 138 questões objetivas, 36 discursivas com resposta-modelo, simulado com tempo, 48 vídeos e resumo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M11 9h10M11 16h8M11 23h10M11 9v14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="../assets/plataforma.js"></script>
+<link rel="stylesheet" href="../assets/plataforma.css">
 <style>
-:root{
-  --bg:#0b0f17; --bg2:#0f1520; --card:#121a27; --card2:#172133; --line:#223049; --line2:#2d3e5c;
-  --ink:#e9edf5; --muted:#8b97ad; --dim:#5d6a82;
-  --acc:#ffb347; --acc-soft:#ffb34722; --lime:#c6f36b; --cyan:#6be4f3; --pink:#ff7aa8;
-  --ok:#5ee6a0; --ok-bg:#0f2e22; --bad:#ff6b7d; --bad-bg:#341620;
-  --paper:#fbfaf6; --pink-ink:#14213d;
-  --r:16px;
+/* Engenharia de Requisitos: só o que é específico deste curso (o resto vem de plataforma.css) */
+html[data-theme=dark] body{--course-soft:#1f2740 !important}
+:root{--muted:var(--text-2);--ink:var(--text);--dim:var(--text-3);--accent:#1d4ed8;
+  --d-ink:#24221e;--d-paper:#ffffff;--d-fill:rgba(255,255,255,.7);--d-sel:#1d4ed8;--d-dot:#dedad2}
+html[data-theme=dark]{--accent:#8fb0ff;--d-ink:#dedad2;--d-paper:#22201d;--d-fill:rgba(34,32,29,.72);--d-sel:#7aa2ff;--d-dot:#34312c}
+.i-sun{display:none}html[data-theme=dark] .i-sun{display:block}html[data-theme=dark] .i-moon{display:none}
+
+.sidebar-backdrop{display:none}
+.view{display:none}.view.on{display:block}
+.main-inner.wide{max-width:1280px}
+.main:focus{outline:none}
+.spacer{flex:1}
+.block{width:100%;margin-top:8px}
+.input.auto{width:auto;max-width:100%}
+select.input{cursor:pointer}
+
+/* barra lateral */
+.sb-label{padding:14px 20px 6px;font-size:.8125rem;font-weight:600;color:var(--text-2)}
+.course-nav svg{width:18px;height:18px;flex:none;color:var(--text-3)}
+.course-nav a.active svg{color:var(--accent)}
+.module>button{color:var(--text)}
+.module .chev{flex:none;width:16px;height:16px}
+
+/* cabeçalho das páginas */
+.page-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--text-2);font-size:.875rem;margin:0 0 20px}
+.section-title{font-size:1.25rem;line-height:1.3;margin:44px 0 14px}
+.section-title+.page-sub{margin-top:-8px}
+.tab-count{font-size:.75rem;color:var(--text-3);font-weight:500;margin-left:4px}
+
+/* visão geral */
+.home-head{margin-bottom:24px}
+.continue{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--course)}
+.continue .c-label{font-size:.8125rem;font-weight:600;color:var(--accent);margin:0 0 4px}
+.continue h2{font-size:1.25rem;margin:0 0 4px;line-height:1.3}
+.continue .c-info{flex:1;min-width:220px}
+.continue .progress{margin-top:12px;max-width:360px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.stats-row .card{padding:16px 18px}
+.link-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.link-card:hover{color:var(--text);border-color:var(--border-strong);box-shadow:var(--shadow-lg)}
+.link-card p{margin:0;color:var(--text-2);font-size:.9375rem}
+.link-card .lc-foot{margin-top:auto;padding-top:8px;font-size:.875rem;font-weight:600;color:var(--brand)}
+.rewrite{display:grid;gap:12px}
+.rewrite .rw{padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--border)}
+.rewrite .rw b{display:block;font-size:.8125rem;margin-bottom:2px}
+.rewrite .rw.bad{background:var(--bad-soft)}.rewrite .rw.bad b{color:var(--bad)}
+.rewrite .rw.good{background:var(--ok-soft)}.rewrite .rw.good b{color:var(--ok)}
+.rewrite-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.mod-list{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.mod-list li+li{border-top:1px solid var(--border)}
+.mod-row{display:grid;grid-template-columns:36px minmax(0,1fr) 150px;gap:16px;align-items:center;padding:14px 18px;text-decoration:none;color:var(--text)}
+.mod-row:hover{background:var(--surface-2);color:var(--text)}
+.mod-num{width:32px;height:32px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;font-weight:600;font-size:.8125rem;color:var(--text-2)}
+.mod-num.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.mod-info b{display:block;font-weight:600;line-height:1.35}
+.mod-info span{font-size:.875rem;color:var(--text-2)}
+.mod-prog{display:flex;flex-direction:column;gap:6px;font-size:.8125rem;color:var(--text-2)}
+
+/* aula */
+.lesson .lead{font-size:1.125rem;color:var(--text-2)}
+.lesson .bad-r{color:var(--bad)}.lesson .good-r{color:var(--ok)}
+.lesson .callout{font-size:1rem;line-height:1.65}
+.lesson .callout ul{margin:.4em 0}
+.lesson .table-wrap{font-size:.9375rem;line-height:1.5}
+.diagram{margin:1.4em 0;padding:16px;border:1px solid var(--border);border-radius:var(--r);background:var(--d-paper);overflow-x:auto}
+.diagram svg{display:block;width:100%;height:auto;max-height:440px}
+.lesson-footer{align-items:center}
+.lf-right{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.cta-card{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.cta-card p{margin:0}
+
+/* cores dos diagramas UML (o renderizador escreve #14213d/#fff; aqui viram tokens claro/escuro) */
+svg [stroke="#14213d"]{stroke:var(--d-ink)}
+svg[fill="#14213d"],svg [fill="#14213d"]{fill:var(--d-ink)}
+svg [fill="#fff"]{fill:var(--d-paper)}
+svg [fill="#ffffffb0"]{fill:var(--d-fill)}
+svg [stroke="#2f5bea"]{stroke:var(--d-sel)}
+svg [fill="#2f5bea"]{fill:var(--d-sel)}
+svg [stroke="#fbfcfe"]{stroke:var(--d-paper)}
+svg [stroke="#ff7a45"]{stroke:var(--brand)}
+
+/* questões */
+.q-text{font-size:1.0625rem;line-height:1.6}
+.q-text p{margin:0 0 .6em}
+.option{font-size:1rem;color:var(--text)}
+.option[aria-disabled=true]{cursor:default}
+.option[aria-disabled=true]:hover{background:var(--surface)}
+.option.correct[aria-disabled=true]:hover{background:var(--ok-soft)}
+.option.wrong[aria-disabled=true]:hover{background:var(--bad-soft)}
+.option.selected .letter{border-color:var(--brand);color:var(--brand)}
+.practice{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:24px;align-items:start}
+.q-map{position:sticky;top:calc(var(--topbar-h) + 20px);padding:16px}
+.q-map .progress{margin:10px 0 6px}
+.q-map-title{font-size:.8125rem;font-weight:600;color:var(--text-2);margin:14px 0 0}
+.q-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;max-height:44vh;overflow:auto;padding:2px}
+.q-grid button{height:30px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:.75rem;font-weight:600;color:var(--text-2);cursor:pointer;padding:0}
+.q-grid button:hover{border-color:var(--border-strong);color:var(--text)}
+.q-grid .ans{background:var(--surface-2);border-color:var(--border-strong);color:var(--text)}
+.q-grid .ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.q-grid .no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.q-grid .cur{box-shadow:0 0 0 2px var(--course)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:.75rem;color:var(--text-3)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1px solid var(--border-strong);margin-right:5px;vertical-align:-1px}
+.legend .lg-ok{background:var(--ok-soft);border-color:var(--ok)}.legend .lg-no{background:var(--bad-soft);border-color:var(--bad)}
+.q-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.timer{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.timer.low{color:var(--bad)}
+.result-card{margin-bottom:24px}
+.result-card h2{margin:0 0 4px;font-size:1.375rem}
+.bar-cell{display:flex;align-items:center;gap:8px;min-width:140px}
+.bar-cell .progress{flex:1;max-width:160px}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 14px;font-weight:600;font-size:.875rem;color:var(--text-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--border-strong)}
+.seg button.active{background:var(--course-soft);color:var(--text)}
+.dq textarea{margin:4px 0 0}
+.answer-body{font-size:1rem;line-height:1.65}
+.answer-body table{font-size:.9rem}
+.answer-body .criteria{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:10px 14px}
+.answer-body .criteria ul{margin:.4em 0 0;padding-left:1.2em}
+.cls-progress{margin:-4px 0 20px}
+.cls-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cls-btns .btn.pick-ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.cls-btns .btn.pick-bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.cls-btns .btn:disabled{opacity:1;cursor:default}
+.cls-btns .btn:disabled:not(.pick-ok):not(.pick-bad){opacity:.55}
+
+/* laboratório UML */
+.mobile-note{display:none}
+.lab-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.lab-task{margin:0 0 16px;font-size:.9375rem;line-height:1.6}
+.lab-body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.lab-stage{min-width:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.palette{display:flex;flex-direction:column;gap:8px;padding:12px;border-bottom:1px solid var(--border)}
+.pal-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pal-label{font-size:.8125rem;font-weight:600;color:var(--text-2);min-width:76px}
+.pal-btn{padding:5px 10px;font-weight:500}
+.pal-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pal-btn svg .f{fill:currentColor}
+.pal-btn.on{background:var(--course-soft);border-color:var(--course);box-shadow:inset 0 0 0 1px var(--course)}
+.canvas-wrap{background-color:var(--d-paper);background-image:radial-gradient(var(--d-dot) 1px,transparent 1.2px);background-size:20px 20px}
+#cv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.hint{padding:8px 12px;border-top:1px solid var(--border);font-size:.8125rem;color:var(--text-2);background:var(--surface)}
+.props{position:sticky;top:calc(var(--topbar-h) + 16px);padding:16px;font-size:.9375rem}
+.props h4{margin:0 0 8px;font-size:1rem}
+.props label{display:block;font-size:.8125rem;font-weight:600;color:var(--text-2);margin:12px 0 4px}
+.props input:not([type=checkbox]),.props textarea,.props select{width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)}
+.props textarea{min-height:84px;resize:vertical;font-family:var(--mono);font-size:.8125rem;line-height:1.5}
+.props input:focus,.props textarea:focus,.props select:focus{outline:2px solid var(--brand);outline-offset:0;border-color:var(--brand)}
+.props .btn{margin-top:12px}
+.report{display:none;margin-top:16px;padding:16px 20px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.report ul{list-style:none;padding:0;margin:10px 0 0;columns:2 280px;column-gap:28px}
+.report li{margin:3px 0;break-inside:avoid;font-size:.9375rem}
+.report .ok{color:var(--ok)}.report .no{color:var(--bad)}
+.gallery{margin-top:24px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
+.gallery>summary{cursor:pointer;padding:14px 18px;font-weight:600}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px;padding:0 18px 18px}
+.solbox h3{font-size:1rem}.solbox p{font-size:.875rem;color:var(--text-2);margin:0}
+.solbox .diagram{margin:12px 0 0;padding:8px}
+
+/* resumo */
+.pdf-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.pdf-card>svg{width:36px;height:36px;color:var(--accent);flex:none}
+.pdf-card>div{flex:1;min-width:220px}
+.pdf-card p{margin:0}
+.resumo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px}
+.resumo-grid .card{font-size:.9375rem;line-height:1.6}
+.resumo-grid .r-label{font-size:.8125rem;font-weight:600;color:var(--accent);margin:0 0 2px}
+.resumo-grid .card p{margin:.5em 0}
+
+/* vídeos */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chip{border:1px solid var(--border-strong);border-radius:999px;padding:6px 12px;background:var(--surface);font-size:.875rem;font-weight:500;cursor:pointer;color:var(--text-2);white-space:nowrap}
+.chip:hover{color:var(--text)}
+.chip.active{background:var(--course-soft);border-color:var(--course);color:var(--text)}
+.v-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:.8125rem}
+.v-actions .btn{padding:4px 10px;font-size:.8125rem}
+.v-actions .btn.seen{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.875rem;font-weight:500;pointer-events:none;transition:opacity .2s,transform .2s;z-index:80;max-width:calc(100vw - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .practice{grid-template-columns:1fr}
+  .q-map{position:static}
+  .q-grid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));max-height:220px}
+  .lab-body{grid-template-columns:1fr}
+  .props{position:static}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(900px 500px at 85% -10%,#ffb34714,transparent 60%),radial-gradient(700px 500px at -10% 110%,#6be4f310,transparent 60%),linear-gradient(var(--bg),var(--bg));}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:44px 44px}
-main,header,.drawer{position:relative;z-index:1}
-code,.mono{font-family:"JetBrains Mono",Consolas,monospace}
-code{background:#0b111c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.86em;color:#dfe7f3}
-pre{background:#0a0f19;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.55;margin:10px 0;white-space:pre-wrap}
-pre code{border:0;padding:0;background:none}
-a{color:var(--acc)}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-img,svg,iframe{max-width:100%}
-
-/* ---------- topo ---------- */
-header.top{display:flex;align-items:center;gap:14px;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
-.chip-ic{flex:none;width:34px;height:34px;border-radius:9px;background:#0b0f17;border:1px solid var(--line2);display:grid;place-items:center}
-.brand b{font-weight:600;letter-spacing:-.01em}
-.brand small{display:block;color:var(--muted);font-size:12px;font-family:"JetBrains Mono";letter-spacing:.06em}
-.menu-btn{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;transition:.2s;flex:none}
-.menu-btn:hover{border-color:var(--acc);color:var(--acc)}
-.burger{width:18px;height:12px;position:relative}
-.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
-.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
-
-/* ---------- drawer ---------- */
-.scrim{position:fixed;inset:0;background:#03060bcc;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:#0d131e;border-right:1px solid var(--line2);z-index:50;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto}
-body.menu-open .drawer{transform:none}
-body.menu-open .scrim{opacity:1;pointer-events:auto}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 18px}
-.drawer .dh span{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);letter-spacing:.12em}
-.x-btn{background:none;border:1px solid var(--line2);color:var(--ink);width:34px;height:34px;border-radius:9px;font-size:18px;line-height:1}
-.drawer nav{display:flex;flex-direction:column;gap:4px}
-.drawer nav a{display:flex;gap:14px;align-items:center;padding:11px 12px;border-radius:12px;color:var(--ink);text-decoration:none;transition:.15s}
-.drawer nav a .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim);width:22px;flex:none}
-.drawer nav a b{font-weight:600;display:block;font-size:15.5px}
-.drawer nav a small{color:var(--muted);font-size:12.5px}
-.drawer nav a:hover{background:var(--card)}
-.drawer nav a.on{background:var(--card2);box-shadow:inset 3px 0 0 var(--acc)}
-.drawer nav a.on .n{color:var(--acc)}
-.drawer .foot{margin-top:auto;padding:16px 8px 0;font-size:12.5px;color:var(--dim)}
-
-/* ---------- views ---------- */
-.view{display:none;animation:fade .35s ease}
-.view.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.vhead{padding:18px 0 22px}
-.kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
-.vhead h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.02;margin:6px 0 8px;letter-spacing:-.01em}
-.vhead h2 em,.mod h2 em{color:var(--acc)}
-.vhead p{color:var(--muted);margin:0;max-width:720px}
-
-/* ---------- botões ---------- */
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--card);color:var(--ink);text-decoration:none;transition:.2s}
-.btn:hover{border-color:var(--acc)}
-.btn.pri{background:var(--acc);color:#1d1305;border-color:var(--acc)}
-.btn.pri:hover{filter:brightness(1.06)}
-.btn.sm{padding:7px 14px;font-size:13px}
-.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn:disabled{opacity:.4;cursor:default}
-
-/* ---------- home ---------- */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:20px 0 30px}
-.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,7.6vw,88px);line-height:.95;margin:10px 0 16px;letter-spacing:-.02em}
-.hero h1 em{color:var(--acc);font-style:italic}
-.hero p{color:var(--muted);font-size:17px;max-width:540px;margin:0 0 22px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.spec{background:linear-gradient(180deg,#121a27,#0e1520);border:1px solid var(--line2);border-radius:20px;padding:18px;box-shadow:0 30px 80px -30px #000;min-width:0}
-.spec .rh{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono";font-size:11.5px;color:var(--muted);margin-bottom:12px}
-.spec .bad,.spec .good{border-radius:12px;padding:12px 14px;font-size:15px;transition:.3s}
-.spec .bad{background:var(--bad-bg);border:1px solid #ff6b7d55;text-decoration:line-through;text-decoration-color:#ff6b7d99;color:#ffd0d7}
-.spec .good{background:var(--ok-bg);border:1px solid #5ee6a055;margin-top:10px;color:#d6ffe9}
-.spec .why{font-family:"JetBrains Mono";font-size:11.5px;color:var(--acc);margin-top:10px}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 26px;font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted)}
-.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;color:var(--ink);line-height:1}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:40px}
-.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;color:var(--ink);text-decoration:none;overflow:hidden;transition:.25s;min-height:168px;display:flex;flex-direction:column}
-.tile:hover{border-color:var(--acc);transform:translateY(-3px);background:var(--card2)}
-.tile .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim)}
-.tile h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:auto 0 4px;line-height:1}
-.tile p{margin:0;color:var(--muted);font-size:14px}
-.tile .glyph{position:absolute;right:16px;top:14px;font-family:"JetBrains Mono";font-size:12px;color:var(--acc);border:1px solid #ffb34740;border-radius:999px;padding:2px 9px}
-.tile.big{grid-column:span 2;background:linear-gradient(135deg,#2a1f0e,#121a27 60%);border-color:#ffb34755}
-.modprog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:8px;margin:0 0 40px}
-.modprog a{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none;font-size:14px}
-.modprog a:hover{border-color:var(--acc)}
-.modprog a i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:11px}
-.modprog a.done i{background:var(--acc);border-color:var(--acc);color:#1d1305}
-.modprog a.done i::after{content:"✓"}
-.sechead{font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;margin:0 0 12px}
-
-/* ---------- teoria ---------- */
-.tlayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:50px}
-.tlayout>div{min-width:0}
-.mnav{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;max-height:calc(100vh - 28px);overflow-y:auto}
-.mnav a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.3}
-.mnav a .n{font-family:"JetBrains Mono";font-size:11px;color:var(--dim);flex:none;width:20px}
-.mnav a:hover{background:var(--card2);color:var(--ink)}
-.mnav a.on{background:var(--card2);color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
-.mnav a.done::after{content:"✓";margin-left:auto;color:var(--acc);font-size:12px}
-.msel{display:none;width:100%;margin-bottom:14px}
-.mod{display:none}
-.mod.on{display:block;animation:fade .3s ease}
-.mod h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(34px,5vw,50px);line-height:1.04;margin:6px 0 8px}
-.mod .lead{color:#cdd5e3;font-size:16.5px;max-width:780px;margin:0 0 18px}
-.mod h3.sub{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;margin:26px 0 10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;overflow-wrap:anywhere}
-.card.wide{grid-column:1/-1}
-.card .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--acc);text-transform:uppercase}
-.card h3,.card h4{margin:4px 0 8px;font-size:18px}
-.card p,.card li{font-size:14.8px;color:#cdd5e3}
-.card ul,.card ol{padding-left:18px;margin:6px 0}
-.card li{margin:3px 0}
-.tscroll{overflow-x:auto;margin:6px 0}
-table.t{width:100%;border-collapse:collapse;font-size:14px}
-table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;color:#cdd5e3}
-table.t td,table.t th{overflow-wrap:break-word}
-table.t th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-.ex{background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;padding:9px 13px;font-size:14.3px;margin:8px 0;color:#dfe7f3}
-.warn{background:#2a1f0e;border:1px solid #ffb34740;border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:9px 13px;font-size:14.3px;margin:8px 0;color:#f3e3cc}
-.bad-r{color:#ffb3bd}.good-r{color:#a9f5cd}
-.traps{background:linear-gradient(135deg,#2c1220,#121a27 70%);border:1px solid #ff7aa855;border-radius:18px;padding:18px 20px;margin:14px 0}
-.traps h4{margin:0 0 6px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;color:var(--pink);text-transform:uppercase}
-.traps li{font-size:14.8px;color:#f0d9e2;margin:4px 0}
-.paper{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:8px;margin:8px 0}
-svg.mini{width:100%;height:auto;display:block}
-.mvids{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.mvids a{font-size:13px;border:1px solid var(--line2);background:#0e1521;color:var(--ink);border-radius:999px;padding:6px 12px;text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mvids a:hover{border-color:var(--acc);color:var(--acc)}
-.mfoot{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
-.mfoot .btn.donebtn.isdone{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
-
-/* ---------- editor UML ---------- */
-.editor{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
-.ed-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
-.ed-top select{max-width:100%}
-select.sel{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;max-width:100%}
-.ed-body{display:grid;grid-template-columns:210px minmax(0,1fr) 250px}
-@media(max-width:980px){.ed-body{grid-template-columns:1fr}}
-.pal{padding:12px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
-@media(max-width:980px){.pal{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.pal h4{width:100%}}
-.pal h4,.props h4{margin:6px 0 2px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-family:"JetBrains Mono";font-weight:500}
-.pal .btn{text-align:left;padding:7px 12px;font-size:13px;border-radius:10px;justify-content:flex-start}
-.canvas-wrap{position:relative;background:#fbfcfe;background-image:radial-gradient(#d9dfeb 1px,transparent 1px);background-size:18px 18px;min-height:300px}
-svg#cv{width:100%;height:auto;display:block;touch-action:none;user-select:none}
-.hint{position:absolute;left:10px;bottom:8px;font-size:12.5px;color:#5c6780;background:#ffffffd9;padding:3px 8px;border-radius:6px;max-width:95%}
-.props{padding:12px;border-left:1px solid var(--line);font-size:14px}
-@media(max-width:980px){.props{border-left:0;border-top:1px solid var(--line)}}
-.props label{display:block;font-size:12.5px;color:var(--muted);margin-top:8px}
-.props input,.props textarea,.props select{width:100%;font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line2);border-radius:8px;background:#0a0f19;color:var(--ink)}
-.props input[type=checkbox]{width:auto}
-.props textarea{font-family:"JetBrains Mono";font-size:12.5px;min-height:70px}
-.task{padding:12px 16px;border-bottom:1px solid var(--line);font-size:14.8px;color:#cdd5e3}
-.task b{color:var(--acc)}
-.report{padding:12px 16px;border-top:1px solid var(--line);font-size:14px;display:none}
-.report .ok{color:var(--ok)} .report .no{color:var(--bad)}
-.report ul{margin:6px 0;padding-left:18px}
-.solgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px;margin-top:12px}
-.solbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-.solbox h3{margin:0 0 4px;font-size:16px}
-.solbox p{font-size:13.5px;color:var(--muted);margin:0 0 8px}
-details.fold{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:50px}
-details.fold summary{cursor:pointer;font-weight:600;color:var(--acc)}
-
-/* ---------- classificador ---------- */
-.cls{display:grid;gap:8px;padding-bottom:40px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.st span.txt{flex:1;min-width:min(240px,100%);font-size:15px}
-.st .bts{display:flex;gap:6px;flex-wrap:wrap}
-.st.right{border-color:var(--ok);background:var(--ok-bg)} .st.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.st small{display:block;width:100%;color:#cdd5e3;font-size:13.5px}
-
-/* ---------- quiz ---------- */
-.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:4px}
-.seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
-.seg button.on{background:var(--acc);color:#1d1305}
-.qlayout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;padding-bottom:50px}
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.qcard .meta{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono";font-size:12px;color:var(--muted)}
-.qcard .meta .tp{color:var(--acc)}
-.qcard .tx{font-size:18px;line-height:1.55;margin:14px 0 18px;overflow-wrap:anywhere}
-.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line2);border-radius:14px;padding:13px 15px;margin:9px 0;background:#0e1521;cursor:pointer;transition:.15s;overflow-wrap:anywhere}
-.opt:hover{border-color:var(--muted)}
-.opt .box{flex:none;width:24px;height:24px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;font-weight:700;color:var(--acc);font-family:"JetBrains Mono";font-size:14px}
-.opt .l{font-family:"JetBrains Mono";color:var(--dim);flex:none;font-size:14px;padding-top:1px}
-.opt.pick .box{border-color:var(--acc)}
-.opt.pick .box::after{content:"X"}
-.opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.locked .opt{cursor:default}
-.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--acc);font-size:15px}
-.show .fb{display:block}
-.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:16px}
-.side h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:500;font-family:"JetBrains Mono";letter-spacing:.06em}
-.big-num{font-family:"Instrument Serif",serif;font-size:44px;line-height:1}
-.gridq{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0;max-height:330px;overflow-y:auto}
-.gridq button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line2);background:#0c121c;color:var(--muted);font-family:"JetBrains Mono";font-size:10px;padding:0}
-.gridq button.ans{background:#2a3550;color:var(--ink)}
-.gridq button.ok{background:#1d5a3c;color:#c9ffe1;border-color:#2f8a5c}
-.gridq button.no{background:#5a1d2a;color:#ffd0d7;border-color:#8a2f42}
-.gridq button.cur{outline:2px solid var(--acc);outline-offset:1px}
-.gridq button.hide{display:none}
-.timer{font-family:"JetBrains Mono";color:var(--acc);font-size:20px}
-.pbar{height:6px;background:#0a0f19;border-radius:9px;overflow:hidden;margin:10px 0}
-.pbar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.result{background:linear-gradient(135deg,#2a1f0e,#121a27 70%);border:1px solid #ffb34766;border-radius:20px;padding:22px;margin-bottom:16px;display:none}
-.result h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;margin:0}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-table.tb td,table.tb th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-table.tb th{color:var(--muted);font-weight:500;font-size:12px;font-family:"JetBrains Mono"}
-.bars i{display:inline-block;height:7px;border-radius:4px;background:var(--acc);vertical-align:middle}
-
-/* ---------- discursivas ---------- */
-.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
-.pill b{color:var(--acc)}
-.dq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px;overflow-wrap:anywhere}
-.dqh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.dqh .n{font-family:"JetBrains Mono";color:var(--acc);font-size:13px;margin-right:4px}
-.tag2{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--acc);text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
-.dqq{color:#dfe6f2;font-size:15.8px}
-.inp{width:100%;font-family:"JetBrains Mono";font-size:15px;background:#0a0f19;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
-.inp:focus{outline:none;border-color:var(--acc)}
-.dqa{font-family:"Inter Tight",system-ui,sans-serif;font-size:15px;margin:12px 0 4px;resize:vertical;min-height:110px}
-.dqbtn{margin-top:10px}
-.dqr{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;color:#cdd5e3;font-size:15px}
-.dqr table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto}
-.dqr td,.dqr th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.dqr th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px}
-.crit{background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
-.crit ul{margin:6px 0 0;padding-left:18px}
-.self{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
-
-/* ---------- vídeos ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chips button{border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500}
-.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;padding-bottom:30px}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.player{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
-.player img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
-.player:hover img{opacity:1;transform:scale(1.03)}
-.player .play{position:absolute;inset:0;display:grid;place-items:center}
-.player .play span{width:64px;height:64px;border-radius:50%;background:#ffb347e6;display:grid;place-items:center;box-shadow:0 10px 30px #0008;transition:.2s}
-.player:hover .play span{transform:scale(1.08)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.vbody .tp{font-family:"JetBrains Mono";font-size:11px;color:var(--acc);letter-spacing:.08em;text-transform:uppercase}
-.vbody h4{margin:0;font-size:15.5px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
-.vbody .ch{color:var(--muted);font-size:13px}
-.vlinks{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.vlinks a,.vlinks button{font-size:12.5px;border:1px solid var(--line2);background:#0e1521;color:var(--ink);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:500}
-.vlinks a:hover,.vlinks button:hover{border-color:var(--acc);color:var(--acc)}
-.vdone{margin-left:auto}
-.vdone.on{border-color:var(--ok)!important;color:var(--ok)!important}
-
-/* ---------- resumo ---------- */
-.pdfbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#2a1f0e,#121a27 70%);border:1px solid #ffb34766;border-radius:18px;padding:18px 20px;margin-bottom:18px}
-.pdfbox p{margin:0;color:var(--muted);flex:1;min-width:min(260px,100%)}
-footer{color:var(--dim);font-size:13px;padding:10px 0 40px;text-align:center}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--acc);color:#1d1305;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
-
-/* ---------- responsivo ---------- */
-@media(max-width:880px){.hero{grid-template-columns:1fr}}
-@media(max-width:900px){
-  .qlayout{grid-template-columns:1fr;gap:14px}
-  .side{position:static}
-  .tlayout{grid-template-columns:1fr}
-  .mnav{display:none}
-  .msel{display:block}
+@media (max-width:760px){
+  .mobile-note{display:block}
+  .mod-row{grid-template-columns:32px minmax(0,1fr);gap:12px}
+  .mod-prog{grid-column:2}
+  .pal-label{min-width:0;width:100%}
+  .report ul{columns:1}
 }
-@media(max-width:640px){
-  .wrap{padding:0 14px}
-  header.top{padding:14px 0;gap:8px}
-  .brand small{display:none}
-  .brand b{font-size:14px;line-height:1.2;display:block}
-  .menu-btn{padding:8px 13px 8px 10px}
-  .backbtn{padding:7px 11px!important;white-space:nowrap;flex:none}
-  .chip-ic{display:none}
-  .brand b{font-size:13.5px}
-  .hero{padding:6px 0 24px;gap:20px}
-  .hero p{font-size:15.5px}
-  .cta .btn{flex:1;justify-content:center}
-  .stats{gap:16px}
-  .stats b{font-size:28px}
-  .tile.big{grid-column:auto}
-  .tile{min-height:140px;padding:16px}
-  .tile h3{font-size:26px}
-  .vhead{padding:8px 0 16px}
-  .qtools select,.qtools .seg{width:100%}
-  .seg button{flex:1}
-  .qcard{padding:16px;border-radius:16px}
-  .qcard .tx{font-size:16px}
-  .qcard .meta{flex-direction:column;gap:2px}
-  .opt{padding:11px 12px;gap:10px}
-  .qnav .btn{flex:1;justify-content:center}
-  .card{padding:16px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .chips button{flex:none}
-  .gridq{grid-template-columns:repeat(8,1fr)}
-  .result h3{font-size:32px}
-  .ed-top .btn{padding:7px 12px;font-size:13px}
-  .solgal{grid-template-columns:1fr}
+@media (max-width:560px){
+  .lesson-footer .btn{width:100%}
+  .lf-right{width:100%;margin-left:0}
+  .q-nav .btn{padding:10px 12px}
+  .continue .btn{width:100%}
 }
+
 </style>
 </head>
-<body>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="dh"><span>MENU</span><button class="x-btn" id="closeMenu" aria-label="Fechar">×</button></div>
-  <nav id="menuList"></nav>
-  <div class="foot">Engenharia de Requisitos · Estudo<br><a href="../">← outras matérias</a></div>
-</aside>
-
-<div class="wrap">
-<header class="top">
-  <a class="btn sm backbtn" href="../">← Matérias</a>
-  <a class="brand" href="#inicio">
-    <span class="chip-ic"><svg width="20" height="20" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3" fill="none" stroke="#ffb347" stroke-width="2.4"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#ffb347" stroke-width="2"/></svg></span>
-    <span><b>Engenharia de Requisitos</b><small>REQUISITOS · UML · ESTUDO</small></span>
-  </a>
-  <button class="menu-btn" id="openMenu"><span class="burger"><i></i><i></i><i></i></span>Menu</button>
+<body style="--course:#1d4ed8;--course-soft:#e9effd">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-action="menu" aria-label="Conteúdo do curso"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
+  <a class="logo" href="../"><span class="logo-mark">E</span><span>Estudos UVV</span></a>
+  <span class="course-name">Engenharia de Requisitos</span>
+  <span class="spacer"></span>
+  <button class="icon-btn" data-action="tema" aria-label="Alternar tema claro/escuro"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a6.8 6.8 0 1 0 8.7 8.7z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg></button>
 </header>
 
-<main>
-<!-- ================= INÍCIO ================= -->
-<section class="view" id="v-inicio">
-  <div class="hero">
+<div class="course">
+  <aside class="sidebar" id="sidebar" aria-label="Conteúdo do curso">
+    <div class="sidebar-head">
+      <h2>Engenharia de Requisitos</h2>
+      <div class="progress" aria-hidden="true"><i id="sbBar" style="width:0"></i></div>
+      <div class="progress-label"><span id="sbPct">0% concluído</span><span id="sbCnt"></span></div>
+    </div>
+    <nav class="course-nav" id="courseNav" aria-label="Seções do curso"></nav>
+    <div class="sb-label">Módulos</div>
+    <nav id="modNav" aria-label="Módulos e aulas"></nav>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+
+  <main class="main" id="conteudo" tabindex="-1">
+    <div class="main-inner" id="mainInner">
+
+<!-- ============ VISÃO GERAL ============ -->
+<section class="view" id="v-inicio"></section>
+
+<!-- ============ AULA ============ -->
+<section class="view" id="v-aula"></section>
+
+<!-- ============ EXERCÍCIOS ============ -->
+<section class="view" id="v-exercicios">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Prática</nav>
+  <h1 class="page-title">Exercícios</h1>
+  <p class="page-sub">Questões objetivas comentadas, separadas por assunto. Responda e veja a explicação na hora. Atalhos do teclado: <b>A</b> a <b>D</b> marcam a alternativa, <b>←</b> e <b>→</b> mudam de questão.</p>
+  <div class="toolbar">
+    <label class="sr-only" for="exTopic">Filtrar por assunto</label>
+    <select class="input auto" id="exTopic"></select>
+    <span class="spacer"></span>
+    <button class="btn btn-sm" id="exReset">Apagar minhas respostas</button>
+  </div>
+  <div class="practice">
     <div>
-      <div class="kick">Curso completo · teoria, UML e questões</div>
-      <h1>Escreva o que o sistema <em>deve</em> fazer.</h1>
-      <p>Da elicitação ao diagrama: <b>16 módulos de teoria</b> com exemplos e pegadinhas, um <b>editor UML que corrige sozinho</b>, banco de questões objetivas e discursivas com resposta-modelo, simulado com tempo, vídeos em português e a cola de última hora.</p>
-      <div class="cta"><a class="btn pri" href="#teoria">Começar pela teoria →</a><a class="btn" href="#simulado">Questões</a><a class="btn" href="#diagramas">Editor UML</a></div>
+      <div id="exCard" data-ctx="study"></div>
+      <div class="q-nav"><button class="btn" id="exPrev">← Anterior</button><span class="muted small" id="exPos"></span><button class="btn btn-primary" id="exNext">Próxima →</button></div>
     </div>
-    <div class="spec" id="heroSpec">
-      <div class="rh"><span>REESCREVA O REQUISITO</span><span id="heroN">1/6</span></div>
-      <div class="bad" id="heroBad"></div>
-      <div class="good" id="heroGood"></div>
-      <div class="why" id="heroWhy"></div>
-    </div>
-  </div>
-  <div class="stats" id="homeStats"></div>
-  <div class="tiles" id="tiles"></div>
-  <h3 class="sechead">Seu progresso na teoria</h3>
-  <div class="modprog" id="modProg"></div>
-</section>
-
-<!-- ================= TEORIA ================= -->
-<section class="view" id="v-teoria">
-  <div class="vhead"><div class="kick">01 · Teoria</div><h2>Teoria por <em>módulos</em></h2><p>Leia na ordem ou pule para o assunto da prova. Cada módulo tem exemplos, tabelas, pegadinhas e vídeos do tema. Marque como estudado para acompanhar o progresso (fica salvo neste navegador).</p></div>
-  <div class="tlayout">
-    <nav class="mnav" id="mnav"></nav>
-    <div><select class="sel msel" id="msel"></select><div id="mods"></div></div>
-  </div>
-</section>
-
-<!-- ================= DIAGRAMAS ================= -->
-<section class="view" id="v-diagramas">
-  <div class="vhead"><div class="kick">02 · Prática</div><h2>Monte os <em>diagramas</em></h2><p>Escolha um exercício, monte com a paleta e clique em <b>Conferir</b>. Arraste para mover; clique para editar à direita. Para ligar: escolha o tipo de ligação e clique na <b>origem</b> e depois no <b>destino</b>. Seu desenho fica salvo automaticamente.</p></div>
-  <div class="editor">
-    <div class="ed-top">
-      <select class="sel" id="exSel"></select>
-      <button class="btn sm pri" id="bCheck">Conferir</button>
-      <button class="btn sm" id="bSol">Ver solução</button>
-      <button class="btn sm" id="bClear">Limpar</button>
-      <button class="btn sm" id="bDel">Excluir selecionado</button>
-      <span style="font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono'" id="saveInfo"></span>
-    </div>
-    <div class="task" id="task"></div>
-    <div class="ed-body">
-      <div class="pal" id="pal"></div>
-      <div class="canvas-wrap"><svg id="cv" viewBox="0 0 900 560"></svg><div class="hint" id="hint"></div></div>
-      <div class="props" id="props"></div>
-    </div>
-    <div class="report" id="report"></div>
-  </div>
-  <details class="fold"><summary>Galeria de soluções de todos os exercícios</summary><div class="solgal" id="solList"></div></details>
-</section>
-
-<!-- ================= CLASSIFICAR ================= -->
-<section class="view" id="v-classificar">
-  <div class="vhead"><div class="kick">03 · Prática</div><h2>Funcional ou <em>não funcional</em>?</h2><p>Classifique cada requisito. A explicação aparece logo depois, com o tipo exato (de produto, organizacional, externo, regra de negócio…).</p></div>
-  <div class="qtools"><span class="pill" id="clsScore"></span><button class="btn sm" id="clsReset">Recomeçar</button></div>
-  <div class="cls" id="clsList"></div>
-</section>
-
-<!-- ================= SIMULADO ================= -->
-<section class="view" id="v-simulado">
-  <div class="vhead"><div class="kick">04 · Questões</div><h2>Questões <em>objetivas</em></h2><p>Modo <b>estudo</b>: todas as questões, correção na hora e explicação. Modo <b>simulado</b>: sorteia 40 questões de todos os assuntos com <b>60 minutos</b> no relógio, esconde as respostas até a entrega e dá a nota por assunto. Atalhos: A–D para marcar, ← → para navegar.</p></div>
-  <div class="qtools">
-    <div class="seg"><button id="mEst" class="on">Estudo</button><button id="mSim">Simulado</button></div>
-    <select class="sel" id="fTopic"></select>
-    <span id="modeInfo" style="font-family:'JetBrains Mono';font-size:12px;color:var(--muted)"></span>
-    <button class="btn sm" id="bReset">Recomeçar</button>
-  </div>
-  <div class="result" id="result"></div>
-  <div class="qlayout">
-    <div>
-      <div class="qcard" id="qcard"></div>
-      <div class="qnav"><button class="btn" id="prev">← Anterior</button><button class="btn pri" id="next">Próxima →</button></div>
-    </div>
-    <aside class="side">
-      <h4>ACERTOS</h4>
-      <div class="big-num"><span id="sOk">0</span><span style="color:var(--dim)">/<span id="sDone">0</span></span></div>
-      <div class="pbar"><i id="pBar"></i></div>
-      <div class="timer" id="timer"></div>
-      <div class="gridq" id="gridq"></div>
-      <div class="legend"><span><i style="background:#2a3550"></i>respondida</span><span><i style="background:#1d5a3c"></i>certa</span><span><i style="background:#5a1d2a"></i>errada</span></div>
-      <button class="btn pri" id="bFinish" style="width:100%;justify-content:center;margin-top:14px;display:none">Entregar simulado</button>
+    <aside class="card q-map" aria-label="Mapa de questões">
+      <div class="stat"><b id="exOk">0</b><span id="exOkLabel">acertos</span></div>
+      <div class="progress"><i id="exBar" style="width:0"></i></div>
+      <div class="q-map-title">Questões</div>
+      <div class="q-grid" id="exGrid"></div>
+      <div class="legend"><span><i class="lg-ok"></i>certa</span><span><i class="lg-no"></i>errada</span><span><i></i>em aberto</span></div>
     </aside>
   </div>
 </section>
 
-<!-- ================= DISCURSIVAS ================= -->
-<section class="view" id="v-discursivas">
-  <div class="vhead"><div class="kick">05 · Questões</div><h2>Questões <em>discursivas</em></h2><p>Classificar e reescrever requisitos, especificar casos de uso, modelar classes e estados, histórias com critérios de aceitação. Tente responder antes de abrir a <b>resposta-modelo</b>; o quadro "o que precisa aparecer" serve para você se corrigir. No modo <b>prova</b>, o site sorteia 6 questões e você dá a própria nota.</p></div>
-  <div class="qtools">
-    <div class="seg"><button id="fmBank" class="on">Banco</button><button id="fmExam">Prova</button></div>
-    <select class="sel" id="fdTopic"></select>
-    <button class="btn sm" id="fdGen">Sortear nova prova ↻</button>
-    <span class="pill" id="fdScore"></span>
+<!-- ============ SIMULADO ============ -->
+<section class="view" id="v-simulado">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Prática</nav>
+  <h1 class="page-title">Simulado</h1>
+  <p class="page-sub">40 questões sorteadas de todos os assuntos (pelo menos 2 de cada) e 60 minutos no relógio, que começa na primeira resposta. As respostas ficam escondidas até a entrega; no fim você recebe a nota e o desempenho por assunto.</p>
+  <div id="simResult"></div>
+  <div class="practice">
+    <div>
+      <div id="simCard"></div>
+      <div class="q-nav"><button class="btn" id="simPrev">← Anterior</button><span class="muted small" id="simPos"></span><button class="btn btn-primary" id="simNext">Próxima →</button></div>
+    </div>
+    <aside class="card q-map" aria-label="Andamento do simulado">
+      <div class="timer" id="simTimer">60:00</div>
+      <div class="muted small" id="simTimerSub"></div>
+      <div class="progress"><i id="simBar" style="width:0"></i></div>
+      <div class="muted small" id="simDone"></div>
+      <div class="q-grid" id="simGrid"></div>
+      <button class="btn btn-primary block" id="simFinish">Entregar simulado</button>
+      <button class="btn block" id="simNew">Sortear novo simulado</button>
+    </aside>
   </div>
-  <div id="fdList" style="padding-bottom:40px"></div>
 </section>
 
-<!-- ================= VÍDEOS ================= -->
-<section class="view" id="v-videos">
-  <div class="vhead"><div class="kick">06 · Vídeos</div><h2>Aulas em <em>português</em></h2><p>Vídeos selecionados por assunto, todos em português e conferidos. O player só carrega quando você clica. Marque os que já assistiu.</p></div>
-  <div class="chips" id="vchips"></div>
-  <div class="vgrid" id="vgrid"></div>
+<!-- ============ DISCURSIVAS ============ -->
+<section class="view" id="v-discursivas">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Prática</nav>
+  <h1 class="page-title">Questões discursivas</h1>
+  <p class="page-sub">Classificar e reescrever requisitos, especificar casos de uso, modelar classes e estados, escrever histórias com critérios de aceitação. Escreva sua resposta antes de abrir a resposta-modelo e use a lista "O que precisa aparecer" para se corrigir. No <b>modo prova</b> são sorteadas 6 questões e você atribui a própria nota.</p>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Modo"><button type="button" id="fmBank">Banco completo</button><button type="button" id="fmExam">Modo prova</button></div>
+    <label class="sr-only" for="fdTopic">Filtrar por assunto</label>
+    <select class="input auto" id="fdTopic"></select>
+    <button class="btn btn-sm" id="fdGen">Sortear nova prova</button>
+    <span class="spacer"></span>
+    <span class="muted small" id="fdScore"></span>
+  </div>
+  <div id="fdList"></div>
 </section>
 
-<!-- ================= RESUMO ================= -->
+<!-- ============ LABORATÓRIO UML ============ -->
+<section class="view" id="v-lab">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Prática</nav>
+  <h1 class="page-title">Laboratório UML</h1>
+  <p class="page-sub">Monte o diagrama pedido e clique em <b>Conferir</b> para a correção automática. Clique num botão de <b>Adicionar</b> para criar elementos e arraste-os no quadro. Para ligar, escolha o tipo de ligação e clique na <b>origem</b> e depois no <b>destino</b>. Clique num elemento para editar à direita. Seu desenho é salvo automaticamente. <span id="labProg"></span></p>
+  <div class="callout warn mobile-note"><p class="callout-title">Melhor no computador</p>O editor funciona no celular, mas o quadro fica pequeno. Para montar diagramas com conforto, use um computador ou o celular deitado.</div>
+  <div class="lab-bar">
+    <label class="sr-only" for="exSel">Exercício</label>
+    <select class="input auto" id="exSel"></select>
+    <button class="btn btn-primary btn-sm" id="bCheck">Conferir</button>
+    <button class="btn btn-sm" id="bSol">Ver solução</button>
+    <button class="btn btn-sm" id="bClear">Limpar</button>
+    <button class="btn btn-sm" id="bDel">Excluir selecionado</button>
+    <span class="muted small" id="saveInfo"></span>
+  </div>
+  <div class="callout lab-task" id="task"></div>
+  <div class="lab-body">
+    <div class="lab-stage">
+      <div class="palette" id="pal"></div>
+      <div class="canvas-wrap"><svg id="cv" viewBox="0 0 900 560" role="img" aria-label="Quadro do diagrama"></svg></div>
+      <div class="hint" id="hint"></div>
+    </div>
+    <aside class="props card" id="props" aria-label="Propriedades"></aside>
+  </div>
+  <div class="report" id="report" aria-live="polite"></div>
+  <details class="gallery"><summary>Galeria de soluções de todos os exercícios</summary><div class="sol-grid" id="solList"></div></details>
+</section>
+
+<!-- ============ CLASSIFICADOR ============ -->
+<section class="view" id="v-classificador">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Prática</nav>
+  <h1 class="page-title">Funcional ou não funcional?</h1>
+  <p class="page-sub">Classifique cada requisito. A explicação aparece logo depois, com o tipo exato (de produto, organizacional, externo, regra de negócio).</p>
+  <div class="toolbar"><span id="clsScore"></span><span class="spacer"></span><button class="btn btn-sm" id="clsReset">Recomeçar</button></div>
+  <div class="progress cls-progress"><i id="clsBar" style="width:0"></i></div>
+  <div id="clsList"></div>
+</section>
+
+<!-- ============ RESUMO ============ -->
 <section class="view" id="v-resumo">
-  <div class="vhead"><div class="kick">07 · Revisão</div><h2>Resumo de <em>última hora</em></h2><p>A cola: tudo que mais cai, em tabelas curtas. Para imprimir ou ler offline, use o PDF.</p></div>
-  <div class="pdfbox"><p><b style="color:var(--ink)">Resumo, diagramas e questões (PDF)</b><br>Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito.</p><a class="btn pri" href="Resumo%2C%20diagramas%20e%20quest%C3%B5es%20-%20Engenharia%20de%20Requisitos.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></div>
-  <div class="cards" id="resumoCards" style="padding-bottom:40px"></div>
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Revisão</nav>
+  <h1 class="page-title">Resumo para revisão</h1>
+  <p class="page-sub">O que mais cai, em tabelas curtas, para a última leitura antes da prova.</p>
+  <div class="card pdf-card">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/></svg>
+    <div><h3>Resumo, diagramas e questões (PDF)</h3><p class="muted">Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito. Bom para imprimir ou ler offline.</p></div>
+    <a class="btn btn-primary" href="Resumo%2C%20diagramas%20e%20quest%C3%B5es%20-%20Engenharia%20de%20Requisitos.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+  </div>
+  <div class="resumo-grid" id="resumoCards"></div>
 </section>
-</main>
-<footer>Engenharia de Requisitos · material de estudo · <a href="../">outras matérias</a></footer>
+
+<!-- ============ VÍDEOS ============ -->
+<section class="view" id="v-videos">
+  <nav class="breadcrumb"><a href="#inicio">Engenharia de Requisitos</a> / Vídeos</nav>
+  <h1 class="page-title">Vídeos</h1>
+  <p class="page-sub">Aulas em português selecionadas por assunto. O player só carrega quando você clica. Marque os que já assistiu para acompanhar o progresso.</p>
+  <div class="chips" id="vchips" role="group" aria-label="Filtrar por assunto"></div>
+  <div class="grid" id="vgrid"></div>
+</section>
+
+    </div>
+  </main>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+/* ================= utilidades ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2000); };
 const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v === null ? d : v; } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let curView = '', curLesson = '';
 
 /* ================= VÍDEOS (todos conferidos via oEmbed do YouTube) ================= */
 const VTOPIC = {intro: 'Introdução e processo', elicitacao: 'Elicitação', tipos: 'RF × RNF', qualidade: 'Documento e qualidade', prior: 'Priorização', valid: 'Rastreabilidade e validação', agil: 'Histórias de usuário', uc: 'Casos de uso', ucspec: 'Especificação de caso de uso', cl: 'Diagrama de classes', agg: 'Agregação × composição', st: 'Máquina de estados', ativ: 'Diagrama de atividades', seq: 'Diagrama de sequência'};
@@ -1258,32 +1165,6 @@ const RESUMO = [
 ];
 
 
-/* ================= TEORIA: RENDER ================= */
-let modDone = lsGet('req-mods', {});
-let curMod = MODS[0].id;
-$('#mods').innerHTML = MODS.map((m, i) => {
-  const vids = VIDEOS.filter(v => m.v.includes(v.topic));
-  return `<article class="mod" id="mod-${m.id}" data-m="${m.id}"><div class="kick">Módulo ${String(i + 1).padStart(2, '0')} de ${MODS.length}</div><h2>${m.t.replace(/(\S+)$/, '<em>$1</em>')}</h2>${m.h}
-  ${vids.length ? `<h3 class="sub">Vídeos deste tema</h3><div class="mvids">${vids.map(v => `<a href="#videos" data-vt="${v.topic}" title="${v.title.replace(/"/g, '')}">▶ ${v.title}</a>`).join('')}</div>` : ''}
-  <div class="mfoot"><button class="btn sm" data-go="${i - 1}" ${i ? '' : 'disabled'}>← Anterior</button><button class="btn sm donebtn" data-done="${m.id}"></button><button class="btn sm pri" data-go="${i + 1}" ${i < MODS.length - 1 ? '' : 'disabled'}>Próximo →</button></div></article>`;
-}).join('');
-$('#msel').innerHTML = MODS.map((m, i) => `<option value="${m.id}">${String(i + 1).padStart(2, '0')} · ${m.t}</option>`).join('');
-$('#msel').onchange = e => { location.hash = 'teoria/' + e.target.value; };
-function paintMods() {
-  $('#mnav').innerHTML = MODS.map((m, i) => `<a href="#teoria/${m.id}" class="${m.id === curMod ? 'on' : ''} ${modDone[m.id] ? 'done' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${m.t}</span></a>`).join('');
-  $$('[data-done]').forEach(b => { const d = !!modDone[b.dataset.done]; b.classList.toggle('isdone', d); b.textContent = d ? '✓ Estudado' : 'Marcar como estudado'; });
-  $('#modProg').innerHTML = MODS.map((m, i) => `<a href="#teoria/${m.id}" class="${modDone[m.id] ? 'done' : ''}"><i></i><span>${String(i + 1).padStart(2, '0')} · ${m.t}</span></a>`).join('');
-}
-function showMod(id) {
-  if (!MODS.some(m => m.id === id)) id = MODS[0].id;
-  curMod = id; $$('.mod').forEach(a => a.classList.toggle('on', a.dataset.m === id)); $('#msel').value = id; paintMods();
-}
-$('#mods').addEventListener('click', e => {
-  const g = e.target.closest('[data-go]'); if (g && !g.disabled) { const m = MODS[+g.dataset.go]; if (m) location.hash = 'teoria/' + m.id; }
-  const d = e.target.closest('[data-done]'); if (d) { const k = d.dataset.done; modDone[k] = !modDone[k]; if (!modDone[k]) delete modDone[k]; lsSet('req-mods', modDone); paintMods(); homeStats(); if (modDone[k]) toast('Módulo marcado como estudado'); }
-  const v = e.target.closest('[data-vt]'); if (v) { vFilter = v.dataset.vt; }
-});
-paintMods();
 
 const NS = 'http://www.w3.org/2000/svg';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1310,9 +1191,9 @@ const EDGE_TYPES = {
   trans: {label: 'Transição (origem → destino)', kinds: ['st']},
 };
 const NODE_TYPES = {
-  actor: {label: '🧍 Ator', kinds: ['uc']}, usecase: {label: '⬭ Caso de uso', kinds: ['uc']}, boundary: {label: '▭ Fronteira do sistema', kinds: ['uc']},
-  class: {label: '▤ Classe', kinds: ['cl']},
-  initial: {label: '● Estado inicial', kinds: ['st']}, state: {label: '▢ Estado', kinds: ['st']}, final: {label: '◉ Estado final', kinds: ['st']}, choice: {label: '◇ Escolha', kinds: ['st']},
+  actor: {label: 'Ator', kinds: ['uc']}, usecase: {label: 'Caso de uso', kinds: ['uc']}, boundary: {label: 'Fronteira do sistema', kinds: ['uc']},
+  class: {label: 'Classe', kinds: ['cl']},
+  initial: {label: 'Estado inicial', kinds: ['st']}, state: {label: 'Estado', kinds: ['st']}, final: {label: 'Estado final', kinds: ['st']}, choice: {label: 'Escolha', kinds: ['st']},
 };
 
 function measure(n) {
@@ -1514,161 +1395,6 @@ const EX = [
  {id: 'free', kind: 'all', title: 'Modo livre — desenhe o que quiser', task: 'Use todas as ferramentas para treinar qualquer diagrama (casos de uso, classes ou estados). Não há correção automática neste modo.', req: null, sol: () => ({nodes: [], edges: []})},
 ];
 // ajustar posições das arestas sobrepostas em st2 (fechada<->aberta) com rótulos distintos – aceitável
-
-/* ===================== EDITOR ===================== */
-let cur = EX[0], D = {nodes: [], edges: []}, selId = null, linkType = null, linkFrom = null, drag = null;
-const LS = 'er-uml-v1';
-const solUsed = {};
-let umlOk = {}; try { umlOk = JSON.parse(localStorage.getItem('req-uml-ok') || '{}'); } catch (e) {}
-let store = {}; try { store = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
-const persist = () => { try { store[cur.id] = D; localStorage.setItem(LS, JSON.stringify(store)); $('#saveInfo').textContent = 'salvo automaticamente'; } catch (e) {} };
-const uid = () => 'u' + Math.random().toString(36).slice(2, 9);
-
-function loadEx(id) {
-  cur = EX.find(e => e.id === id); D = store[id] ? JSON.parse(JSON.stringify(store[id])) : {nodes: [], edges: []};
-  selId = null; linkType = null; linkFrom = null;
-  $('#task').innerHTML = `<b>${cur.title}.</b> ${cur.task}`;
-  const k = cur.kind;
-  const nt = Object.entries(NODE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
-  const et = Object.entries(EDGE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
-  $('#pal').innerHTML = '<h4>Adicionar</h4>' + nt.map(([t, v]) => `<button class="btn" data-add="${t}">${v.label}</button>`).join('') +
-    '<h4>Ligar (origem → destino)</h4>' + et.map(([t, v]) => `<button class="btn" data-link="${t}">${v.label}</button>`).join('');
-  $$('[data-add]').forEach(b => b.onclick = () => addNode(b.dataset.add));
-  $$('[data-link]').forEach(b => b.onclick = () => { linkType = linkType === b.dataset.link ? null : b.dataset.link; linkFrom = null; draw(); });
-  $('#report').style.display = 'none'; $('#bCheck').style.display = cur.req ? '' : 'none'; $('#bSol').style.display = cur.req ? '' : 'none';
-  draw();
-}
-function addNode(t) {
-  const names = {actor: 'Ator', usecase: 'Caso de uso', boundary: 'Sistema', class: 'Classe', state: 'Estado', initial: 'início', final: 'fim', choice: 'escolha'};
-  const n = {id: uid(), type: t, name: names[t], x: 330 + Math.random() * 120, y: 200 + Math.random() * 100};
-  if (t === 'boundary') { n.x = 200; n.y = 20; n.w = 460; n.h = 500; }
-  if (t === 'class') { n.attrs = '- atributo: tipo'; n.methods = '+ metodo(): void'; }
-  D.nodes.push(n); selId = n.id; persist(); draw();
-}
-function svgPt(ev) { const s = $('#cv'), p = s.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); }
-function draw() {
-  const s = $('#cv');
-  s.innerHTML = `<g ${svgFont}>` + renderDiagram(D, selId) + '</g>';
-  if (linkFrom) { const n = D.nodes.find(x => x.id === linkFrom); if (n) { const m = measure(n); s.insertAdjacentHTML('beforeend', `<rect x="${n.x - 5}" y="${n.y - 5}" width="${m.w + 10}" height="${m.h + 10}" fill="none" stroke="#ff7a45" stroke-width="2.5" stroke-dasharray="5 3" rx="8"/>`); } }
-  $$('[data-link]').forEach(b => b.classList.toggle('on', b.dataset.link === linkType));
-  $('#hint').textContent = linkType ? (linkFrom ? `${EDGE_TYPES[linkType].label}: agora clique no DESTINO.` : `${EDGE_TYPES[linkType].label}: clique na ORIGEM.`) : 'Arraste para mover · clique para selecionar e editar à direita · Delete apaga';
-  props();
-}
-function props() {
-  const P = $('#props'); const n = D.nodes.find(x => x.id === selId), e = D.edges.find(x => x.id === selId);
-  if (n) {
-    let h = `<h4>${NODE_TYPES[n.type].label}</h4>`;
-    if (!['initial', 'final', 'choice'].includes(n.type)) h += `<label>Nome</label><input id="pName" value="${esc(n.name)}">`;
-    if (n.type === 'class') h += `<label>Atributos (um por linha)</label><textarea id="pAttrs">${esc(n.attrs)}</textarea><label>Métodos (um por linha)</label><textarea id="pMeth">${esc(n.methods)}</textarea><label><input type="checkbox" id="pAbs" ${n.abstract ? 'checked' : ''} style="width:auto"> classe abstrata (nome em itálico)</label><label>Estereótipo (ex.: interface)</label><input id="pSt" value="${esc(n.stereo || '')}">`;
-    if (n.type === 'state') h += `<label>Atividades internas (entry / do / exit)</label><textarea id="pAttrs">${esc(n.attrs || '')}</textarea>`;
-    if (n.type === 'boundary') h += `<label>Largura</label><input id="pW" type="number" value="${n.w}"><label>Altura</label><input id="pH" type="number" value="${n.h}">`;
-    P.innerHTML = h;
-    const bind = (id, f) => { const el = $('#' + id); if (el) el.oninput = () => { f(el); persist(); draw2(); }; };
-    bind('pName', el => n.name = el.value); bind('pAttrs', el => n.attrs = el.value); bind('pMeth', el => n.methods = el.value);
-    bind('pSt', el => n.stereo = el.value); bind('pW', el => n.w = +el.value); bind('pH', el => n.h = +el.value);
-    const ab = $('#pAbs'); if (ab) ab.onchange = () => { n.abstract = ab.checked; persist(); draw2(); };
-  } else if (e) {
-    const k = cur.kind, opts = Object.entries(EDGE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
-    let h = `<h4>Ligação</h4><label>Tipo</label><select id="pType">${opts.map(([t, v]) => `<option value="${t}" ${t === e.type ? 'selected' : ''}>${v.label}</option>`).join('')}</select>`;
-    if (!['include', 'extend', 'gen', 'real'].includes(e.type)) h += `<label>${e.type === 'trans' ? 'Rótulo: evento [guarda] / ação' : 'Nome da associação'}</label><input id="pLab" value="${esc(e.label || '')}">`;
-    if (['assoc', 'agg', 'comp'].includes(e.type)) h += `<label>Multiplicidade na origem</label><input id="pM1" value="${esc(e.m1 || '')}" placeholder="ex.: 1"><label>Multiplicidade no destino</label><input id="pM2" value="${esc(e.m2 || '')}" placeholder="ex.: 0..*">`;
-    h += `<button class="btn" id="pRev" style="margin-top:10px">Inverter direção</button>`;
-    P.innerHTML = h;
-    $('#pType').onchange = ev => { e.type = ev.target.value; persist(); draw(); };
-    const lb = $('#pLab'); if (lb) lb.oninput = () => { e.label = lb.value; persist(); draw2(); };
-    const m1 = $('#pM1'); if (m1) m1.oninput = () => { e.m1 = m1.value; persist(); draw2(); };
-    const m2 = $('#pM2'); if (m2) m2.oninput = () => { e.m2 = m2.value; persist(); draw2(); };
-    $('#pRev').onclick = () => { [e.from, e.to] = [e.to, e.from]; [e.m1, e.m2] = [e.m2, e.m1]; persist(); draw(); };
-  } else P.innerHTML = '<h4>Propriedades</h4><p style="color:var(--muted);font-size:13.5px">Selecione um elemento ou uma ligação para editar. Dica: comece pela paleta à esquerda.</p>';
-}
-function draw2() { const s = $('#cv'); s.innerHTML = `<g ${svgFont}>` + renderDiagram(D, selId) + '</g>'; }
-$('#cv').addEventListener('pointerdown', ev => {
-  const g = ev.target.closest('.node, .edge'); const p = svgPt(ev);
-  if (!g) { selId = null; linkFrom = null; draw(); return; }
-  const id = g.dataset.id;
-  if (g.classList.contains('node') && linkType) {
-    if (!linkFrom) { linkFrom = id; draw(); return; }
-    D.edges.push({id: uid(), type: linkType, from: linkFrom, to: id}); selId = D.edges[D.edges.length - 1].id; linkFrom = null; persist(); draw(); return;
-  }
-  selId = id;
-  if (g.classList.contains('node')) { const n = D.nodes.find(x => x.id === id); drag = {n, dx: p.x - n.x, dy: p.y - n.y}; $('#cv').setPointerCapture(ev.pointerId); }
-  draw();
-});
-$('#cv').addEventListener('pointermove', ev => { if (!drag) return; const p = svgPt(ev); drag.n.x = Math.round(p.x - drag.dx); drag.n.y = Math.round(p.y - drag.dy); draw2(); });
-$('#cv').addEventListener('pointerup', () => { if (drag) { drag = null; persist(); draw(); } });
-function delSel() { if (!selId) return; D.nodes = D.nodes.filter(n => n.id !== selId); D.edges = D.edges.filter(e => e.id !== selId && e.from !== selId && e.to !== selId); selId = null; persist(); draw(); }
-$('#bDel').onclick = delSel;
-document.addEventListener('keydown', ev => { if (!$('#v-diagramas').classList.contains('on')) return; if ((ev.key === 'Delete') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) delSel(); if (ev.key === 'Escape') { linkType = null; linkFrom = null; draw(); } });
-$('#bClear').onclick = () => { delete solUsed[cur.id]; D = {nodes: [], edges: []}; selId = null; persist(); draw(); $('#report').style.display = 'none'; };
-$('#bSol').onclick = () => { solUsed[cur.id] = 1; D = JSON.parse(JSON.stringify(cur.sol())); selId = null; persist(); draw(); $('#report').style.display = 'none'; };
-
-/* ---------- correção ---------- */
-const TYPE_PT = {actor: 'ator', usecase: 'caso de uso', boundary: 'fronteira do sistema', class: 'classe', state: 'estado', initial: 'estado inicial', final: 'estado final', choice: 'ponto de escolha'};
-function findNode(type, key) {
-  if (key === '' || key.startsWith('@')) return D.nodes.find(n => n.type === type);
-  return D.nodes.find(n => n.type === type && norm(n.name).includes(key));
-}
-function nodeByKey(key) {
-  if (key === '@initial') return D.nodes.find(n => n.type === 'initial');
-  if (key === '@final') return D.nodes.filter(n => n.type === 'final');
-  return D.nodes.filter(n => norm(n.name).includes(key) && n.type !== 'boundary');
-}
-function check() {
-  const R = cur.req, items = [];
-  R.nodes.forEach(([t, k]) => { const ok = !!findNode(t, k); items.push([ok, `${TYPE_PT[t]}${k && !k.startsWith('@') ? ' "' + k + '…"' : ''}`]); });
-  R.edges.forEach(([t, f, to, ex = {}]) => {
-    const A = [].concat(nodeByKey(f) || []), B = [].concat(nodeByKey(to) || []);
-    const sym = t === 'assoc';
-    const cand = D.edges.filter(e => A.some(a => a && a.id === e.from) && B.some(b => b && b.id === e.to) || (sym && B.some(b => b && b.id === e.from) && A.some(a => a && a.id === e.to)));
-    const sameType = cand.filter(e => e.type === t);
-    let ok = sameType.length > 0, msg = `${EDGE_TYPES[t].label.split(' (')[0]}: ${f.replace('@', '')} → ${to.replace('@', '')}`;
-    if (!ok) {
-      const rev = D.edges.find(e => e.type === t && A.some(a => a.id === e.to) && B.some(b => b.id === e.from));
-      if (rev) msg += ' — <b>direção invertida!</b>';
-      else if (cand.length) msg += ` — existe ligação, mas o tipo deveria ser <b>${EDGE_TYPES[t].label.split(' (')[0]}</b>`;
-    }
-    if (ok && ex.lab) { const has = sameType.some(e => norm(e.label).includes(ex.lab)); if (!has) { ok = false; msg += ` — falta o rótulo "${ex.lab}…"`; } }
-    if (ok && ex.m) { const e = sameType[0]; const flip = !A.some(a => a.id === e.from); const [m1, m2] = flip ? [e.m2, e.m1] : [e.m1, e.m2];
-      const good = (s, exp) => { const v = String(s || '').replace(/\s/g, ''); return exp === '*' ? ['*', '0..*'].includes(v) : v === exp; };
-      if (!good(m1, ex.m[0]) || !good(m2, ex.m[1])) { ok = false; msg += ` — confira a multiplicidade (esperado ${ex.m[0]} … ${ex.m[1]})`; } }
-    items.push([ok, msg]);
-  });
-  (R.extra || []).forEach(([kind, k, v]) => {
-    const n = D.nodes.find(x => norm(x.name) === k) || D.nodes.find(x => norm(x.name).includes(k));
-    if (kind === 'stereo') items.push([!!n && norm(n.stereo).includes(v), `${k} com estereótipo «${v}»`]);
-    if (kind === 'method') items.push([!!n && norm(n.methods).includes(v), `método ${v}() em ${k}`]);
-    if (kind === 'abstract') items.push([!!n && !!n.abstract, `${k} marcada como abstrata`]);
-    if (kind === 'internal') items.push([!!n && norm(n.attrs).includes(v), `atividade interna "${v} / …" no estado ${k}`]);
-  });
-  const okN = items.filter(i => i[0]).length;
-  if (okN === items.length && !solUsed[cur.id]) { umlOk[cur.id] = 1; try { localStorage.setItem('req-uml-ok', JSON.stringify(umlOk)); } catch (e) {} if (typeof homeStats === 'function') homeStats(); }
-  $('#report').style.display = 'block';
-  $('#report').innerHTML = `<b>${okN}/${items.length} itens corretos</b> ${okN === items.length ? (solUsed[cur.id] ? '<span class="ok">— igual à solução (monte do zero com "Limpar" para contar no seu progresso).</span>' : '<span class="ok">— diagrama perfeito! 🎯</span>') : '— ajuste os itens em vermelho ou clique em "Ver solução".'}<ul>` +
-    items.map(([ok, m]) => `<li class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${m}</li>`).join('') + '</ul>';
-}
-$('#bCheck').onclick = check;
-$('#exSel').innerHTML = EX.map(e => `<option value="${e.id}">${e.title}</option>`).join('');
-$('#exSel').onchange = ev => loadEx(ev.target.value);
-loadEx('uc1');
-
-/* soluções estáticas (PDF) + mini diagramas da teoria */
-function staticSVG(d, vb = '0 0 900 560') { return `<svg class="mini" viewBox="${vb}" xmlns="${NS}"><g ${svgFont}>${renderDiagram(d, null)}</g></svg>`; }
-$('#solList').innerHTML = EX.filter(e => e.req).map(e => `<div class="solbox"><h3>${e.title}</h3><p>${e.task}</p><div class="paper">${staticSVG(e.sol())}</div></div>`).join('');
-(function minis() {
-  const a = sol([N('usecase', 'Sacar dinheiro', 10, 20), N('usecase', 'Validar senha', 330, 20), N('usecase', 'Devolver livro', 10, 90), N('usecase', 'Calcular multa', 330, 90)],
-    [['include', 'Sacar dinheiro', 'Validar senha'], ['extend', 'Calcular multa', 'Devolver livro']]);
-  $('#miniIncExt').innerHTML = `<g ${svgFont}>${renderDiagram(a)}</g>`;
-  const c = {nodes: [{id: 'c', type: 'class', name: 'ContaBancaria', x: 70, y: 10, attrs: '- numero: String\n- saldo: double\n/ saldoComLimite: double', methods: '+ depositar(valor: double): void\n+ sacar(valor: double): boolean'}], edges: []};
-  $('#miniClass').innerHTML = `<g ${svgFont}>${renderDiagram(c)}</g>`;
-  const box = (id, nm, x, y) => ({id, type: 'class', name: nm, x, y, attrs: '', methods: ''});
-  const r = {nodes: [box('a', 'Animal', 10, 4), box('b', 'Cachorro', 190, 4), box('c', 'Time', 10, 92), box('d', 'Jogador', 190, 92), box('e', 'Pedido', 10, 180), box('f', 'Item', 190, 180)],
-    edges: [{id: 'x1', type: 'gen', from: 'b', to: 'a', label: ''}, {id: 'x2', type: 'agg', from: 'c', to: 'd', m1: '1', m2: '*'}, {id: 'x3', type: 'comp', from: 'e', to: 'f', m1: '1', m2: '1..*'}]};
-  $('#miniRels').innerHTML = `<g ${svgFont}>${renderDiagram(r)}<text x="165" y="40" font-size="10" text-anchor="middle">herança</text><text x="165" y="128" font-size="10" text-anchor="middle">agregação</text><text x="165" y="216" font-size="10" text-anchor="middle">composição</text></g>`;
-  $('#miniRels').setAttribute('viewBox', '0 0 330 250');
-  const s = sol([N('initial', 'i', 10, 50), N('state', 'Aberto', 70, 36), N('state', 'Pago', 300, 36, {attrs: 'entry / emitirNF'}), N('final', 'f', 430, 49)],
-    [['trans', 'i', 'Aberto'], ['trans', 'Aberto', 'Pago', {label: 'pagar [saldo ok] / baixar'}], ['trans', 'Pago', 'f']]);
-  $('#miniState').innerHTML = `<g ${svgFont}>${renderDiagram(s)}</g>`;
-})();
 
 
 // Questões novas: a alternativa correta é escrita SEMPRE na posição 0 e depois embaralhada (semente fixa).
@@ -1944,6 +1670,7 @@ k: ['Linhas de vida', 'Mensagens na ordem', 'Retornos tracejados', 'Fragmento al
 ];
 
 
+
 /* ===================== CLASSIFICADOR ===================== */
 const CL = [
  ['O sistema deve permitir que o professor lance as notas dos alunos.', 'RF', 'Descreve um serviço que o usuário executa.'],
@@ -1971,16 +1698,6 @@ const CL = [
  ['O sistema não deve armazenar o número completo do cartão de crédito.', 'RNF', 'Requisito inverso de segurança (restrição), normalmente imposto por norma externa (PCI-DSS).'],
  ['O sistema deve permitir que o cliente acompanhe a entrega em tempo real no mapa.', 'RF', 'Funcionalidade visível ao usuário.'],
 ];
-let clsAns = lsGet('req-cls', {});
-function renderCls() {
-  $('#clsList').innerHTML = CL.map((c, k) => { const a = clsAns[k], ok = a === c[1];
-    return `<div class="st ${a ? (ok ? 'right' : 'wrong') : ''}"><span class="txt">${k + 1}. ${c[0]}</span><span class="bts"><button class="btn sm" data-c="${k}" data-v="RF">Funcional</button><button class="btn sm" data-c="${k}" data-v="RNF">Não funcional</button></span>${a ? `<small>${ok ? '✓ Correto. ' : `✗ É <b>${c[1] === 'RF' ? 'funcional' : 'não funcional'}</b>. `}${c[2]}</small>` : ''}</div>`; }).join('');
-  const done = Object.keys(clsAns).length, ok = Object.keys(clsAns).filter(k => clsAns[k] === CL[k][1]).length;
-  $('#clsScore').innerHTML = `acertos <b>${ok}</b> de ${done} · ${CL.length} requisitos`;
-}
-$('#clsList').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; if (clsAns[k]) return; clsAns[k] = b.dataset.v; lsSet('req-cls', clsAns); renderCls(); homeStats(); });
-$('#clsReset').onclick = () => { clsAns = {}; lsSet('req-cls', clsAns); renderCls(); };
-renderCls();
 
 /* ===================== BANCO DE QUESTÕES ===================== */
 const TOPICS = ['Fundamentos', 'Elicitação', 'Tipos de requisitos', 'Qualidade e SRS', 'Priorização', 'Rastreabilidade e validação', 'Ágil', 'Casos de uso', 'Classes', 'Estados', 'Atividades e sequência'];
@@ -1995,174 +1712,7 @@ const Q = (() => {
   return all;
 })();
 
-/* ===================== SIMULADO ===================== */
-(function () {
-  const KEY = 'req-sim-v1', N_EXAM = 40, LIMIT = 60 * 60;
-  let st = lsGet(KEY, null);
-  if (!st || !Array.isArray(st.ans) || st.ans.length !== Q.length) st = {mode: 'est', ans: Q.map(() => null), finished: false, cur: 0, exam: null, t0: null};
-  const save = () => lsSet(KEY, st);
-  $('#fTopic').innerHTML = '<option value="">Todos os assuntos</option>' + TOPICS.map(t => `<option>${t} (${Q.filter(q => q.t === t).length})</option>`).join('') + '<option value="__wrong">Só as que errei</option>';
-  const topicOf = v => v.replace(/ \(\d+\)$/, '');
-  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function newExam() { // pelo menos 2 de cada assunto, resto sorteado
-    const pick = []; TOPICS.forEach(t => pick.push(...shuffle(Q.map((_, k) => k).filter(k => Q[k].t === t)).slice(0, 2)));
-    const rest = shuffle(Q.map((_, k) => k).filter(k => !pick.includes(k)));
-    return shuffle([...pick, ...rest.slice(0, N_EXAM - pick.length)]);
-  }
-  const base = () => st.mode === 'sim' ? st.exam : Q.map((_, k) => k);
-  const label = k => st.mode === 'sim' ? st.exam.indexOf(k) + 1 : k + 1;
-  const visible = () => { const f = st.mode === 'sim' ? '' : topicOf($('#fTopic').value); return base().filter(k => !f || (f === '__wrong' ? st.ans[k] !== null && st.ans[k] !== Q[k].a : Q[k].t === f)); };
-  const reveal = k => (st.mode === 'est' && st.ans[k] !== null) || (st.mode === 'sim' && st.finished);
-  function showQ() {
-    const vis = visible(); if (!vis.length) { $('#qcard').innerHTML = '<p style="color:var(--muted)">Nenhuma questão neste filtro.</p>'; renderGrid(); return; }
-    if (!vis.includes(st.cur)) st.cur = vis[0];
-    const k = st.cur, q = Q[k], a = st.ans[k], rv = reveal(k), pos = vis.indexOf(k);
-    const c = $('#qcard'); c.className = 'qcard' + (rv ? ' show locked' : '');
-    c.innerHTML = `<div class="meta"><span>QUESTÃO ${label(k)} · ${pos + 1} de ${vis.length}</span><span class="tp">${q.t}<span style="color:var(--dim)"> · ${q.src}</span></span></div><div class="tx">${q.q}</div>` +
-      q.o.map((o, j) => `<div class="opt ${a === j ? 'pick' : ''} ${rv && j === q.a ? 'right' : ''} ${rv && a === j && j !== q.a ? 'wrong' : ''}" data-j="${j}"><span class="box"></span><span class="l">${'ABCD'[j]})</span><span>${o}</span></div>`).join('') +
-      `<div class="fb">${rv ? (a === null ? '<b>Não respondida.</b> Resposta: <b>' + 'ABCD'[q.a] + '</b>. ' : a === q.a ? '<b style="color:var(--ok)">Correto.</b> ' : `<b style="color:var(--bad)">Errado.</b> Resposta: <b>${'ABCD'[q.a]}</b>. `) + q.e : ''}</div>`;
-    c.querySelectorAll('.opt').forEach(o => o.onclick = () => choose(+o.dataset.j));
-    $('#prev').disabled = pos === 0; $('#next').textContent = pos === vis.length - 1 ? 'Fim ✓' : 'Próxima →';
-    renderGrid(); save();
-  }
-  function choose(j) {
-    const k = st.cur;
-    if (st.mode === 'est' && st.ans[k] !== null) return;
-    if (st.mode === 'sim' && st.finished) return;
-    if (st.mode === 'sim' && !st.t0) { st.t0 = Date.now(); startTimer(); }
-    st.ans[k] = j; showQ(); stats();
-    if (st.mode === 'sim') setTimeout(() => step(1), 250);
-  }
-  function step(d) { const vis = visible(), p = vis.indexOf(st.cur) + d; if (p >= 0 && p < vis.length) { st.cur = vis[p]; showQ(); } }
-  $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
-  document.addEventListener('keydown', e => {
-    if (!$('#v-simulado').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
-    const m = {a: 0, b: 1, c: 2, d: 3}[e.key.toLowerCase()]; if (m !== undefined) choose(m);
-  });
-  function renderGrid() {
-    const vis = new Set(visible());
-    $('#gridq').innerHTML = base().map(k => { const q = Q[k], a = st.ans[k], rv = reveal(k);
-      const cls = a === null ? '' : rv ? (a === q.a ? 'ok' : 'no') : 'ans';
-      return `<button class="${cls} ${k === st.cur ? 'cur' : ''} ${vis.has(k) ? '' : 'hide'}" data-k="${k}">${label(k)}</button>`; }).join('');
-  }
-  $('#gridq').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.cur = +b.dataset.k; showQ(); });
-  function stats() {
-    const B = base(), done = B.filter(k => st.ans[k] !== null).length, ok = B.filter(k => st.ans[k] === Q[k].a).length;
-    $('#sDone').textContent = done; $('#sOk').textContent = st.mode === 'sim' && !st.finished ? '—' : ok;
-    $('#pBar').style.width = done / B.length * 100 + '%'; homeStats();
-  }
-  const mmss = x => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
-  let tick = null;
-  function startTimer() { clearInterval(tick); const upd = () => {
-    if (!st.t0 || st.finished) { clearInterval(tick); return; }
-    const used = Math.floor((Date.now() - st.t0) / 1000), left = Math.max(0, LIMIT - used);
-    $('#timer').textContent = '⏱ ' + mmss(left) + ' restantes'; $('#timer').style.color = left < 600 ? 'var(--bad)' : '';
-    if (left === 0) { finish(); toast('Tempo esgotado: simulado entregue'); }
-  }; upd(); tick = setInterval(upd, 1000); }
-  function finish() { st.finished = true; st.used = st.t0 ? Math.min(LIMIT, Math.floor((Date.now() - st.t0) / 1000)) : 0; clearInterval(tick); $('#timer').textContent = ''; applyMode(); showResult(); showQ(); stats(); }
-  function resetAll() { st.ans = Q.map(() => null); st.finished = false; st.t0 = null; clearInterval(tick); $('#timer').textContent = ''; st.exam = st.mode === 'sim' ? newExam() : null; st.cur = base()[0]; $('#fTopic').value = ''; applyMode(); showQ(); stats(); }
-  function setMode(m) {
-    if (m === st.mode) return;
-    if (st.ans.some(x => x !== null) && !confirm('Trocar de modo apaga as respostas atuais. Continuar?')) return;
-    st.mode = m; resetAll();
-  }
-  function applyMode() {
-    $('#mEst').classList.toggle('on', st.mode === 'est'); $('#mSim').classList.toggle('on', st.mode === 'sim');
-    $('#bFinish').style.display = st.mode === 'sim' && !st.finished ? '' : 'none';
-    $('#fTopic').style.display = st.mode === 'sim' ? 'none' : '';
-    $('#modeInfo').textContent = st.mode === 'sim' ? `${N_EXAM} sorteadas de todos os assuntos · 60 min (o relógio começa na 1ª resposta)` : `${Q.length} questões no banco · ${TOPICS.length} assuntos`;
-    if (!st.finished) $('#result').style.display = 'none';
-  }
-  function showResult() {
-    const ex = st.exam, ok = ex.filter(k => st.ans[k] === Q[k].a).length;
-    const rows = TOPICS.map(t => { const ks = ex.filter(k => Q[k].t === t); if (!ks.length) return ''; const c = ks.filter(k => st.ans[k] === Q[k].a).length, p = Math.round(c / ks.length * 100);
-      return `<tr><td>${t}</td><td>${c}/${ks.length}</td><td class="bars"><i style="width:${Math.max(4, p)}px"></i> ${p}%</td></tr>`; }).join('');
-    $('#result').style.display = 'block';
-    $('#result').innerHTML = `<div class="kick">Resultado</div><h3>${ok}/${ex.length} · nota ${(ok / ex.length * 10).toFixed(1).replace('.', ',')}</h3><p style="color:var(--muted);margin:4px 0 0">Tempo usado: ${st.used ? mmss(st.used) : '—'} de 60:00 · Respostas e explicações liberadas abaixo. "Recomeçar" sorteia outro simulado.</p><div class="tscroll"><table class="tb"><tr><th>ASSUNTO</th><th>ACERTOS</th><th>%</th></tr>${rows}</table></div>`;
-  }
-  $('#mEst').onclick = () => setMode('est'); $('#mSim').onclick = () => setMode('sim');
-  $('#fTopic').onchange = () => showQ();
-  $('#bReset').onclick = () => { if (!confirm(st.mode === 'sim' ? 'Sortear um novo simulado e apagar as respostas?' : 'Apagar todas as respostas?')) return; resetAll(); };
-  $('#bFinish').onclick = () => { const falt = st.exam.filter(k => st.ans[k] === null).length; if (falt && !confirm(`Faltam ${falt} questões. Entregar mesmo assim?`)) return; finish(); };
-  if (st.mode === 'sim' && !st.exam) st.exam = newExam();
-  applyMode(); if (st.finished && st.exam) showResult(); if (st.mode === 'sim' && st.t0 && !st.finished) startTimer();
-  window.simShow = showQ; window.simStats = () => { const done = st.ans.filter(x => x !== null).length, ok = st.ans.filter((x, k) => x === Q[k].a).length; return {done, ok}; };
-  stats();
-})();
 
-/* ===================== DISCURSIVAS ===================== */
-(function () {
-  const FK = 'req-disc-v1', N = 6;
-  let st = Object.assign({mode: 'bank', exam: null, ans: {}, nota: {}, open: {}}, lsGet(FK, {}));
-  const fsave = () => lsSet(FK, st);
-  const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const topics = [...new Set(DISC.map(d => d.t))];
-  $('#fdTopic').innerHTML = '<option value="">Todos os assuntos</option>' + topics.map(t => `<option>${t}</option>`).join('');
-  function gen() { const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    // garante diversidade: no máximo 1 por assunto
-    const seen = new Set(), ex = []; sh(DISC.map((_, k) => k)).forEach(k => { if (ex.length < N && !seen.has(DISC[k].t)) { seen.add(DISC[k].t); ex.push(k); } });
-    st.exam = ex; st.ans = {}; st.nota = {}; st.open = {}; fsave(); }
-  function render() {
-    $('#fmBank').classList.toggle('on', st.mode === 'bank'); $('#fmExam').classList.toggle('on', st.mode === 'exam');
-    $('#fdTopic').style.display = st.mode === 'bank' ? '' : 'none';
-    if (st.mode === 'exam' && !st.exam) gen();
-    const tf = $('#fdTopic').value;
-    const ids = st.mode === 'exam' ? st.exam : DISC.map((_, k) => k).filter(k => !tf || DISC[k].t === tf);
-    $('#fdList').innerHTML = ids.map((k, i) => { const d = DISC[k], key = (st.mode === 'exam' ? 'e' : 'b') + k, open = st.open[key];
-      return `<article class="dq" data-k="${key}">
-        <div class="dqh"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="tag2">${d.t}</span>${st.mode === 'exam' ? `<span class="tag2">${(10 / N).toFixed(2).replace('.', ',')} ponto</span>` : ''}</div>
-        <div class="dqq">${d.q}</div>
-        <textarea class="inp dqa" placeholder="Escreva sua resposta antes de ver o modelo…" rows="4">${escT(st.ans[key] || '')}</textarea>
-        <button class="btn sm ${open ? '' : 'pri'} dqbtn">${open ? 'Esconder resposta-modelo' : 'Ver resposta-modelo'}</button>
-        <div class="dqr" ${open ? '' : 'hidden'}><div class="kick" style="margin-bottom:6px">Resposta-modelo</div>${d.r}
-          <div class="crit"><b>O que precisa aparecer na resposta</b><ul>${d.k.map(c => `<li>${c}</li>`).join('')}</ul></div>
-          ${st.mode === 'exam' ? `<div class="self">Minha nota nesta: ${[0, .25, .5, .75, 1].map(v => `<button class="btn sm ${st.nota[key] === v ? 'pri' : ''}" data-v="${v}">${String(v * 100)}%</button>`).join('')}</div>` : ''}
-        </div></article>`; }).join('') || '<p style="color:var(--muted)">Nenhuma questão neste filtro.</p>';
-    score();
-  }
-  function score() {
-    if (st.mode !== 'exam') { $('#fdScore').innerHTML = `<b>${DISC.length}</b> questões · ${Object.keys(st.open).filter(k => k[0] === 'b' && st.open[k]).length} abertas`; return; }
-    const v = Object.values(st.nota), tot = v.reduce((a, b) => a + b, 0) * 10 / N;
-    $('#fdScore').innerHTML = `corrigidas ${v.length}/${N} · nota <b>${tot.toFixed(1).replace('.', ',')}</b> / 10`;
-  }
-  $('#fdList').addEventListener('click', e => {
-    const art = e.target.closest('.dq'); if (!art) return; const key = art.dataset.k;
-    if (e.target.classList.contains('dqbtn')) { st.open[key] = !st.open[key]; fsave(); art.querySelector('.dqr').hidden = !st.open[key]; e.target.textContent = st.open[key] ? 'Esconder resposta-modelo' : 'Ver resposta-modelo'; e.target.classList.toggle('pri', !st.open[key]); score(); homeStats(); }
-    if (e.target.dataset.v !== undefined) { st.nota[key] = +e.target.dataset.v; fsave(); art.querySelectorAll('.self button').forEach(b => b.classList.toggle('pri', b === e.target)); score(); }
-  });
-  $('#fdList').addEventListener('input', e => { if (e.target.classList.contains('dqa')) { st.ans[e.target.closest('.dq').dataset.k] = e.target.value; fsave(); } });
-  $('#fmBank').onclick = () => { st.mode = 'bank'; fsave(); render(); };
-  $('#fmExam').onclick = () => { st.mode = 'exam'; fsave(); render(); window.scrollTo({top: 0}); };
-  $('#fdGen').onclick = () => { if (st.mode === 'exam' && Object.keys(st.ans).length && !confirm('Sortear outra prova apaga suas respostas atuais. Continuar?')) return; gen(); st.mode = 'exam'; render(); toast('Nova prova discursiva sorteada'); };
-  $('#fdTopic').onchange = render;
-  window.discOpened = () => Object.keys(st.open).filter(k => st.open[k]).length;
-  render();
-})();
-
-/* ===================== VÍDEOS ===================== */
-let vFilter = '', vSeen = lsGet('req-vids', {});
-function renderVideos() {
-  const tops = Object.keys(VTOPIC).filter(t => VIDEOS.some(v => v.topic === t));
-  $('#vchips').innerHTML = ['', ...tops].map(t => `<button data-t="${t}" class="${t === vFilter ? 'on' : ''}">${t ? VTOPIC[t] : `Todos (${VIDEOS.length})`}</button>`).join('');
-  $('#vgrid').innerHTML = VIDEOS.filter(v => !vFilter || v.topic === vFilter).map(v => `
-    <article class="vcard"><div class="player" data-id="${v.id}" role="button" tabindex="0" aria-label="Assistir ${v.title.replace(/"/g, '')}">
-      <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="">
-      <div class="play"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#1d1305"/></svg></span></div></div>
-      <div class="vbody"><span class="tp">${VTOPIC[v.topic]}</span><h4>${v.title}</h4><span class="ch">${v.channel}</span>
-      <div class="vlinks"><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a><button class="vdone ${vSeen[v.id] ? 'on' : ''}" data-seen="${v.id}">${vSeen[v.id] ? '✓ Assistido' : 'Marcar assistido'}</button></div></div></article>`).join('');
-}
-$('#vchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vFilter = b.dataset.t; renderVideos(); });
-$('#vgrid').addEventListener('click', e => {
-  const s = e.target.closest('[data-seen]'); if (s) { const id = s.dataset.seen; vSeen[id] = !vSeen[id]; if (!vSeen[id]) delete vSeen[id]; lsSet('req-vids', vSeen); renderVideos(); homeStats(); return; }
-  const p = e.target.closest('.player'); if (p && !p.querySelector('iframe')) p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="vídeo"></iframe>`;
-});
-$('#vgrid').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('player')) e.target.click(); });
-
-/* ===================== RESUMO ===================== */
-$('#resumoCards').innerHTML = RESUMO.map(([tag, h, body]) => `<div class="card"><span class="tag">${tag}</span><h3>${h}</h3>${body.replace(/<table>/g, '<div class="tscroll"><table class="t">').replace(/<\/table>/g, '</table></div>')}</div>`).join('');
-
-/* ===================== INÍCIO ===================== */
 const HERO = [
   ['O sistema deve ser fácil de usar.', 'Um usuário sem treinamento deve concluir uma compra em até 3 min, em 90% dos testes.', 'vago → mensurável (usabilidade)'],
   ['O sistema deve ser rápido.', 'Com 500 usuários simultâneos, 95% das buscas respondem em até 2 s.', 'sem métrica → métrica + condição'],
@@ -2171,56 +1721,601 @@ const HERO = [
   ['O sistema deve ser seguro.', 'Bloquear a conta por 15 min após 5 tentativas de senha inválidas.', 'genérico → critério testável'],
   ['Exportar o relatório, se possível em PDF.', 'O sistema deve exportar o relatório em PDF e CSV.', '"se possível" → obrigação clara'],
 ];
-(function hero() { let k = 0; const show = () => { const [b, g, w] = HERO[k % HERO.length]; $('#heroBad').textContent = b; $('#heroGood').textContent = g; $('#heroWhy').textContent = '↳ ' + w; $('#heroN').textContent = (k % HERO.length + 1) + '/' + HERO.length; k++; }; show(); setInterval(show, 4200); })();
-const TILES = [
-  ['teoria', 'Teoria', `${MODS.length} módulos: da elicitação aos diagramas UML, com exemplos, tabelas e pegadinhas.`, 'módulos', true],
-  ['simulado', 'Questões', `${Q.length} questões objetivas comentadas e simulado de 40 em 60 min.`, 'objetivas'],
-  ['discursivas', 'Discursivas', `${DISC.length} questões com resposta-modelo e critérios de correção.`, 'discursivas'],
-  ['diagramas', 'Editor UML', `${EX.filter(e => e.req).length} exercícios com correção automática + modo livre.`, 'prática'],
-  ['classificar', 'RF ou RNF?', `${CL.length} requisitos para classificar com explicação.`, 'prática'],
-  ['videos', 'Vídeos', `${VIDEOS.length} aulas em português, organizadas por assunto.`, 'youtube'],
-  ['resumo', 'Resumo', 'A cola de última hora + PDF para imprimir.', 'cola'],
-];
-$('#tiles').innerHTML = TILES.map(([id, t, d, g, big], i) => `<a class="tile ${big ? 'big' : ''}" href="#${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="glyph">${g}</span><h3>${t}</h3><p>${d}</p></a>`).join('');
-function homeStats() {
-  if (!$('#homeStats') || typeof window.simStats !== 'function') return;
-  const s = window.simStats(), md = Object.keys(lsGet('req-mods', {})).length, uml = Object.keys(lsGet('req-uml-ok', {})).length;
-  $('#homeStats').innerHTML = `<span><b>${md}/${MODS.length}</b>módulos estudados</span><span><b>${s.done}/${Q.length}</b>questões feitas</span><span><b>${s.done ? Math.round(s.ok / s.done * 100) + '%' : '—'}</b>aproveitamento</span><span><b>${uml}/${EX.filter(e => e.req).length}</b>diagramas perfeitos</span><span><b>${Object.keys(lsGet('req-vids', {})).length}/${VIDEOS.length}</b>vídeos vistos</span>`;
+
+/* ===================== PLATAFORMA: AULAS, NAVEGAÇÃO E PÁGINAS ===================== */
+const L4 = 'ABCD';
+const pad = n => String(n).padStart(2, '0');
+const _m = s => document.querySelector(s) || document.createElementNS(NS, 'svg');
+const MOD_TOPIC = {intro: 'Fundamentos', stake: 'Fundamentos', processo: 'Fundamentos', elicitacao: 'Elicitação', tipos: 'Tipos de requisitos', qualidade: 'Qualidade e SRS', srs: 'Qualidade e SRS', prior: 'Priorização', rastreab: 'Rastreabilidade e validação', validacao: 'Rastreabilidade e validação', mudancas: 'Rastreabilidade e validação', agil: 'Ágil', casos: 'Casos de uso', classes: 'Classes', estados: 'Estados', ativseq: 'Atividades e sequência'};
+const svgI = p => `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const IC = {
+  inicio: svgI('<path d="M3 9.5L10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/>'),
+  exercicios: svgI('<rect x="3" y="3" width="14" height="14" rx="3"/><path d="M6.5 10l2.5 2.5 4.5-5"/>'),
+  simulado: svgI('<circle cx="10" cy="11" r="6.5"/><path d="M10 7.5V11l2.5 1.5M8 2.5h4"/>'),
+  discursivas: svgI('<path d="M4 16l1-4 8.5-8.5a2.1 2.1 0 0 1 3 3L8 15z"/><path d="M12 5l3 3"/>'),
+  lab: svgI('<rect x="2.5" y="3" width="6" height="5" rx="1"/><rect x="11.5" y="12" width="6" height="5" rx="1"/><path d="M5.5 8v6.5h6"/>'),
+  classificador: svgI('<rect x="3" y="3" width="6" height="14" rx="1.5"/><rect x="11" y="3" width="6" height="14" rx="1.5"/>'),
+  resumo: svgI('<path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/>'),
+  videos: svgI('<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M8.5 7.5v5l4-2.5z"/>'),
+};
+const PAL_ICON = (() => {
+  const s = p => `<svg viewBox="0 0 20 20" aria-hidden="true">${p}</svg>`;
+  return {
+    actor: s('<circle cx="10" cy="4.5" r="2.5"/><path d="M10 7v6M5.5 9.5h9M10 13l-3.5 5M10 13l3.5 5"/>'),
+    usecase: s('<ellipse cx="10" cy="10" rx="8" ry="5"/>'), boundary: s('<rect x="3" y="3" width="14" height="14"/>'),
+    class: s('<rect x="3" y="3" width="14" height="14"/><path d="M3 7.5h14M3 12h14"/>'),
+    initial: s('<circle cx="10" cy="10" r="5" class="f"/>'), state: s('<rect x="2.5" y="5" width="15" height="10" rx="4"/>'),
+    final: s('<circle cx="10" cy="10" r="6.5"/><circle cx="10" cy="10" r="3.2" class="f"/>'), choice: s('<path d="M10 3l7 7-7 7-7-7z"/>'),
+    assoc: s('<path d="M2 10h16"/>'), include: s('<path d="M2 10h13" stroke-dasharray="3 2.2"/><path d="M13 6l4 4-4 4"/>'),
+    extend: s('<path d="M2 10h13" stroke-dasharray="3 2.2"/><path d="M13 6l4 4-4 4"/>'), dep: s('<path d="M2 10h13" stroke-dasharray="3 2.2"/><path d="M13 6l4 4-4 4"/>'),
+    gen: s('<path d="M2 10h10"/><path d="M12 5.5l6 4.5-6 4.5z"/>'), real: s('<path d="M2 10h10" stroke-dasharray="3 2.2"/><path d="M12 5.5l6 4.5-6 4.5z"/>'),
+    agg: s('<path d="M2 10l4-3 4 3-4 3z"/><path d="M10 10h8"/>'), comp: s('<path d="M2 10l4-3 4 3-4 3z" class="f"/><path d="M10 10h8"/>'),
+    trans: s('<path d="M2 10h14"/><path d="M13 6.5l4 3.5-4 3.5"/>'),
+  };
+})();
+
+/* ---------- módulos divididos em aulas (cada cartão com título vira uma aula) ---------- */
+function buildLessons(m) {
+  const tpl = document.createElement('template'); tpl.innerHTML = m.h;
+  const out = []; let lead = '', group = null;
+  const conv = el => {
+    el.querySelectorAll('.tag').forEach(x => x.remove());
+    el.querySelectorAll('.tscroll').forEach(x => { x.className = 'table-wrap'; });
+    el.querySelectorAll('table.t').forEach(x => x.removeAttribute('class'));
+    el.querySelectorAll('.ex').forEach(x => { x.className = 'callout'; x.insertAdjacentHTML('afterbegin', '<p class="callout-title">Exemplo</p>'); });
+    el.querySelectorAll('.warn').forEach(x => { x.className = 'callout warn'; x.insertAdjacentHTML('afterbegin', '<p class="callout-title">Atenção</p>'); });
+    el.querySelectorAll('.paper').forEach(x => { x.className = 'diagram'; });
+    return el;
+  };
+  for (const el of [...tpl.content.children]) {
+    if (el.matches('p.lead')) { lead += el.outerHTML; continue; }
+    if (el.matches('h3.sub')) { group = {title: el.textContent.trim(), html: '', exam: false}; out.push(group); continue; }
+    if (el.matches('.cards')) {
+      for (const c of [...el.children]) {
+        const h3 = c.querySelector(':scope > h3'), tag = (c.querySelector('.tag') || {}).textContent || '';
+        conv(c);
+        if (h3) { const title = h3.textContent.trim(); h3.remove(); out.push({title, tag: tag.trim(), html: c.innerHTML, exam: /cai|prova/i.test(tag)}); group = null; }
+        else {
+          c.querySelectorAll(':scope > h4').forEach(h => { const n = document.createElement('h3'); n.innerHTML = h.innerHTML; h.replaceWith(n); });
+          (group || out[out.length - 1]).html += c.innerHTML;
+        }
+      }
+      continue;
+    }
+    if (el.matches('.traps')) { const h = el.querySelector('h4'); if (h) h.remove(); out.push({title: 'Pegadinhas do módulo', traps: true, exam: true, html: `<p>Os erros que mais derrubam na prova sobre <b>${m.t.toLowerCase()}</b>. Leia com atenção antes de fazer os exercícios do módulo.</p><div class="callout danger"><p class="callout-title">Pegadinhas</p>${el.innerHTML}</div>`}); continue; }
+    conv(el); if (!out.length) out.push({title: m.t, html: ''}); out[out.length - 1].html += el.outerHTML;
+  }
+  const ls = out.filter(l => l.html.trim());
+  const dup = ls.filter(l => ls.filter(x => x.title === l.title).length > 1);
+  dup.forEach(l => { if (l.tag) l.title = l.tag[0].toUpperCase() + l.tag.slice(1) + ': ' + l.title.toLowerCase(); });
+  if (ls.length) ls[0].html = lead + ls[0].html;
+  return ls;
+}
+const LES = MODS.map((m, mi) => buildLessons(m).map((l, li) => Object.assign(l, {mod: m.id, mi, li, key: m.id + '/' + (li + 1)})));
+const FLAT = LES.flat();
+let modDone = lsGet('req-mods', {}), lesDone = lsGet('req-lessons', {});
+const isDone = l => !!(lesDone[l.key] || modDone[l.mod]);
+function setDone(l, v) {
+  if (!v && modDone[l.mod]) LES[l.mi].forEach(x => { lesDone[x.key] = true; });
+  if (v) lesDone[l.key] = true; else delete lesDone[l.key];
+  if (LES[l.mi].every(x => lesDone[x.key])) modDone[l.mod] = true; else delete modDone[l.mod];
+  lsSet('req-lessons', lesDone); lsSet('req-mods', modDone);
+  homeStats();
 }
 
-/* ===================== MENU / ROTAS ===================== */
-const VIEWS = [
-  ['inicio', 'Início', 'Visão geral e progresso'],
-  ['teoria', 'Teoria', `${MODS.length} módulos com exemplos e pegadinhas`],
-  ['diagramas', 'Editor UML', 'Monte diagramas com correção automática'],
-  ['classificar', 'RF ou RNF?', 'Classificador de requisitos'],
-  ['simulado', 'Questões objetivas', `${Q.length} questões · simulado de 40 em 60 min`],
-  ['discursivas', 'Discursivas', `${DISC.length} questões com resposta-modelo`],
-  ['videos', 'Vídeos', `${VIDEOS.length} aulas em português`],
-  ['resumo', 'Resumo + PDF', 'Cola de última hora'],
-];
-$('#menuList').innerHTML = VIEWS.map(([id, t, d], i) => `<a href="#${id}" data-v="${id}"><span class="n">${String(i).padStart(2, '0')}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('');
-const openMenu = () => document.body.classList.add('menu-open'), closeMenu = () => document.body.classList.remove('menu-open');
-$('#openMenu').onclick = openMenu; $('#closeMenu').onclick = closeMenu; $('#scrim').onclick = closeMenu;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-let lastView = '';
-function route() {
-  const [id, sub] = (location.hash || '#inicio').slice(1).split('/');
-  const v = VIEWS.some(x => x[0] === id) ? id : 'inicio';
-  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $$('#menuList a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-  closeMenu();
-  if (v === 'teoria') showMod(sub || curMod);
-  if (v === 'simulado') window.simShow();
-  if (v === 'videos') renderVideos();
-  if (v === 'diagramas') draw();
-  if (v === 'inicio') homeStats();
-  window.scrollTo({top: 0});
-  lastView = v;
+/* ---------- estado das questões objetivas (estudo + simulado) ---------- */
+let S = lsGet('req-sim-v1', null);
+if (S && S.mode) { // formato antigo: um único modo por vez
+  const old = S; S = {ans: Q.map(() => null), cur: 0, sim: null};
+  if (Array.isArray(old.ans) && old.ans.length === Q.length) {
+    if (old.mode === 'sim' && Array.isArray(old.exam)) S.sim = {exam: old.exam, ans: old.ans, finished: !!old.finished, t0: old.t0 || null, used: old.used || 0, cur: 0};
+    else { S.ans = old.ans; S.cur = old.cur || 0; }
+  }
 }
-window.addEventListener('hashchange', route);
-homeStats();
-route();
+if (!S || !Array.isArray(S.ans) || S.ans.length !== Q.length) S = {ans: Q.map(() => null), cur: 0, sim: null};
+if (S.sim && (!Array.isArray(S.sim.ans) || S.sim.ans.length !== Q.length || !Array.isArray(S.sim.exam))) S.sim = null;
+const saveS = () => lsSet('req-sim-v1', S);
+
+function qHTML(k, o) {
+  const q = Q[k], a = o.ans === undefined ? null : o.ans, rv = !!o.reveal;
+  let fb = '';
+  if (rv) fb = a === null ? `<div class="feedback"><b>Não respondida.</b> A correta é a <b>${L4[q.a]}</b>. ${q.e}</div>`
+    : a === q.a ? `<div class="feedback ok"><b>Correto.</b> ${q.e}</div>` : `<div class="feedback bad"><b>Resposta errada.</b> A correta é a <b>${L4[q.a]}</b>. ${q.e}</div>`;
+  return `<article class="question" data-k="${k}"><div class="q-head"><span class="q-num">${o.label}</span><span class="badge">${q.t}</span><span>${q.src}</span></div>
+    <div class="q-text">${q.q}</div><div class="options">${q.o.map((t, j) => {
+      let c = 'option'; if (a === j) c += rv ? (j === q.a ? ' correct' : ' wrong') : ' selected'; else if (rv && j === q.a) c += ' correct';
+      return `<button type="button" class="${c}" data-j="${j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${L4[j]}</span><span>${t}</span></button>`; }).join('')}</div>${fb}</article>`;
+}
+function answerStudy(k, j, el) {
+  if (S.ans[k] !== null) return;
+  S.ans[k] = j; saveS();
+  if (curView === 'exercicios') exShow();
+  else el.outerHTML = qHTML(k, {label: el.querySelector('.q-num').textContent, ans: j, reveal: true});
+  homeStats();
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-ctx="study"] .option'); if (!o) return;
+  const el = o.closest('.question'); answerStudy(+el.dataset.k, +o.dataset.j, el);
+});
+
+/* ---------- barra lateral ---------- */
+const NAV = [
+  ['inicio', 'Visão geral', ''], ['exercicios', 'Exercícios', Q.length], ['simulado', 'Simulado', '40'], ['discursivas', 'Discursivas', DISC.length],
+  ['lab', 'Laboratório UML', EX.filter(e => e.req).length], ['classificador', 'Classificador RF/RNF', CL.length], ['resumo', 'Resumo', ''], ['videos', 'Vídeos', VIDEOS.length],
+];
+$('#courseNav').innerHTML = NAV.map(([id, t, c]) => `<a href="#${id}" data-v="${id}">${IC[id]}<span>${t}</span>${c !== '' ? `<span class="count">${c}</span>` : ''}</a>`).join('');
+const openMods = new Set();
+const CHEV = '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+function renderModNav() {
+  $('#modNav').innerHTML = MODS.map((m, mi) => {
+    const ls = LES[mi], d = ls.filter(isDone).length, op = openMods.has(m.id);
+    return `<div class="module${op ? ' open' : ''}" data-m="${m.id}"><button type="button" aria-expanded="${op}"><span class="m-num">${pad(mi + 1)}</span><span class="m-title">${m.t}<span class="m-meta">${ls.length} aulas · ${d === ls.length ? 'concluído' : d + ' concluídas'}</span></span>${CHEV}</button>
+      <ul>${ls.map(l => `<li><a href="#aula/${l.key}" data-key="${l.key}"><span class="check${isDone(l) ? ' done' : ''}"></span><span>${l.title}</span></a></li>`).join('')}</ul></div>`;
+  }).join('');
+  markActive();
+}
+$('#modNav').addEventListener('click', e => {
+  const b = e.target.closest('.module>button'); if (!b) return;
+  const md = b.parentElement, op = md.classList.toggle('open');
+  op ? openMods.add(md.dataset.m) : openMods.delete(md.dataset.m); b.setAttribute('aria-expanded', op);
+});
+function markActive() {
+  $$('#courseNav a').forEach(a => { const on = a.dataset.v === curView; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+  $$('#modNav li a').forEach(a => a.classList.toggle('active', curView === 'aula' && a.dataset.key === curLesson));
+}
+function sidebarProgress() {
+  const d = FLAT.filter(isDone).length, p = Math.round(d / FLAT.length * 100);
+  $('#sbBar').style.width = p + '%'; $('#sbPct').textContent = p + '% concluído'; $('#sbCnt').textContent = `${d}/${FLAT.length} aulas`;
+  try { localStorage.setItem('progresso:requisitos', JSON.stringify({feitos: d, total: FLAT.length})); } catch (e) {}
+}
+function homeStats() { sidebarProgress(); renderModNav(); if (curView === 'inicio') renderHome(); }
+
+/* ---------- visão geral ---------- */
+let heroK = 0;
+function nextLesson() {
+  const last = FLAT.find(l => l.key === lsGet('req-last', ''));
+  if (last && !isDone(last)) return {l: last, label: 'Continuar de onde parei'};
+  const from = last ? FLAT.indexOf(last) : 0, nd = FLAT.slice(from).find(l => !isDone(l)) || FLAT.find(l => !isDone(l));
+  if (nd) return {l: nd, label: last || FLAT.some(isDone) ? 'Continuar de onde parei' : 'Comece por aqui'};
+  return null;
+}
+function renderHome() {
+  const d = FLAT.filter(isDone).length, p = Math.round(d / FLAT.length * 100), nx = nextLesson();
+  const done = S.ans.filter(x => x !== null).length, ok = S.ans.filter((x, k) => x === Q[k].a).length;
+  const uml = Object.keys(lsGet('req-uml-ok', {})).length, nEx = EX.filter(e => e.req).length, vids = Object.keys(lsGet('req-vids', {})).length;
+  const [hb, hg, hw] = HERO[heroK % HERO.length];
+  $('#v-inicio').innerHTML = `<div class="home-head"><h1 class="page-title">Engenharia de Requisitos</h1>
+    <p class="page-sub">Da elicitação aos diagramas UML: ${MODS.length} módulos divididos em ${FLAT.length} aulas curtas, com exemplos e pegadinhas, um laboratório UML que corrige sozinho, ${Q.length} questões objetivas, ${DISC.length} discursivas com resposta-modelo, simulado com tempo e ${VIDEOS.length} vídeos em português.</p></div>
+  ${nx ? `<div class="card continue"><div class="c-info"><p class="c-label">${nx.label}</p><h2>${nx.l.title}</h2><p class="muted small" style="margin:0">Módulo ${nx.l.mi + 1} · ${MODS[nx.l.mi].t} · Aula ${nx.l.li + 1} de ${LES[nx.l.mi].length}</p>
+    <div class="progress" aria-hidden="true"><i style="width:${p}%"></i></div><div class="progress-label" style="max-width:360px"><span>${p}% do curso concluído</span><span>${d}/${FLAT.length} aulas</span></div></div>
+    <a class="btn btn-primary" href="#aula/${nx.l.key}">${nx.label === 'Comece por aqui' ? 'Começar o curso →' : 'Continuar →'}</a></div>`
+    : `<div class="card continue"><div class="c-info"><p class="c-label">Curso concluído</p><h2>Você terminou todas as ${FLAT.length} aulas</h2><p class="muted small" style="margin:0">Agora é revisar e treinar: simulado, discursivas e o resumo.</p></div><a class="btn btn-primary" href="#simulado">Fazer um simulado →</a></div>`}
+  <div class="stats-row">
+    <div class="card stat"><b>${d}/${FLAT.length}</b><span>aulas concluídas</span></div>
+    <div class="card stat"><b>${done}/${Q.length}</b><span>questões respondidas</span></div>
+    <div class="card stat"><b>${done ? Math.round(ok / done * 100) + '%' : '—'}</b><span>de acerto nas questões</span></div>
+    <div class="card stat"><b>${uml}/${nEx}</b><span>diagramas perfeitos</span></div>
+    <div class="card stat"><b>${vids}/${VIDEOS.length}</b><span>vídeos assistidos</span></div>
+  </div>
+  <h2 class="section-title">Pratique</h2>
+  <div class="grid">
+    <a class="card link-card" href="#exercicios"><h3>Exercícios</h3><p>${Q.length} questões objetivas comentadas, filtráveis por assunto e pelas que você errou.</p><span class="lc-foot">Resolver questões →</span></a>
+    <a class="card link-card" href="#simulado"><h3>Simulado</h3><p>40 questões sorteadas, 60 minutos no relógio e nota por assunto no final.</p><span class="lc-foot">Fazer simulado →</span></a>
+    <a class="card link-card" href="#discursivas"><h3>Discursivas</h3><p>${DISC.length} questões com resposta-modelo e critérios para você se corrigir.</p><span class="lc-foot">Treinar a escrita →</span></a>
+    <a class="card link-card" href="#lab"><h3>Laboratório UML</h3><p>${nEx} exercícios de casos de uso, classes e estados com correção automática, mais um modo livre.</p><span class="lc-foot">Montar diagramas →</span></a>
+    <a class="card link-card" href="#classificador"><h3>Classificador RF/RNF</h3><p>${CL.length} requisitos para classificar como funcional ou não funcional, com explicação.</p><span class="lc-foot">Classificar →</span></a>
+    <a class="card link-card" href="#resumo"><h3>Resumo</h3><p>O que mais cai, em tabelas curtas, e o PDF para imprimir.</p><span class="lc-foot">Revisar →</span></a>
+  </div>
+  <h2 class="section-title">Treino rápido: reescreva o requisito</h2>
+  <p class="page-sub">Pense em como deixar o requisito verificável antes de olhar a versão boa.</p>
+  <div class="card"><div class="rewrite"><div class="rw bad"><b>Mal escrito</b>${hb}</div><div class="rw good"><b>Reescrito</b>${hg}</div></div>
+    <div class="rewrite-foot"><span class="muted small">${hw} · exemplo ${heroK % HERO.length + 1} de ${HERO.length}</span><button class="btn btn-sm" id="heroNext">Outro exemplo</button></div></div>
+  <h2 class="section-title">Conteúdo do curso</h2>
+  <ol class="mod-list">${MODS.map((m, mi) => { const ls = LES[mi], dd = ls.filter(isDone).length, all = dd === ls.length;
+    return `<li><a class="mod-row" href="#aula/${(ls.find(l => !isDone(l)) || ls[0]).key}"><span class="mod-num${all ? ' done' : ''}">${all ? '✓' : mi + 1}</span><span class="mod-info"><b>${m.t}</b><span>${m.s}</span></span>
+      <span class="mod-prog"><span>${dd}/${ls.length} aulas</span><span class="progress" aria-hidden="true"><i style="width:${dd / ls.length * 100}%"></i></span></span></a></li>`; }).join('')}</ol>`;
+  $('#heroNext').onclick = () => { heroK++; renderHome(); };
+}
+
+/* ---------- aula ---------- */
+function videoHTML(v) {
+  const seen = !!vSeen[v.id];
+  return `<article class="video"><button type="button" class="thumb" data-yt="${v.id}" aria-label="Assistir: ${v.title.replace(/"/g, '')}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""></button>
+    <div class="v-body"><p class="v-title">${v.title}</p><div class="v-meta"><span>${v.channel}</span><span>${VTOPIC[v.topic]}</span></div>
+    <div class="v-actions"><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube</a><button type="button" class="btn btn-sm${seen ? ' seen' : ''}" data-seen="${v.id}">${seen ? '✓ Assistido' : 'Marcar como assistido'}</button></div></div></article>`;
+}
+let vFilter = '', vSeen = lsGet('req-vids', {}), discTopicPending = null;
+document.addEventListener('click', e => {
+  const t = e.target.closest('.video .thumb');
+  if (t) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.yt}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'Vídeo'; t.replaceWith(f); return; }
+  const s = e.target.closest('[data-seen]');
+  if (s) { const id = s.dataset.seen; vSeen[id] = !vSeen[id]; if (!vSeen[id]) delete vSeen[id]; lsSet('req-vids', vSeen);
+    s.classList.toggle('seen', !!vSeen[id]); s.textContent = vSeen[id] ? '✓ Assistido' : 'Marcar como assistido'; homeStats(); return; }
+  const dt = e.target.closest('[data-disc-topic]'); if (dt) discTopicPending = dt.dataset.discTopic;
+});
+function renderLesson(mod, n, tab) {
+  const mi = MODS.findIndex(m => m.id === mod), m = MODS[mi], ls = LES[mi];
+  n = Math.min(Math.max(1, parseInt(n, 10) || 1), ls.length);
+  const l = ls[n - 1]; curLesson = l.key; lsSet('req-last', l.key); openMods.clear(); openMods.add(mod);
+  tab = tab === 'exercicios' || tab === 'videos' ? tab : 'aula';
+  const topic = MOD_TOPIC[mod], qs = Q.map((_, k) => k).filter(k => Q[k].t === topic), vids = VIDEOS.filter(v => m.v.includes(v.topic)), nd = DISC.filter(d => d.t === topic).length;
+  const base = '#aula/' + l.key, i = FLAT.indexOf(l), prev = FLAT[i - 1], next = FLAT[i + 1], done = isDone(l);
+  let body;
+  if (tab === 'aula') body = `<div class="lesson">${l.html}</div>`;
+  else if (tab === 'exercicios') body = `<p class="page-sub">${qs.length} questões de <b>${topic}</b>. São as mesmas da página Exercícios: o que você responde aqui conta lá também.</p>
+    <div data-ctx="study">${qs.map((k, j) => qHTML(k, {label: 'Questão ' + (j + 1), ans: S.ans[k], reveal: S.ans[k] !== null})).join('')}</div>
+    ${nd ? `<div class="card cta-card"><div><h3>Discursivas de ${topic}</h3><p class="muted">${nd} questões com resposta-modelo e critérios de correção.</p></div><a class="btn" href="#discursivas" data-disc-topic="${topic}">Abrir discursivas →</a></div>` : ''}`;
+  else body = vids.length ? `<div class="grid">${vids.map(videoHTML).join('')}</div>` : '<p class="muted">Ainda não há vídeos para este módulo.</p>';
+  const tabA = (t, href, txt) => `<a href="${href}" class="${tab === t ? 'active' : ''}"${tab === t ? ' aria-current="page"' : ''}>${txt}</a>`;
+  $('#v-aula').innerHTML = `<nav class="breadcrumb" aria-label="Você está em"><a href="#inicio">Engenharia de Requisitos</a> / Módulo ${mi + 1} · ${m.t}</nav>
+    <h1 class="page-title">${l.title}</h1>
+    <div class="page-meta"><span>Aula ${n} de ${ls.length}</span>${l.exam ? '<span class="badge exam">Cai na prova</span>' : ''}${done ? '<span class="badge ok">Concluída</span>' : ''}</div>
+    <nav class="tabs" aria-label="Seções da aula">${tabA('aula', base, 'Aula')}${tabA('exercicios', base + '/exercicios', `Exercícios do módulo<span class="tab-count">${qs.length}</span>`)}${tabA('videos', base + '/videos', `Vídeos<span class="tab-count">${vids.length}</span>`)}</nav>
+    ${body}
+    <div class="lesson-footer">${prev ? `<a class="btn" href="#aula/${prev.key}">← Aula anterior</a>` : '<span></span>'}
+      <div class="lf-right">${done ? `<button type="button" class="btn btn-ghost" data-undone>Marcar como não concluída</button>${next ? `<a class="btn btn-primary" href="#aula/${next.key}">Próxima aula →</a>` : '<a class="btn btn-primary" href="#inicio">Voltar à visão geral</a>'}`
+        : `<button type="button" class="btn btn-primary" data-done>${next ? 'Marcar como concluída e avançar →' : 'Marcar como concluída'}</button>`}</div></div>`;
+  fillMinis();
+}
+$('#v-aula').addEventListener('click', e => {
+  const l = FLAT.find(x => x.key === curLesson); if (!l) return;
+  if (e.target.closest('[data-done]')) { setDone(l, true); const nx = FLAT[FLAT.indexOf(l) + 1]; if (nx) { location.hash = 'aula/' + nx.key; } else { toast('Parabéns: você concluiu todas as aulas!'); route(); } }
+  if (e.target.closest('[data-undone]')) { setDone(l, false); route(true); }
+});
+
+/* ---------- exercícios (modo estudo) ---------- */
+$('#exTopic').innerHTML = '<option value="">Todos os assuntos (' + Q.length + ')</option>' + TOPICS.map(t => `<option value="${t}">${t} (${Q.filter(q => q.t === t).length})</option>`).join('') + '<option value="__todo">Só as não respondidas</option><option value="__wrong">Só as que errei</option>';
+const exVisible = () => { const f = $('#exTopic').value; return Q.map((_, k) => k).filter(k => !f || (f === '__wrong' ? S.ans[k] !== null && S.ans[k] !== Q[k].a : f === '__todo' ? S.ans[k] === null : Q[k].t === f)); };
+function exShow() {
+  const vis = exVisible(), done = S.ans.filter(x => x !== null).length, ok = S.ans.filter((x, k) => x === Q[k].a).length;
+  $('#exOk').textContent = `${ok} de ${done}`; $('#exOkLabel').textContent = `acertos · ${done ? Math.round(ok / done * 100) : 0}% de aproveitamento · ${Q.length - done} em aberto`;
+  $('#exBar').style.width = done / Q.length * 100 + '%';
+  if (!vis.length) { $('#exCard').innerHTML = '<div class="card"><p class="muted" style="margin:0">Nenhuma questão neste filtro.</p></div>'; $('#exGrid').innerHTML = ''; $('#exPos').textContent = ''; $('#exPrev').disabled = $('#exNext').disabled = true; return; }
+  if (!vis.includes(S.cur)) S.cur = vis[0];
+  const pos = vis.indexOf(S.cur);
+  $('#exCard').innerHTML = qHTML(S.cur, {label: 'Questão ' + (S.cur + 1), ans: S.ans[S.cur], reveal: S.ans[S.cur] !== null});
+  $('#exPos').textContent = `${pos + 1} de ${vis.length}`; $('#exPrev').disabled = pos === 0; $('#exNext').disabled = pos === vis.length - 1;
+  $('#exGrid').innerHTML = vis.map(k => `<button type="button" class="${S.ans[k] === null ? '' : S.ans[k] === Q[k].a ? 'ok' : 'no'}${k === S.cur ? ' cur' : ''}" data-k="${k}" aria-label="Questão ${k + 1}">${k + 1}</button>`).join('');
+  saveS();
+}
+const exStep = d => { const vis = exVisible(), p = vis.indexOf(S.cur) + d; if (p >= 0 && p < vis.length) { S.cur = vis[p]; exShow(); } };
+$('#exPrev').onclick = () => exStep(-1); $('#exNext').onclick = () => exStep(1);
+$('#exTopic').onchange = exShow;
+$('#exGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.cur = +b.dataset.k; exShow(); } });
+$('#exReset').onclick = () => { if (!confirm('Apagar todas as suas respostas dos exercícios?')) return; S.ans = Q.map(() => null); S.cur = 0; saveS(); exShow(); homeStats(); };
+
+/* ---------- simulado ---------- */
+const N_EXAM = 40, LIMIT = 60 * 60;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function newExam() { // pelo menos 2 de cada assunto, o resto sorteado
+  const pick = []; TOPICS.forEach(t => pick.push(...shuffle(Q.map((_, k) => k).filter(k => Q[k].t === t)).slice(0, 2)));
+  const rest = shuffle(Q.map((_, k) => k).filter(k => !pick.includes(k)));
+  return shuffle([...pick, ...rest.slice(0, N_EXAM - pick.length)]);
+}
+const simEnsure = () => { if (!S.sim) { S.sim = {exam: newExam(), ans: Q.map(() => null), finished: false, t0: null, used: 0, cur: 0}; saveS(); } };
+const mmss = x => pad(Math.floor(x / 60)) + ':' + pad(x % 60);
+let tick = null;
+function paintTimer() {
+  const s = S.sim, t = $('#simTimer'), sub = $('#simTimerSub');
+  if (s.finished) { t.textContent = 'Entregue'; t.classList.remove('low'); sub.textContent = `Tempo usado: ${s.used ? mmss(s.used) : '—'} de 60:00`; return; }
+  if (!s.t0) { t.textContent = '60:00'; t.classList.remove('low'); sub.textContent = 'O relógio começa na 1ª resposta'; return; }
+  const left = Math.max(0, LIMIT - Math.floor((Date.now() - s.t0) / 1000));
+  t.textContent = mmss(left); t.classList.toggle('low', left < 600); sub.textContent = 'tempo restante';
+  if (!left) { simFinish(); toast('Tempo esgotado: simulado entregue'); }
+}
+function simTimer() { clearInterval(tick); if (S.sim && S.sim.t0 && !S.sim.finished) tick = setInterval(paintTimer, 1000); paintTimer(); }
+function simShow() {
+  simEnsure(); const s = S.sim, k = s.exam[s.cur], done = s.exam.filter(x => s.ans[x] !== null).length;
+  $('#simCard').innerHTML = qHTML(k, {label: `Questão ${s.cur + 1} de ${N_EXAM}`, ans: s.ans[k], reveal: s.finished});
+  $('#simPos').textContent = `${s.cur + 1} de ${N_EXAM}`; $('#simPrev').disabled = s.cur === 0; $('#simNext').disabled = s.cur === N_EXAM - 1;
+  $('#simBar').style.width = done / N_EXAM * 100 + '%'; $('#simDone').textContent = `${done} de ${N_EXAM} respondidas`;
+  $('#simGrid').innerHTML = s.exam.map((x, i) => `<button type="button" class="${s.ans[x] === null ? '' : s.finished ? (s.ans[x] === Q[x].a ? 'ok' : 'no') : 'ans'}${i === s.cur ? ' cur' : ''}" data-i="${i}" aria-label="Questão ${i + 1}">${i + 1}</button>`).join('');
+  $('#simFinish').hidden = s.finished;
+  if (s.finished) {
+    const ok = s.exam.filter(x => s.ans[x] === Q[x].a).length;
+    const rows = TOPICS.map(t => { const ks = s.exam.filter(x => Q[x].t === t); if (!ks.length) return ''; const c = ks.filter(x => s.ans[x] === Q[x].a).length, p = Math.round(c / ks.length * 100);
+      return `<tr><td>${t}</td><td>${c}/${ks.length}</td><td><div class="bar-cell"><span class="progress"><i style="width:${p}%"></i></span>${p}%</div></td></tr>`; }).join('');
+    $('#simResult').innerHTML = `<div class="card result-card"><h2>Resultado: ${ok} de ${N_EXAM} · nota ${(ok / N_EXAM * 10).toFixed(1).replace('.', ',')}</h2>
+      <p class="muted" style="margin:0">Tempo usado: ${s.used ? mmss(s.used) : '—'} de 60:00. As respostas e explicações estão liberadas nas questões abaixo. "Sortear novo simulado" começa outro.</p>
+      <div class="table-wrap"><table><thead><tr><th>Assunto</th><th>Acertos</th><th>Desempenho</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+  } else $('#simResult').innerHTML = '';
+  paintTimer(); saveS();
+}
+function simFinish() { const s = S.sim; s.finished = true; s.used = s.t0 ? Math.min(LIMIT, Math.floor((Date.now() - s.t0) / 1000)) : 0; clearInterval(tick); s.cur = 0; saveS(); simShow(); window.scrollTo({top: 0}); }
+$('#simCard').addEventListener('click', e => {
+  const o = e.target.closest('.option'); if (!o) return; const s = S.sim; if (s.finished) return;
+  if (!s.t0) { s.t0 = Date.now(); simTimer(); }
+  s.ans[s.exam[s.cur]] = +o.dataset.j; simShow();
+  const at = s.cur; setTimeout(() => { if (curView === 'simulado' && S.sim === s && s.cur === at && s.cur < N_EXAM - 1 && !s.finished) { s.cur++; simShow(); } }, 350);
+});
+$('#simPrev').onclick = () => { if (S.sim.cur > 0) { S.sim.cur--; simShow(); } };
+$('#simNext').onclick = () => { if (S.sim.cur < N_EXAM - 1) { S.sim.cur++; simShow(); } };
+$('#simGrid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.sim.cur = +b.dataset.i; simShow(); } });
+$('#simFinish').onclick = () => { const f = S.sim.exam.filter(k => S.sim.ans[k] === null).length; if (f && !confirm(`Faltam ${f} questões. Entregar mesmo assim?`)) return; simFinish(); };
+$('#simNew').onclick = () => { const s = S.sim; if (s && !s.finished && s.exam.some(k => s.ans[k] !== null) && !confirm('Sortear outro simulado apaga as respostas deste. Continuar?')) return; clearInterval(tick); S.sim = null; simShow(); toast('Novo simulado sorteado'); };
+window.simStats = () => ({done: S.ans.filter(x => x !== null).length, ok: S.ans.filter((x, k) => x === Q[k].a).length});
+
+document.addEventListener('keydown', e => {
+  if (!['exercicios', 'simulado'].includes(curView) || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const sim = curView === 'simulado';
+  if (e.key === 'ArrowRight') (sim ? $('#simNext') : $('#exNext')).click();
+  if (e.key === 'ArrowLeft') (sim ? $('#simPrev') : $('#exPrev')).click();
+  const m = {a: 0, b: 1, c: 2, d: 3}[e.key.toLowerCase()];
+  if (m !== undefined) { const o = $(`${sim ? '#simCard' : '#exCard'} .option[data-j="${m}"]`); if (o) o.click(); }
+});
+
+/* ---------- discursivas ---------- */
+(function () {
+  const FK = 'req-disc-v1', N = 6;
+  let st = Object.assign({mode: 'bank', exam: null, ans: {}, nota: {}, open: {}}, lsGet(FK, {}));
+  const fsave = () => lsSet(FK, st);
+  const escT = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const topics = [...new Set(DISC.map(d => d.t))];
+  $('#fdTopic').innerHTML = `<option value="">Todos os assuntos (${DISC.length})</option>` + topics.map(t => `<option value="${t}">${t} (${DISC.filter(d => d.t === t).length})</option>`).join('');
+  function gen() {
+    const seen = new Set(), ex = []; // no máximo 1 por assunto
+    shuffle(DISC.map((_, k) => k)).forEach(k => { if (ex.length < N && !seen.has(DISC[k].t)) { seen.add(DISC[k].t); ex.push(k); } });
+    st.exam = ex; st.ans = {}; st.nota = {}; st.open = {}; fsave();
+  }
+  function render() {
+    if (discTopicPending !== null) { st.mode = 'bank'; $('#fdTopic').value = discTopicPending; discTopicPending = null; }
+    $('#fmBank').classList.toggle('active', st.mode === 'bank'); $('#fmExam').classList.toggle('active', st.mode === 'exam');
+    $('#fmBank').setAttribute('aria-pressed', st.mode === 'bank'); $('#fmExam').setAttribute('aria-pressed', st.mode === 'exam');
+    $('#fdTopic').hidden = st.mode !== 'bank';
+    if (st.mode === 'exam' && !st.exam) gen();
+    const tf = $('#fdTopic').value;
+    const ids = st.mode === 'exam' ? st.exam : DISC.map((_, k) => k).filter(k => !tf || DISC[k].t === tf);
+    $('#fdList').innerHTML = ids.map((k, i) => {
+      const d = DISC[k], key = (st.mode === 'exam' ? 'e' : 'b') + k;
+      return `<article class="question dq" data-k="${key}"><div class="q-head"><span class="q-num">Questão ${i + 1}</span><span class="badge">${d.t}</span>${st.mode === 'exam' ? `<span>vale ${(10 / N).toFixed(2).replace('.', ',')} pontos</span>` : ''}</div>
+        <div class="q-text">${d.q}</div>
+        <label class="sr-only" for="ta-${key}">Sua resposta</label>
+        <textarea class="input dqa" id="ta-${key}" rows="4" placeholder="Escreva sua resposta antes de ver o modelo…">${escT(st.ans[key] || '')}</textarea>
+        <details class="answer"${st.open[key] ? ' open' : ''}><summary>Ver resposta-modelo</summary><div class="answer-body">${d.r}
+          <div class="criteria"><b>O que precisa aparecer na resposta</b><ul>${d.k.map(c => `<li>${c}</li>`).join('')}</ul></div>
+          ${st.mode === 'exam' ? `<div class="self-grade">Minha nota nesta questão: ${[0, .25, .5, .75, 1].map(v => `<button type="button" class="btn btn-sm${st.nota[key] === v ? ' btn-primary' : ''}" data-v="${v}">${v * 100}%</button>`).join('')}</div>` : ''}
+        </div></details></article>`;
+    }).join('') || '<p class="muted">Nenhuma questão neste filtro.</p>';
+    score();
+  }
+  function score() {
+    if (st.mode !== 'exam') { $('#fdScore').textContent = `${Object.keys(st.open).filter(k => k[0] === 'b' && st.open[k]).length} de ${DISC.length} respostas-modelo abertas`; return; }
+    const v = Object.values(st.nota), tot = v.reduce((a, b) => a + b, 0) * 10 / N;
+    $('#fdScore').innerHTML = `Corrigidas ${v.length}/${N} · nota <b>${tot.toFixed(1).replace('.', ',')}</b> de 10`;
+  }
+  $('#fdList').addEventListener('toggle', e => { const art = e.target.closest('.dq'); if (!art || !e.target.matches('details.answer')) return; st.open[art.dataset.k] = e.target.open; if (!e.target.open) delete st.open[art.dataset.k]; fsave(); score(); }, true);
+  $('#fdList').addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return; const art = b.closest('.dq'), key = art.dataset.k;
+    st.nota[key] = +b.dataset.v; fsave(); art.querySelectorAll('.self-grade button').forEach(x => x.classList.toggle('btn-primary', x === b)); score();
+  });
+  $('#fdList').addEventListener('input', e => { if (e.target.classList.contains('dqa')) { st.ans[e.target.closest('.dq').dataset.k] = e.target.value; fsave(); } });
+  $('#fmBank').onclick = () => { st.mode = 'bank'; fsave(); render(); };
+  $('#fmExam').onclick = () => { st.mode = 'exam'; fsave(); render(); };
+  $('#fdGen').onclick = () => { if (st.mode === 'exam' && Object.keys(st.ans).some(k => k[0] === 'e') && !confirm('Sortear outra prova apaga suas respostas atuais. Continuar?')) return; gen(); st.mode = 'exam'; render(); toast('Nova prova discursiva sorteada'); };
+  $('#fdTopic').onchange = render;
+  window.discRender = render;
+  window.discOpened = () => Object.keys(st.open).filter(k => st.open[k]).length;
+})();
+
+/* ---------- classificador RF/RNF ---------- */
+let clsAns = lsGet('req-cls', {});
+function renderCls() {
+  $('#clsList').innerHTML = CL.map((c, k) => {
+    const a = clsAns[k], ok = a === c[1], nm = v => v === 'RF' ? 'Funcional' : 'Não funcional';
+    const btn = v => `<button type="button" class="btn btn-sm${a === v ? (ok ? ' pick-ok' : ' pick-bad') : ''}" data-c="${k}" data-v="${v}"${a ? ' disabled' : ''}>${nm(v)}</button>`;
+    return `<article class="question"><div class="q-head"><span class="q-num">Requisito ${k + 1} de ${CL.length}</span></div><p class="q-text">${c[0]}</p>
+      <div class="cls-btns">${btn('RF')}${btn('RNF')}</div>${a ? `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Correto.' : `Errado: é ${nm(c[1]).toLowerCase()}.`}</b> ${c[2]}</div>` : ''}</article>`;
+  }).join('');
+  const done = Object.keys(clsAns).length, ok = Object.keys(clsAns).filter(k => clsAns[k] === CL[k][1]).length;
+  $('#clsScore').innerHTML = `<b>${ok}</b> acertos em ${done} respondidos · ${CL.length} requisitos`;
+  $('#clsBar').style.width = done / CL.length * 100 + '%';
+}
+$('#clsList').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; if (clsAns[k]) return; clsAns[k] = b.dataset.v; lsSet('req-cls', clsAns); renderCls(); });
+$('#clsReset').onclick = () => { clsAns = {}; lsSet('req-cls', clsAns); renderCls(); };
+
+/* ---------- resumo ---------- */
+$('#resumoCards').innerHTML = RESUMO.map(([tag, h, body]) => `<div class="card"><p class="r-label">${tag}</p><h3>${h}</h3>${body.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}</div>`).join('');
+
+/* ---------- vídeos ---------- */
+function renderVideos() {
+  const tops = Object.keys(VTOPIC).filter(t => VIDEOS.some(v => v.topic === t));
+  $('#vchips').innerHTML = ['', ...tops].map(t => `<button type="button" class="chip${t === vFilter ? ' active' : ''}" data-t="${t}" aria-pressed="${t === vFilter}">${t ? VTOPIC[t] : `Todos (${VIDEOS.length})`}</button>`).join('');
+  $('#vgrid').innerHTML = VIDEOS.filter(v => !vFilter || v.topic === vFilter).map(videoHTML).join('');
+}
+$('#vchips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; vFilter = b.dataset.t; renderVideos(); });
+
+/* ===================== EDITOR ===================== */
+let cur = EX[0], D = {nodes: [], edges: []}, selId = null, linkType = null, linkFrom = null, drag = null;
+const LS = 'er-uml-v1';
+const solUsed = {};
+let umlOk = {}; try { umlOk = JSON.parse(localStorage.getItem('req-uml-ok') || '{}'); } catch (e) {}
+let store = {}; try { store = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+const persist = () => { try { store[cur.id] = D; localStorage.setItem(LS, JSON.stringify(store)); $('#saveInfo').textContent = 'salvo automaticamente'; } catch (e) {} };
+const uid = () => 'u' + Math.random().toString(36).slice(2, 9);
+
+function loadEx(id) {
+  cur = EX.find(e => e.id === id); D = store[id] ? JSON.parse(JSON.stringify(store[id])) : {nodes: [], edges: []};
+  selId = null; linkType = null; linkFrom = null;
+  $('#task').innerHTML = `<b>${cur.title}.</b> ${cur.task}`;
+  const k = cur.kind;
+  const nt = Object.entries(NODE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
+  const et = Object.entries(EDGE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
+  $('#pal').innerHTML = '<div class="pal-group"><span class="pal-label">Adicionar</span>' + nt.map(([t, v]) => `<button type="button" class="btn btn-sm pal-btn" data-add="${t}">${PAL_ICON[t] || ''}<span>${v.label}</span></button>`).join('') +
+    '</div><div class="pal-group"><span class="pal-label">Ligar</span>' + et.map(([t, v]) => `<button type="button" class="btn btn-sm pal-btn" data-link="${t}" aria-pressed="false">${PAL_ICON[t] || ''}<span>${v.label}</span></button>`).join('') + '</div>';
+  $$('[data-add]').forEach(b => b.onclick = () => addNode(b.dataset.add));
+  $$('[data-link]').forEach(b => b.onclick = () => { linkType = linkType === b.dataset.link ? null : b.dataset.link; linkFrom = null; draw(); });
+  $('#report').style.display = 'none'; $('#bCheck').style.display = cur.req ? '' : 'none'; $('#bSol').style.display = cur.req ? '' : 'none';
+  draw();
+}
+function addNode(t) {
+  const names = {actor: 'Ator', usecase: 'Caso de uso', boundary: 'Sistema', class: 'Classe', state: 'Estado', initial: 'início', final: 'fim', choice: 'escolha'};
+  const n = {id: uid(), type: t, name: names[t], x: 330 + Math.random() * 120, y: 200 + Math.random() * 100};
+  if (t === 'boundary') { n.x = 200; n.y = 20; n.w = 460; n.h = 500; }
+  if (t === 'class') { n.attrs = '- atributo: tipo'; n.methods = '+ metodo(): void'; }
+  D.nodes.push(n); selId = n.id; persist(); draw();
+}
+function svgPt(ev) { const s = $('#cv'), p = s.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); }
+function draw() {
+  const s = $('#cv');
+  s.innerHTML = `<g ${svgFont}>` + renderDiagram(D, selId) + '</g>';
+  if (linkFrom) { const n = D.nodes.find(x => x.id === linkFrom); if (n) { const m = measure(n); s.insertAdjacentHTML('beforeend', `<rect x="${n.x - 5}" y="${n.y - 5}" width="${m.w + 10}" height="${m.h + 10}" fill="none" stroke="#ff7a45" stroke-width="2.5" stroke-dasharray="5 3" rx="8"/>`); } }
+  $$('[data-link]').forEach(b => { b.classList.toggle('on', b.dataset.link === linkType); b.setAttribute('aria-pressed', b.dataset.link === linkType); });
+  $('#hint').textContent = linkType ? (linkFrom ? `${EDGE_TYPES[linkType].label}: agora clique no DESTINO.` : `${EDGE_TYPES[linkType].label}: clique na ORIGEM.`) : 'Arraste para mover · clique para selecionar e editar à direita · Delete apaga';
+  props();
+}
+function props() {
+  const P = $('#props'); const n = D.nodes.find(x => x.id === selId), e = D.edges.find(x => x.id === selId);
+  if (n) {
+    let h = `<h4>${NODE_TYPES[n.type].label}</h4>`;
+    if (!['initial', 'final', 'choice'].includes(n.type)) h += `<label>Nome</label><input id="pName" value="${esc(n.name)}">`;
+    if (n.type === 'class') h += `<label>Atributos (um por linha)</label><textarea id="pAttrs">${esc(n.attrs)}</textarea><label>Métodos (um por linha)</label><textarea id="pMeth">${esc(n.methods)}</textarea><label><input type="checkbox" id="pAbs" ${n.abstract ? 'checked' : ''} style="width:auto"> classe abstrata (nome em itálico)</label><label>Estereótipo (ex.: interface)</label><input id="pSt" value="${esc(n.stereo || '')}">`;
+    if (n.type === 'state') h += `<label>Atividades internas (entry / do / exit)</label><textarea id="pAttrs">${esc(n.attrs || '')}</textarea>`;
+    if (n.type === 'boundary') h += `<label>Largura</label><input id="pW" type="number" value="${n.w}"><label>Altura</label><input id="pH" type="number" value="${n.h}">`;
+    P.innerHTML = h;
+    const bind = (id, f) => { const el = $('#' + id); if (el) el.oninput = () => { f(el); persist(); draw2(); }; };
+    bind('pName', el => n.name = el.value); bind('pAttrs', el => n.attrs = el.value); bind('pMeth', el => n.methods = el.value);
+    bind('pSt', el => n.stereo = el.value); bind('pW', el => n.w = +el.value); bind('pH', el => n.h = +el.value);
+    const ab = $('#pAbs'); if (ab) ab.onchange = () => { n.abstract = ab.checked; persist(); draw2(); };
+  } else if (e) {
+    const k = cur.kind, opts = Object.entries(EDGE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
+    let h = `<h4>Ligação</h4><label>Tipo</label><select id="pType">${opts.map(([t, v]) => `<option value="${t}" ${t === e.type ? 'selected' : ''}>${v.label}</option>`).join('')}</select>`;
+    if (!['include', 'extend', 'gen', 'real'].includes(e.type)) h += `<label>${e.type === 'trans' ? 'Rótulo: evento [guarda] / ação' : 'Nome da associação'}</label><input id="pLab" value="${esc(e.label || '')}">`;
+    if (['assoc', 'agg', 'comp'].includes(e.type)) h += `<label>Multiplicidade na origem</label><input id="pM1" value="${esc(e.m1 || '')}" placeholder="ex.: 1"><label>Multiplicidade no destino</label><input id="pM2" value="${esc(e.m2 || '')}" placeholder="ex.: 0..*">`;
+    h += `<button type="button" class="btn btn-sm" id="pRev">Inverter direção</button>`;
+    P.innerHTML = h;
+    $('#pType').onchange = ev => { e.type = ev.target.value; persist(); draw(); };
+    const lb = $('#pLab'); if (lb) lb.oninput = () => { e.label = lb.value; persist(); draw2(); };
+    const m1 = $('#pM1'); if (m1) m1.oninput = () => { e.m1 = m1.value; persist(); draw2(); };
+    const m2 = $('#pM2'); if (m2) m2.oninput = () => { e.m2 = m2.value; persist(); draw2(); };
+    $('#pRev').onclick = () => { [e.from, e.to] = [e.to, e.from]; [e.m1, e.m2] = [e.m2, e.m1]; persist(); draw(); };
+  } else P.innerHTML = '<h4>Propriedades</h4><p style="color:var(--muted);font-size:13.5px">Selecione um elemento ou uma ligação para editar. Dica: comece pelos botões acima do quadro.</p>';
+}
+function draw2() { const s = $('#cv'); s.innerHTML = `<g ${svgFont}>` + renderDiagram(D, selId) + '</g>'; }
+$('#cv').addEventListener('pointerdown', ev => {
+  const g = ev.target.closest('.node, .edge'); const p = svgPt(ev);
+  if (!g) { selId = null; linkFrom = null; draw(); return; }
+  const id = g.dataset.id;
+  if (g.classList.contains('node') && linkType) {
+    if (!linkFrom) { linkFrom = id; draw(); return; }
+    D.edges.push({id: uid(), type: linkType, from: linkFrom, to: id}); selId = D.edges[D.edges.length - 1].id; linkFrom = null; persist(); draw(); return;
+  }
+  selId = id;
+  if (g.classList.contains('node')) { const n = D.nodes.find(x => x.id === id); drag = {n, dx: p.x - n.x, dy: p.y - n.y}; $('#cv').setPointerCapture(ev.pointerId); }
+  draw();
+});
+$('#cv').addEventListener('pointermove', ev => { if (!drag) return; const p = svgPt(ev); drag.n.x = Math.round(p.x - drag.dx); drag.n.y = Math.round(p.y - drag.dy); draw2(); });
+$('#cv').addEventListener('pointerup', () => { if (drag) { drag = null; persist(); draw(); } });
+function delSel() { if (!selId) return; D.nodes = D.nodes.filter(n => n.id !== selId); D.edges = D.edges.filter(e => e.id !== selId && e.from !== selId && e.to !== selId); selId = null; persist(); draw(); }
+$('#bDel').onclick = delSel;
+document.addEventListener('keydown', ev => { if (curView !== 'lab') return; if ((ev.key === 'Delete') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) delSel(); if (ev.key === 'Escape') { linkType = null; linkFrom = null; draw(); } });
+$('#bClear').onclick = () => { delete solUsed[cur.id]; D = {nodes: [], edges: []}; selId = null; persist(); draw(); $('#report').style.display = 'none'; };
+$('#bSol').onclick = () => { solUsed[cur.id] = 1; D = JSON.parse(JSON.stringify(cur.sol())); selId = null; persist(); draw(); $('#report').style.display = 'none'; };
+
+/* ---------- correção ---------- */
+const TYPE_PT = {actor: 'ator', usecase: 'caso de uso', boundary: 'fronteira do sistema', class: 'classe', state: 'estado', initial: 'estado inicial', final: 'estado final', choice: 'ponto de escolha'};
+function findNode(type, key) {
+  if (key === '' || key.startsWith('@')) return D.nodes.find(n => n.type === type);
+  return D.nodes.find(n => n.type === type && norm(n.name).includes(key));
+}
+function nodeByKey(key) {
+  if (key === '@initial') return D.nodes.find(n => n.type === 'initial');
+  if (key === '@final') return D.nodes.filter(n => n.type === 'final');
+  return D.nodes.filter(n => norm(n.name).includes(key) && n.type !== 'boundary');
+}
+function check() {
+  const R = cur.req, items = [];
+  R.nodes.forEach(([t, k]) => { const ok = !!findNode(t, k); items.push([ok, `${TYPE_PT[t]}${k && !k.startsWith('@') ? ' "' + k + '…"' : ''}`]); });
+  R.edges.forEach(([t, f, to, ex = {}]) => {
+    const A = [].concat(nodeByKey(f) || []), B = [].concat(nodeByKey(to) || []);
+    const sym = t === 'assoc';
+    const cand = D.edges.filter(e => A.some(a => a && a.id === e.from) && B.some(b => b && b.id === e.to) || (sym && B.some(b => b && b.id === e.from) && A.some(a => a && a.id === e.to)));
+    const sameType = cand.filter(e => e.type === t);
+    let ok = sameType.length > 0, msg = `${EDGE_TYPES[t].label.split(' (')[0]}: ${f.replace('@', '')} → ${to.replace('@', '')}`;
+    if (!ok) {
+      const rev = D.edges.find(e => e.type === t && A.some(a => a.id === e.to) && B.some(b => b.id === e.from));
+      if (rev) msg += ' — <b>direção invertida!</b>';
+      else if (cand.length) msg += ` — existe ligação, mas o tipo deveria ser <b>${EDGE_TYPES[t].label.split(' (')[0]}</b>`;
+    }
+    if (ok && ex.lab) { const has = sameType.some(e => norm(e.label).includes(ex.lab)); if (!has) { ok = false; msg += ` — falta o rótulo "${ex.lab}…"`; } }
+    if (ok && ex.m) { const e = sameType[0]; const flip = !A.some(a => a.id === e.from); const [m1, m2] = flip ? [e.m2, e.m1] : [e.m1, e.m2];
+      const good = (s, exp) => { const v = String(s || '').replace(/\s/g, ''); return exp === '*' ? ['*', '0..*'].includes(v) : v === exp; };
+      if (!good(m1, ex.m[0]) || !good(m2, ex.m[1])) { ok = false; msg += ` — confira a multiplicidade (esperado ${ex.m[0]} … ${ex.m[1]})`; } }
+    items.push([ok, msg]);
+  });
+  (R.extra || []).forEach(([kind, k, v]) => {
+    const n = D.nodes.find(x => norm(x.name) === k) || D.nodes.find(x => norm(x.name).includes(k));
+    if (kind === 'stereo') items.push([!!n && norm(n.stereo).includes(v), `${k} com estereótipo «${v}»`]);
+    if (kind === 'method') items.push([!!n && norm(n.methods).includes(v), `método ${v}() em ${k}`]);
+    if (kind === 'abstract') items.push([!!n && !!n.abstract, `${k} marcada como abstrata`]);
+    if (kind === 'internal') items.push([!!n && norm(n.attrs).includes(v), `atividade interna "${v} / …" no estado ${k}`]);
+  });
+  const okN = items.filter(i => i[0]).length;
+  if (okN === items.length && !solUsed[cur.id]) { umlOk[cur.id] = 1; try { localStorage.setItem('req-uml-ok', JSON.stringify(umlOk)); } catch (e) {} if (typeof homeStats === 'function') homeStats(); }
+  $('#report').style.display = 'block';
+  $('#report').innerHTML = `<b>${okN}/${items.length} itens corretos</b> ${okN === items.length ? (solUsed[cur.id] ? '<span class="ok">— igual à solução (monte do zero com "Limpar" para contar no seu progresso).</span>' : '<span class="ok">— diagrama perfeito!</span>') : '— ajuste os itens em vermelho ou clique em "Ver solução".'}<ul>` +
+    items.map(([ok, m]) => `<li class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${m}</li>`).join('') + '</ul>';
+}
+$('#bCheck').onclick = check;
+$('#exSel').innerHTML = EX.map(e => `<option value="${e.id}">${e.title}</option>`).join('');
+$('#exSel').onchange = ev => loadEx(ev.target.value);
+loadEx('uc1');
+
+
+/* soluções estáticas (PDF) + mini diagramas da teoria */
+function staticSVG(d, vb = '0 0 900 560') { return `<svg class="mini" viewBox="${vb}" xmlns="${NS}"><g ${svgFont}>${renderDiagram(d, null)}</g></svg>`; }
+$('#solList').innerHTML = EX.filter(e => e.req).map(e => `<div class="card solbox"><h3>${e.title}</h3><p>${e.task}</p><div class="diagram">${staticSVG(e.sol())}</div></div>`).join('');
+function fillMinis() {
+  const a = sol([N('usecase', 'Sacar dinheiro', 10, 20), N('usecase', 'Validar senha', 330, 20), N('usecase', 'Devolver livro', 10, 90), N('usecase', 'Calcular multa', 330, 90)],
+    [['include', 'Sacar dinheiro', 'Validar senha'], ['extend', 'Calcular multa', 'Devolver livro']]);
+  _m('#miniIncExt').innerHTML = `<g ${svgFont}>${renderDiagram(a)}</g>`;
+  const c = {nodes: [{id: 'c', type: 'class', name: 'ContaBancaria', x: 70, y: 10, attrs: '- numero: String\n- saldo: double\n/ saldoComLimite: double', methods: '+ depositar(valor: double): void\n+ sacar(valor: double): boolean'}], edges: []};
+  _m('#miniClass').innerHTML = `<g ${svgFont}>${renderDiagram(c)}</g>`;
+  const box = (id, nm, x, y) => ({id, type: 'class', name: nm, x, y, attrs: '', methods: ''});
+  const r = {nodes: [box('a', 'Animal', 10, 4), box('b', 'Cachorro', 190, 4), box('c', 'Time', 10, 92), box('d', 'Jogador', 190, 92), box('e', 'Pedido', 10, 180), box('f', 'Item', 190, 180)],
+    edges: [{id: 'x1', type: 'gen', from: 'b', to: 'a', label: ''}, {id: 'x2', type: 'agg', from: 'c', to: 'd', m1: '1', m2: '*'}, {id: 'x3', type: 'comp', from: 'e', to: 'f', m1: '1', m2: '1..*'}]};
+  _m('#miniRels').innerHTML = `<g ${svgFont}>${renderDiagram(r)}<text x="165" y="40" font-size="10" text-anchor="middle">herança</text><text x="165" y="128" font-size="10" text-anchor="middle">agregação</text><text x="165" y="216" font-size="10" text-anchor="middle">composição</text></g>`;
+  _m('#miniRels').setAttribute('viewBox', '0 0 330 250');
+  const s = sol([N('initial', 'i', 10, 50), N('state', 'Aberto', 70, 36), N('state', 'Pago', 300, 36, {attrs: 'entry / emitirNF'}), N('final', 'f', 430, 49)],
+    [['trans', 'i', 'Aberto'], ['trans', 'Aberto', 'Pago', {label: 'pagar [saldo ok] / baixar'}], ['trans', 'Pago', 'f']]);
+  _m('#miniState').innerHTML = `<g ${svgFont}>${renderDiagram(s)}</g>`;
+}
+
+
+
+/* ===================== ROTAS ===================== */
+const VIEW_IDS = ['inicio', 'aula', 'exercicios', 'simulado', 'discursivas', 'lab', 'classificador', 'resumo', 'videos'];
+const VIEW_TITLE = {inicio: 'Visão geral', exercicios: 'Exercícios', simulado: 'Simulado', discursivas: 'Discursivas', lab: 'Laboratório UML', classificador: 'Classificador RF/RNF', resumo: 'Resumo', videos: 'Vídeos'};
+function scrollSidebarToActive() {
+  const a = $('#modNav li a.active'), sb = $('#sidebar'); if (!a) return;
+  const r = a.getBoundingClientRect(), s = sb.getBoundingClientRect();
+  if (r.top < s.top + 80 || r.bottom > s.bottom - 20) sb.scrollTop += r.top - s.top - s.height / 3;
+}
+function route(keepScroll) {
+  let [v, a, b, c] = decodeURIComponent(location.hash.slice(1) || 'inicio').split('/');
+  if (v === 'teoria') { v = 'aula'; c = undefined; b = '1'; if (!a) a = MODS[0].id; } // links antigos
+  if (v === 'diagramas') v = 'lab';
+  if (v === 'classificar') v = 'classificador';
+  if (!VIEW_IDS.includes(v) || (v === 'aula' && !MODS.some(m => m.id === a))) v = 'inicio';
+  curView = v;
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $('#mainInner').classList.toggle('wide', v === 'lab');
+  if (v === 'aula') renderLesson(a, b, c);
+  if (v === 'inicio') renderHome();
+  if (v === 'exercicios') exShow();
+  if (v === 'simulado') { simShow(); simTimer(); }
+  if (v === 'discursivas') window.discRender();
+  if (v === 'lab') { draw(); $('#labProg').textContent = `Você já acertou ${Object.keys(umlOk).length} de ${EX.filter(e => e.req).length} diagramas montando do zero.`; }
+  if (v === 'classificador') renderCls();
+  if (v === 'videos') renderVideos();
+  renderModNav(); sidebarProgress();
+  document.title = (v === 'aula' ? FLAT.find(l => l.key === curLesson).title : VIEW_TITLE[v]) + ' · Engenharia de Requisitos';
+  if (!keepScroll) window.scrollTo({top: 0});
+  scrollSidebarToActive();
+}
+window.addEventListener('hashchange', () => route());
+// abre o módulo da última aula vista
+{ const last = FLAT.find(l => l.key === lsGet('req-last', '')); openMods.add(last ? last.mod : MODS[0].id); }
+route(true);
 
 </script>
 </body>
