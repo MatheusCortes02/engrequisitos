@@ -327,8 +327,18 @@ window.SO_DISC = [
   k: ['Alternativa A', 'Explica a sintaxe quem/hosts/comandos (bônus)'] },
 
 /* =====================================================================
-   PROVAS ANTIGAS — 2º BIMESTRE · versão B
+   PROVAS ANTIGAS — 2º BIMESTRE · versão B (Q1 a Q10, fotos completas)
    ===================================================================== */
+{ id: 'disk-08', mod: 'Discos e partições', pts: 0.5, tipo: 'objetiva',
+  fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q1 Arquivos de dispositivos (formato ENADE)',
+  q: `<p><b>Arquivos de dispositivos (formato ENADE).</b> Os arquivos de dispositivos são elementos fundamentais nos sistemas operacionais Unix e Linux, facilitando a interação uniforme dos programas com o hardware, como se fossem arquivos comuns. Com base no funcionamento dos arquivos de dispositivos, assinale a alternativa correta.</p>`,
+  o: ['Arquivos de bloco são utilizados para operações que exigem acesso sequencial.', 'Arquivos de bloco são utilizados para manipulação de dispositivos como mouse.', 'Arquivos de caractere são utilizados para operações exigindo acesso aleatório.', 'Arquivos de caractere são usados para operações de E/S em terminais.', 'Arquivos de caractere são usados para operações de E/S de dados binários.'], a: 3,
+  r: `<p><b>D.</b> Em <code>/dev</code> há dois tipos de arquivo de dispositivo (primeiro caractere do <code>ls -l</code>):</p>
+<ul><li><b>De bloco (<code>b</code>)</b>: discos e partições (<code>/dev/sda</code>, <code>sda1</code>). Os dados ficam em <b>blocos endereçáveis</b>, então dá para ir direto a qualquer bloco (<b>acesso aleatório</b>), com buffer/cache.</li>
+<li><b>De caractere (<code>c</code>)</b>: terminais (<code>tty0</code>, <code>/dev/pts/*</code>), teclado, mouse, porta serial, impressora. Os dados chegam como um <b>fluxo de caracteres</b>, em sequência, não endereçável e sem buffer: é a E/S dos <b>terminais</b>.</li></ul>
+<p>Por que as outras estão erradas: <b>A</b> inverte, bloco é justamente o que permite acesso aleatório; <b>B</b> o mouse é dispositivo de <b>caractere</b> (fluxo de eventos); <b>C</b> caractere é fluxo <b>sequencial</b>, não aleatório; <b>E</b> "dados binários" não é o que define o tipo: qualquer dispositivo transporta bytes, o que distingue é bloco endereçável × fluxo de caracteres.</p>`,
+  k: ['Alternativa D', 'Bloco (b) = discos, acesso aleatório por blocos', 'Caractere (c) = fluxo sequencial: terminais, teclado, mouse'] },
+
 { id: 'disk-02', mod: 'Discos e partições', pts: 2, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q2 Montagem de partições',
   q: `<p><b>Montagem de partições.</b> Explique o processo de montagem e desmontagem de sistemas de arquivos em sistemas operacionais, abordando a importância da montagem de partições (montagem durante o boot, automática) e dos identificadores estáveis de sistemas de arquivos.</p>`,
@@ -356,7 +366,7 @@ window.SO_DISC = [
 
 { id: 'fs-05', mod: 'Sistemas de arquivos', pts: 0.5, tipo: 'objetiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q5 Alocação de arquivos',
-  q: `<p><b>Alocação de arquivos.</b> O SO possui uma estrutura que possibilita ao sistema de arquivos gerenciar as áreas ou blocos livres. Escolha a opção que descreve um método no qual ocorre uma <b>fragmentação de arquivos e não de espaços</b>.</p>`,
+  q: `<p><b>Alocação de arquivos.</b> O Sistema Operacional possui uma estrutura que possibilita ao sistema de arquivos gerenciar as áreas ou blocos livres. Escolha a opção que descreve um método no qual ocorre uma <b>fragmentação de arquivos e não de espaços</b>.</p>`,
   o: ['Alocação Contígua.', 'Alocação Estática.', 'Alocação Encadeada.', 'Alocação Dinâmica.', 'Alocação Jornalada.'], a: 2,
   r: `<p><b>C (encadeada).</b> Na encadeada cada bloco aponta para o próximo e pode estar em qualquer lugar: <b>não há fragmentação externa (dos espaços livres)</b>, mas o <b>arquivo fica fragmentado</b>, com blocos espalhados pelo disco, o que aumenta o tempo de acesso em HDD. Na contígua é o contrário: o arquivo fica inteiro em sequência, mas os <b>espaços livres</b> se fragmentam. "Estática", "dinâmica" e "jornalada" não são métodos de alocação de arquivos.</p>`,
   k: ['Alternativa C', 'Contígua fragmenta espaços; encadeada fragmenta o arquivo'] },
@@ -377,6 +387,39 @@ window.SO_DISC = [
 <li><b>Espera → Pronto</b> (event completion / wakeup): o <b>evento esperado ocorre</b> (a E/S termina e gera uma interrupção). O processo não volta direto para a CPU: vai para a fila de prontos esperar o escalonador.</li></ol>
 <p>Não existe Espera → Execução direto: sempre passa por Pronto.</p>`,
   k: ['Pronto→Execução pelo escalonador', 'Execução→Pronto por fim de quantum/preempção', 'Execução→Espera por E/S ou evento', 'Espera→Pronto quando o evento termina (não vai direto à execução)'] },
+
+{ id: 'proc-14', mod: 'Processos', pts: 1, tipo: 'discursiva',
+  fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q8 Gerenciamento de Processo e da Memória',
+  q: `<p><b>Gerenciamento de Processo e da Memória.</b> O bloco de controle de processo (PCB) é uma estrutura fundamental em um sistema operacional, contendo todas as informações necessárias para gerenciar um processo na memória. Liste e defina quatro componentes de um PCB.</p>`,
+  r: `<p>O <b>PCB (Process Control Block)</b> é a estrutura de dados que o kernel mantém para <b>cada processo</b>; é por ele que o SO conhece e controla o processo. Quatro componentes (qualquer quatro valem):</p>
+<ol><li><b>Identificador (PID)</b>: número único do processo, junto com o PID do pai (PPID) e o dono (UID/GID). É por ele que se faz <code>ps</code> ou <code>kill</code>.</li>
+<li><b>Estado do processo</b>: novo, pronto, em execução, em espera (bloqueado) ou terminado. O escalonador usa esse campo para saber quem pode receber a CPU.</li>
+<li><b>Contador de programa (PC)</b>: endereço da <b>próxima instrução</b> a ser executada. É salvo quando o processo sai da CPU, para que ele retome exatamente de onde parou.</li>
+<li><b>Registradores da CPU</b>: cópia do acumulador, ponteiro de pilha, registradores de uso geral e de status, salvos e restaurados na <b>troca de contexto</b>.</li>
+<li><b>Informações de escalonamento</b>: prioridade, ponteiros para as filas (prontos, espera), tempo de CPU restante do quantum.</li>
+<li><b>Informações de gerência de memória</b>: registradores base/limite ou as <b>tabelas de páginas/segmentos</b> que traduzem os endereços lógicos do processo em físicos.</li>
+<li><b>Informações de E/S e arquivos</b>: lista de <b>arquivos abertos</b> (descritores) e dispositivos alocados ao processo.</li>
+<li><b>Contabilização</b>: tempo de CPU usado, tempo real decorrido, limites e cotas.</li></ol>
+<p>Importância: na <b>troca de contexto</b> o SO salva PC e registradores no PCB do processo que sai e carrega os do PCB do processo que entra.</p>`,
+  k: ['Define o PCB como a estrutura do SO que representa cada processo', 'Lista quatro componentes corretos (PID, estado, PC, registradores, escalonamento/prioridade, memória, arquivos/E-S, contabilização)', 'Define cada um com a sua função (não basta só nomear)', 'Relaciona com a troca de contexto (bônus)'] },
+
+{ id: 'perm-07', mod: 'Permissões', pts: 0.5, tipo: 'objetiva',
+  fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q9 Permissões',
+  q: `<p><b>Permissões.</b> Suponha que um dado arquivo comum tem permissão de execução para o dono, permissão de escrita para o grupo e permissão de leitura para os demais usuários. O modo de permissões do arquivo, como apresentado pelo comando <code>ls -l</code>, é:</p>`,
+  o: ['<code>----xwr---</code>', '<code>x--w--r---</code>', '<code>---x-w-r--</code>', '<code>-x--w--r--</code>', '<code>--x-w-r--</code>'], a: 2,
+  r: `<p><b>C (<code>---x-w-r--</code>).</b> O modo tem <b>10 caracteres</b>: 1 de tipo + três trios (dono, grupo, outros), e dentro de cada trio a ordem é sempre <b>r, w, x</b> (a letra só pode aparecer na sua posição; o que falta vira <code>-</code>).</p>
+<ul><li>Tipo: <code>-</code> (arquivo comum)</li><li>Dono só execução: <code>--x</code> (1)</li><li>Grupo só escrita: <code>-w-</code> (2)</li><li>Outros só leitura: <code>r--</code> (4)</li></ul>
+<p>Juntando: <code>-</code> + <code>--x</code> + <code>-w-</code> + <code>r--</code> = <code>---x-w-r--</code>; em octal <b>124</b> (<code>chmod 124 arquivo</code>).</p>
+<p>Pegadinhas: <b>E</b> (<code>--x-w-r--</code>) tem só <b>9 caracteres</b>: falta o caractere de tipo. <b>D</b> (<code>-x--w--r--</code>) tem o tamanho certo, mas põe o x e o w <b>na primeira posição do trio</b> (<code>x--</code>, <code>w--</code>), deslocando as letras: x é sempre a 3ª posição e w a 2ª. <b>A</b> e <b>B</b> embaralham a ordem rwx e o tipo.</p>`,
+  k: ['Alternativa C', '10 caracteres: tipo + dono + grupo + outros', 'Ordem fixa r-w-x dentro do trio; octal 124 (bônus)'] },
+
+{ id: 'usr-08', mod: 'Usuários e sudo', pts: 0.5, tipo: 'objetiva',
+  fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q10 Superusuário',
+  q: `<p><b>Superusuário.</b> Por questões de segurança, o administrador precisa definir, no arquivo sudoers, quais usuários podem executar comandos com sudo. Sabendo que o superusuário é nada mais do que um usuário clássico dotado de poderes especiais, onde é armazenado o UID do superusuário?</p>`,
+  o: ['/etc/sudoers', '/etc/shadow', '/dev/superuser', '/etc/admin', '/etc/passwd'], a: 4,
+  r: `<p><b>E (/etc/passwd).</b> Como o root é um usuário "clássico", ele tem uma linha no <code>/etc/passwd</code> como todos os outros, com sete campos <code>login:x:UID:GID:info:home:shell</code>. O UID é o <b>3º campo</b>, e o do superusuário é <b>0</b>: <code>root:x:0:0:root:/root:/bin/bash</code> (faixas da aula: 0 a 99 kernel/sistema, com o 0 sendo o root; 100 a 999 administrativos; 1000 a 59999 usuários comuns).</p>
+<p>Distratores: <b>/etc/sudoers</b> diz <b>quem pode usar o sudo</b> (sintaxe <code>quem hosts=(usuário:grupo) comandos</code>), não guarda UIDs; <b>/etc/shadow</b> guarda o <b>hash da senha</b> (o <code>x</code> do passwd aponta para ele); <b>/dev/superuser</b> e <b>/etc/admin</b> não existem (<code>/dev</code> só tem arquivos de dispositivo).</p>`,
+  k: ['Alternativa E', 'UID é o 3º campo do /etc/passwd; root = UID 0', 'Distingue passwd (contas/UID) × shadow (hash) × sudoers (quem usa sudo)'] },
 
 /* Relatadas pelo aluno (prova recente) */
 { id: 'proc-05', mod: 'Processos', pts: 1.5, tipo: 'discursiva',
