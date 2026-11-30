@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitetura de Computadores · Estudos UVV</title>
 <meta name="description" content="Curso de Arquitetura de Computadores para a prova final: ponteiros, segmentos de memória, alocação dinâmica, GCC e assembly, com prova discursiva, treino objetivo, resumo e vídeos.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b45309'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a16207'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EE%3C/text%3E%3C/svg%3E">
 <script src="../assets/plataforma.js"></script>
 <link rel="stylesheet" href="../assets/plataforma.css">
 <style>
 /* ---- específico deste curso (só tokens de plataforma.css) ---- */
-html[data-theme=dark] body{--course-soft:#33271b!important} /* vence o style inline do body */
+html[data-theme=dark] body{--course:#e0a526!important;--course-soft:#30291a!important} /* vence o style inline do body */
 /* plataforma.css só define o fundo do menu no celular; no desktop ele ocupava uma célula da grade */
 .sidebar-backdrop{display:none}
 /* .badge.course herdaria o layout .course (grid, altura de tela) de plataforma.css */
@@ -73,10 +75,10 @@ html[data-theme=dark] body{--course-soft:#33271b!important} /* vence o style inl
 .qtimer.low{color:var(--bad)}
 .qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;max-height:320px;overflow-y:auto;padding:2px}
 .qgrid button{height:32px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:.75rem;font-weight:600;color:var(--text-2);cursor:pointer;padding:0}
-.qgrid button.ans{background:var(--info-soft);border-color:var(--info);color:var(--text)}
+.qgrid button.ans{background:var(--surface-2);border-color:var(--text-3);color:var(--text-2)}
 .qgrid button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .qgrid button.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
-.qgrid button.cur{outline:2px solid var(--course);outline-offset:1px}
+.qgrid button.cur{border:2px solid var(--course);outline:none}
 .qgrid button.hide{opacity:.3}
 .qlegend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:.75rem;color:var(--text-3)}
 .qlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid}
@@ -94,7 +96,23 @@ html[data-theme=dark] body{--course-soft:#33271b!important} /* vence o style inl
 .focus-box h3{font-size:1rem;margin:0 0 6px}
 .focus-box p{margin:0 0 12px;color:var(--text-2);font-size:.9375rem}
 .fclock{position:sticky;top:calc(var(--topbar-h) + 8px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--course);border-radius:var(--r);padding:10px 16px;margin:0 0 16px;box-shadow:var(--shadow)}
-.fclock b{font-size:1.125rem}
+.fclock b{font-size:1.125rem;font-variant-numeric:tabular-nums}
+.fclock .btn{min-height:36px}
+@media (max-width:560px){.fclock{min-height:44px;padding:4px 10px!important;gap:8px;flex-wrap:nowrap}.fclock .fc-info{display:none}}
+.folha{background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--course);border-radius:8px;padding:10px 14px;margin:12px 0}
+.folha-t,.entender-t{font-weight:700;font-size:.875rem;margin:0 0 4px;color:var(--text)}
+.entender-t{margin:18px 0 6px;color:var(--text-2)}
+.folha ul{margin:0;padding-left:1.2em}.folha li{margin:2px 0}
+.qscore{font-size:.875rem;color:var(--text-2);margin:0 0 10px}.qscore b{font-weight:600;color:var(--text)}
+.resume h2,.exam-card h2{margin:0 0 4px;font-size:1.0625rem}
+.focus-box h2{font-size:1rem;margin:0 0 6px}
+.pv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 8px}
+.pv-head h2{margin:0;font-size:1.25rem}
+.page-title:focus{outline:none}
+.course-nav a svg{width:17px;height:17px;flex:none;color:var(--text-3)}
+.course-nav a.active svg{color:var(--course)}
+.ditem pre,.cards .card pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:560px){.question pre,.lesson pre,.answer-body pre{padding:10px 12px}.question .q-text pre,.question>pre{margin-left:-15px;margin-right:-15px;border-radius:0}.question .answer-body pre{margin-left:-31px;margin-right:-31px;border-radius:0}.lesson pre{margin-left:-8px;margin-right:-8px}}
 .fclock.low{border-left-color:var(--bad)}
 .fclock.low b{color:var(--bad)}
 .disc textarea{margin-bottom:4px}
@@ -199,7 +217,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
 @media print{.fclock,.toolbar,.pills,.focus-box,.chips,.quiz-side,.quiz-nav,.toast,.skip{display:none!important}.question{break-inside:avoid;border-color:#ccc}}
 </style>
 </head>
-<body style="--course:#b45309;--course-soft:#fdf1e4">
+<body style="--course:#a16207;--course-soft:#fdf6dc">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar">
   <button class="icon-btn menu-toggle" data-action="menu" aria-label="Conteúdo do curso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -217,11 +235,12 @@ td.fx-bad{color:var(--bad);font-weight:600}
       <div class="progress-label"><span id="sbDone">0 de 0 aulas</span><span id="sbPct">0%</span></div>
     </div>
     <nav class="course-nav" aria-label="Seções do curso">
-      <a href="#inicio" data-v="inicio">Visão geral</a>
-      <a href="#final" data-v="final">Prova final discursiva <span class="count" id="cFinal"></span></a>
-      <a href="#treino" data-v="treino">Treino objetivo <span class="count" id="cTreino"></span></a>
-      <a href="#resumo" data-v="resumo">Resumo</a>
-      <a href="#videos" data-v="videos">Vídeos <span class="count" id="cVideos"></span></a>
+      <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Visão geral</span></a>
+      <a href="#final" data-v="final"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Prova final discursiva</span><span class="count" id="cFinal"></span></a>
+      <a href="#previstas" data-v="previstas" id="navPrev" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Provas previstas</span><span class="count" id="cPrev"></span></a>
+      <a href="#treino" data-v="treino"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Treino objetivo</span><span class="count" id="cTreino"></span></a>
+      <a href="#resumo" data-v="resumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Resumo</span></a>
+      <a href="#videos" data-v="videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span><span class="count" id="cVideos"></span></a>
     </nav>
     <div id="sbModules"></div>
   </aside>
@@ -232,7 +251,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
 <!-- ================= VISÃO GERAL ================= -->
 <section class="view" id="v-inicio">
   <div class="breadcrumb"><a href="../">Meus cursos</a> / Arquitetura de Computadores</div>
-  <h1 class="page-title">Arquitetura de Computadores</h1>
+  <h1 tabindex="-1" class="page-title">Arquitetura de Computadores</h1>
   <p class="page-sub">Preparação para a prova final. A prova anterior cobrou principalmente <b>ponteiros em C</b> e <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK), então o curso começa por eles. Depois vêm alocação dinâmica, GCC e assembly, e o restante da matéria em "Também cai (menos)".</p>
   <div class="home-grid">
     <div class="card resume" id="homeResume"></div>
@@ -248,7 +267,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
 <!-- ================= AULA (renderizada a partir do roteiro) ================= -->
 <section class="view" id="v-lesson">
   <div class="breadcrumb" id="lBread"></div>
-  <h1 class="page-title" id="lTitle"></h1>
+  <h1 tabindex="-1" class="page-title" id="lTitle"></h1>
   <nav class="tabs" id="lTabs" aria-label="Abas da aula"></nav>
   <div id="lBody"></div>
   <div class="lesson-footer" id="lFoot"></div>
@@ -257,7 +276,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
 <!-- ================= PROVA FINAL DISCURSIVA ================= -->
 <section class="view" id="v-final">
   <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Prova final</div>
-  <h1 class="page-title">Prova final discursiva</h1>
+  <h1 tabindex="-1" class="page-title">Prova final discursiva</h1>
   <p class="page-sub">O banco é concentrado em <b>ponteiros</b> e <b>segmentos</b>, com alocação dinâmica, strings, GCC/assembly e o resto da matéria. Cada questão traz a <b>resposta-modelo</b> como deveria ir na folha e os <b>critérios</b> que o professor costuma olhar. "Gerar prova final" monta 10 questões (<b>7 do foco + 3 dos outros assuntos</b>): escreva sua resposta, abra o gabarito e dê a sua nota em cada uma.</p>
   <div class="pills" id="finalCount"></div>
   <div class="card focus-box" id="fdFocus"></div>
@@ -273,10 +292,26 @@ td.fx-bad{color:var(--bad);font-weight:600}
   <div id="fdList"></div>
 </section>
 
+<!-- ================= PROVAS PREVISTAS ================= -->
+<section class="view" id="v-previstas">
+  <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Provas previstas</div>
+  <h1 tabindex="-1" class="page-title">Provas previstas</h1>
+  <p class="page-sub">Três provas completas no formato da final: <b>10 discursivas, 1,0 ponto cada, 100 minutos</b>, cerca de 7 de ponteiros e segmentos e 3 dos outros assuntos. Escreva, abra a resposta-modelo, confira os critérios e dê a sua nota. Tudo fica salvo neste navegador.</p>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Escolha a prova" id="pvTabs"></div>
+    <button class="btn btn-sm" id="pvTimer">Cronômetro 100 min</button>
+    <button class="btn btn-sm" id="pvPrint">Imprimir com respostas</button>
+    <button class="btn btn-sm btn-ghost" id="pvReset">Apagar respostas</button>
+    <span class="small muted" id="pvScore"></span>
+  </div>
+  <div class="fclock" id="pvClock" hidden></div>
+  <div id="pvList"></div>
+</section>
+
 <!-- ================= TREINO OBJETIVO ================= -->
 <section class="view" id="v-simulado">
   <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Treino objetivo</div>
-  <h1 class="page-title">Treino objetivo</h1>
+  <h1 tabindex="-1" class="page-title">Treino objetivo</h1>
   <p class="page-sub">Questões das revisões, das notas de aula e do <b>Diário 1</b>, mais <b>variações geradas</b>: o mesmo tipo de questão com números novos a cada rodada. O modo <b>Estudo</b> corrige na hora; o modo <b>Prova</b> sorteia 60 (pelo menos 26 de ponteiros, memória, C e compilação), dá 100 minutos, esconde as respostas e mostra a nota por assunto no final. Atalhos: A–D para responder, ← → para navegar.</p>
   <div class="toolbar">
     <div class="segmented" role="group" aria-label="Modo"><button id="mEst" class="active">Estudo</button><button id="mSim">Prova</button></div>
@@ -294,11 +329,11 @@ td.fx-bad{color:var(--bad);font-weight:600}
       <div class="quiz-nav"><button class="btn" id="prev">← Anterior</button><button class="btn btn-primary" id="next">Próxima →</button></div>
     </div>
     <aside class="card quiz-side" aria-label="Progresso">
-      <div class="stat"><b><span id="sOk">0</span> / <span id="sDone">0</span></b><span>acertos / respondidas</span></div>
+      <p class="qscore"><b id="sOk">0</b> certas de <b id="sDone">0</b> respondidas</p>
       <div class="progress"><i id="pBar" style="width:0"></i></div>
       <p class="qtimer" id="timer"></p>
       <div class="qgrid" id="grid60"></div>
-      <div class="qlegend"><span><i style="background:var(--info-soft);border-color:var(--info)"></i>respondida</span><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>certa</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>errada</span></div>
+      <div class="qlegend"><span><i style="background:var(--surface-2);border-color:var(--text-3)"></i>respondida</span><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>certa</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>errada</span><span><i style="background:var(--surface);border:2px solid var(--course)"></i>atual</span></div>
       <button class="btn btn-primary" id="bFinish" style="width:100%;margin-top:14px;display:none">Entregar prova</button>
     </aside>
   </div>
@@ -307,7 +342,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
 <!-- ================= RESUMO ================= -->
 <section class="view" id="v-resumo">
   <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Resumo</div>
-  <h1 class="page-title">Resumo para a última hora</h1>
+  <h1 tabindex="-1" class="page-title">Resumo para a última hora</h1>
   <p class="page-sub">Fórmulas, tabelas e pegadinhas que mais aparecem nas questões: o foco primeiro, depois o resto. O PDF traz o gabarito comentado das 60 questões.</p>
   <div class="toolbar"><a class="btn btn-sm" href="Gabarito%20comentado%20-%2060%20quest%C3%B5es.pdf" target="_blank" rel="noopener">Abrir gabarito em PDF ↗</a></div>
   <h2 class="sec-title">Foco da prova</h2>
@@ -317,7 +352,7 @@ td.fx-bad{color:var(--bad);font-weight:600}
       <p><code>const</code> sozinho não define a região: const local fica na pilha.</p></div>
     <div class="card"><span class="badge course">Ponteiros</span><h3>Ponteiros em 1 minuto</h3>
       <table><tr><td><code>&amp;x</code></td><td>endereço de x</td></tr><tr><td><code>*p</code></td><td>o objeto apontado (lê/escreve nele)</td></tr><tr><td><code>p + k</code></td><td>anda k × sizeof(*p) bytes</td></tr><tr><td><code>p[i]</code></td><td>≡ <code>*(p + i)</code></td></tr><tr><td><code>q - p</code></td><td>distância em <b>elementos</b></td></tr><tr><td><code>*p++</code></td><td>lê *p e avança p · <code>(*p)++</code> incrementa o valor</td></tr><tr><td><code>p-&gt;c</code></td><td>≡ <code>(*p).c</code></td></tr><tr><td><code>int **pp</code></td><td>para alterar um ponteiro do chamador</td></tr></table>
-      <p>Em 64 bits todo ponteiro tem 8 bytes. Vetor passado a função decai para ponteiro (sizeof = 8). <code>char s[]="ab"</code> = cópia gravável; <code>char *s="ab"</code> aponta para a RODATA (escrever = segfault). Depois de <code>free(p)</code>, p fica pendente: faça <code>p = NULL</code>.</p></div>
+      <p>Em 64 bits todo ponteiro tem 8 bytes. Vetor passado a função decai para ponteiro (sizeof = 8). <code>char s[]="ab"</code> = cópia gravável; <code>char *s="ab"</code> aponta para a RODATA (escrever é UB; no Linux, segfault). Depois de <code>free(p)</code>, p fica pendente: faça <code>p = NULL</code>.</p></div>
     <div class="card"><span class="badge course">GCC</span><h3>Compilação passo a passo</h3>
 <pre><code>gcc -E prog.c -o prog.i   # pré-processamento
 gcc -S prog.i -o prog.s   # compilação → assembly
@@ -332,7 +367,7 @@ size prog     # text (inclui rodata) | data | bss
 objdump -d prog.o     # hex + assembly</code></pre>
       <p>No .s: <code>.text</code>, <code>.data</code> (<code>.word 50</code>), <code>.bss</code> (<code>.zero 4</code>), <code>.section .rodata</code>. Parâmetros chegam em a0, a1…; retorno em a0; <code>ret</code> = <code>jalr x0,0(ra)</code>.</p></div>
     <div class="card"><span class="badge bad">Pegadinhas</span><h3>O que derruba na prova</h3>
-      <ul><li><code>lb</code> estende o sinal, <code>lbu</code> estende com zeros.</li><li>«sw rs2, imm(rs1)»: o registrador fonte é o rs2.</li><li><code>static int x = 0;</code> local → BSS, inicializa uma única vez.</li><li><code>strlen("Ação")</code> em UTF-8 = 6 bytes.</li><li>0,1 não tem representação binária exata.</li><li>Retornar endereço de vetor local = ponteiro pendente.</li></ul></div>
+      <ul><li><code>lb</code> estende o sinal, <code>lbu</code> estende com zeros.</li><li>«sw rs2, imm(rs1)»: o registrador fonte é o rs2.</li><li><code>static int x = 0;</code> local → BSS, inicializa uma única vez.</li><li><code>strlen("Ação")</code> em UTF-8 = 6 bytes.</li><li>0,1 não tem representação binária exata.</li><li>Retornar endereço de vetor local = ponteiro pendente (UB; o gcc 12 devolve até NULL).</li></ul></div>
   </div>
   <h2 class="sec-title">Também cai (menos)</h2>
   <div class="cards">
@@ -367,12 +402,12 @@ S  imm[11:5]| rs2 | rs1 | f3 | imm[4:0] | opcode</code></pre>
 <!-- ================= VÍDEOS ================= -->
 <section class="view" id="v-videos">
   <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Vídeos</div>
-  <h1 class="page-title">Vídeos por assunto</h1>
+  <h1 tabindex="-1" class="page-title">Vídeos por assunto</h1>
   <p class="page-sub">Clique na capa para assistir aqui mesmo. "Abrir no YouTube" leva direto ao vídeo e "Copiar link" copia a URL. Todos os links também estão na tabela no fim da página.</p>
   <div class="chips" id="vchips"></div>
   <div class="grid" id="vgrid"></div>
   <h2 class="sec-title">Todos os links</h2>
-  <div class="table-wrap vlist"><table><thead><tr><th>#</th><th>Vídeo</th><th>Assunto</th><th></th></tr></thead><tbody id="vlist"></tbody></table></div>
+  <div class="table-wrap vlist"><table><thead><tr><th>#</th><th>Vídeo</th><th>Assunto</th><th><span class="sr-only">Ação</span></th></tr></thead><tbody id="vlist"></tbody></table></div>
 </section>
 
   </div>
@@ -449,7 +484,7 @@ gcc -S -masm=intel prog.c  # x86: sintaxe Intel em vez de AT&amp;T</code></pre>
     add  a0,a0,a1
     ret</code></pre></div>
 </div>
-<div class="callout exam"><p class="callout-title">Na prova</p><p>Com <code>-O0</code> toda variável vive na <b>pilha</b> (é isso que a prova costuma mostrar). Com <code>-O1</code> elas ficam em registradores.</p></div>
+<div class="callout exam"><p class="callout-title">Na prova</p><p>Com <code>-O0</code> toda variável <b>local e parâmetro</b> vive na <b>pilha</b> (é isso que a prova costuma mostrar). Com <code>-O1</code> elas ficam em registradores.</p></div>
 <h2>Do assembly ao código de máquina: <code>gcc -c</code> + <code>objdump -d</code></h2>
 <pre><code>00000000 &lt;soma&gt;:
    0:  00b50533    add   x10,x10,x11     # a0 = a0 + a1
@@ -495,6 +530,7 @@ soma_vetor:            # a0 = v, a1 = n
     ret</code></pre></div>
 </div>
 <div class="callout exam"><p class="callout-title">Três coisas que a prova adora</p><p><b>(1)</b> desreferenciar (<code>*p</code>) vira <code>lw</code>/<code>sw</code> com o ponteiro como base; <b>(2)</b> <code>v[i]</code> vira endereço <code>v + i*4</code> (o <code>slli …,2</code> é a multiplicação por sizeof(int)); <b>(3)</b> o otimizador transformou o índice em <b>aritmética de ponteiros</b>: <code>p++</code> soma 4 ao endereço.</p></div>
+<p class="small muted">Os números dos rótulos (<code>.L4</code>, <code>.L5</code>…) mudam conforme as outras funções do arquivo; o que importa é a estrutura.</p>
 </template>
 
 <template id="tpl-g-secoes">
@@ -518,22 +554,25 @@ incrementa:
     .section .rodata
 MAX:    .word 100          # const global → RODATA
     .data
-limite: .word 50           # inicializada ≠ 0 → DATA
-msg:    .word .LC0         # ponteiro = endereço do "oi"
+limite: .word 50   # ≠ 0 → DATA
     .bss
-chamadas.0: .zero 4        # static local = 0 → BSS
-contador:   .zero 4        # sem inicializador → BSS</code></pre></div>
+chamadas.0: .zero 4  # static = 0 → BSS
+contador:   .zero 4  # sem inic. → BSS
+    .section .data.rel.local,"aw"
+msg:    .word .LC0
+# ponteiro c/ endereço → DATA
+# (subseção relocada na carga)</code></pre></div>
 <div><span class="tag">nm segs.o · size segs.o</span><pre><code>00000000 R MAX
 00000000 b chamadas.0
 00000004 B contador
 00000000 T incrementa
 00000000 D limite
-00000004 D msg
+00000000 D msg
 
  text  data  bss  filename
    51     8    8  segs.o</code></pre></div>
 </div>
-<p><b>T</b> text · <b>D</b> data · <b>B</b> bss · <b>R</b> rodata. Maiúscula = global, minúscula = local ao arquivo. O <code>size</code> soma .rodata na coluna <b>text</b>: 51 = 44 de código + 4 (MAX) + 3 ("oi\0"). data 8 = limite + msg; bss 8 = chamadas + contador.</p>
+<p><b>T</b> text · <b>D</b> data · <b>B</b> bss · <b>R</b> rodata. Maiúscula = global, minúscula = local ao arquivo. O <code>size</code> soma .rodata na coluna <b>text</b>: 51 = 44 de código + 4 (MAX) + 3 ("oi\0"). data 8 = limite (.data) + msg (<code>.data.rel.local</code>, também somada em data); bss 8 = chamadas + contador. O nm real também lista rótulos internos (<code>.LC0</code>, <code>.LANCHOR0</code>, <code>$xrv32i2p1</code>), omitidos aqui.</p>
 <pre><code>objdump -h prog.o     # lista as seções e tamanhos
 objdump -d prog.o     # desmonta o código (hex + assembly)
 objdump -s -j .rodata prog.o   # mostra o conteúdo de uma seção
@@ -600,6 +639,7 @@ S  imm[11:5]| rs2 | rs1 | f3 | imm[4:0] | opcode</code></pre>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="foco.js"></script>
+<script src="provas-previstas.js" onerror="window.ARQ_PROVAS_PREVISTAS = window.ARQ_PROVAS_PREVISTAS || []"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const REG = ['zero','ra','sp','gp','tp','t0','t1','t2','s0/fp','s1','a0','a1','a2','a3','a4','a5','a6','a7','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','t3','t4','t5','t6'];
@@ -656,7 +696,7 @@ const Q = [
 {"src":"Revisões e notas de aula","t":"Memória","q":"Por que o qualificador <code>const</code>, sozinho, não garante que o objeto vá para DATA RO?","o":["Um const local automático (sem static) fica na pilha: o const só proíbe modificar pelo identificador, não muda a duração de armazenamento","Porque const só vale para inteiros","Porque o linker ignora const","Porque const sempre coloca o objeto no heap"],"a":0,"e":"<code>void f(void){ const int x = 3; }</code> → x vive no stack frame de f. A região depende da duração de armazenamento (estática/automática/alocada); const é verificação do compilador."},
 {"src":"Revisões e notas de aula","t":"Memória","q":"Em <code>double *medicoes = malloc(sizeof(*medicoes) * n);</code> dentro de main(), onde ficam o ponteiro e os elementos?","o":["O ponteiro medicoes fica na STACK (frame de main); os n doubles ficam no HEAP","Ambos no HEAP","Ambos na STACK","O ponteiro no DATA e os elementos no BSS"],"a":0,"e":"medicoes é uma variável local automática que guarda um endereço; esse endereço aponta para um bloco no heap com n × 8 bytes."},
 {"src":"Revisões e notas de aula","t":"Memória","q":"Na revisão 2, <code>free(medicoes)</code> ocorre antes de <code>exibir_relatorio(qtd, resultado)</code>. Por que o relatório continua correto?","o":["Porque resultado é uma struct (na pilha de main) que recebeu por cópia média, mínima, máxima e contagens; não depende mais do bloco do heap","Porque free só marca a memória e os valores continuam lá para sempre","Porque exibir_relatorio lê as medições diretamente do heap","Porque medicoes = NULL restaura os dados"],"a":0,"e":"analisar_temperaturas() retorna a struct por valor. Depois disso, ninguém mais lê o vetor; usá-lo após free seria comportamento indefinido."},
-{"src":"Revisões e notas de aula","t":"Memória","q":"O que está errado em <code>double *registrar(size_t n){ double temperaturas[1000]; /*...*/ return temperaturas; }</code>?","o":["Retorna o endereço de um objeto automático cujo tempo de vida termina no return (ponteiro pendente); com malloc o bloco no heap continua existindo até o free","Nada: vetores locais ficam no heap","O erro é usar size_t em vez de int","O vetor vai para a BSS e é zerado"],"a":0,"e":"O frame de registrar() é descartado no retorno; aquele espaço da pilha será reutilizado pela próxima chamada. Ler pelo ponteiro retornado é comportamento indefinido."},
+{"src":"Revisões e notas de aula","t":"Memória","q":"O que está errado em <code>double *registrar(size_t n){ double temperaturas[1000]; /*...*/ return temperaturas; }</code>?","o":["Retorna o endereço de um objeto automático cujo tempo de vida termina no return (ponteiro pendente); com malloc o bloco no heap continua existindo até o free","Nada: vetores locais ficam no heap","O erro é usar size_t em vez de int","O vetor vai para a BSS e é zerado"],"a":0,"e":"O frame de registrar() é descartado no retorno; o ponteiro devolvido fica pendente (valor indeterminado). Ler por ele é comportamento indefinido: o gcc 12 até devolve NULL no lugar do endereço (segfault no uso); outros compiladores devolvem o endereço do frame antigo, que será reutilizado."},
 {"src":"Revisões e notas de aula","t":"Memória","q":"Dentro de uma função existem <code>int contador_a = 0;</code> e <code>static int contador_b = 0;</code>. A função é chamada 5 vezes e cada contador é incrementado uma vez por chamada. Ao final da 5ª chamada:","o":["contador_a = 1 e contador_b = 5","contador_a = 5 e contador_b = 5","contador_a = 1 e contador_b = 1","contador_a = 5 e contador_b = 1"],"a":0,"e":"contador_a é automático (pilha): é criado e inicializado com 0 a cada chamada. contador_b tem duração estática (BSS): o inicializador vale só uma vez, antes da main; o valor persiste. Ambos têm escopo de bloco: outra função não os enxerga pelo nome."},
 {"src":"Revisões e notas de aula","t":"Memória","q":"<code>int contadores_a[1000000];</code> e <code>int contadores_b[1000000] = {0};</code>, ambos globais. Com GCC no Linux:","o":["Ambos vão para a BSS; o executável registra só o tamanho (≈ 4 MB cada), sem gravar os bytes zerados","contadores_a na BSS e contadores_b na DATA, ocupando 4 MB no arquivo","Ambos na DATA","Ambos na STACK"],"a":0,"e":"A BSS é descrita apenas por tamanho; o carregador/SO mapeia páginas zeradas. Por isso inicializar com zero não aumenta o executável."},
 {"src":"Revisões e notas de aula","t":"Memória","q":"Por que as instruções de <code>analisar_temperaturas()</code> não precisam ser copiadas a cada chamada?","o":["Elas ficam fixas no segmento TEXT; a chamada só salva o endereço de retorno (em ra) e muda o PC para o início da função; no retorno, o PC volta para main","Porque o SO copia a função para a pilha","Porque o compilador repete o código em cada chamada","Porque o TEXT é recarregado do disco a cada chamada"],"a":0,"e":"TEXT (código) é só leitura/executável e compartilhado. O que é criado por chamada é o <b>stack frame</b> (variáveis locais, registradores salvos), não o código."},
@@ -764,7 +804,7 @@ const Q = [
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"<code>int x = 3; int *p = &amp;x; int **pp = &amp;p; **pp = 7;</code> Assinale a correta:",o:["x passa a valer 7; *pp é igual a p e **pp é igual a x.","p passa a valer 7, ou seja, aponta para o endereço 7.","pp passa a valer 7 e x continua 3.","É erro de compilação: não existe ponteiro para ponteiro em C."],a:0,e:"<code>pp</code> guarda o endereço de p. <code>*pp</code> é p (o endereço de x) e <code>**pp</code> é x. Logo <code>**pp = 7</code> altera x.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Sendo <code>int v[10];</code>, quanto valem <code>&amp;v[7] - &amp;v[2]</code> e <code>(char *)&amp;v[7] - (char *)&amp;v[2]</code>?",o:["5 e 20","20 e 5","5 e 5","20 e 20"],a:0,e:"Subtração de ponteiros do mesmo tipo dá a distância em <b>elementos</b>: 7 − 2 = 5. Convertendo para <code>char *</code>, cada elemento conta em bytes: 5 × 4 = 20.",c:true},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Em 64 bits, se um ponteiro vale 0x1000, quanto vale <code>p + 1</code> quando p é <code>char *</code>, <code>int *</code>, <code>double *</code> e <code>int **</code>, respectivamente?",o:["0x1001, 0x1004, 0x1008 e 0x1008","0x1001, 0x1001, 0x1001 e 0x1001","0x1001, 0x1004, 0x1008 e 0x1004","0x1008, 0x1008, 0x1008 e 0x1008"],a:0,e:"Aritmética de ponteiros anda <code>sizeof(*p)</code> bytes: char 1, int 4, double 8 e <code>int *</code> (um ponteiro) 8 bytes em 64 bits.",c:true},
-{src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Qual versão de <code>troca</code> realmente troca <code>x</code> e <code>y</code> do main?",o:["<code>void troca(int *a, int *b){ int t = *a; *a = *b; *b = t; }</code> chamada como <code>troca(&amp;x, &amp;y);</code>","<code>void troca(int a, int b){ int t = a; a = b; b = t; }</code> chamada como <code>troca(x, y);</code>","<code>void troca(int *a, int *b){ int *t = a; a = b; b = t; }</code> chamada como <code>troca(&amp;x, &amp;y);</code>","<code>void troca(int *a, int *b){ int t = *a; *a = *b; *b = t; }</code> chamada como <code>troca(x, y);</code>"],a:0,e:"C passa tudo por valor. Para alterar variáveis do chamador é preciso passar os <b>endereços</b> e escrever via <code>*a</code> e <code>*b</code>. Trocar só os ponteiros locais (3ª opção) não mexe em x e y; a 4ª nem compila sem aviso (int passado como ponteiro).",c:false},
+{src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Qual versão de <code>troca</code> realmente troca <code>x</code> e <code>y</code> do main?",o:["<code>void troca(int *a, int *b){ int t = *a; *a = *b; *b = t; }</code> chamada como <code>troca(&amp;x, &amp;y);</code>","<code>void troca(int a, int b){ int t = a; a = b; b = t; }</code> chamada como <code>troca(x, y);</code>","<code>void troca(int *a, int *b){ int *t = a; a = b; b = t; }</code> chamada como <code>troca(&amp;x, &amp;y);</code>","<code>void troca(int *a, int *b){ int t = *a; *a = *b; *b = t; }</code> chamada como <code>troca(x, y);</code>"],a:0,e:"C passa tudo por valor. Para alterar variáveis do chamador é preciso passar os <b>endereços</b> e escrever via <code>*a</code> e <code>*b</code>. Trocar só os ponteiros locais (3ª opção) não mexe em x e y; a 4ª passa int onde se espera ponteiro: aviso no gcc 12, <b>erro</b> a partir do gcc 14.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Por que <code>scanf(\"%d\", &amp;n);</code> precisa do <code>&amp;</code>, mas <code>scanf(\"%s\", nome);</code> (com <code>char nome[50]</code>) não?",o:["scanf precisa do endereço onde gravar; o nome de um vetor já decai para o endereço do primeiro elemento.","Porque strings são passadas por referência e inteiros não podem ser.","Porque %s ignora o argumento e lê direto do teclado para a pilha.","É só convenção: os dois funcionariam com ou sem &amp;."],a:0,e:"scanf grava no lugar indicado, então precisa de um <b>ponteiro</b>. <code>&amp;n</code> é o endereço de n. Para um vetor, <code>nome</code> já é convertido em <code>&amp;nome[0]</code>.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Qual o problema de <code>int *p; *p = 5;</code> dentro de uma função?",o:["p é local e não foi inicializado: contém lixo, então *p = 5 escreve em um endereço qualquer (comportamento indefinido, muitas vezes segfault).","Nenhum: p é criado apontando para NULL e o 5 vai para o endereço 0 sem problemas.","Erro de compilação: é obrigatório inicializar ponteiros na declaração.","O compilador aloca automaticamente um int no heap para p."],a:0,e:"Variável local automática <b>não é zerada</b>: p tem o lixo que estava na pilha. Desreferenciar um ponteiro não inicializado (<i>wild pointer</i>) é comportamento indefinido.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"<code>int *p = malloc(sizeof(int)); *p = 1; free(p); printf(\"%d\", *p);</code> Assinale a correta:",o:["Após free, p é um ponteiro pendente (dangling): continua com o endereço antigo, mas acessá-lo é comportamento indefinido.","free(p) coloca NULL em p automaticamente, então o printf dá segfault garantido.","Imprime 1 sempre, pois free só marca o bloco e nunca o altera.","free(p) apaga a variável p da pilha, e o printf não compila."],a:0,e:"<code>free</code> devolve o bloco ao alocador, mas não mexe no valor de p (passado por valor!). Usar p depois é <i>use-after-free</i>: pode imprimir 1, lixo ou travar. Boa prática: <code>p = NULL;</code> após o free.",c:false},
@@ -779,19 +819,19 @@ const Q = [
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"O vetor <code>int v[8]</code> começa no endereço 0x7FFC1000. Qual o endereço de <code>&amp;v[5]</code> e o de <code>v + 3</code>?",o:["0x7FFC1014 e 0x7FFC100C","0x7FFC1005 e 0x7FFC1003","0x7FFC1020 e 0x7FFC1018","0x7FFC1014 e 0x7FFC1003"],a:0,e:"Cada int ocupa 4 bytes: &amp;v[5] = base + 5 × 4 = base + 20 = base + 0x14. v + 3 = base + 12 = base + 0xC.",c:true},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"<code>int m[3][4];</code> começa em 0x2000 (matriz em ordem de linhas). Qual o endereço de <code>&amp;m[2][1]</code>?",o:["0x2024","0x2009","0x2018","0x2030"],a:0,e:"Deslocamento = (linha × colunas + coluna) × 4 = (2 × 4 + 1) × 4 = 36 bytes = 0x24 → 0x2024.",c:true},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"Considere <code>const int *p</code>, <code>int * const q</code> e <code>const int * const r</code>. Qual comando é permitido?",o:["<code>p = &amp;outra;</code>","<code>*p = 1;</code>","<code>q = &amp;outra;</code>","<code>*r = 1;</code>"],a:0,e:"Leia da direita para a esquerda. <code>const int *p</code>: o <b>valor apontado</b> é constante, mas p pode apontar para outro lugar. <code>int * const q</code>: o <b>ponteiro</b> é constante. <code>r</code> não permite nenhuma das duas coisas.",c:false},
-{src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"O que acontece com <code>int *p = NULL; printf(\"%d\", *p);</code> no Linux?",o:["Segmentation fault: a página do endereço 0 não está mapeada no processo.","Imprime 0, pois NULL aponta para um inteiro zero.","Erro de compilação: não se pode desreferenciar NULL.","Imprime lixo da BSS."],a:0,e:"NULL é o endereço 0, e o SO deixa essa página sem mapeamento justamente para pegar o erro. A desreferência gera uma falta de página inválida → o SO envia SIGSEGV. O compilador não detecta isso.",c:false},
+{src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"O que acontece, na prática, com <code>int *p = NULL; printf(\"%d\", *p);</code> no Linux?",o:["Comportamento indefinido; na prática Segmentation fault: a página do endereço 0 não está mapeada no processo.","Imprime 0, pois NULL aponta para um inteiro zero.","Erro de compilação: não se pode desreferenciar NULL.","Imprime lixo da BSS."],a:0,e:"Pelo padrão é UB. NULL é uma constante de ponteiro nulo (no Linux, o endereço 0), e o SO deixa essa página sem mapeamento justamente para pegar o erro: a desreferência gera uma falta de página inválida → SIGSEGV. Com -O2 o GCC percebe a desreferência de NULL e coloca uma instrução de trap (ud2) logo depois da leitura.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Ponteiros",q:"<code>int v[4] = {2, 4, 6, 8}; int *p = &amp;v[3]; int *q = v;</code> Quanto vale <code>*(p - 2) + q[1] + (p - q)</code>?",o:["11","14","13","26"],a:0,e:"p aponta para v[3], então *(p − 2) = v[1] = 4. q[1] = v[1] = 4. p − q é a distância em <b>elementos</b> = 3 (não 12 bytes). Total: 4 + 4 + 3 = 11.",c:true},
-{src:"Foco: ponteiros e segmentos",t:"Memória",q:"Variáveis <b>globais</b> do mesmo arquivo: <code>int a; int b = 0; int c = 3; int *d = NULL; double e = 0.0; static int f[100] = {0, 1};</code> Quais vão para a BSS?",o:["a, b, d e e","Só a","a, b e d","a, b, c, d, e e f"],a:0,e:"BSS = duração estática <b>sem inicializador ou com tudo zero</b>: a, b, d (NULL é zero) e e (0.0 tem todos os bits zero). c = 3 vai para DATA. Em f basta um elemento ≠ 0 para o vetor inteiro ir para DATA.",c:false},
+{src:"Foco: ponteiros e segmentos",t:"Memória",q:"Variáveis <b>globais</b> do mesmo arquivo: <code>int a; int b = 0; int c = 3; int *d = NULL; double e = 0.0; static int f[100] = {0, 1};</code> Quais vão para a BSS?",o:["a, b, d e e","Só a","a, b e d","a, b, c, d, e e f"],a:0,e:"BSS = duração estática <b>sem inicializador ou com tudo zero</b>: a, b, d (NULL é zero) e e (0.0 tem todos os bits zero). c = 3 vai para DATA. Em f basta um elemento ≠ 0 para o vetor inteiro ir para DATA. Pegadinha: <code>double z = -0.0;</code> vai para DATA (o bit de sinal é 1; testado).",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Globais: <code>char nome[] = \"Ana\";</code> e <code>char *apelido = \"Nina\";</code>. Onde ficam os caracteres de cada um?",o:["\"Ana\" fica em DATA (é um vetor gravável inicializado); \"Nina\" fica em RODATA, e o ponteiro apelido fica em DATA.","Os dois textos ficam em RODATA, por serem literais.","Os dois textos ficam em DATA, e o ponteiro apelido fica na pilha.","\"Ana\" fica na BSS e \"Nina\" no heap."],a:0,e:"<code>char nome[]</code> é um <b>vetor</b> com valor inicial ≠ 0, gravável → DATA. Já <code>char *apelido</code> é um ponteiro global inicializado com um endereço (≠ 0) → DATA, e o literal para onde ele aponta fica na região só de leitura (RODATA).",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"A saída de <code>size prog</code> é <code>text 1500 | data 600 | bss 16</code>. Acrescentando a global <code>int buffer[1000];</code> e recompilando, o que muda?",o:["bss aumenta cerca de 4000 bytes; o arquivo executável quase não cresce.","data aumenta 4000 bytes e o arquivo cresce 4000 bytes.","text aumenta 4000 bytes, pois o vetor vira instruções.","Nada muda: vetores globais só existem durante a execução, no heap."],a:0,e:"Global sem inicializador → BSS. O executável guarda só o <b>tamanho</b> da BSS; o SO entrega a memória zerada na carga. Por isso o arquivo não cresce 4 KB.",c:true},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"E se a global fosse <code>int buffer[1000] = {1};</code>?",o:["data aumenta cerca de 4000 bytes e o arquivo também cresce, pois os valores iniciais precisam ser gravados nele.","bss aumenta 4000 bytes, pois quase todos os elementos são zero.","data aumenta 4 bytes (só o primeiro elemento) e bss 3996.","rodata aumenta 4000 bytes."],a:0,e:"Um vetor é um objeto só: com qualquer elemento ≠ 0, ele inteiro vai para DATA, e a imagem inicial completa (1, 0, 0, …) fica gravada no executável.",c:true},
-{src:"Foco: ponteiros e segmentos",t:"Memória",q:"Onde ficam <code>argc</code>, <code>argv</code> e as strings da linha de comando ao entrar em <code>main</code>?",o:["Na pilha (STACK): o carregador monta argc, argv e as strings no topo da pilha inicial.","Em RODATA, junto com os literais do programa.","Na BSS, pois não têm valor inicial no executável.","No heap, alocados por malloc antes de main."],a:0,e:"Os parâmetros de main são locais automáticos e o vetor de argumentos é montado pelo carregador no topo da pilha do processo.",c:false},
+{src:"Foco: ponteiros e segmentos",t:"Memória",q:"Onde ficam <code>argc</code>, <code>argv</code> e as strings da linha de comando ao entrar em <code>main</code>?",o:["Na pilha (STACK): o carregador monta argc, argv e as strings no topo da pilha inicial.","Em RODATA, junto com os literais do programa.","Na BSS, pois não têm valor inicial no executável.","No heap, alocados por malloc antes de main."],a:0,e:"O vetor argv[] e as strings são montados pelo kernel no topo da pilha do processo. As variáveis-parâmetro argc e argv chegam em registradores (rdi/rsi no x86-64) e, sem otimização, são copiadas para o frame de main — também na pilha.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Qual a diferença entre <code>int total = 0;</code> e <code>static int total = 0;</code>, ambas <b>globais</b>?",o:["Nenhuma quanto à região (as duas vão para a BSS); static só muda a ligação: o nome fica visível apenas naquele arquivo .c.","A static vai para a pilha e a outra para a BSS.","A static vai para DATA e a outra para BSS.","A static é constante e vai para RODATA."],a:0,e:"No nível de arquivo, <code>static</code> não muda a duração (já é estática) nem a região; muda a <b>ligação</b> (interna). Dentro de uma função, aí sim static muda a duração (de automática para estática).",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Em um arquivo aparece <code>extern int contador;</code>. Assinale a correta:",o:["É só uma declaração: não reserva memória neste arquivo; o contador precisa estar definido em outro .o, senão o linker dá undefined reference.","Cria contador na BSS deste arquivo, zerado.","Cria contador na pilha de main.","Cria contador em RODATA, pois extern implica constante."],a:0,e:"<code>extern</code> anuncia que o objeto existe em outro lugar. A definição (que reserva espaço em DATA/BSS) fica em outro arquivo; quem resolve o endereço é o <b>linker</b>.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"<code>char *p = malloc(10); strcpy(p, \"teste\");</code> dentro de main. Onde estão p, os bytes de \"teste\" usados como origem e a cópia?",o:["p na STACK, o literal em RODATA e a cópia no HEAP.","p no HEAP, o literal na STACK e a cópia em RODATA.","Tudo no HEAP.","p na BSS, o literal em DATA e a cópia na STACK."],a:0,e:"p é local automático (pilha). O literal \"teste\" é constante do programa (RODATA). strcpy copia os 6 bytes (com '\\0') para o bloco do malloc, que está no heap.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Uma função recursiva sem caso base é chamada. O que acontece?",o:["Cada chamada empilha um novo frame até estourar o limite da pilha: stack overflow, e o SO encerra o processo com segfault.","O heap cresce até acabar a RAM.","A BSS cresce a cada chamada.","O compilador recusa recursão infinita."],a:0,e:"Cada chamada cria um <b>stack frame</b> (retorno, locais, registradores salvos). Sem caso base, a pilha cresce até tocar a página de guarda → SIGSEGV.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Um programa imprime os endereços de uma função, de uma global inicializada com 5, de uma global não inicializada, de um bloco de malloc e de uma variável local. Em um layout típico do Linux, a ordem crescente de endereços é:",o:["função (TEXT) &lt; global = 5 (DATA) &lt; global sem valor (BSS) &lt; bloco do malloc (HEAP) &lt; local (STACK)","local &lt; malloc &lt; BSS &lt; DATA &lt; função","função &lt; BSS &lt; DATA &lt; local &lt; malloc","malloc &lt; função &lt; DATA &lt; BSS &lt; local"],a:0,e:"Do endereço baixo para o alto: TEXT, RODATA, DATA, BSS, HEAP (cresce para cima) … espaço livre … STACK (no alto, cresce para baixo).",c:false},
-{src:"Foco: ponteiros e segmentos",t:"Memória",q:"<code>int g; int main(){ int l; printf(\"%d %d\", g, l); }</code> Assinale a correta:",o:["g imprime 0 (BSS é zerada pelo SO); l tem valor indeterminado (lixo da pilha).","Os dois imprimem 0.","Os dois imprimem lixo.","g imprime lixo e l imprime 0."],a:0,e:"Objetos de duração estática sem inicializador começam com zero (BSS). Locais automáticos não são inicializados: o valor é o que estava na pilha.",c:false},
+{src:"Foco: ponteiros e segmentos",t:"Memória",q:"<code>int g; int main(){ int l; printf(\"%d %d\", g, l); }</code> Assinale a correta:",o:["g imprime 0 (BSS é zerada pelo SO); l tem valor indeterminado (lixo da pilha).","Os dois imprimem 0.","Os dois imprimem lixo.","g imprime lixo e l imprime 0."],a:0,e:"Objetos de duração estática sem inicializador começam com zero (BSS). Locais automáticos não são inicializados: o valor é indeterminado — e ler uma local cujo endereço nunca é tomado é até comportamento indefinido (C11 6.3.2.1p2). Com -O2 o gcc imprimiu 0 0 (e avisou -Wuninitialized): não dá para prever.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Em <code>void (*fp)(void) = minha_funcao;</code>, para qual região aponta o valor de fp?",o:["TEXT: o endereço da primeira instrução da função.","STACK: o frame da função.","DATA: uma cópia da função.","HEAP: funções são alocadas sob demanda."],a:0,e:"O nome de uma função decai para o endereço do seu código, que fica no segmento de texto. Chamar fp() faz o PC saltar para lá.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"O que acontece se um programa tentar escrever em um endereço do segmento TEXT, por exemplo <code>*(char *)main = 0;</code>?",o:["Segmentation fault: as páginas de código são marcadas como leitura + execução, sem escrita.","O código de main é alterado e o programa continua com a nova instrução.","Erro de compilação: main não pode ser convertido.","Nada, a escrita é ignorada pelo processador."],a:0,e:"O SO mapeia TEXT como r-x. Uma escrita ali viola a permissão da página, a MMU gera exceção e o SO envia SIGSEGV. O cast faz compilar.",c:false},
 {src:"Foco: ponteiros e segmentos",t:"Memória",q:"Sobre o crescimento das regiões durante a execução, assinale a correta:",o:["TEXT, DATA e BSS têm tamanho fixo depois da carga; o heap cresce conforme malloc (para endereços maiores) e a pilha cresce a cada chamada (para endereços menores).","A BSS cresce a cada variável global criada em tempo de execução.","A pilha e o heap crescem ambos para endereços maiores.","TEXT cresce quando novas funções são chamadas pela primeira vez."],a:0,e:"Os tamanhos de TEXT/DATA/BSS são definidos na compilação/ligação. Só heap e pilha variam, em sentidos opostos, ocupando o espaço livre entre eles.",c:false},
@@ -902,7 +942,8 @@ const GEN = (() => {
         ['char *msg = "Olá";', 'global — pergunta: onde ficam os caracteres do literal "Olá"', 'RODATA (.rodata)', 'literais de string ficam na região só de leitura'],
         ['int soma(int a, int b) { return a + b; }', 'código da função', 'TEXT', 'instruções de máquina ficam no segmento de código'],
         [`char nome[] = "Ana";`, 'global', 'DATA (.data)', 'é um vetor gravável com valor inicial ≠ 0 (a cópia dos caracteres é dele)'],
-        ['char *msg = "Oi";', 'global — pergunta: onde fica a própria variável msg', 'DATA (.data)', 'msg é um ponteiro global inicializado com um endereço ≠ 0'],
+        ['char *msg = "Oi";', 'global — pergunta: onde fica a própria variável msg', 'DATA (.data)', 'msg é um ponteiro global inicializado com um endereço ≠ 0 (no .o, subseção .data.rel.local)'],
+        ['double z = -0.0;', 'global', 'DATA (.data)', '−0,0 tem o bit de sinal 1: não é "tudo zero", então vai para DATA (testado)'],
         ['int *p = NULL;', 'global', 'BSS', 'NULL é zero: global inicializado com zero vai para a BSS'],
         ['double media = 0.0;', 'global', 'BSS', '0.0 tem todos os bits zero → BSS'],
         [`static int tabela[${n}] = {0, ${n}};`, 'global', 'DATA (.data)', 'basta um elemento ≠ 0 para o vetor inteiro ir para DATA'],
@@ -967,7 +1008,7 @@ let seed = 20261124; const rnd = () => (seed = (seed * 16807) % 2147483647) / 21
 Q.forEach(q => { const p = q.o.map((_, i) => i).sort(() => rnd() - .5); q.o = p.map(i => q.o[i]); q.a = p.indexOf(q.a); });
 
 /* ================= VÍDEOS ================= */
-const VIDEOS = [{"topic": "Representação de dados", "id": "q5teAs_158o", "title": "O que é Codificação de Caracteres? ASCII, ISO-8859 LATIN, UNICODE UTF-8 - Explicação simples", "channel": "DesCOMPlica, Oliba!", "lang": "pt"}, {"topic": "Representação de dados", "id": "DfF_IvBxSwc", "title": "REPRESENTAÇÃO DE IMAGENS EM COMPUTADORES: Fundamentos de Pixels.", "channel": "Compilando Sucesso", "lang": "pt"}, {"topic": "Conversão de bases", "id": "6T0ivnz3APA", "title": "Conversão de Número Decimal para Qualquer Outra Base - Binário Octal Hexadecimal", "channel": "DesCOMPlica, Oliba!", "lang": "pt"}, {"topic": "Conversão de bases", "id": "Q1EFPcTE5nM", "title": "Conversão Numérica Entre Bases computacionais - Binário, Octal e Hexadecimal", "channel": "DesCOMPlica, Oliba!", "lang": "pt"}, {"topic": "Complemento de 2", "id": "_wn9jLPOWJA", "title": "13. Arquitetura de Computadores: Complemento a Dois", "channel": "Professor Pantoja", "lang": "pt"}, {"topic": "Complemento de 2", "id": "AML1F6li9Y0", "title": "Aula 7 - Complemento de 2 Números Binários com Exercícios", "channel": "IsraelDeorce", "lang": "pt"}, {"topic": "IEEE 754", "id": "ealNNf7lGoU", "title": "16. Arquitetura de Computadores: IEEE 754", "channel": "Professor Pantoja", "lang": "pt"}, {"topic": "IEEE 754", "id": "89u1I1a9Qm4", "title": "Convertendo Ponto Flutuante pra Binário + IEEE-754", "channel": "Carlos Eduardo Marciano", "lang": "pt"}, {"topic": "Arquiteturas", "id": "DeHyRwylke0", "title": "Arquitetura de Von Neumann vs Arquitetura de Harvard - Explicação Simples com Exemplo de Instrução", "channel": "DesCOMPlica, Oliba!", "lang": "pt"}, {"topic": "Arquiteturas", "id": "-PcwML0hEEk", "title": "Aula 04 - Pt.2 - Arquitetura de Computadores - Processadores CISC vs. RISC", "channel": "Laboratório HiPES", "lang": "pt"}, {"topic": "RISC-V", "id": "BajVAFM-MtY", "title": "RISC-V - Me Salva Linguagem Assembly: Instruções do RISC-V - Movimentação de Dados", "channel": "Prof. Santiago - Programação e Ciência", "lang": "pt"}, {"topic": "RISC-V", "id": "zOudf0VZNU8", "title": "RISC-V - Me Salva Linguagem Assembly: Representação de Instruções RV32 - Formato Tipo R", "channel": "Prof. Santiago - Programação e Ciência", "lang": "pt"}, {"topic": "Compilação GCC", "id": "kE5Mfgc3Dls", "title": "Compilação e Linkagem em Linguagem C", "channel": "Rodrigo Mello", "lang": "pt"}, {"topic": "Compilação GCC", "id": "xE9piuD5rOg", "title": "17 - Etapas de Compilação no GCC", "channel": "Tiago Tavares", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "r7f-aR7vgg0", "title": "Programar em  C - Introdução Ponteiros(Teoria) - Aula 60", "channel": "De aluno para aluno", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "u5P_vryX0fo", "title": "Ponteiros em Linguagem C", "channel": "Eduardo Casavella", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "SJzd9x2S2yg", "title": "Linguagem C | Aula 55 - Ponteiros: Conceitos", "channel": "Programação Descomplicada | Linguagem C", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "3p6_-sxrJ2c", "title": "Programação em C - 11 - Ponteiros", "channel": "Professor Rafael Ivo", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "Kc-JDatJAkw", "title": "Programação em C - 12 - Aritmética de Ponteiros", "channel": "Professor Rafael Ivo", "lang": "pt"}, {"topic": "Ponteiros em C", "id": "tkGt8sA2yGQ", "title": "[C] 67. Ponteiros e Vetores", "channel": "Prof. Felipe Louza - Engenharia de Computação UFU", "lang": "pt"}, {"topic": "Memória", "id": "i_0IBJkXn2M", "title": "Introdução ao funcionamento da memória Stack e Heap", "channel": "Rodrigo Mello", "lang": "pt"}, {"topic": "Memória", "id": "60bXYVCFoTI", "title": "Curso Básico da Linguagem C - Aula #8: Layout de memória", "channel": "debxp (Blau Araujo)", "lang": "pt"}, {"topic": "Memória", "id": "_LLo0b0XFDw", "title": "[C] 73. Organização da memória (stack e heap)", "channel": "Prof. Felipe Louza - Engenharia de Computação UFU", "lang": "pt"}, {"topic": "Memória", "id": "32PSHvs_G_E", "title": "Regiões de Memória e Estouro de Pilha com C++", "channel": "Judson Santiago", "lang": "pt"}, {"topic": "Memória", "id": "qg5NIkRue5M", "title": "AEDS 16: Alocação Dinâmica de Memória (1) - (RAM, Pilha, Heap, Instruções, Malloc, Free)", "channel": "Prof Romerson Oliveira", "lang": "pt"}, {"topic": "Memória", "id": "Gp2m8ZuXoPg", "title": "Hello World Como Você Nunca Viu! | Entendendo C", "channel": "Fabio Akita", "lang": "pt"}, {"topic": "Ponteiro para ponteiro", "id": "3BMN2mWRD34", "title": "Ponteiros em C: Ponteiro Para Ponteiro", "channel": "Eduardo Casavella", "lang": "pt"}, {"topic": "Ponteiro para ponteiro", "id": "9uRtokaPMFo", "title": "Curso de Programação C | Existe ponteiro pra ponteiro? | Aula 191", "channel": "Programe seu futuro", "lang": "pt"}, {"topic": "Ponteiro para ponteiro", "id": "rB1d7rgHB2s", "title": "[C] 66. Ponteiros, funções e passagem por referência", "channel": "Prof. Felipe Louza - Engenharia de Computação UFU", "lang": "pt"}, {"topic": "Ponteiro para ponteiro", "id": "MzC5wpz88F8", "title": "Ponteiros função com parâmetro por referência", "channel": "Eduardo Casavella", "lang": "pt"}, {"topic": "Alocação dinâmica", "id": "59Ko7L3-WbI", "title": "Programação em C - 14 - Alocação Dinâmica", "channel": "Professor Rafael Ivo", "lang": "pt"}, {"topic": "Alocação dinâmica", "id": "J_jtVpDjxh8", "title": "ICC2 (0) Parte 2: Alocação Dinâmica (malloc, realloc, free)", "channel": "Moacir Antonelli Ponti", "lang": "pt"}, {"topic": "Alocação dinâmica", "id": "34uZMXVQd08", "title": "Linguagem C | Aula 63 - Alocação Dinâmica: calloc()", "channel": "Programação Descomplicada | Linguagem C", "lang": "pt"}, {"topic": "Alocação dinâmica", "id": "vEMTGkANXM4", "title": "Linguagem C | Aula 64 - Alocação Dinâmica: Realloc", "channel": "Programação Descomplicada | Linguagem C", "lang": "pt"}, {"topic": "Alocação dinâmica", "id": "j1eFFO2bG38", "title": "Memory leak - Linguagem C", "channel": "Albert Einstein Muritiba", "lang": "pt"}, {"topic": "static, global e local", "id": "KZHky2cxgqA", "title": "[C] 50. Variáveis globais e locais (exemplos)", "channel": "Prof. Felipe Louza - Engenharia de Computação UFU", "lang": "pt"}, {"topic": "static, global e local", "id": "fTsaj5-g_DM", "title": "AED1 Aula 21: Funções, variáveis globais, locais e locais estáticas em linguagem C.", "channel": "CURSOS ONLINE DE COMPUTAÇÃO DA UFAM", "lang": "pt"}, {"topic": "static, global e local", "id": "BqRN9jfmULo", "title": "#23 Variáveis estáticas/Escopo estático | Programação em C", "channel": "Aulas de Computação", "lang": "pt"}, {"topic": "static, global e local", "id": "lyvyUiwWpAc", "title": "Linguagem C - escopo ( tempo de vida de uma variável )", "channel": "O Programador W", "lang": "pt"}, {"topic": "Strings e ponteiros", "id": "7QScoW0imKw", "title": "[LINGUAGEM C] Aula 11: Strings e ponteiros", "channel": "debxp (Blau Araujo)", "lang": "pt"}, {"topic": "Strings e ponteiros", "id": "1rTFZfOnYfM", "title": "Videoaula 43 - Ponteiros, Strings Constantes e Modificador de Acesso const na Ling. de Programação C", "channel": "Prof. Marcelo Linder", "lang": "pt"}, {"topic": "Strings e ponteiros", "id": "hhySl3ClTLE", "title": "Curso Básico da Linguagem C - Aula #7: Vetores, ponteiros e strings", "channel": "debxp (Blau Araujo)", "lang": "pt"}, {"topic": "Strings e ponteiros", "id": "436a2_LVvS8", "title": "AEDS 9: Ponteiros - STRINGS (Percorrendo Strings com Ponteiros)", "channel": "Prof Romerson Oliveira", "lang": "pt"}];
+const VIDEOS = [{"topic":"Representação de dados","id":"q5teAs_158o","title":"O que é Codificação de Caracteres? ASCII, ISO-8859 LATIN, UNICODE UTF-8 - Explicação simples","channel":"DesCOMPlica, Oliba!","lang":"pt"},{"topic":"Representação de dados","id":"DfF_IvBxSwc","title":"REPRESENTAÇÃO DE IMAGENS EM COMPUTADORES: Fundamentos de Pixels.","channel":"Compilando Sucesso","lang":"pt"},{"topic":"Representação de dados","id":"0Li-FBvtDxQ","title":"O que é ÁUDIO DIGITAL, SAMPLE RATE e BIT DEPTH?","channel":"Aula Tech","lang":"pt"},{"topic":"Conversão de bases","id":"6T0ivnz3APA","title":"Conversão de Número Decimal para Qualquer Outra Base - Binário Octal Hexadecimal","channel":"DesCOMPlica, Oliba!","lang":"pt"},{"topic":"Conversão de bases","id":"Q1EFPcTE5nM","title":"Conversão Numérica Entre Bases computacionais - Binário, Octal e Hexadecimal","channel":"DesCOMPlica, Oliba!","lang":"pt"},{"topic":"Complemento de 2","id":"_wn9jLPOWJA","title":"13. Arquitetura de Computadores: Complemento a Dois","channel":"Professor Pantoja","lang":"pt"},{"topic":"Complemento de 2","id":"AML1F6li9Y0","title":"Aula 7 - Complemento de 2 Números Binários com Exercícios","channel":"IsraelDeorce","lang":"pt"},{"topic":"IEEE 754","id":"ealNNf7lGoU","title":"16. Arquitetura de Computadores: IEEE 754","channel":"Professor Pantoja","lang":"pt"},{"topic":"IEEE 754","id":"89u1I1a9Qm4","title":"Convertendo Ponto Flutuante pra Binário + IEEE-754","channel":"Carlos Eduardo Marciano","lang":"pt"},{"topic":"Arquiteturas","id":"DeHyRwylke0","title":"Arquitetura de Von Neumann vs Arquitetura de Harvard - Explicação Simples com Exemplo de Instrução","channel":"DesCOMPlica, Oliba!","lang":"pt"},{"topic":"Arquiteturas","id":"-PcwML0hEEk","title":"Aula 04 - Pt.2 - Arquitetura de Computadores - Processadores CISC vs. RISC","channel":"Laboratório HiPES","lang":"pt"},{"topic":"Desempenho","id":"dIzR4C8puwY","title":"GCC194 - Tempo de execução, MIPS e CPI","channel":"Bruno Abreu","lang":"pt"},{"topic":"Desempenho","id":"YJ2Fn0ZhE6E","title":"GCC194 - Speedup e Lei de Amdahl","channel":"Bruno Abreu","lang":"pt"},{"topic":"RISC-V","id":"BajVAFM-MtY","title":"RISC-V - Me Salva Linguagem Assembly: Instruções do RISC-V - Movimentação de Dados","channel":"Prof. Santiago - Programação e Ciência","lang":"pt"},{"topic":"RISC-V","id":"zOudf0VZNU8","title":"RISC-V - Me Salva Linguagem Assembly: Representação de Instruções RV32 - Formato Tipo R","channel":"Prof. Santiago - Programação e Ciência","lang":"pt"},{"topic":"RISC-V","id":"R6EUy1qQ03k","title":"RISC-V - Me Salva Linguagem Assembly: Representação de Instruções RV32 - Formato Tipo I","channel":"Prof. Santiago - Programação e Ciência","lang":"pt"},{"topic":"Compilação GCC","id":"kE5Mfgc3Dls","title":"Compilação e Linkagem em Linguagem C","channel":"Rodrigo Mello","lang":"pt"},{"topic":"Compilação GCC","id":"xE9piuD5rOg","title":"17 - Etapas de Compilação no GCC","channel":"Tiago Tavares","lang":"pt"},{"topic":"Ponteiros em C","id":"r7f-aR7vgg0","title":"Programar em  C - Introdução Ponteiros(Teoria) - Aula 60","channel":"De aluno para aluno","lang":"pt"},{"topic":"Ponteiros em C","id":"u5P_vryX0fo","title":"Ponteiros em Linguagem C","channel":"Eduardo Casavella","lang":"pt"},{"topic":"Ponteiros em C","id":"SJzd9x2S2yg","title":"Linguagem C | Aula 55 - Ponteiros: Conceitos","channel":"Programação Descomplicada | Linguagem C","lang":"pt"},{"topic":"Ponteiros em C","id":"3p6_-sxrJ2c","title":"Programação em C - 11 - Ponteiros","channel":"Professor Rafael Ivo","lang":"pt"},{"topic":"Ponteiros em C","id":"Kc-JDatJAkw","title":"Programação em C - 12 - Aritmética de Ponteiros","channel":"Professor Rafael Ivo","lang":"pt"},{"topic":"Ponteiros em C","id":"tkGt8sA2yGQ","title":"[C] 67. Ponteiros e Vetores","channel":"Prof. Felipe Louza - Engenharia de Computação UFU","lang":"pt"},{"topic":"Ponteiros em C","id":"rB1d7rgHB2s","title":"[C] 66. Ponteiros, funções e passagem por referência","channel":"Prof. Felipe Louza - Engenharia de Computação UFU","lang":"pt"},{"topic":"Ponteiros em C","id":"MzC5wpz88F8","title":"Ponteiros função com parâmetro por referência","channel":"Eduardo Casavella","lang":"pt"},{"topic":"Memória","id":"i_0IBJkXn2M","title":"Introdução ao funcionamento da memória Stack e Heap","channel":"Rodrigo Mello","lang":"pt"},{"topic":"Memória","id":"60bXYVCFoTI","title":"Curso Básico da Linguagem C - Aula #8: Layout de memória","channel":"debxp (Blau Araujo)","lang":"pt"},{"topic":"Memória","id":"_LLo0b0XFDw","title":"[C] 73. Organização da memória (stack e heap)","channel":"Prof. Felipe Louza - Engenharia de Computação UFU","lang":"pt"},{"topic":"Memória","id":"32PSHvs_G_E","title":"Regiões de Memória e Estouro de Pilha com C++","channel":"Judson Santiago","lang":"pt"},{"topic":"Memória","id":"qg5NIkRue5M","title":"AEDS 16: Alocação Dinâmica de Memória (1) - (RAM, Pilha, Heap, Instruções, Malloc, Free)","channel":"Prof Romerson Oliveira","lang":"pt"},{"topic":"Memória","id":"Gp2m8ZuXoPg","title":"Hello World Como Você Nunca Viu! | Entendendo C","channel":"Fabio Akita","lang":"pt"},{"topic":"Ponteiro para ponteiro","id":"3BMN2mWRD34","title":"Ponteiros em C: Ponteiro Para Ponteiro","channel":"Eduardo Casavella","lang":"pt"},{"topic":"Ponteiro para ponteiro","id":"9uRtokaPMFo","title":"Curso de Programação C | Existe ponteiro pra ponteiro? | Aula 191","channel":"Programe seu futuro","lang":"pt"},{"topic":"Alocação dinâmica","id":"59Ko7L3-WbI","title":"Programação em C - 14 - Alocação Dinâmica","channel":"Professor Rafael Ivo","lang":"pt"},{"topic":"Alocação dinâmica","id":"J_jtVpDjxh8","title":"ICC2 (0) Parte 2: Alocação Dinâmica (malloc, realloc, free)","channel":"Moacir Antonelli Ponti","lang":"pt"},{"topic":"Alocação dinâmica","id":"34uZMXVQd08","title":"Linguagem C | Aula 63 - Alocação Dinâmica: calloc()","channel":"Programação Descomplicada | Linguagem C","lang":"pt"},{"topic":"Alocação dinâmica","id":"vEMTGkANXM4","title":"Linguagem C | Aula 64 - Alocação Dinâmica: Realloc","channel":"Programação Descomplicada | Linguagem C","lang":"pt"},{"topic":"Alocação dinâmica","id":"j1eFFO2bG38","title":"Memory leak - Linguagem C","channel":"Albert Einstein Muritiba","lang":"pt"},{"topic":"static, global e local","id":"KZHky2cxgqA","title":"[C] 50. Variáveis globais e locais (exemplos)","channel":"Prof. Felipe Louza - Engenharia de Computação UFU","lang":"pt"},{"topic":"static, global e local","id":"fTsaj5-g_DM","title":"AED1 Aula 21: Funções, variáveis globais, locais e locais estáticas em linguagem C.","channel":"CURSOS ONLINE DE COMPUTAÇÃO DA UFAM","lang":"pt"},{"topic":"static, global e local","id":"BqRN9jfmULo","title":"#23 Variáveis estáticas/Escopo estático | Programação em C","channel":"Aulas de Computação","lang":"pt"},{"topic":"static, global e local","id":"lyvyUiwWpAc","title":"Linguagem C - escopo ( tempo de vida de uma variável )","channel":"O Programador W","lang":"pt"},{"topic":"Strings e ponteiros","id":"7QScoW0imKw","title":"[LINGUAGEM C] Aula 11: Strings e ponteiros","channel":"debxp (Blau Araujo)","lang":"pt"},{"topic":"Strings e ponteiros","id":"1rTFZfOnYfM","title":"Videoaula 43 - Ponteiros, Strings Constantes e Modificador de Acesso const na Ling. de Programação C","channel":"Prof. Marcelo Linder","lang":"pt"},{"topic":"Strings e ponteiros","id":"hhySl3ClTLE","title":"Curso Básico da Linguagem C - Aula #7: Vetores, ponteiros e strings","channel":"debxp (Blau Araujo)","lang":"pt"},{"topic":"Strings e ponteiros","id":"436a2_LVvS8","title":"AEDS 9: Ponteiros - STRINGS (Percorrendo Strings com Ponteiros)","channel":"Prof Romerson Oliveira","lang":"pt"}];
 
 /* ================= PROVA FINAL DISCURSIVA (banco) =================
    f: true = foco (ponteiros / segmentos / C), que a prova cobrou mais. Respostas conferidas com GCC (x86-64). */
@@ -984,7 +1025,8 @@ static int usos = 0;
 int main(int argc, char *argv[]) {
     static int chamadas = 3;
     int n = 10;
-    double *valores = malloc(n * sizeof(double));
+    double *valores =
+        malloc(n * sizeof(double));
     char nome[] = "Ana";
     /* ... */
     free(valores);
@@ -998,7 +1040,7 @@ r:`<table><tr><th>Identificador</th><th>Região</th><th>Justificativa</th></tr>
 <tr><td><code>"Relatorio"</code></td><td>RODATA</td><td>literal de string</td></tr>
 <tr><td><code>usos</code></td><td>BSS</td><td>static global inicializado com 0 (static só muda a visibilidade)</td></tr>
 <tr><td><code>main</code></td><td>TEXT</td><td>instruções de máquina da função</td></tr>
-<tr><td><code>argc</code>, <code>argv</code></td><td>STACK</td><td>parâmetros: variáveis automáticas; o carregador monta argv no topo da pilha</td></tr>
+<tr><td><code>argc</code>, <code>argv</code> (as variáveis)</td><td>STACK (registrador)</td><td>parâmetros: chegam em rdi/rsi e, em -O0, são copiados para o frame de main</td></tr><tr><td>vetor <code>argv[]</code> e as strings</td><td>topo da STACK</td><td>montados pelo kernel no execve, antes de main</td></tr>
 <tr><td><code>chamadas</code></td><td>DATA</td><td>static local: duração estática, valor inicial 3 ≠ 0</td></tr>
 <tr><td><code>n</code></td><td>STACK</td><td>local automática</td></tr>
 <tr><td><code>valores</code> (o ponteiro)</td><td>STACK</td><td>local automática</td></tr>
@@ -1025,31 +1067,42 @@ r:`<table><tr><th>Linha</th><th>a</th><th>b</th><th>p aponta para</th><th>*p</th
 <p>(1) <code>*p</code> é a, <code>*q</code> é b → a = 9 + 1. (2) pp guarda o endereço de p, então <code>*pp</code> <b>é</b> o próprio p: a linha faz p = q (p passa a apontar para b). (3) dobra b. (4) <code>**pp</code> = <code>*p</code> = b → b = 18 + 10.</p>`,
 k:['Perceber que *pp = q muda o ponteiro p','Valores finais a = 10, b = 28, *p = 28','Tabela linha a linha']},
 
-{f:true,t:'Ponteiros',q:`Explique, em termos de <b>regiões de memória e permissões</b>, por que o primeiro trecho funciona e o segundo normalmente termina com <i>Segmentation fault</i>. O segundo dá erro de compilação? Por quê?<pre><code>/* trecho 1 */  char s[] = "prova";  s[0] = 'P';
-/* trecho 2 */  char *t = "prova";  t[0] = 'P';</code></pre>`,
+{f:true,t:'Ponteiros',q:`Explique, em termos de <b>regiões de memória e permissões</b>, por que o primeiro trecho funciona e o segundo normalmente termina com <i>Segmentation fault</i>. O segundo dá erro de compilação? Por quê?<pre><code>/* trecho 1 */
+char s[] = "prova";  s[0] = 'P';
+/* trecho 2 */
+char *t = "prova";  t[0] = 'P';</code></pre>`,
 r:`<p><b>Trecho 1:</b> <code>char s[] = "prova"</code> declara um <b>vetor</b> de 6 bytes (5 letras + '\\0'). Dentro de uma função ele é automático e fica na <b>pilha</b>; o literal só serve para inicializar a cópia. A pilha tem permissão de leitura e escrita, então <code>s[0] = 'P'</code> funciona.</p>
 <p><b>Trecho 2:</b> <code>char *t</code> é só um ponteiro (8 bytes na pilha) que guarda o endereço do literal <code>"prova"</code>. Literais de string ficam na <b>RODATA</b>, mapeada pelo SO como <b>somente leitura</b>. A escrita <code>t[0] = 'P'</code> tenta gravar numa página sem permissão de escrita: a MMU gera uma exceção e o SO envia <b>SIGSEGV</b> ao processo.</p>
 <p><b>Compila?</b> Sim (no máximo um aviso). Em C o tipo do literal é <code>char[]</code>, não <code>const char[]</code>, então o compilador aceita; o padrão diz que modificar um literal é <b>comportamento indefinido</b>. O erro só aparece em execução. O certo seria declarar <code>const char *t</code>, e aí a escrita viraria erro de compilação.</p>`,
 k:['Vetor = cópia na pilha (gravável)','Ponteiro aponta para literal na RODATA (só leitura)','Segfault vem da proteção de página (MMU/SO), em execução','Compila: comportamento indefinido; const char * evitaria']},
 
-{f:true,t:'Ponteiros',q:`As duas funções abaixo tentam trocar os valores de <code>x</code> e <code>y</code> do <code>main</code>, mas nenhuma funciona. Explique o motivo de cada uma (desenhe os stack frames) e escreva a versão correta com a chamada.<pre><code>void troca1(int a, int b)   { int t = a; a = b; b = t; }
-void troca2(int *a, int *b) { int *t = a; a = b; b = t; }</code></pre>`,
+{f:true,t:'Ponteiros',q:`As duas funções abaixo tentam trocar os valores de <code>x</code> e <code>y</code> do <code>main</code>, mas nenhuma funciona. Explique o motivo de cada uma (desenhe os stack frames) e escreva a versão correta com a chamada.<pre><code>void troca1(int a, int b) {
+    int t = a; a = b; b = t;
+}
+void troca2(int *a, int *b) {
+    int *t = a; a = b; b = t;
+}</code></pre>`,
 r:`<p>Em C <b>todo argumento é passado por valor</b>: a função recebe cópias em seu próprio stack frame.</p>
 <p><b>troca1</b>: a e b são cópias de x e y no frame de troca1. A troca acontece nas cópias, que são descartadas no retorno; x e y não mudam.</p>
 <p><b>troca2</b>: recebe cópias dos <b>endereços</b> &amp;x e &amp;y, mas troca os próprios ponteiros locais (a passa a apontar para y e b para x). Nada é escrito via <code>*a</code>/<code>*b</code>, então x e y continuam iguais.</p>
 <pre><code>frame de main:   x = 1 | y = 2
-frame de troca2: a = &amp;x → &amp;y | b = &amp;y → &amp;x   (só os ponteiros trocam)</code></pre>
-<p><b>Correta:</b></p><pre><code>void troca(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+frame de troca2:
+  a = &amp;x → &amp;y | b = &amp;y → &amp;x
+  (só os ponteiros trocam)</code></pre>
+<p><b>Correta:</b></p><pre><code>void troca(int *a, int *b) {
+    int t = *a; *a = *b; *b = t;
+}
 /* chamada */  troca(&amp;x, &amp;y);</code></pre>
 <p>Agora a função escreve <b>no endereço</b> de x e de y, que ficam no frame de main.</p>`,
 k:['Passagem por valor / cópia no frame','troca2 troca só ponteiros locais','Versão com *a e *b e chamada com &x, &y']},
 
 {f:true,t:'Ponteiros',q:`O que há de errado na função abaixo? Proponha <b>três</b> formas de corrigir e compare-as (onde a memória fica e quem libera).<pre><code>int *cria_vetor(int n) {
     int v[100];
-    for (int i = 0; i &lt; n; i++) v[i] = i * i;
+    for (int i = 0; i &lt; n; i++)
+        v[i] = i * i;
     return v;
 }</code></pre>`,
-r:`<p><code>v</code> é local automático: mora no stack frame de <code>cria_vetor</code>. No <code>return</code> o frame é descartado e o endereço devolvido passa a apontar para uma área que será reaproveitada pela próxima chamada: <b>ponteiro pendente</b> (dangling). Usar o retorno é comportamento indefinido (o GCC até avisa: <i>function returns address of local variable</i>). Além disso, se n &gt; 100 há escrita fora do vetor.</p>
+r:`<p><code>v</code> é local automático: mora no stack frame de <code>cria_vetor</code>. No <code>return</code> o objeto deixa de existir e o ponteiro devolvido fica <b>pendente</b> (dangling): seu valor é indeterminado. Na prática, o gcc 12 troca o retorno por NULL (<code>movl $0, %eax</code>, testado) e o primeiro uso dá segfault; outros compiladores devolvem o endereço do frame antigo, que será reaproveitado pela próxima chamada. Usar o retorno é comportamento indefinido (o GCC até avisa: <i>function returns address of local variable</i>). Além disso, se n &gt; 100 há escrita fora do vetor.</p>
 <ol><li><b>malloc</b>: <code>int *v = malloc(n * sizeof *v); if (!v) return NULL; ... return v;</code> → bloco no <b>heap</b>, tamanho certo, sobrevive ao retorno; o <b>chamador</b> deve chamar <code>free</code> (senão vaza).</li>
 <li><b>static</b>: <code>static int v[100];</code> → vai para a <b>BSS</b>, existe o programa todo. Simples, mas tamanho fixo e todas as chamadas compartilham o mesmo vetor (a 2ª chamada sobrescreve a 1ª; não é reentrante).</li>
 <li><b>buffer do chamador</b>: <code>void preenche(int *v, int n)</code>, com o vetor declarado no main (pilha do main) → sem alocação dinâmica, quem chama controla o tamanho e o tempo de vida.</li></ol>`,
@@ -1066,21 +1119,21 @@ f) <code>*p++</code> = <code>*(p++)</code>: lê v[2] e só depois avança → <b
 k:['Escala pelo sizeof (4 bytes)','Diferença de ponteiros em elementos','Precedência *p++ × (*p)++']},
 
 {f:true,t:'Segmentos',q:`A saída de <code>size prog</code> é <code>text 1820 | data 616 | bss 8</code>. Para cada alteração abaixo (feita isoladamente), diga qual coluna muda, de quanto, e se o <b>arquivo executável</b> fica maior. Justifique.<br>a) global <code>int tabela[2000];</code><br>b) global <code>int tabela[2000] = {7};</code><br>c) dentro de uma função: <code>static int tabela[2000];</code><br>d) dentro de main: <code>int tabela[2000];</code><br>e) global <code>const int tabela[2000] = {1};</code>`,
-r:`<p>(int = 4 bytes → 2000 ints = 8000 bytes)</p>
-<p>a) <b>bss +8000</b>. Sem inicializador → BSS; o executável guarda só o tamanho, então o arquivo praticamente <b>não cresce</b>.<br>
-b) <b>data +8000</b>. Um elemento ≠ 0 leva o vetor inteiro para DATA, e a imagem inicial (7, 0, 0, …) precisa estar no arquivo: <b>cresce ~8000 bytes</b>.<br>
-c) <b>bss +8000</b>. static local tem duração estática; sem inicializador → BSS. Arquivo não cresce.<br>
+r:`<p>(int = 4 bytes → 2000 ints = 8000 bytes; os valores exatos podem ter alguns bytes a mais de <b>alinhamento</b>: no teste com gcc 12 a BSS cresceu 8024, a data 8016 e o text 8028, porque o GCC alinha vetores grandes em 32 bytes)</p>
+<p>a) <b>bss ≈ +8000</b>. Sem inicializador → BSS; o executável guarda só o tamanho, então o arquivo praticamente <b>não cresce</b>.<br>
+b) <b>data ≈ +8000</b>. Um elemento ≠ 0 leva o vetor inteiro para DATA, e a imagem inicial (7, 0, 0, …) precisa estar no arquivo: <b>cresce ~8000 bytes</b>.<br>
+c) <b>bss ≈ +8000</b>. static local tem duração estática; sem inicializador → BSS. Arquivo não cresce. (A coluna text também cresce um pouco: o código da função que contém a static.)<br>
 d) <b>nenhuma coluna muda</b>: é automática, alocada na pilha em tempo de execução (o frame de main cresce 8000 bytes). Arquivo não cresce.<br>
-e) <b>text +8000</b>: vai para .rodata, e o <code>size</code> no formato padrão (Berkeley) soma as seções só de leitura na coluna text. O arquivo cresce.</p>`,
-k:['BSS não ocupa espaço no arquivo','Um valor ≠ 0 leva o vetor todo para DATA','Local automático não aparece no size (pilha)','const → rodata (contado em text pelo size)']},
+e) <b>text ≈ +8000</b>: vai para .rodata, e o <code>size</code> no formato padrão (Berkeley) soma as seções só de leitura na coluna text. O arquivo cresce.</p>`,
+k:['Aceitar ≈ 8000 (alinhamento muda alguns bytes)','BSS não ocupa espaço no arquivo','Um valor ≠ 0 leva o vetor todo para DATA','Local automático não aparece no size (pilha)','const → rodata (contado em text pelo size)']},
 
 {f:true,t:'Segmentos',q:`Descreva o que acontece desde o comando <code>./prog</code> até a primeira instrução de <code>main</code>, citando o papel do sistema operacional/carregador para TEXT, DATA, BSS, HEAP e STACK. Depois explique: por que dois processos do mesmo programa imprimem o <b>mesmo endereço</b> para uma variável global, mas cada um vê o seu próprio valor?`,
 r:`<ol><li>O shell chama <code>fork</code> + <code>exec</code>; o kernel lê o cabeçalho ELF.</li>
 <li><b>TEXT</b> (r-x) e <b>RODATA</b> (r--) são mapeados do arquivo; <b>DATA</b> (rw-) também, com os valores iniciais gravados no executável.</li>
 <li><b>BSS</b>: o arquivo só informa o tamanho; o SO reserva páginas <b>zeradas</b>.</li>
 <li><b>STACK</b>: criada no alto do espaço de endereçamento, com argc, argv e as variáveis de ambiente.</li>
-<li><b>HEAP</b>: começa logo após a BSS, vazio, e cresce quando <code>malloc</code> pede mais memória (brk/mmap).</li>
-<li>O PC recebe o ponto de entrada (<code>_start</code>), que prepara o ambiente e chama <code>main(argc, argv)</code>.</li></ol>
+<li><b>HEAP</b>: começa acima da BSS (com um deslocamento aleatório, por causa do ASLR), vazio, e cresce quando <code>malloc</code> pede mais memória (brk/mmap).</li>
+<li>Num executável dinâmico, o kernel também mapeia o ligador dinâmico (<code>ld-linux</code>) e a execução começa na entrada <b>dele</b>; depois de carregar a libc ele salta para o <code>_start</code> do programa, que chama <code>__libc_start_main</code> → <code>main(argc, argv)</code>.</li></ol>
 <p><b>Mesmo endereço:</b> cada processo tem seu próprio <b>espaço de endereçamento virtual</b>. O endereço impresso é virtual; a tabela de páginas de cada processo o traduz para um quadro <b>físico diferente</b> (a DATA é privada, copy-on-write). Por isso o número é igual, mas a memória é outra.</p>`,
 k:['Mapeamento a partir do arquivo (TEXT/DATA) × BSS zerada','Pilha com argc/argv; heap cresce com malloc','Entrada em _start → main','Memória virtual: endereço virtual igual, físico diferente']},
 
@@ -1111,7 +1164,9 @@ r:`<ol><li><code>malloc(strlen(s))</code> não reserva o byte do <b>'\\0'</b>: s
 int main(void) {
     char *a = copia("arquitetura");
     char *b = copia("prova");
-    if (!a || !b) { free(a); free(b); return 1; }
+    if (!a || !b) {
+        free(a); free(b); return 1;
+    }
     printf("%s %s\\n", a, b);
     free(a);
     free(b);
@@ -1144,7 +1199,8 @@ r:`<pre><code>int aloca_vetor(int **v, int n) {
 
 int main(void) {
     int *vet = NULL;
-    if (aloca_vetor(&amp;vet, 10) != 0) return 1;
+    if (aloca_vetor(&amp;vet, 10) != 0)
+        return 1;
     /* usa vet[0..9] */
     free(vet);
     return 0;
@@ -1153,14 +1209,17 @@ int main(void) {
 k:['malloc com teste de NULL','*v = p para devolver','Chamada com &vet e free no fim','Justificativa do int **']},
 
 {f:true,t:'Ponteiros',q:`Por que a função abaixo não calcula o tamanho do vetor corretamente? Reescreva-a recebendo o tamanho e percorrendo o vetor <b>só com aritmética de ponteiros</b> (sem colchetes).<pre><code>int soma(int v[]) {
-    int n = sizeof(v) / sizeof(v[0]), s = 0;
-    for (int i = 0; i &lt; n; i++) s += v[i];
+    int n = sizeof(v) / sizeof(v[0]);
+    int s = 0;
+    for (int i = 0; i &lt; n; i++)
+        s += v[i];
     return s;
 }</code></pre>`,
 r:`<p>Um vetor passado a uma função <b>decai para ponteiro</b>: o parâmetro <code>int v[]</code> é, na verdade, <code>int *v</code>. Então <code>sizeof(v)</code> é o tamanho de um ponteiro (8 bytes em 64 bits) e n = 8 / 4 = 2, qualquer que seja o vetor. O tamanho tem que vir como parâmetro.</p>
 <pre><code>int soma(const int *v, int n) {
     int s = 0;
-    for (const int *p = v; p &lt; v + n; p++)
+    for (const int *p = v;
+         p &lt; v + n; p++)
         s += *p;
     return s;
 }
@@ -1180,17 +1239,21 @@ r:`<p>a) Matrizes em C são guardadas <b>por linhas</b>, contíguas. Endereço =
 <p>c) <code>m + 1</code> anda uma linha inteira (16 bytes, pois o tipo é <code>int (*)[4]</code>); <code>*(m + 1)</code> é a linha m[1], que decai para &amp;m[1][0]; <code>+ 2</code> anda 2 ints; o <code>*</code> externo lê o valor → m[1][2]. É a definição <code>a[i]</code> ≡ <code>*(a + i)</code> aplicada duas vezes.</p>`,
 k:['Fórmula (i·C + j)·sizeof','0x402C','m + 1 anda uma linha (16 bytes)']},
 
-{f:true,t:'Segmentos',q:`Explique o que é um <b>stack frame</b> e desenhe a pilha durante <code>fat(3)</code>, no momento em que <code>fat(1)</code> está executando. Por que o código de <code>fat</code> não é copiado a cada chamada? O que acontece se o caso base for removido?<pre><code>int fat(int n) {
+{f:true,t:'Segmentos',q:`Explique o que é um <b>stack frame</b> e desenhe a pilha durante <code>fat(3)</code>, no momento em que <code>fat(1)</code> está executando (compilado com <code>gcc -O0</code>: com -O2 o GCC transforma a recursão em laço e não há frames). Por que o código de <code>fat</code> não é copiado a cada chamada? O que acontece se o caso base for removido?<pre><code>int fat(int n) {
     if (n &lt;= 1) return 1;
     return n * fat(n - 1);
 }</code></pre>`,
 r:`<p>Stack frame é o bloco da pilha reservado a <b>uma chamada</b>: parâmetros/variáveis locais, endereço de retorno (ra) e registradores salvos. É criado na chamada (sp diminui) e descartado no retorno (sp volta).</p>
 <pre><code>endereços altos
  [ frame main     ]
- [ frame fat n=3  ]  ra → main      (espera 3 * fat(2))
- [ frame fat n=2  ]  ra → fat(3)    (espera 2 * fat(1))
- [ frame fat n=1  ]  ra → fat(2)    ← sp  (retorna 1)
-endereços baixos (a pilha cresce para baixo)</code></pre>
+ [ fat n=3 ] ra → main
+             (espera 3 * fat(2))
+ [ fat n=2 ] ra → fat(3)
+             (espera 2 * fat(1))
+ [ fat n=1 ] ra → fat(2)  ← sp
+             (retorna 1)
+endereços baixos
+(a pilha cresce para baixo)</code></pre>
 <p>Retornos: fat(1) = 1 → fat(2) = 2 → fat(3) = 6.</p>
 <p>O <b>código</b> fica uma única vez no segmento TEXT; uma chamada só salva o endereço de retorno em <code>ra</code> e muda o PC para o início da função (<code>jal</code>). O que se repete são os <b>dados</b> (um frame por chamada).</p>
 <p>Sem caso base, a recursão nunca termina: a pilha cresce até ultrapassar seu limite (página de guarda) → <b>stack overflow</b> → SIGSEGV.</p>`,
@@ -1205,12 +1268,16 @@ r:`<table><tr><th>Etapa</th><th>Comando</th><th>Saída</th><th>O que faz</th></t
 <p>(i) <b>pré-processamento</b> (o #include não achou o arquivo). (ii) <b>compilação</b> (erro de sintaxe). (iii) <b>ligação</b>: a função foi declarada (compilou), mas nenhum .o ou biblioteca a define.</p>`,
 k:['4 etapas com comando e arquivo','Classificação dos 3 erros']},
 
-{f:true,t:'GCC e assembly',q:`O comando <code>riscv64-linux-gnu-gcc -march=rv32i -mabi=ilp32 -O1 -S ptr.c</code> gerou o assembly abaixo para a função <code>troca</code>.<br>a) Que arquivo é gerado e em qual etapa a compilação para?<br>b) Explique cada instrução, dizendo em qual registrador chega cada parâmetro.<br>c) Por que não aparece nenhum <code>addi sp, sp, ...</code>?<pre><code>void troca(int *a, int *b) {        troca:
-    int t = *a;                          lw   a5,0(a0)
-    *a = *b;                             lw   a4,0(a1)
-    *b = t;                              sw   a4,0(a0)
-}                                        sw   a5,0(a1)
-                                         ret</code></pre>`,
+{f:true,t:'GCC e assembly',q:`O comando <code>riscv64-linux-gnu-gcc -march=rv32i -mabi=ilp32 -O1 -S ptr.c</code> gerou o assembly abaixo para a função <code>troca</code>.<br>a) Que arquivo é gerado e em qual etapa a compilação para?<br>b) Explique cada instrução, dizendo em qual registrador chega cada parâmetro.<br>c) Por que não aparece nenhum <code>addi sp, sp, ...</code>?<pre><code>void troca(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}</code></pre><pre><code>troca:
+    lw   a5,0(a0)
+    lw   a4,0(a1)
+    sw   a4,0(a0)
+    sw   a5,0(a1)
+    ret</code></pre>`,
 r:`<p>a) <code>-S</code> para depois da <b>compilação</b> (antes da montagem) e gera <code>ptr.s</code>, um arquivo texto com o assembly. (<code>-E</code> pararia no pré-processamento e <code>-c</code> geraria o objeto <code>ptr.o</code>.)</p>
 <p>b) Pela convenção de chamada do RISC-V, os argumentos chegam em <b>a0, a1, …</b> (x10, x11): a0 = a (endereço), a1 = b (endereço).</p>
 <ul><li><code>lw a5,0(a0)</code>: lê a palavra no endereço a0 + 0 → a5 = *a (é o t).</li>
@@ -1222,19 +1289,25 @@ r:`<p>a) <code>-S</code> para depois da <b>compilação</b> (antes da montagem) 
 <p>c) Com <code>-O1</code>, a variável local t ficou só em registrador (a5), e a função não chama ninguém (é folha), então não precisa salvar ra nem criar frame na pilha. Com <code>-O0</code> o GCC cria o frame (<code>addi sp,sp,-48</code>), guarda a, b e t na pilha e recarrega cada um a cada uso.</p>`,
 k:['-S gera .s (assembly) e para antes de montar','a0/a1 = parâmetros (endereços)','*p vira lw/sw com o ponteiro como base','-O1 dispensa o frame (função folha, t em registrador)']},
 
-{f:true,t:'GCC e assembly',q:`Compilando o arquivo abaixo com <code>gcc -c segs.c</code>, o comando <code>nm segs.o</code> mostrou as letras ao lado. Explique o que cada letra significa e relacione com a seção (.text, .data, .bss, .rodata). Por que <code>chamadas</code> aparece como <code>chamadas.0</code> e com letra minúscula?<pre><code>int contador;                       00000000 R MAX
-int limite = 50;                    00000000 b chamadas.0
-const int MAX = 100;                00000004 B contador
-char *msg = "oi";                   00000000 T incrementa
-int incrementa(void) {              00000000 D limite
-    static int chamadas = 0;        00000004 D msg
+{f:true,t:'GCC e assembly',q:`Compilando o arquivo abaixo com <code>riscv64-linux-gnu-gcc -march=rv32i -mabi=ilp32 -O1 -c segs.c</code>, o comando <code>nm segs.o</code> mostrou as letras abaixo (rótulos internos omitidos). Explique o que cada letra significa e relacione com a seção (.text, .data, .bss, .rodata). Por que <code>chamadas</code> aparece como <code>chamadas.0</code> e com letra minúscula?<pre><code>int contador;
+int limite = 50;
+const int MAX = 100;
+char *msg = "oi";
+int incrementa(void) {
+    static int chamadas = 0;
     chamadas++;
     contador = contador + limite;
     return chamadas;
-}</code></pre>`,
+}</code></pre><pre><code>$ nm segs.o
+00000000 R MAX
+00000000 b chamadas.0
+00000004 B contador
+00000000 T incrementa
+00000000 D limite
+00000000 D msg</code></pre>`,
 r:`<table><tr><th>Letra</th><th>Seção</th><th>Símbolo</th><th>Por quê</th></tr>
 <tr><td>T</td><td>.text</td><td>incrementa</td><td>código da função</td></tr>
-<tr><td>D</td><td>.data</td><td>limite, msg</td><td>valor inicial ≠ 0 (msg guarda o endereço de "oi")</td></tr>
+<tr><td>D</td><td>.data</td><td>limite, msg</td><td>valor inicial ≠ 0 (msg guarda o endereço de "oi"; fica na subseção <code>.data.rel.local</code>, por isso também tem offset 0)</td></tr>
 <tr><td>B / b</td><td>.bss</td><td>contador, chamadas</td><td>sem inicializador ou = 0</td></tr>
 <tr><td>R</td><td>.rodata</td><td>MAX</td><td>const de duração estática</td></tr></table>
 <p><b>Maiúscula</b> = símbolo <b>global</b> (visível para o linker em outros .o). <b>Minúscula</b> = símbolo <b>local</b> ao arquivo. <code>chamadas</code> é static local: tem duração estática (por isso está na .bss), mas o nome não pode ser usado fora da função; o GCC cria o nome interno <code>chamadas.0</code> para não colidir com outra static de mesmo nome em outra função.</p>
@@ -1278,6 +1351,68 @@ r:`<p>a) T = instruções × CPI ÷ f = 2×10⁹ × 1,5 ÷ 3×10⁹ = <b>1 s</b>
 k:['Fórmula do tempo de CPU','Amdahl aplicado','Limite 1/(1−f)']},
 ];
 // questões extras escritas em foco.js (mesmo formato), se o arquivo existir
+/* outros assuntos (caem menos): mais variedade para as 3 vagas da prova */
+DISC.push(
+{f:false,t:'Bases numéricas',q:`a) Converta 357 para hexadecimal, octal e binário, mostrando o agrupamento de bits.<br>b) Converta 0xB7 para decimal.<br>c) Converta 13,625 para binário.<br>d) Por que 0,1 não tem representação finita em binário? Mostre os primeiros passos.`,
+r:`<p>a) 357 = 256 + 64 + 32 + 4 + 1 = <b>1 0110 0101</b>₂. Agrupando de 4 em 4 a partir da direita: 1 | 0110 | 0101 = <b>0x165</b>. De 3 em 3: 101 | 100 | 101 = <b>545₈</b>.</p>
+<p>b) 0xB7 = 11 × 16 + 7 = <b>183</b>.</p>
+<p>c) Parte inteira 13 = 1101. Fração 0,625: ×2 = 1,25 → 1; 0,25 × 2 = 0,5 → 0; 0,5 × 2 = 1,0 → 1. Logo 13,625 = <b>1101,101₂</b>.</p>
+<p>d) 0,1 × 2 = 0,2 → 0; 0,4 → 0; 0,8 → 0; 1,6 → 1; 1,2 → 1; 0,4 → 0 … o 0,4 volta e o ciclo 0011 se repete: 0,0<span style="text-decoration:overline">0011</span>₂. Só terminam frações cujo denominador é potência de 2 (0,1 = 1/10 tem o fator 5).</p>`,
+k:['Agrupamento 4 em 4 / 3 em 3: 0x165, 545₈, 101100101','0xB7 = 183','13,625 = 1101,101₂ pelo método ×2','Dízima periódica: denominador com fator 5']},
+{f:false,t:'BCD e ponto fixo',q:`a) Represente 59 em BCD (8 bits) e em binário puro. Qual a diferença?<br>b) Num formato de ponto fixo sem sinal com 8 bits (4 inteiros + 4 fracionários), represente 2,75. Qual a resolução e a faixa do formato?<br>c) Como fica 2,7 nesse formato? Qual o erro?`,
+r:`<p>a) BCD codifica <b>cada dígito decimal</b> em 4 bits: 5 = 0101, 9 = 1001 → <b>0101 1001</b> (0x59). Binário puro: 59 = <b>0011 1011</b> (0x3B). BCD desperdiça combinações (1010–1111 não são usadas) e exige correção nas somas, mas converte direto para exibição decimal.</p>
+<p>b) 2,75 = 10,11₂ → 4 bits inteiros 0010, 4 fracionários 1100 → <b>0010 1100 = 0x2C</b> (= 44/16). Resolução = 2⁻⁴ = <b>0,0625</b>; faixa 0 … 15,9375 (255/16).</p>
+<p>c) 2,7 × 16 = 43,2 → truncando, 43 = 0010 1011 = 0x2B, que vale <b>2,6875</b>: erro de 0,0125 (menor que a resolução). Ponto fixo tem passo constante; ponto flutuante tem passo que cresce com a magnitude.</p>`,
+k:['59 BCD = 0101 1001; binário 0011 1011','2,75 = 0x2C; resolução 1/16; faixa 0…15,9375','2,7 vira 2,6875 (erro 0,0125)']},
+{f:false,t:'Texto e Unicode',q:`<pre><code>const char *s = "Ação";
+printf("%zu %zu\\n",
+       strlen(s), sizeof "Ação");
+char t[] = "Ação";
+t[1] = 'X';
+printf("%s\\n", t);</code></pre>a) Com o código-fonte em UTF-8, qual a saída do primeiro printf? b) Mostre os bytes de "Ação" em hexadecimal e explique a codificação de 'ç' (U+00E7). c) O que acontece com o segundo printf?`,
+r:`<p>a) <b>6 7</b> (testado). strlen conta <b>bytes</b> até o '\\0': A (1) + ç (2) + ã (2) + o (1) = 6; sizeof do literal inclui o '\\0' = 7.</p>
+<p>b) Bytes: <code>41 C3 A7 C3 A3 6F</code>. Em UTF-8, códigos de U+0080 a U+07FF usam 2 bytes no molde <code>110xxxxx 10xxxxxx</code>. U+00E7 = 000 1110 0111 → 110<b>00011</b> 10<b>100111</b> = <b>C3 A7</b>. ASCII (até U+007F) continua com 1 byte, por isso 'A' = 0x41.</p>
+<p>c) <code>t[1] = 'X'</code> troca só o <b>primeiro</b> byte do ç (C3); sobra o A7 sozinho, que não é um caractere UTF-8 válido. Saída real: <code>AX�ão</code> (o terminal mostra �). Moral: em UTF-8, índice de byte ≠ índice de caractere.</p>`,
+k:['6 e 7: strlen conta bytes; sizeof inclui \\0','41 C3 A7 C3 A3 6F e molde 110xxxxx 10xxxxxx','Escrever em t[1] quebra o caractere (byte solto)']},
+{f:false,t:'Imagem, áudio e vídeo',q:`a) Quantos bytes ocupa, sem compressão, uma imagem de 1920 × 1080 pixels com 24 bits por pixel? Dê também em MiB.<br>b) Quantos bytes ocupa 1 minuto de áudio em qualidade de CD (44 100 Hz, 16 bits, estéreo)? Qual a taxa em kbit/s?<br>c) O que significam taxa de amostragem e profundidade de bits?`,
+r:`<p>a) 1920 × 1080 × 3 bytes = <b>6 220 800 bytes</b> ≈ <b>5,93 MiB</b> (÷ 1 048 576).</p>
+<p>b) 44 100 amostras/s × 2 bytes × 2 canais × 60 s = <b>10 584 000 bytes</b> ≈ 10,09 MiB (= 84 672 000 bits). Taxa: 44 100 × 16 × 2 = <b>1411,2 kbit/s</b>.</p>
+<p>c) <b>Taxa de amostragem</b>: quantas medições do sinal por segundo (44,1 kHz cobre até ~22 kHz, pelo teorema de Nyquist). <b>Profundidade de bits</b>: quantos bits cada amostra usa (16 bits → 65 536 níveis de amplitude). Cuidado com bits × bytes (fator 8) e com MB (10⁶) × MiB (2²⁰).</p>`,
+k:['6 220 800 bytes (≈ 5,93 MiB)','10 584 000 bytes e 1411,2 kbit/s','Define amostragem e profundidade; bits × bytes']}
+);
+/* "Na folha": versão curta (5–8 linhas) de cada resposta-modelo */
+const FOLHA_DISC = [
+ ['contador: BSS (global sem inicializador); limite: DATA (≠ 0); TAXA: RODATA (const estática).','titulo (o ponteiro): DATA; "Relatorio": RODATA.','usos: BSS (static = 0); chamadas: DATA (static local = 3); main: TEXT.','argc, argv, n, valores, nome: STACK; *valores (10 doubles): HEAP.','Regra: duração estática → DATA/BSS/RODATA; automática → pilha; alocada → heap.'],
+ ['(1) *p = *q + 1 → a = 10.','(2) *pp = q faz p = q: p passa a apontar para b.','(3) *p = *p * 2 → b = 18.','(4) **pp += a → b = 18 + 10 = 28.','Impressão: 10 28 28.'],
+ ['Trecho 1: s é vetor de 6 bytes na pilha, cópia do literal: gravável, funciona.','Trecho 2: t é ponteiro (pilha) para o literal na RODATA, página só leitura.','t[0] = \'P\' é UB; no Linux a MMU barra a escrita → SIGSEGV.','Compila (literal tem tipo char[]); const char *t faria virar erro de compilação.'],
+ ['C passa por valor: a função recebe cópias no seu frame.','troca1 troca as cópias dos valores; x e y não mudam.','troca2 troca as cópias dos ponteiros; nada é escrito em *a/*b.','Correta: void troca(int *a, int *b){ int t = *a; *a = *b; *b = t; } chamada troca(&x, &y).'],
+ ['v é local: some no return → ponteiro pendente (UB; gcc 12 devolve NULL). Se n > 100, estouro.','malloc: bloco no heap, chamador faz free.','static int v[100]: BSS, vale sempre, mas é compartilhado e não reentrante.','Buffer do chamador: void preenche(int *v, int n).'],
+ ['p = 0x1008, *p = 9; *(p+3) = 18; p[−2] = 3.','p − v = 2 (elementos); (char*)(p+1) − (char*)v = 12 bytes.','x = *p++ → x = 9 e p vai para v[3]; (*p)++ → v[3] = 13.','Regra: p + k anda k × sizeof(*p).'],
+ ['a) bss ≈ +8000: arquivo não cresce.','b) data ≈ +8000: um valor ≠ 0 leva o vetor todo para DATA; arquivo cresce.','c) bss ≈ +8000 (static local).','d) nada: pilha, em tempo de execução.','e) text ≈ +8000: .rodata conta em text; arquivo cresce.'],
+ ['fork + execve; o kernel lê o ELF.','TEXT/RODATA/DATA mapeados do arquivo; BSS zerada (só o tamanho no arquivo).','Pilha criada no alto com argc/argv/env; heap acima da BSS (ASLR), cresce com malloc.','ld-linux carrega a libc → _start → __libc_start_main → main.','Mesmo endereço em dois processos: é virtual; tabelas de páginas distintas → quadros físicos diferentes.'],
+ ['malloc(strlen(s)) esquece o \\0 → heap overflow; falta testar NULL.','a = b perde o bloco de "arquitetura" → vazamento.','free(a) libera o bloco de b; printf(b) → use-after-free; free(b) → double free.','Correção: malloc(strlen(s) + 1), teste de NULL, um free por bloco.'],
+ ['Impressão: 30, 35, 40.','s: static local → DATA (10 ≠ 0), inicializada uma vez e mantida entre chamadas.','a: automática → STACK, recriada com 10 a cada chamada.','Num único printf com três gera(), a ordem de avaliação não é especificada.'],
+ ['int aloca_vetor(int **v, int n): p = malloc(n * sizeof *p); se NULL retorna −1.','Preenche p[i] = i; *v = p; retorna 0.','Chamada: int *vet = NULL; aloca_vetor(&vet, 10); … free(vet);','int ** porque a função altera o ponteiro do chamador (C passa por valor).'],
+ ['Parâmetro int v[] é int *v: sizeof(v) = 8 → n = 2 sempre.','O tamanho precisa vir como parâmetro.','int soma(const int *v, int n){ int s = 0; for (const int *p = v; p < v + n; p++) s += *p; return s; }','sizeof vet / sizeof vet[0] só onde vet é vetor.'],
+ ['Little-endian: 0x2000 = 0D, 0x2001 = 0C, 0x2002 = 0B, 0x2003 = 0A.','c[1] = 0xFF troca o 0C: x = 0x0A0BFF0D.','Big-endian: 0A 0B 0C 0D; c[1] seria o 0B → x = 0x0AFF0C0D.'],
+ ['&m[2][3] = base + (i·C + j)·sizeof = 0x4000 + (2·4 + 3)·4 = 0x402C.','m[1] é a linha 1 (int[4]); decai para &m[1][0] = 0x4010.','m + 1 anda 16 bytes; *(m+1) + 2 anda 2 ints; * lê → m[1][2].'],
+ ['Frame: bloco da pilha por chamada (locais, ra, registradores salvos).','Durante fat(1): main → fat(3) → fat(2) → fat(1) (topo, sp).','Retornos 1, 2, 6.','O código fica uma vez no TEXT; só o frame é criado (jal salva ra).','Sem caso base: stack overflow → SIGSEGV (em -O0).'],
+ ['Pré-processamento: gcc -E → .i (#include, #define).','Compilação: gcc -S → .s (assembly).','Montagem: gcc -c → .o (máquina, símbolos pendentes).','Ligação: gcc prog.o → executável.','Erros: (i) pré-processamento, (ii) compilação, (iii) ligação.'],
+ ['-S gera ptr.s e para antes da montagem.','a chega em a0, b em a1 (endereços).','lw a5,0(a0) = *a; lw a4,0(a1) = *b; sw a4,0(a0): *a = *b; sw a5,0(a1): *b = t; ret.','Sem addi sp: função folha e t em registrador (-O1).'],
+ ['T .text: incrementa; D .data: limite, msg; B/b .bss: contador, chamadas; R .rodata: MAX.','Maiúscula = global (exportado ao ligador); minúscula = local ao arquivo.','chamadas.0: static local, duração estática (BSS), nome interno com sufixo para não colidir.','"oi" não tem símbolo: é o rótulo .LC0 na .rodata.'],
+ ['lw x6, −8(x10): imm 1111 1111 1000 | rs1 01010 | 010 | rd 00110 | 0000011 = 0xFF852303.','0x006283B3: f7 0000000, rs2 6, rs1 5, f3 000, rd 7, opcode 0110011 → add x7, x5, x6.'],
+ ['−6,75 = −1,1011 × 2²: s = 1, exp = 129 = 10000001, fração 1011 0…','Hex: 0xC0D80000.','0x3F800000 = 1,0.','0,1 é dízima em binário: precisa arredondar.'],
+ ['−45 = 1101 0011 (inverte 0010 1101 e soma 1).','100 + 50 = 1001 0110 = −106 em C2: overflow (dois positivos deram negativo).','Com sinal: operandos de mesmo sinal e resultado de sinal oposto. Sem sinal: carry para fora do MSB.'],
+ ['lb estende o sinal: x5 = 0xFFFFFFF0 = −16.','lbu estende com zeros: x6 = 0x000000F0 = 240.','C: signed char → lb; unsigned char/uint8_t → lbu (char é sem sinal no RISC-V Linux).'],
+ ['Von Neumann: uma memória/barramento (gargalo); Harvard: separadas (I-cache/D-cache).','RISC: poucas instruções simples, formato fixo, load/store; CISC: tamanho variável, operandos na memória.','RISC-V é RISC load/store; 32 bits fixos com campos no mesmo lugar: decodificação simples, PC += 4.'],
+ ['T = 2×10⁹ × 1,5 ÷ 3×10⁹ = 1 s.','Amdahl: 1 ÷ (0,4 + 0,6/3) = 1,67×.','Máximo (s → ∞): 1 ÷ 0,4 = 2,5×.'],
+ ['357 = 1 0110 0101₂ = 0x165 = 545₈.','0xB7 = 183.','13,625 = 1101,101₂ (fração: ×2 e pega a parte inteira).','0,1 = 0,0(0011)₂ periódica: 1/10 tem fator 5.'],
+ ['59 em BCD = 0101 1001; binário = 0011 1011.','2,75 em Q4.4 = 0010 1100 = 0x2C; resolução 0,0625; faixa 0…15,9375.','2,7 → 43/16 = 2,6875 (erro 0,0125).'],
+ ['strlen("Ação") = 6 bytes; sizeof = 7 (com \\0).','Bytes 41 C3 A7 C3 A3 6F; ç = U+00E7 → 110 00011 10 100111 = C3 A7.','t[1] = \'X\' quebra o ç: sobra o byte A7 solto (saída AX�ão).'],
+ ['Imagem: 1920 × 1080 × 3 = 6 220 800 bytes ≈ 5,93 MiB.','Áudio CD 1 min: 44 100 × 2 × 2 × 60 = 10 584 000 bytes; 1411,2 kbit/s.','Amostragem = medições/s; profundidade = bits por amostra.']
+];
+const escF = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+DISC.forEach((d, i) => { if (FOLHA_DISC[i]) d.r = '<div class="folha"><p class="folha-t">Na folha</p><ul>' + FOLHA_DISC[i].map(l => '<li>' + escF(l) + '</li>').join('') + '</ul></div><p class="entender-t">Para entender</p>' + d.r; });
 if (Array.isArray(window.ARQ_DISC_EXTRA)) DISC.push(...window.ARQ_DISC_EXTRA.filter(d => d && d.q && d.r).map(d => ({...d, f: d.f !== false, t: d.t || 'Foco', k: Array.isArray(d.k) ? d.k : []})));
 
 /* ================= UTILITÁRIOS DA PLATAFORMA ================= */
@@ -1362,6 +1497,41 @@ const MODS = [
       intro: '<p>Os exercícios numéricos e objetivos do Diário 1, com resposta e passo a passo conferidos. Busque pelo número da questão (ex.: <code>116</code>) ou por palavra (ex.: <code>IEEE</code>, <code>Newton</code>).</p>'},
   ]},
 ];
+const LEDE = {
+  'p-basico': 'Um ponteiro é uma variável cujo valor é um endereço. Esta aula fixa os operadores & e * e como declarar e iniciar ponteiros sem cair em lixo.',
+  'p-diagramas': 'Caixas com nome, endereço e valor, e setas só onde o valor é um endereço: é assim que a prova pede para desenhar a memória.',
+  'p-aritmetica': 'Somar k a um ponteiro anda k elementos, não k bytes. Aqui você vê a escala pelo sizeof, o decaimento de vetores e a diferença entre ponteiros.',
+  'p-precedencia': '*p++, (*p)++, *++p e ++*p parecem iguais e fazem coisas diferentes. A regra de precedência resolve todos os casos.',
+  'p-funcoes': 'C só passa argumentos por valor. Para uma função alterar algo do chamador, ela recebe o endereço, e para alterar um ponteiro recebe T **.',
+  'p-const-struct': 'O const protege o que está à sua esquerda; o -> segue um ponteiro para struct. Inclui padding e passagem de struct por valor × por ponteiro.',
+  'p-vetores': 'Vetor de ponteiros, ponteiro para vetor, argv e matrizes em ordem de linhas: as declarações que mais confundem na prova.',
+  'p-funcao-void': 'Ponteiros para função guardam endereços do TEXT; void * é o endereço genérico de malloc e qsort.',
+  'p-bugs-endian': 'Ponteiro nulo, pendente, wild, double free e overflow: todos são comportamento indefinido. E como ver os bytes de um inteiro little-endian.',
+  'p-checklist': 'Oito passos para responder qualquer questão de ponteiro e os erros que mais tiram nota.',
+  's-processo-mapa': 'Todo processo tem o mesmo mapa: TEXT, RODATA, DATA, BSS, HEAP e STACK, dos endereços baixos para os altos.',
+  's-cada-segmento': 'O que vai em cada uma das seis regiões, com exemplos de declarações e a separação entre ponteiro e apontado.',
+  's-mapa-interativo': 'Clique em cada região para ver o que mora nela, com o programa de temperaturas da revisão 2.',
+  's-fluxograma': 'Cinco perguntas, em ordem, decidem o segmento de qualquer objeto: código? literal? malloc? duração estática? const? valor zero?',
+  's-duracao': 'Duração, escopo e ligação são propriedades independentes, e static muda uma ou outra conforme o lugar onde aparece.',
+  's-ferramentas': 'Por que a BSS não ocupa o arquivo, e como ler as saídas de size, nm e objdump -h.',
+  's-carga': 'Do arquivo .c ao processo rodando: compilação, ligação, carga pelo kernel e a memória virtual que isola os processos.',
+  's-pilha-frames': 'Cada chamada cria um frame na pilha, que cresce para endereços menores; a recursão profunda estoura o limite.',
+  's-segfault': 'O segfault é o kernel reagindo a um acesso a página inválida ou proibida. Veja as causas testadas e por que tudo isso é UB em C.',
+  's-exemplo': 'Um programa completo classificado identificador por identificador, no formato exato da questão que mais cai.',
+  'a-strings': 'char s[] é uma cópia gravável; char *s aponta para um literal só de leitura. Inclui strlen e strcpy feitos com ponteiros.',
+  'a-heap': 'malloc, calloc, realloc e free: o que cada um garante, fragmentação, vazamento e os erros de ponteiro pendente.',
+  'a-matrizes': 'Duas formas de matriz dinâmica: vetor de linhas (int **) e bloco contíguo (int (*)[C]), com a ordem certa de liberar.',
+  'g-etapas': 'O GCC passa por quatro etapas: pré-processamento, compilação, montagem e ligação, cada uma com sua opção e seu arquivo.',
+  'g-otimizacao': 'O mesmo C com -O0 e -O1: sem otimização tudo vai para a pilha; com otimização tudo fica em registradores.',
+  'g-ponteiros': 'Desreferenciar vira lw/sw e v[i] vira base + i*4: ponteiros em C são endereços em registradores no assembly.',
+  'g-secoes': 'As diretivas .text, .data, .bss e .rodata no assembly, e como nm e size mostram onde cada símbolo foi parar.',
+  'g-convencao': 'Quem guarda o quê: argumentos em a0–a7, retorno em a0, endereço de volta em ra e a pilha alinhada em 16.',
+  'r-bases': 'Hexa e octal são atalhos do binário. Inclui frações, tamanho de mídia e as fórmulas de desempenho.',
+  'r-c2': 'Complemento de 2 representa negativos com o mesmo somador; overflow com sinal e sem sinal se detectam de formas diferentes.',
+  'r-ieee': 'Sinal, expoente com viés e fração: como montar e ler um float de 32 bits, e por que 0,1 não é exato.',
+  'r-riscv': 'Os formatos R, I e S do RV32I, com um decodificador de 32 bits e o simulador do programa da revisão 1.',
+  'r-diario': 'Os exercícios do Diário 1 com resposta e passo a passo, pesquisáveis por número ou palavra.',
+};
 const LESSONS = [];
 MODS.forEach(m => m.lessons.forEach(l => { l.mod = m; l.ex = l.ex || m.ex; LESSONS.push(l); }));
 const LID = Object.fromEntries(LESSONS.map(l => [l.id, l]));
@@ -1373,7 +1543,7 @@ const EX = {
   segmentos: {disc: inT(['Segmentos']), obj: inT(['Memória']), vid: ['Memória', 'static, global e local']},
   alocacao: {disc: inT(['Alocação dinâmica', 'Strings']), obj: q => (q.t === 'Memória' || q.t === 'Ponteiros') && /malloc|calloc|realloc|free\(|strlen|strcpy|char \*|char s|heap/i.test(q.q), vid: ['Alocação dinâmica', 'Strings e ponteiros']},
   gcc: {disc: inT(['Compilação', 'GCC e assembly']), obj: inT(['Compilação']), vid: ['Compilação GCC']},
-  bases: {disc: inT(['Arquitetura', 'Desempenho']), obj: inT(['Computação', 'Representação de dados', 'Algoritmos', 'Bases numéricas', 'Texto e Unicode', 'Imagem, áudio e vídeo', 'Pensamento computacional', 'Hardware e software', 'Arquitetura', 'Desempenho']), vid: ['Representação de dados', 'Conversão de bases', 'Arquiteturas']},
+  bases: {disc: inT(['Arquitetura', 'Desempenho']), obj: inT(['Computação', 'Representação de dados', 'Algoritmos', 'Bases numéricas', 'Texto e Unicode', 'Imagem, áudio e vídeo', 'Pensamento computacional', 'Hardware e software', 'Arquitetura', 'Desempenho']), vid: ['Representação de dados', 'Conversão de bases', 'Arquiteturas', 'Desempenho']},
   c2: {disc: inT(['Inteiros']), obj: inT(['Inteiros e overflow', 'Números negativos', 'BCD e extensão de sinal']), vid: ['Complemento de 2']},
   ieee: {disc: inT(['IEEE-754']), obj: inT(['Ponto flutuante', 'Ponto fixo e flutuante']), vid: ['IEEE 754']},
   riscv: {disc: inT(['RISC-V']), obj: inT(['RISC-V']), vid: ['RISC-V']},
@@ -1418,7 +1588,7 @@ function renderSidebar() {
   });
 }
 function openModule(id) {
-  openMods.add(id);
+  openMods.clear(); if (id) openMods.add(id);
   $$('#sbModules .module').forEach(m => { const o = openMods.has(m.dataset.m); m.classList.toggle('open', o); m.querySelector('button').setAttribute('aria-expanded', o); });
 }
 function setActiveNav(view, lessonId) {
@@ -1429,11 +1599,11 @@ function setActiveNav(view, lessonId) {
 /* ================= VISÃO GERAL ================= */
 function renderHome() {
   const n = DONE.size, t = LESSONS.length, p = Math.round(n / t * 100), nx = nextLesson();
-  $('#homeResume').innerHTML = `<h3>Seu progresso</h3><p class="muted small" style="margin:0">${n} de ${t} aulas concluídas · ${p}%</p>
+  $('#homeResume').innerHTML = `<h2>Seu progresso</h2><p class="muted small" style="margin:0">${n} de ${t} aulas concluídas · ${p}%</p>
     <div class="progress"><i style="width:${p}%"></i></div>
     <div class="next">${nx ? `<a class="btn btn-primary" href="#aula/${nx.id}">${n ? 'Continuar' : 'Começar o curso'} →</a><span class="next-label">Próxima: <b>${escH(nx.title)}</b> · Módulo ${nx.mod.n}</span>`
       : `<a class="btn btn-primary" href="#final">Fazer a prova final →</a><span class="next-label">Você concluiu todas as aulas.</span>`}</div>`;
-  $('#homeExam').innerHTML = `<h3>Prova final</h3><p class="days">${DIAS_PROVA > 0 ? plural(DIAS_PROVA, 'dia', 'dias') : DIAS_PROVA === 0 ? 'É hoje' : 'Realizada'}</p>
+  $('#homeExam').innerHTML = `<h2>Prova final</h2><p class="days">${DIAS_PROVA > 0 ? plural(DIAS_PROVA, 'dia', 'dias') : DIAS_PROVA === 0 ? 'É hoje' : 'Realizada'}</p>
     <p class="muted small" style="margin:0">terça 08/12 ou quarta 09/12/2026</p>
     <ul><li>10 questões discursivas, 100 minutos</li><li>7 do foco + 3 dos outros assuntos</li></ul>
     <a class="btn" href="#final">Treinar a prova final</a>`;
@@ -1457,7 +1627,7 @@ function homeStats() {
 const widgetHolder = $('#widgets');
 function parkWidgets() { $$('#lBody [data-widget]').forEach(w => widgetHolder.appendChild(w)); }
 function lessonHTML(L) {
-  let h = '';
+  let h = LEDE[L.id] ? `<p class="lead">${LEDE[L.id]}</p>` : '';
   if (L.exam) h += `<div class="callout exam"><p class="callout-title">Caiu na prova</p><p>${L.exam}</p></div>`;
   if (L.mod.less && L === L.mod.lessons[0]) h += `<div class="callout"><p class="callout-title">Cai menos</p><p>Na prova de 10 discursivas, 3 questões vêm destes assuntos. Estude depois de ponteiros e segmentos.</p></div>`;
   if (L.lead) h += SECS['_lead_' + L.lead] || '';
@@ -1511,7 +1681,8 @@ const modShown = {};
 function optionsHTML(q, a, rv) {
   return `<div class="options">${q.o.map((o, j) => {
     const cls = rv ? (j === q.a ? 'correct' : a === j ? 'wrong' : '') : a === j ? 'selected' : '';
-    return `<button type="button" class="option ${cls}" data-j="${j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${'ABCD'[j]}</span><span>${o}</span></button>`;
+    const sr = rv ? (j === q.a ? ' <span class="sr-only">(correta)</span>' : '') + (a === j ? ' <span class="sr-only">(sua resposta)</span>' : '') : '';
+    return `<button type="button" class="option ${cls}" data-j="${j}" aria-pressed="${a === j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${'ABCD'[j]}</span><span>${o}${sr}</span></button>`;
   }).join('')}</div>`;
 }
 function feedbackHTML(q, a) {
@@ -1520,7 +1691,7 @@ function feedbackHTML(q, a) {
 function objCard(k, num) {
   const q = Q[k], a = MODANS.a[k] ?? null, rv = a !== null;
   return `<article class="question" data-q="${k}"><div class="q-head"><span class="q-num">Questão ${num}</span><span class="badge course">${q.t}</span><span class="badge">${q.src}</span></div>
-    <div class="q-text">${q.q}</div>${optionsHTML(q, a, rv)}${rv ? feedbackHTML(q, a) : ''}</article>`;
+    <div class="q-text">${q.q}</div>${optionsHTML(q, a, rv)}<div role="status" aria-live="polite">${rv ? feedbackHTML(q, a) : ''}</div></article>`;
 }
 function discCard(k, num, key, opts = {}) {
   const d = DISC[k];
@@ -1558,23 +1729,30 @@ $('#lBody').addEventListener('click', e => {
 
 /* ================= ROTAS ================= */
 const ALIAS = {ponteiros: 'aula/p-basico', segmentos: 'aula/s-processo-mapa', memoria: 'aula/s-mapa-interativo', gcc: 'aula/g-etapas', decodificador: 'aula/r-riscv', diario: 'aula/r-diario', simulado: 'treino'};
-const VIEWS = {inicio: 'Visão geral', final: 'Prova final discursiva', treino: 'Treino objetivo', resumo: 'Resumo', videos: 'Vídeos'};
+const VIEWS = {inicio: 'Visão geral', final: 'Prova final discursiva', previstas: 'Provas previstas', treino: 'Treino objetivo', resumo: 'Resumo', videos: 'Vídeos'};
+function focusTitle() { const t = $('.view.on .page-title'); if (t) t.focus({preventScroll: true}); }
 function route() {
   let h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
   if (ALIAS[h]) h = ALIAS[h];
   const sec = LESSONS.find(l => (l.secs || []).includes(h));
-  if (sec) return showLesson(sec, 'aula', h);
+  if (sec) { showLesson(sec, 'aula', h); return; }
   const m = h.match(/^aula\/([^/]+)(?:\/(exercicios|videos))?$/);
-  if (m && LID[m[1]]) return showLesson(LID[m[1]], m[2] || 'aula');
-  if (!VIEWS[h]) { if (document.getElementById(h)) return; h = 'inicio'; }
+  if (m && LID[m[1]]) { showLesson(LID[m[1]], m[2] || 'aula'); focusTitle(); return; }
+  if (h.startsWith('aula/')) { location.replace('#inicio'); return; }
+  if (h === 'previstas' && !(window.ARQ_PROVAS_PREVISTAS || []).length) h = 'inicio';
+  if (!VIEWS[h]) { const el = document.getElementById(h); if (el && $('.view.on') && el.closest('.view.on')) return; h = 'inicio'; }
   parkWidgets();
   const vid = h === 'treino' ? 'v-simulado' : 'v-' + h;
   $$('.view').forEach(s => s.classList.toggle('on', s.id === vid));
   document.title = (h === 'inicio' ? '' : VIEWS[h] + ' · ') + 'Arquitetura de Computadores';
   setActiveNav(h, null);
-  if (h === 'inicio') { renderHome(); const last = store.get('arq-ultima-aula', null); if (last && LID[last]) openModule(LID[last].mod.id); }
+  if (h === 'inicio') renderHome();
+  openModule(null);
+  const sbEl = $('.sidebar'); if (sbEl) sbEl.scrollTop = 0;
+  if (h === 'previstas' && window.renderPrevistas) window.renderPrevistas();
   if (h === 'treino') showQ();
   window.scrollTo({top: 0});
+  focusTitle();
 }
 window.addEventListener('hashchange', route);
 
@@ -1609,7 +1787,7 @@ function showQ() {
   const q = Q[cur], a = ans[cur], rv = reveal(cur), pos = vis.indexOf(cur);
   const c = $('#qcard');
   c.innerHTML = `<article class="question"><div class="q-head"><span class="q-num">Questão ${label(cur)}</span><span>${pos + 1} de ${vis.length}</span><span class="badge course">${q.t}</span><span class="badge">${q.src}</span></div><div class="q-text">${q.q}</div>` +
-    optionsHTML(q, a, rv) + (rv ? feedbackHTML(q, a) : '') + '</article>';
+    optionsHTML(q, a, rv) + '<div role="status" aria-live="polite">' + (rv ? feedbackHTML(q, a) : '') + '</div></article>';
   c.querySelectorAll('.option').forEach(o => o.onclick = () => choose(+o.dataset.j));
   $('#prev').disabled = pos === 0; $('#next').textContent = pos === vis.length - 1 ? 'Fim ✓' : 'Próxima →';
   renderGrid(); save();
@@ -1774,23 +1952,24 @@ $('#runSim').onclick = () => {
 /* ================= PROVA FINAL DISCURSIVA ================= */
 (function () {
   const FK = 'arq-final-v1', N_F = 7, N_O = 3, LIM = 100 * 60;
-  let st = {mode: 'bank', exam: null, ans: {}, nota: {}, open: {}, t0: null};
+  let st = {mode: 'bank', exam: null, ans: {}, nota: {}, open: {}, t0: null, acc: 0, on: false};
   try { Object.assign(st, JSON.parse(localStorage.getItem(FK) || '{}')); } catch (e) {}
   // prova salva com índices que não existem mais (banco mudou): descarta
   if (st.exam && (!Array.isArray(st.exam) || st.exam.some(k => !DISC[k]))) { st.exam = null; st.ans = {}; st.nota = {}; st.t0 = null; }
+  if (st.t0 && st.on !== true && st.acc === undefined) st.on = true;
   const fsave = () => { try { localStorage.setItem(FK, JSON.stringify(st)); } catch (e) {} };
   const FOC = DISC.map((_, k) => k).filter(k => DISC[k].f), OUT = DISC.map((_, k) => k).filter(k => !DISC[k].f);
   $('#finalCount').innerHTML = `<span class="badge exam">${DIAS_PROVA > 0 ? `faltam ${plural(DIAS_PROVA, 'dia', 'dias')}` : DIAS_PROVA === 0 ? 'é hoje' : 'prova realizada'} · terça 08/12 ou quarta 09/12</span><span class="badge">${DISC.length} questões no banco · ${FOC.length} do foco · ${OUT.length} dos outros assuntos</span><span class="badge">sorteio: ${N_F} do foco + ${N_O} dos outros</span>`;
   const cnt = ks => { const m = {}; ks.forEach(k => m[DISC[k].t] = (m[DISC[k].t] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-  $('#fdFocus').innerHTML = `<h3>O que mais cai</h3><p><b>Ponteiros</b> (&amp;, *, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência), <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK: onde cada variável mora e por quê), <b>alocação dinâmica</b> (malloc/free, vazamento, ponteiro pendente) e <b>GCC/assembly</b> (etapas, <code>-S</code>, <code>nm</code>, <code>size</code>). Na prova de 10, ${N_F} saem daqui.</p>
+  $('#fdFocus').innerHTML = `<h2>O que mais cai</h2><p><b>Ponteiros</b> (&amp;, *, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência), <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK: onde cada variável mora e por quê), <b>alocação dinâmica</b> (malloc/free, vazamento, ponteiro pendente) e <b>GCC/assembly</b> (etapas, <code>-S</code>, <code>nm</code>, <code>size</code>). Na prova de 10, ${N_F} saem daqui.</p>
     <div class="chips" style="margin-bottom:14px">${cnt(FOC).map(([t, n]) => `<button type="button" class="chip" data-t="${t}">${t}<b>${n}</b></button>`).join('')}</div>
-    <h3>Também cai (menos) · ${N_O} na prova</h3>
+    <h2>Também cai (menos) · ${N_O} na prova</h2>
     <div class="chips" style="margin:8px 0 0">${cnt(OUT).map(([t, n]) => `<button type="button" class="chip" data-t="${t}">${t}<b>${n}</b></button>`).join('')}</div>`;
   $('#fdFocus').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.mode = 'bank'; fsave(); $('#fdTopic').value = b.dataset.t; render(); $('#fdList').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   const topics = [...new Set(DISC.map(d => d.t))];
   $('#fdTopic').innerHTML = '<option value="">Todos os assuntos</option><option value="__f">Só o foco (ponteiros, segmentos, GCC)</option><option value="__o">Só os outros assuntos (caem menos)</option>' + topics.map(t => `<option>${t}</option>`).join('');
   const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function gen() { st.exam = [...sh(FOC).slice(0, N_F), ...sh(OUT).slice(0, N_O)]; st.ans = {}; st.nota = {}; st.open = {}; st.t0 = null; fsave(); }
+  function gen() { st.exam = [...sh(FOC).slice(0, N_F), ...sh(OUT).slice(0, N_O)]; st.ans = {}; st.nota = {}; st.open = {}; st.t0 = null; st.on = false; st.acc = 0; fsave(); }
   function render() {
     $('#fmBank').classList.toggle('active', st.mode === 'bank'); $('#fmExam').classList.toggle('active', st.mode === 'exam');
     $('#fdTopic').style.display = st.mode === 'bank' ? '' : 'none';
@@ -1799,7 +1978,7 @@ $('#runSim').onclick = () => {
     const tf = $('#fdTopic').value, ex = st.mode === 'exam';
     const ids = ex ? st.exam : DISC.map((_, k) => k).filter(k => !tf || (tf === '__f' ? DISC[k].f : tf === '__o' ? !DISC[k].f : DISC[k].t === tf));
     $('#fdList').innerHTML = ids.map((k, i) => { const key = (ex ? 'e' : 'b') + k;
-      const self = ex ? `<div class="self-grade">Minha nota nesta: ${[0, .25, .5, .75, 1].map(v => `<button type="button" class="btn btn-sm ${st.nota[key] === v ? 'btn-primary' : ''}" data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>` : '';
+      const self = ex ? `<div class="self-grade">Minha nota nesta: ${[0, .25, .5, .75, 1].map(v => `<button type="button" class="btn btn-sm" aria-pressed="${st.nota[key] === v}" data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>` : '';
       return discCard(k, i + 1, key, {exam: ex, answer: st.ans[key], open: st.open[key], self}); }).join('') || '<p class="muted">Nenhuma questão neste filtro.</p>';
     wrapTables($('#fdList'));
     score(); clock();
@@ -1810,19 +1989,24 @@ $('#runSim').onclick = () => {
     $('#fdScore').textContent = `corrigidas ${v.length}/10 · nota ${tot.toFixed(2).replace('.', ',')} / 10`;
   }
   let warned = false;
+  const usedSec = () => Math.floor(((st.acc || 0) + (st.t0 ? Date.now() - st.t0 : 0)) / 1000);
   function clock() {
-    const on = st.mode === 'exam' && st.t0, c = $('#fdClock');
-    c.hidden = !on; $('#fdTimer').textContent = st.t0 ? 'Parar cronômetro' : 'Cronômetro 100 min';
+    const on = st.mode === 'exam' && st.on, c = $('#fdClock');
+    c.hidden = !on; $('#fdTimer').textContent = st.on ? 'Zerar cronômetro' : 'Cronômetro 100 min';
     if (!on) return;
-    const left = Math.max(0, LIM - Math.floor((Date.now() - st.t0) / 1000));
-    c.innerHTML = left ? `<span><b>${mmss(left)}</b> restantes</span><span class="small muted">prova de 10 questões · 100 min · ~10 min por questão</span>` : '<span><b>Tempo esgotado.</b> Abra as respostas-modelo e corrija.</span>';
+    const left = Math.max(0, LIM - usedSec());
+    const txt = left ? `<span><b>${mmss(left)}</b> <span class="fc-info small muted">restantes · ~10 min por questão</span></span>` : '<span><b>Tempo esgotado.</b></span>';
+    if (c.dataset.t !== txt + !!st.t0) { c.dataset.t = txt + !!st.t0; c.innerHTML = txt + (left ? `<button type="button" class="btn btn-sm" data-pause>${st.t0 ? 'Pausar' : 'Retomar'}</button>` : ''); }
     c.classList.toggle('low', left < 600);
     if (!left && !warned) { warned = true; toast('Tempo esgotado'); }
   }
   setInterval(clock, 1000);
+  $('#fdClock').addEventListener('click', e => { if (!e.target.closest('[data-pause]')) return;
+    if (st.t0) { st.acc = (st.acc || 0) + Date.now() - st.t0; st.t0 = null; } else st.t0 = Date.now();
+    fsave(); clock(); });
   $('#fdTimer').onclick = () => {
-    if (st.t0) { if (!confirm('Parar e zerar o cronômetro?')) return; st.t0 = null; }
-    else { st.t0 = Date.now(); warned = false; }
+    if (st.on) { if (!confirm('Parar e zerar o cronômetro?')) return; st.on = false; st.t0 = null; st.acc = 0; }
+    else { st.on = true; st.acc = 0; st.t0 = Date.now(); warned = false; }
     fsave(); clock();
   };
   // impressão: abre todas as respostas-modelo e depois restaura
@@ -1836,7 +2020,7 @@ $('#runSim').onclick = () => {
   }, true);
   $('#fdList').addEventListener('click', e => {
     const art = e.target.closest('.disc'); if (!art) return; const key = art.dataset.k;
-    if (e.target.dataset.v !== undefined) { st.nota[key] = +e.target.dataset.v; fsave(); art.querySelectorAll('.self-grade button').forEach(b => b.classList.toggle('btn-primary', b === e.target)); score(); }
+    if (e.target.dataset.v !== undefined) { st.nota[key] = +e.target.dataset.v; fsave(); art.querySelectorAll('.self-grade button').forEach(b => b.setAttribute('aria-pressed', b === e.target)); score(); }
   });
   $('#fdList').addEventListener('input', e => { if (e.target.classList.contains('dqa')) { st.ans[e.target.closest('.disc').dataset.k] = e.target.value; fsave(); } });
   $('#fmBank').onclick = () => { st.mode = 'bank'; fsave(); render(); };
@@ -1844,6 +2028,71 @@ $('#runSim').onclick = () => {
   $('#fdGen').onclick = () => { if (st.mode === 'exam' && Object.keys(st.ans).length && !confirm('Gerar outra prova apaga suas respostas atuais. Continuar?')) return; gen(); st.mode = 'exam'; render(); toast('Nova prova final gerada: 7 do foco + 3 dos outros'); };
   $('#fdTopic').onchange = render;
   render();
+})();
+
+/* ================= PROVAS PREVISTAS (provas-previstas.js) ================= */
+(function () {
+  const P = (Array.isArray(window.ARQ_PROVAS_PREVISTAS) ? window.ARQ_PROVAS_PREVISTAS : []).filter(p => p && Array.isArray(p.questoes) && p.questoes.length);
+  if (!P.length) return;
+  $('#navPrev').hidden = false; $('#cPrev').textContent = P.length;
+  const PK = 'arq-previstas-v1', LIM = 100 * 60;
+  let st = {cur: P[0].id, ans: {}, nota: {}, open: {}, clk: {}};
+  try { const o = JSON.parse(localStorage.getItem(PK) || '{}'); Object.assign(st, o); } catch (e) {}
+  ['ans', 'nota', 'open', 'clk'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+  if (!P.some(p => p.id === st.cur)) st.cur = P[0].id;
+  const psave = () => { try { localStorage.setItem(PK, JSON.stringify(st)); } catch (e) {} };
+  const prova = () => P.find(p => p.id === st.cur);
+  const key = q => st.cur + '-' + q.n;
+  const ck = () => st.clk[st.cur] || (st.clk[st.cur] = {on: false, acc: 0, t0: null});
+  const used = () => { const c = ck(); return Math.floor(((c.acc || 0) + (c.t0 ? Date.now() - c.t0 : 0)) / 1000); };
+  function card(q, i) {
+    const k = key(q), pts = String(q.pts || 1).replace('.', ',');
+    const crit = Array.isArray(q.k) && q.k.length ? '<div class="criteria"><b>O que precisa aparecer na resposta</b><ul>' + q.k.map(c => '<li>' + c + '</li>').join('') + '</ul></div>' : '';
+    const self = '<div class="self-grade">Minha nota nesta: ' + [0, .25, .5, .75, 1].map(v => '<button type="button" class="btn btn-sm" aria-pressed="' + (st.nota[k] === v * (q.pts || 1)) + '" data-v="' + v * (q.pts || 1) + '">' + String(v * (q.pts || 1)).replace('.', ',') + '</button>').join('') + '</div>';
+    return '<article class="question disc" data-k="' + k + '"><div class="q-head"><span class="q-num">Questão ' + (q.n || i + 1) + '</span>' + (q.t ? '<span class="badge course">' + q.t + '</span>' : '') + '<span class="badge">' + pts + ' ponto' + ((q.pts || 1) > 1 ? 's' : '') + '</span></div>' +
+      '<div class="q-text">' + q.q + '</div>' +
+      '<label class="sr-only" for="pv-' + k + '">Sua resposta</label><textarea class="input dqa" id="pv-' + k + '" rows="6" placeholder="Escreva sua resposta como na folha da prova…">' + escH(st.ans[k] || '') + '</textarea>' +
+      '<details class="answer"' + (st.open[k] ? ' open' : '') + '><summary>Ver resposta-modelo</summary><div class="answer-body">' + q.r + crit + self + '</div></details></article>';
+  }
+  function score() {
+    const p = prova(), ks = p.questoes.map(key), v = ks.filter(k => st.nota[k] != null), tot = v.reduce((a, k) => a + st.nota[k], 0), max = p.questoes.reduce((a, q) => a + (q.pts || 1), 0);
+    $('#pvScore').textContent = 'corrigidas ' + v.length + ' de ' + ks.length + ' · nota ' + tot.toFixed(2).replace('.', ',') + ' de ' + String(max).replace('.', ',');
+  }
+  let warned = false;
+  function clock() {
+    const c = $('#pvClock'), k = ck();
+    c.hidden = !k.on; $('#pvTimer').textContent = k.on ? 'Zerar cronômetro' : 'Cronômetro 100 min';
+    if (!k.on) return;
+    const left = Math.max(0, LIM - used());
+    const txt = left ? '<span><b>' + mmss(left) + '</b> <span class="fc-info small muted">restantes · ' + prova().titulo + '</span></span>' : '<span><b>Tempo esgotado.</b></span>';
+    if (c.dataset.t !== txt + !!k.t0) { c.dataset.t = txt + !!k.t0; c.innerHTML = txt + (left ? '<button type="button" class="btn btn-sm" data-pause>' + (k.t0 ? 'Pausar' : 'Retomar') + '</button>' : ''); }
+    c.classList.toggle('low', left < 600);
+    if (!left && !warned) { warned = true; toast('Tempo esgotado'); }
+  }
+  function render() {
+    $('#pvTabs').innerHTML = P.map(p => '<button type="button" data-id="' + p.id + '" class="' + (p.id === st.cur ? 'active' : '') + '" aria-pressed="' + (p.id === st.cur) + '">Prova ' + p.id + '</button>').join('');
+    const p = prova();
+    $('#pvList').innerHTML = '<div class="pv-head"><h2>' + escH(p.titulo || 'Prova ' + p.id) + '</h2><span class="small muted">' + p.questoes.length + ' questões · 100 min</span></div>' + p.questoes.map(card).join('');
+    wrapTables($('#pvList')); score(); warned = false; clock();
+  }
+  window.renderPrevistas = render;
+  setInterval(() => { if ($('#v-previstas').classList.contains('on')) clock(); }, 1000);
+  $('#pvTabs').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; st.cur = b.dataset.id; psave(); render(); });
+  $('#pvTimer').onclick = () => { const k = ck();
+    if (k.on) { if (!confirm('Parar e zerar o cronômetro desta prova?')) return; st.clk[st.cur] = {on: false, acc: 0, t0: null}; }
+    else { k.on = true; k.acc = 0; k.t0 = Date.now(); warned = false; }
+    psave(); clock(); };
+  $('#pvClock').addEventListener('click', e => { if (!e.target.closest('[data-pause]')) return; const k = ck();
+    if (k.t0) { k.acc = (k.acc || 0) + Date.now() - k.t0; k.t0 = null; } else k.t0 = Date.now();
+    psave(); clock(); });
+  $('#pvReset').onclick = () => { if (!confirm('Apagar respostas, notas e cronômetro desta prova?')) return;
+    prova().questoes.forEach(q => { const k = key(q); delete st.ans[k]; delete st.nota[k]; delete st.open[k]; });
+    st.clk[st.cur] = {on: false, acc: 0, t0: null}; psave(); render(); };
+  $('#pvPrint').onclick = () => window.print();
+  $('#pvList').addEventListener('input', e => { if (!e.target.classList.contains('dqa')) return; st.ans[e.target.closest('.disc').dataset.k] = e.target.value; psave(); });
+  $('#pvList').addEventListener('toggle', e => { const art = e.target.closest && e.target.closest('.disc'); if (!art || e.target.tagName !== 'DETAILS') return; st.open[art.dataset.k] = e.target.open; psave(); }, true);
+  $('#pvList').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; const art = b.closest('.disc');
+    st.nota[art.dataset.k] = +b.dataset.v; psave(); art.querySelectorAll('.self-grade button').forEach(x => x.setAttribute('aria-pressed', x === b)); score(); });
 })();
 
 /* ================= MAPA DA MEMÓRIA (interativo) ================= */
@@ -1861,9 +2110,56 @@ $$('.memseg').forEach(el => el.onclick = () => { $$('.memseg').forEach(x => x.cl
   $('#segInfo').innerHTML = `<span class="badge course">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p>${s[4] ? `<pre><code>${s[4].replace(/</g, '&lt;')}</code></pre>` : ''}`; });
 $$('.memseg')[1].click();
 
+/* ================= CÓDIGO NO CELULAR =================
+ * Em telas estreitas, comentários no fim da linha sobem para a linha de cima
+ * (mesma indentação) e comentários longos quebram em várias linhas, para o
+ * código caber sem rolagem lateral. O texto original volta em telas largas. */
+const NARROW = window.matchMedia('(max-width: 600px)'), MAXC = 40;
+function wrapWords(txt, width) {
+  const out = []; let cur = '';
+  txt.split(/\s+/).filter(Boolean).forEach(w => { if (cur && (cur + ' ' + w).length > width) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w; });
+  if (cur) out.push(cur); return out.length ? out : [''];
+}
+function reflowLine(line) {
+  if (line.length <= MAXC) return [line];
+  const ind = line.match(/^\s*/)[0];
+  let m = line.match(/^(\s*\S.*?)\s+(\/\*.*\*\/|\/\/.*|#\s.*)\s*$/);
+  if (m && m[1].trim() && !/^\s*#\s*(include|define|if|endif|else)/.test(line)) {
+    return [...commentLines(ind, m[2]), ...reflowLine(m[1].replace(/\s+$/, ''))];
+  }
+  m = line.match(/^(\s*)(\/\*.*\*\/|\/\/.*|#\s.*)$/);
+  if (m) return commentLines(m[1], m[2]);
+  return [line];
+}
+function commentLines(ind, c) {
+  let open, close, body;
+  if (c.startsWith('/*')) { open = '/* '; close = ' */'; body = c.slice(2, -2).trim(); }
+  else if (c.startsWith('//')) { open = '// '; close = ''; body = c.slice(2).trim(); }
+  else { open = '# '; close = ''; body = c.slice(1).trim(); }
+  if ((ind + open + body + close).length <= MAXC) return [ind + open + body + close];
+  const w = Math.max(16, MAXC - ind.length - open.length - close.length);
+  return wrapWords(body, w).map(t => ind + open + t + close);
+}
+function reflowPre(pre) {
+  const el = pre.querySelector('code') || pre;
+  if (el.children.length) return;
+  if (pre.dataset.orig === undefined) {
+    const t = el.textContent;
+    if (!t.split('\n').some(l => l.length > MAXC)) { pre.dataset.orig = ''; return; }
+    pre.dataset.orig = t;
+    pre.dataset.narrow = t.split('\n').flatMap(reflowLine).join('\n');
+  }
+  if (!pre.dataset.orig) return;
+  el.textContent = NARROW.matches ? pre.dataset.narrow : pre.dataset.orig;
+}
+const reflowAll = root => root.querySelectorAll('pre').forEach(reflowPre);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'PRE') reflowPre(n); else reflowAll(n); } })))
+  .observe(document.body, {childList: true, subtree: true});
+NARROW.addEventListener('change', () => reflowAll(document));
+reflowAll(document);
+
 /* ================= INÍCIO ================= */
 renderSidebar(); updateProgress();
-{ const last = store.get('arq-ultima-aula', null); if (last && LID[last]) openModule(LID[last].mod.id); else openModule('m1'); }
 route();
 </script>
 </body>
