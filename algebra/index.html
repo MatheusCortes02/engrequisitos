@@ -6,6 +6,8 @@
 <title>Álgebra para Computação · Estudos UVV</title>
 <meta name="description" content="Curso de revisão para a recuperação de Álgebra para Computação: aulas por módulo, exercícios resolvidos no estilo discursivo, simulado gerado, calculadoras com passo a passo, vídeos e resumo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d4fc2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="../assets/plataforma.js"></script>
 <link rel="stylesheet" href="../assets/plataforma.css">
 <style>
@@ -68,19 +70,19 @@ details.answer>.answer-body>:first-child{margin-top:14px}
 .bim-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .bim-split>div{background:var(--surface-2);border-radius:var(--r);padding:12px 14px;font-size:.9375rem}
 .bim-split b{display:block;font-size:.875rem;margin-bottom:2px}
+.hero-grid{align-items:start}
+.page-title[tabindex="-1"]:focus{outline:none} /* foco programático do roteador: só para leitores de tela */
 .continue-card{display:flex;flex-direction:column;gap:10px}
 .continue-card .next{font-weight:600;font-size:1.0625rem;line-height:1.35}
-.continue-card .btn{align-self:flex-start;margin-top:auto}
-.btn-course{background:var(--course);border-color:var(--course);color:#fff}
-.btn-course:hover{background:var(--course-ink);border-color:var(--course-ink);color:#fff}
-html[data-theme=dark] .btn-course:hover{color:#1b1530}
+.continue-card .btn{align-self:flex-start;margin-top:4px}
+.card>h2.card-h{font-size:1.125rem;margin:0 0 8px}
+.tool-card>h2{font-size:1.25rem;margin:0 0 6px}
+.home-line{margin:-12px 0 28px;color:var(--text-2);font-size:.9375rem}
 .calc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin-top:12px}
 .field label{display:block;font-size:.875rem;font-weight:600;margin-bottom:5px;color:var(--text-2)}
 .calc-res{background:var(--course-soft);border-radius:8px;padding:8px 12px;text-align:center}
 .calc-res small{display:block;font-size:.75rem;color:var(--text-2)}
 .calc-res b{font-size:1.5rem;line-height:1.2}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 32px}
-.stats .card{padding:16px 18px}
 .section-h{font-size:1.25rem;margin:32px 0 4px}
 .section-sub{margin:0 0 14px;color:var(--text-2)}
 .mod-list{display:flex;flex-direction:column;gap:10px}
@@ -103,12 +105,25 @@ html[data-theme=dark] .btn-course:hover{color:#1b1530}
 
 /* simulado */
 .sim-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 16px;position:sticky;top:calc(var(--topbar-h) + 10px);z-index:5;margin-bottom:24px}
-.timer{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+.timer-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.timer-btn .timer{font-size:1.0625rem;font-weight:700;font-variant-numeric:tabular-nums}
+.timer-btn[aria-pressed=true]{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.sim-bar .btn{min-height:40px}
+.sim-bar .seg button{min-height:38px}
+.sim-note{margin:-12px 0 20px;font-size:.875rem;color:var(--text-3)}
+.q-meta{font-size:.8125rem;color:var(--text-3)}
+.crit{margin:14px 0 0;padding:12px 16px;background:var(--surface-2);border-radius:var(--r-sm);font-size:.9375rem}
+.crit h3{font-size:.9375rem;margin:0 0 6px}
+.crit ul{margin:0;padding-left:1.2em}
+.prev-tabs{margin-bottom:16px}
 .sim-score{margin-left:auto;font-size:.9375rem;color:var(--text-2)}
 .sim-score b{font-size:1.25rem;color:var(--text)}
 .bim-h{font-size:1.125rem;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .bim-h span{font-size:.875rem;font-weight:400;color:var(--text-3)}
-.self-grade .btn.on{background:var(--course);border-color:var(--course);color:#fff}
+.self-grade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.self-grade .btn{min-height:40px;min-width:72px;justify-content:center}
+.self-grade .btn[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand);font-weight:700}
+.self-grade .btn[aria-pressed=true]::before{content:"✓ "}
 body.print-exam details.answer{display:none!important}
 
 /* ferramentas */
@@ -143,13 +158,13 @@ body.print-exam details.answer{display:none!important}
 @media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.topbar .logo .logo-mark{display:grid}} /* a plataforma esconde todos os span do logo, inclusive a marca */
 @media (max-width:700px){
-  .stats{grid-template-columns:1fr 1fr}
   .bim-split{grid-template-columns:1fr}
   .calc-row{grid-template-columns:1fr 1fr}.calc-res{grid-column:1/-1}
   .form-row .wide{grid-column:auto}
   .mod-row{grid-template-columns:40px minmax(0,1fr)}.mod-row .n{width:40px;height:40px}.mod-row .pct{grid-column:2;text-align:left}
   .sim-bar{position:static}
   .sim-score{margin-left:0;width:100%}
+  .sim-bar .seg{width:100%}.sim-bar .seg button{flex:1}
   .count-label{margin-left:0;width:100%}
   .toolbar select.input{width:100%}
   .worked{padding:14px 16px}
@@ -190,6 +205,7 @@ body.print-exam details.answer{display:none!important}
   <div class="breadcrumb">Estudos UVV › Álgebra para Computação</div>
   <h1 class="page-title">Álgebra para Computação</h1>
   <p class="page-sub">Revisão para a recuperação: 11 módulos com aulas curtas, exercícios resolvidos do jeito que se escreve na prova discursiva, simulado com questões novas a cada rodada e calculadoras que mostram a conta.</p>
+  <p class="home-line" id="homeLine"></p>
 
   <div class="hero-grid">
     <div class="card exam-card">
@@ -202,20 +218,20 @@ body.print-exam details.answer{display:none!important}
         <div><b>1º bimestre · 4 questões</b>Conjuntos, Relações, Hasse, MDC/MMC e Congruência</div>
         <div><b>2º bimestre · 4 questões</b>Funções, Inversa, Composta, Contagem, Sequências e Indução</div>
       </div>
-      <p class="small muted" style="margin:12px 0 0">A divisão dos assuntos por bimestre é uma suposição (ordem usual da disciplina). Confirme com o professor.</p>
+      <p class="small muted" style="margin:12px 0 0">A divisão dos assuntos por bimestre, o valor das questões, a duração (1h40) e a regra de recuperação abaixo são suposições; confirme no plano de ensino da UVV ou com o professor.</p>
     </div>
     <div class="card continue-card">
-      <h3>Continuar de onde parei</h3>
+      <h2 class="card-h">Continuar de onde parei</h2>
       <div class="muted small" id="contMod">—</div>
       <div class="next" id="contTitle">—</div>
       <div><div class="progress"><i id="contBar" style="width:0%"></i></div><div class="progress-label"><span id="contTxt">—</span></div></div>
-      <a class="btn btn-course" id="contBtn" href="#t/conjuntos/1">Continuar →</a>
+      <a class="btn btn-primary" id="contBtn" href="#t/conjuntos/1">Continuar →</a>
     </div>
   </div>
 
   <div class="card" style="margin-bottom:28px">
-    <h3>Quanto preciso tirar na recuperação?</h3>
-    <p class="muted small" style="margin:0">Nota mínima = 10 − (média dos dois bimestres).</p>
+    <h2 class="card-h">Quanto preciso tirar na recuperação?</h2>
+    <p class="muted small" style="margin:0">Regra suposta: nota mínima = 10 − (média dos dois bimestres). Confira a regra oficial da UVV antes de confiar no número.</p>
     <div class="calc-row">
       <div class="field"><label for="n1">Nota do 1º bimestre</label><input class="input" id="n1" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 4,5"></div>
       <div class="field"><label for="n2">Nota do 2º bimestre</label><input class="input" id="n2" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 3"></div>
@@ -224,7 +240,7 @@ body.print-exam details.answer{display:none!important}
     <p class="small" id="calcMsg" style="margin:12px 0 0"></p>
   </div>
 
-  <div class="stats" id="homeStats"></div>
+  
 
   <h2 class="section-h">Módulos do 1º bimestre</h2>
   <p class="section-sub">4 questões da prova · 5,0 pontos</p>
@@ -244,7 +260,8 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== CONJUNTOS ===== -->
 <article class="lesson" data-topic="conjuntos" data-n="1" data-title="Pertinência, inclusão e operações" data-short="Pertinência, inclusão e operações" data-kind="Teoria">
-  <div class="callout"><p class="callout-title">Definição</p><p><b>Pertinência × inclusão.</b> <span class="math">x ∈ A</span> relaciona <i>elemento</i> com conjunto. <span class="math">X ⊆ A</span> relaciona <i>conjunto</i> com conjunto: todo elemento de X está em A. <span class="math">X ⊂ A</span> (subconjunto próprio): X ⊆ A e X ≠ A. O vazio ∅ não tem elementos e ∅ ⊆ A para todo A. |A| é a cardinalidade (nº de elementos).</p></div>
+  <p class="lead">Conjuntos são a linguagem de toda a disciplina: aqui estão as operações, o conjunto das partes e o produto cartesiano, com as leis que mais caem.</p>
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Pertinência × inclusão.</b> <span class="math">x ∈ A</span> relaciona <i>elemento</i> com conjunto. <span class="math">X ⊆ A</span> relaciona <i>conjunto</i> com conjunto: todo elemento de X está em A. <span class="math">X ⊂ A</span> (subconjunto próprio): X ⊆ A e X ≠ A. Atenção: alguns livros e professores usam ⊂ com o sentido de ⊆; na prova, siga a convenção do seu professor. O vazio ∅ não tem elementos e ∅ ⊆ A para todo A. |A| é a cardinalidade (nº de elementos).</p></div>
   <h2>Operações</h2>
   <div class="table-wrap"><table>
     <tr><th>Operação</th><th>Definição</th><th>A = {1,2,3}, B = {2,3,4}, U = {1,…,5}</th></tr>
@@ -265,6 +282,7 @@ body.print-exam details.answer{display:none!important}
   </ul>
 </article>
 <article class="lesson" data-topic="conjuntos" data-n="2" data-title="Exemplo resolvido: conjunto das partes" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Um exemplo completo de conjunto das partes e de V ou F com ∈ e ⊆, justificado item por item como a correção espera.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido</p>
     <p>Seja A = {a, b, c}. Escreva P(A) e decida V ou F: (i) ∅ ∈ P(A); (ii) {a} ∈ A; (iii) {a} ⊆ A; (iv) A ∈ P(A); (v) {{a}} ⊆ P(A).</p>
     <div class="eq">P(A) = {∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}}  →  |P(A)| = 2³ = 8</div>
@@ -273,6 +291,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Cada conjunto completo, entre chaves, e o universo U sempre que usar complementar. Em V ou F, justifique item por item pela definição (∈ para elemento, ⊆ para conjunto). Para provar uma igualdade de conjuntos, use a dupla inclusão com um elemento genérico x.</p></div>
 </article>
 <article class="lesson" data-topic="conjuntos" data-n="3" data-title="Pegadinhas de conjuntos" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Os erros que mais tiram ponto em conjuntos: ∅ × {∅}, ∈ × ⊆ e complementar sem universo.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>|P(A)| = 2ⁿ inclui <b>∅ e o próprio A</b>. Sempre: ∅ ∈ P(A) e A ∈ P(A).</li>
     <li>P(∅) = {∅} (tem 1 elemento!) e P({∅}) = {∅, {∅}}. ∅ ≠ {∅}.</li>
@@ -286,6 +305,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== RELAÇÕES ===== -->
 <article class="lesson" data-topic="relacoes" data-n="1" data-title="Relações e suas propriedades" data-short="Relações e propriedades" data-kind="Teoria">
+  <p class="lead">Uma relação é um conjunto de pares ordenados; nesta aula você aprende a representá-la e a testar as quatro propriedades com justificativa.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Relação de A em B</b> é qualquer subconjunto R ⊆ A × B; escrevemos a R b quando (a, b) ∈ R. <b>Domínio</b> Dom(R) = {a | ∃ b, (a, b) ∈ R}; <b>imagem</b> Im(R) = {b | ∃ a, (a, b) ∈ R}; <b>inversa</b> R⁻¹ = {(b, a) | (a, b) ∈ R}. Uma <b>relação em A</b> (interna) é R ⊆ A × A.</p></div>
   <p>Número de relações: de A em B existem <span class="math">2<sup>|A|·|B|</sup></span>; em A (com |A| = n) existem <span class="math">2<sup>n²</sup></span>.</p>
   <h2>Três representações</h2>
@@ -295,21 +315,23 @@ body.print-exam details.answer{display:none!important}
     <tr><th>Propriedade</th><th>Definição</th><th>Na matriz / no dígrafo</th><th>Como negar</th></tr>
     <tr><td>Reflexiva</td><td>∀ a ∈ A, (a, a) ∈ R</td><td>diagonal toda 1 / laço em todo vértice</td><td>exiba um a com (a, a) ∉ R</td></tr>
     <tr><td>Simétrica</td><td>(a, b) ∈ R ⇒ (b, a) ∈ R</td><td>matriz simétrica / toda seta tem volta</td><td>(a, b) ∈ R e (b, a) ∉ R</td></tr>
-    <tr><td>Antissimétrica</td><td>(a, b) ∈ R e (b, a) ∈ R ⇒ a = b</td><td>nunca 1 nas posições (i, j) e (j, i) com i ≠ j</td><td>a ≠ b com (a, b), (b, a) ∈ R</td></tr>
+    <tr><td>Antissimétrica</td><td>(a, b) ∈ R e (b, a) ∈ R ⇒ a = b</td><td>nunca 1 <b>simultaneamente</b> em (i, j) e (j, i) com i ≠ j</td><td>a ≠ b com (a, b), (b, a) ∈ R</td></tr>
     <tr><td>Transitiva</td><td>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</td><td>todo caminho de 2 setas tem "atalho"</td><td>(a, b), (b, c) ∈ R e (a, c) ∉ R</td></tr>
   </table></div>
   <p><b>Equivalência</b> = reflexiva + simétrica + transitiva (gera classes de equivalência, que particionam A). <b>Ordem parcial</b> = reflexiva + antissimétrica + transitiva (veja o módulo de Hasse).</p>
 </article>
 <article class="lesson" data-topic="relacoes" data-n="2" data-title="Fechos reflexivo, simétrico e transitivo" data-short="Fechos" data-kind="Teoria">
+  <p class="lead">O fecho é a menor relação que contém R e ganha a propriedade desejada; veja como acrescentar só os pares necessários.</p>
   <p>O fecho de R em relação a uma propriedade é a <b>menor</b> relação que contém R e tem a propriedade.</p>
   <ul>
     <li><b>Reflexivo:</b> <span class="math">r(R) = R ∪ Δ<sub>A</sub></span>, onde Δ<sub>A</sub> = {(a, a) | a ∈ A}. Só acrescente os laços que faltam.</li>
     <li><b>Simétrico:</b> <span class="math">s(R) = R ∪ R⁻¹</span>. Para cada (a, b) sem volta, acrescente (b, a).</li>
-    <li><b>Transitivo:</b> <span class="math">t(R) = R ∪ R² ∪ R³ ∪ … ∪ Rⁿ</span>. Na prática: enquanto existir (a, b), (b, c) sem (a, c), acrescente (a, c), repetindo até nada mudar. <b>Warshall</b> faz isso na matriz: para k = 1, …, n, toda linha i que tem 1 na coluna k recebe "OU" da linha k.</li>
+    <li><b>Transitivo:</b> <span class="math">t(R) = R ∪ R² ∪ R³ ∪ … ∪ Rⁿ</span>, onde Rᵏ = R ∘ R ∘ … ∘ R (k vezes; (x, y) ∈ R² se existe z com (x, z), (z, y) ∈ R) e n = |A|. Na prática: enquanto existir (a, b), (b, c) sem (a, c), acrescente (a, c), repetindo até nada mudar. <b>Warshall</b> faz isso na matriz: para k = 1, …, n, toda linha i que tem 1 na coluna k recebe "OU" da linha k.</li>
   </ul>
   <div class="callout tip"><p class="callout-title">Dica</p><p>No fecho transitivo, os pares novos podem gerar outros pares novos — repita até estabilizar. Use a ferramenta de Relações para conferir seus fechos com qualquer conjunto.</p></div>
 </article>
 <article class="lesson" data-topic="relacoes" data-n="3" data-title="Exemplo resolvido: matriz, dígrafo e fechos" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Um exemplo resolvido de ponta a ponta: matriz, dígrafo, propriedades com contraexemplo e os três fechos.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido</p>
     <p>A = {1, 2, 3, 4}, R = {(1, 2), (2, 2), (2, 3), (3, 4)}. Matriz, dígrafo, propriedades e os três fechos:</p>
     <div data-relsol="1,2,3,4|(1,2),(2,2),(2,3),(3,4)"></div>
@@ -317,6 +339,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Para cada propriedade: "Sim" com a definição verificada, ou "Não" com um contraexemplo concreto (o par exato que falta). Nos fechos, liste os pares acrescentados em cada etapa antes de escrever a relação final.</p></div>
 </article>
 <article class="lesson" data-topic="relacoes" data-n="4" data-title="Pegadinhas de relações" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Vacuidade, simetria × antissimetria e a transitividade "com volta": as pegadinhas clássicas de relações.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>Reflexiva exige (a, a) para <b>todo</b> a ∈ A. Ter alguns laços não basta.</li>
     <li>A relação vazia (em A ≠ ∅) <b>não</b> é reflexiva, mas é simétrica, antissimétrica e transitiva (por vacuidade: não há par que viole).</li>
@@ -330,6 +353,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== HASSE ===== -->
 <article class="lesson" data-topic="hasse" data-n="1" data-title="Ordem parcial e diagrama de Hasse" data-short="Ordem parcial e Hasse" data-kind="Teoria">
+  <p class="lead">Ordens parciais organizam elementos "de baixo para cima"; o diagrama de Hasse é o desenho enxuto dessa ordem.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Ordem parcial</b> em A: relação reflexiva, antissimétrica e transitiva (notação ≼). (A, ≼) é um <b>poset</b>. a e b são <b>comparáveis</b> se a ≼ b ou b ≼ a; se todos forem comparáveis, a ordem é <b>total</b>. Exemplos: ≤ em ℝ (total), divisibilidade | em ℕ* (parcial), ⊆ em P(A) (parcial).</p></div>
   <h2>Como desenhar o diagrama de Hasse</h2>
   <ol><li>Desenhe o dígrafo da ordem.</li><li><b>Tire os laços</b> (a reflexividade está subentendida).</li><li><b>Tire as arestas transitivas</b>: se a ≼ b ≼ c, a aresta a → c sai. Ficam só as de <b>cobertura</b> (b cobre a se a ≺ b e não existe c com a ≺ c ≺ b).</li><li>Posicione cada elemento <b>acima</b> dos que ele cobre e <b>tire as setas</b> (todas apontam para cima).</li></ol>
@@ -337,6 +361,7 @@ body.print-exam details.answer{display:none!important}
   <ul><li><b>Minimal:</b> ninguém abaixo dele. <b>Maximal:</b> ninguém acima.</li><li><b>Mínimo (menor elemento):</b> está abaixo de <i>todos</i>. <b>Máximo:</b> acima de todos. Se existem, são únicos.</li><li>Pode haver vários minimais e nenhum mínimo (ex.: {2, 3, 4, 6} com divisibilidade: minimais 2 e 3).</li></ul>
 </article>
 <article class="lesson" data-topic="hasse" data-n="2" data-title="Exemplos resolvidos: D(12) e P({a, b, c})" data-short="Exemplos resolvidos" data-kind="Exemplo">
+  <p class="lead">Dois diagramas que caem sempre: os divisores de 12 com a divisibilidade e os subconjuntos de {a, b, c} com a inclusão.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido</p>
     <p>Hasse de (D(12), |), onde D(12) = {1, 2, 3, 4, 6, 12}:</p>
     <div data-poset="1,2,3,4,6,12"></div>
@@ -348,11 +373,12 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Primeiro prove que é ordem parcial (reflexiva, antissimétrica, transitiva). Depois diga quais arestas saíram (laços e transitivas), desenhe com os menores embaixo e liste minimais, maximais, mínimo e máximo — dizendo "não existe" quando for o caso.</p></div>
 </article>
 <article class="lesson" data-topic="hasse" data-n="3" data-title="Pegadinhas de Hasse" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">O que não se desenha no Hasse e a diferença entre minimal e mínimo, que confunde muita gente.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>No Hasse <b>não</b> se desenham laços, setas nem arestas transitivas (1 — 4 não aparece em D(12): 1 | 2 | 4).</li>
     <li>"&lt;" não é ordem parcial (não é reflexiva); divisibilidade em ℤ não é antissimétrica (2 | −2 e −2 | 2).</li>
     <li>Minimal ≠ mínimo. Máximo só existe se for comparável com todos.</li>
-    <li>Elementos no mesmo nível não precisam ser incomparáveis só por estarem lado a lado — confira as arestas.</li>
+    <li>Elementos em níveis diferentes não são necessariamente comparáveis: só são comparáveis se houver um caminho sempre subindo de um ao outro (ex.: em D(12), 4 está acima de 3, mas 3 ∤ 4). Já dois elementos desenhados na mesma altura são sempre incomparáveis, pois toda aresta sobe.</li>
   </ul></div>
   <h2>Para revisar em vídeo</h2>
   <div data-watch="hasse"></div>
@@ -360,6 +386,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== MDC ===== -->
 <article class="lesson" data-topic="mdc" data-n="1" data-title="Divisibilidade, Euclides e Bézout" data-short="Euclides, fatoração e Bézout" data-kind="Teoria">
+  <p class="lead">Divisibilidade, o algoritmo de Euclides, a fatoração e a identidade de Bézout: tudo o que você precisa para mdc e mmc.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Divisibilidade:</b> a | b ⇔ existe k ∈ ℤ com b = a·k. <b>mdc(a, b)</b> é o maior inteiro positivo que divide a e b; <b>mmc(a, b)</b> é o menor inteiro positivo múltiplo de a e de b. Se mdc(a, b) = 1, a e b são <b>primos entre si</b>.</p></div>
   <h2>Algoritmo de Euclides</h2>
   <p>Baseado em: se <span class="math">a = b·q + r</span>, então <span class="math">mdc(a, b) = mdc(b, r)</span>. Divida, troque (divisor vira dividendo, resto vira divisor) e repita; o <b>último resto não nulo</b> é o mdc.</p>
@@ -369,12 +396,14 @@ body.print-exam details.answer{display:none!important}
   <p>Existem inteiros x, y com <span class="math">a·x + b·y = mdc(a, b)</span>. Obtidos "voltando" o Euclides (ou pela tabela estendida). É a base para achar inverso modular.</p>
 </article>
 <article class="lesson" data-topic="mdc" data-n="2" data-title="Exemplo resolvido: mdc(252, 198)" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Um exemplo com as três abordagens (Euclides, fatoração e Bézout) e a conferência mdc · mmc = a · b.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido · a = 252, b = 198</p><div data-mdc="252,198"></div></div>
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>A tabela do Euclides com todas as divisões (dividendo = divisor · quociente + resto), indique o último resto não nulo e confira o resultado com mdc · mmc = a · b. Em problemas, diga por que é mdc ("maior pedaço igual") ou mmc ("quando coincidem de novo").</p></div>
 </article>
 <article class="lesson" data-topic="mdc" data-n="3" data-title="Pegadinhas de MDC e MMC" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Casos especiais e como reconhecer se um problema pede mdc ou mmc.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
-    <li>mdc(a, 0) = a e mdc(a, 1) = 1. Se a | b, mdc(a, b) = a e mmc(a, b) = b.</li>
+    <li>mdc(a, 0) = |a| para a ≠ 0 (mdc(0, 0) não é definido) e mdc(a, 1) = 1. Se a | b, mdc(a, b) = a e mmc(a, b) = b.</li>
     <li>mdc · mmc = a · b vale para <b>dois</b> números; para três não vale em geral.</li>
     <li>Primos entre si ⇒ mmc = produto. Ex.: mmc(8, 15) = 120.</li>
     <li>Problemas: "maior pedaço igual / maior grupo" → mdc; "quando coincidem de novo" → mmc.</li>
@@ -385,6 +414,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== CONGRUÊNCIA ===== -->
 <article class="lesson" data-topic="congruencia" data-n="1" data-title="Congruência modular e propriedades" data-short="Definição e propriedades" data-kind="Teoria">
+  <p class="lead">Congruência é a aritmética dos restos; com ela você reduz números enormes e resolve equações módulo n.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>a ≡ b (mod n)</b> ⇔ n | (a − b) ⇔ a e b deixam o <b>mesmo resto</b> na divisão por n (n ≥ 2). Ex.: 38 ≡ 14 (mod 6) pois 38 − 14 = 24 = 6·4.</p></div>
   <h2>Propriedades</h2>
   <ul>
@@ -397,11 +427,13 @@ body.print-exam details.answer{display:none!important}
   </ul>
 </article>
 <article class="lesson" data-topic="congruencia" data-n="2" data-title="Exemplos resolvidos: potências e equações" data-short="Exemplos resolvidos" data-kind="Exemplo">
+  <p class="lead">Dois roteiros que caem sempre: o resto de uma potência grande e a equação ax ≡ b (mod n).</p>
   <div class="worked"><p class="worked-title">Exemplo 1 · resto de 3¹⁰⁰ por 7</p><div data-pow="3,100,7"></div></div>
   <div class="worked"><p class="worked-title">Exemplo 2 · resolver 6x ≡ 4 (mod 10)</p><div data-lincong="6,4,10"></div></div>
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>"mod n" em toda linha, as potências até encontrar o ciclo (aᵈ ≡ 1) e a redução do expoente. Na equação, calcule d = mdc(a, n), diga se d | b e quantas soluções existem, e confira cada solução substituindo na congruência.</p></div>
 </article>
 <article class="lesson" data-topic="congruencia" data-n="3" data-title="Pegadinhas de congruência" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Restos negativos, divisões indevidas e o último algarismo: cuidado com estes detalhes.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>Resto é sempre 0 ≤ r &lt; n, mesmo para negativos: −17 = 5·(−4) + 3 ⇒ −17 ≡ 3 (mod 5), não −2.</li>
     <li>Não se "divide" congruência à toa: 6x ≡ 4 (mod 10) <b>não</b> vira 3x ≡ 2 (mod 10); vira 3x ≡ 2 (mod 5) (divide o módulo também).</li>
@@ -414,6 +446,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== FUNÇÕES ===== -->
 <article class="lesson" data-topic="funcoes" data-n="1" data-title="Domínio, imagem e classificação" data-short="Domínio, imagem e classificação" data-kind="Teoria">
+  <p class="lead">Função é uma relação em que cada elemento do domínio tem exatamente uma imagem; aqui você aprende a classificá-la e a provar cada propriedade.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Função f: A → B</b> é uma relação de A em B em que <b>todo</b> elemento de A tem <b>exatamente uma</b> imagem em B. A = <b>domínio</b> D(f), B = <b>contradomínio</b> CD(f), Im(f) = {f(a) | a ∈ A} ⊆ B.</p></div>
   <div class="table-wrap"><table>
     <tr><th>Tipo</th><th>Definição</th><th>Como provar</th><th>Como refutar</th></tr>
@@ -424,6 +457,7 @@ body.print-exam details.answer{display:none!important}
   <ul><li>Conjuntos finitos: injetora exige |A| ≤ |B|; sobrejetora exige |A| ≥ |B|; bijetora exige |A| = |B|.</li><li>Nº de funções de A em B: <span class="math">|B|<sup>|A|</sup></span>. Nº de bijeções de A em A: <span class="math">n!</span>.</li><li>Domínio de função real: denominador ≠ 0; radicando de raiz de índice par ≥ 0.</li></ul>
 </article>
 <article class="lesson" data-topic="funcoes" data-n="2" data-title="Exemplo resolvido: provar e refutar" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Como provar que uma função é bijetora com elementos genéricos e como refutar com um único contraexemplo.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido</p>
     <p>(a) f: ℝ → ℝ, f(x) = 2x + 3 é bijetora. (b) g: ℝ → ℝ, g(x) = x² não é injetora nem sobrejetora.</p>
     <div class="eq">(a) Injetora: f(x₁) = f(x₂) ⇒ 2x₁ + 3 = 2x₂ + 3 ⇒ 2x₁ = 2x₂ ⇒ x₁ = x₂ ✓<br>&nbsp;&nbsp;&nbsp;&nbsp;Sobrejetora: dado y ∈ ℝ, x = (y − 3)/2 ∈ ℝ e f(x) = 2·(y − 3)/2 + 3 = y ✓<br>(b) g(−2) = g(2) = 4 com −2 ≠ 2 ⇒ não injetora;<br>&nbsp;&nbsp;&nbsp;&nbsp;y = −1 não tem pré-imagem (x² ≥ 0) ⇒ não sobrejetora; Im(g) = [0, +∞).</div>
@@ -432,6 +466,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Domínio e contradomínio sempre. Para provar injetora ou sobrejetora use elementos genéricos (x₁, x₂ ou y qualquer); para negar, basta um contraexemplo numérico explícito.</p></div>
 </article>
 <article class="lesson" data-topic="funcoes" data-n="3" data-title="Pegadinhas de funções" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Imagem × contradomínio e o que impede algo de ser função.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>Imagem ≠ contradomínio. Sobrejetividade <b>depende do contradomínio</b> escolhido.</li>
     <li>Elemento de A sem imagem, ou com duas imagens ⇒ <b>não é função</b>. Elementos de B "sobrando" ou repetidos não impedem de ser função.</li>
@@ -443,18 +478,22 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== INVERSA ===== -->
 <article class="lesson" data-topic="inversa" data-n="1" data-title="Quando existe e como calcular a inversa" data-short="Existência e roteiro" data-kind="Teoria">
+  <p class="lead">A inversa desfaz a função e só existe quando a função é bijetora; veja o roteiro para calculá-la.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>f⁻¹: B → A</b> é a inversa de f: A → B se f⁻¹(y) = x ⇔ f(x) = y. Ela existe <b>se e somente se f é bijetora</b>. Vale f⁻¹ ∘ f = id<sub>A</sub> e f ∘ f⁻¹ = id<sub>B</sub>; D(f⁻¹) = Im(f) e Im(f⁻¹) = D(f).</p></div>
   <h2>Roteiro</h2>
   <ol><li>Justifique que f é bijetora (ou restrinja domínio/contradomínio).</li><li>Escreva y = f(x) e <b>isole x</b>.</li><li>Troque x ↔ y: obtenha f⁻¹(x).</li><li>Confira: f(f⁻¹(x)) = x. O gráfico de f⁻¹ é o simétrico do de f em relação à reta y = x.</li></ol>
   <p>Em conjuntos finitos, f⁻¹ é obtida invertendo cada par: (a, b) ↦ (b, a).</p>
 </article>
 <article class="lesson" data-topic="inversa" data-n="2" data-title="Exemplo resolvido: f(x) = (2x + 1)/(x − 3)" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Uma inversa de função racional resolvida com a justificativa da bijeção, o isolamento de x e a conferência.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido · f(x) = (2x + 1)/(x − 3)</p>
+    <p>Considere f: ℝ − {3} → ℝ − {2}. <b>Injetora:</b> f(x₁) = f(x₂) ⇒ (2x₁ + 1)(x₂ − 3) = (2x₂ + 1)(x₁ − 3) ⇒ −7x₁ = −7x₂ ⇒ x₁ = x₂. <b>Sobrejetora:</b> dado y ≠ 2, x = (3y + 1)/(y − 2) está em ℝ − {3} (se fosse 3, teríamos 3y + 1 = 3y − 6, absurdo) e f(x) = y. Logo f é bijetora e tem inversa:</p>
     <div class="eq">D(f) = ℝ − {3}<br>y = (2x + 1)/(x − 3) ⇒ y(x − 3) = 2x + 1 ⇒ xy − 3y = 2x + 1<br>xy − 2x = 3y + 1 ⇒ x(y − 2) = 3y + 1 ⇒ x = (3y + 1)/(y − 2)<br>f⁻¹(x) = (3x + 1)/(x − 2), &nbsp;D(f⁻¹) = ℝ − {2} = Im(f)<br>Conferência: f(0) = −1/3 e f⁻¹(−1/3) = (−1 + 1)/(−1/3 − 2) = 0 ✓</div>
   </div>
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Por que f é bijetora, cada passo do isolamento de x, a troca x ↔ y, o domínio de f⁻¹ (que é a imagem de f) e a conferência f(f⁻¹(x)) = x ou um teste numérico.</p></div>
 </article>
 <article class="lesson" data-topic="inversa" data-n="3" data-title="Pegadinhas da função inversa" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Três confusões frequentes com a notação f⁻¹ e com o domínio da inversa.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>f⁻¹(x) <b>não</b> é 1/f(x). O "−1" é notação de inversa, não expoente.</li>
     <li>x² em ℝ não tem inversa; com domínio [0, +∞) e contradomínio [0, +∞), a inversa é √x.</li>
@@ -466,10 +505,12 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== COMPOSTA ===== -->
 <article class="lesson" data-topic="composta" data-n="1" data-title="Definição e propriedades da composta" data-short="Definição e propriedades" data-kind="Teoria">
-  <div class="callout"><p class="callout-title">Definição</p><p><b>(g ∘ f)(x) = g(f(x))</b>: aplica-se <b>primeiro f</b>, depois g. Só faz sentido quando Im(f) ⊆ D(g); o domínio de g ∘ f é {x ∈ D(f) | f(x) ∈ D(g)}.</p></div>
+  <p class="lead">Compor é aplicar uma função depois da outra; a ordem importa e o domínio precisa ser conferido.</p>
+  <div class="callout"><p class="callout-title">Definição</p><p><b>(g ∘ f)(x) = g(f(x))</b>: aplica-se <b>primeiro f</b>, depois g. Para g ∘ f: A → C com f: A → B e g: B → C é preciso Im(f) ⊆ D(g). Com funções reais dadas só pela fórmula, tome como domínio de g ∘ f o conjunto {x ∈ D(f) | f(x) ∈ D(g)}.</p></div>
   <ul><li><b>Não é comutativa</b>: em geral g ∘ f ≠ f ∘ g. <b>É associativa</b>: h ∘ (g ∘ f) = (h ∘ g) ∘ f.</li><li>f ∘ id = id ∘ f = f. Se f e g são bijetoras: <span class="math">(g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹</span> (ordem trocada).</li><li>Composta de injetoras é injetora; de sobrejetoras é sobrejetora.</li></ul>
 </article>
 <article class="lesson" data-topic="composta" data-n="2" data-title="Exemplo resolvido: f(x) = 2x + 1 e g(x) = x² − 3" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Compostas calculadas com parênteses, e como achar a função "de dentro" ou "de fora" a partir da composta.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido · f(x) = 2x + 1, g(x) = x² − 3</p>
     <div class="eq">(f ∘ g)(x) = f(x² − 3) = 2(x² − 3) + 1 = 2x² − 5<br>(g ∘ f)(x) = g(2x + 1) = (2x + 1)² − 3 = 4x² + 4x − 2<br>(f ∘ g)(2) = 3 e (g ∘ f)(2) = 22 ⇒ f ∘ g ≠ g ∘ f</div>
     <p><b>Achar uma função "de dentro":</b> se f(x) = 3x − 2 e (f ∘ g)(x) = 6x + 7, então 3g(x) − 2 = 6x + 7 ⇒ g(x) = 2x + 3.</p>
@@ -478,6 +519,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>A substituição com parênteses antes de expandir — g(f(x)) = g(2x + 1) = (2x + 1)² − 3 — e o domínio da composta quando houver raiz ou denominador.</p></div>
 </article>
 <article class="lesson" data-topic="composta" data-n="3" data-title="Pegadinhas da função composta" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Ordem de leitura, domínio da composta e substituição sem parênteses: os erros clássicos.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>Leia g ∘ f da direita para a esquerda: f primeiro.</li>
     <li>Domínio da composta: f(x) = √x, g(x) = x − 4 ⇒ (f ∘ g)(x) = √(x − 4) com domínio [4, +∞), mas (g ∘ f)(x) = √x − 4 com domínio [0, +∞).</li>
@@ -489,7 +531,8 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== CONTAGEM ===== -->
 <article class="lesson" data-topic="contagem" data-n="1" data-title="PFC, arranjo, combinação e permutação" data-short="PFC, arranjo e combinação" data-kind="Teoria">
-  <div class="callout"><p class="callout-title">Definição</p><p><b>PFC:</b> se uma tarefa tem etapas independentes com n₁, n₂, …, nₖ possibilidades, o total é n₁ · n₂ · … · nₖ ("e" multiplica). Casos que se excluem somam ("ou" soma).</p></div>
+  <p class="lead">Contar sem listar: o princípio fundamental, arranjos, combinações e permutações, e como decidir entre eles.</p>
+  <div class="callout"><p class="callout-title">Definição</p><p><b>PFC:</b> se uma tarefa é feita em k etapas e a etapa i tem nᵢ opções <b>qualquer que seja</b> a escolha feita nas anteriores, o total é n₁ · n₂ · … · nₖ ("e" multiplica). Casos que se excluem somam ("ou" soma).</p></div>
   <div class="table-wrap"><table>
     <tr><th>Ferramenta</th><th>Quando usar</th><th>Fórmula</th></tr>
     <tr><td>Permutação simples</td><td>ordenar <b>todos</b> os n objetos distintos</td><td>P(n) = n!</td></tr>
@@ -501,6 +544,7 @@ body.print-exam details.answer{display:none!important}
   <p><b>Restrições:</b> resolva primeiro a posição restrita. "Pelo menos um" → use o <b>complementar</b>: total − nenhum. "Juntos" → cole num bloco e multiplique pelas permutações internas.</p>
 </article>
 <article class="lesson" data-topic="contagem" data-n="2" data-title="Exemplo resolvido: anagramas e comissões" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Anagramas com restrições e comissões com "pelo menos", resolvidos passo a passo.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido · anagramas de LIVRO</p>
     <div class="eq">Total: 5! = 120<br>Começam por vogal (I ou O): 2 · 4! = 48<br>Começam por L e terminam por O: 3! = 6<br>Vogais juntas: bloco [IO] + L, V, R = 4 objetos ⇒ 4! · 2! = 48</div>
     <p>Comissão de 4 entre 6 homens e 4 mulheres com <b>pelo menos 1 mulher</b>: C(10, 4) − C(6, 4) = 210 − 15 = 195.</p>
@@ -508,6 +552,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Qual ferramenta usou e por quê ("a ordem importa, pois…"), a fórmula com os números substituídos e só então o resultado. Em restrições, descreva cada etapa do PFC.</p></div>
 </article>
 <article class="lesson" data-topic="contagem" data-n="3" data-title="Pegadinhas de contagem" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Fatorial de zero, o zero na primeira posição e outras armadilhas de contagem.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>0! = 1, C(n, 0) = C(n, n) = 1 e C(n, p) = C(n, n − p).</li>
     <li>Número não começa com 0: trate a 1ª posição separadamente.</li>
@@ -520,6 +565,7 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== SEQUÊNCIAS ===== -->
 <article class="lesson" data-topic="sequencias" data-n="1" data-title="PA, PG, recorrência e somatório" data-short="PA, PG e somatório" data-kind="Teoria">
+  <p class="lead">Sequências são funções com domínio nos naturais; PA, PG, recorrência e a notação Σ cobrem quase tudo o que cai.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Sequência</b> é uma função a: ℕ* → ℝ, n ↦ aₙ. Pode ser dada pelo <b>termo geral</b> (aₙ em função de n) ou por <b>recorrência</b> (termo(s) inicial(is) + regra que usa os anteriores).</p></div>
   <div class="table-wrap"><table>
     <tr><th></th><th>PA (razão r)</th><th>PG (razão q)</th></tr>
@@ -531,6 +577,7 @@ body.print-exam details.answer{display:none!important}
   <p><b>Notação Σ:</b> <span class="math">Σ<sub>i=1</sub><sup>n</sup> aᵢ = a₁ + a₂ + … + aₙ</span>. Propriedades: Σ(aᵢ + bᵢ) = Σaᵢ + Σbᵢ, Σ c·aᵢ = c·Σaᵢ, Σ<sub>i=1</sub><sup>n</sup> c = n·c. Fibonacci: F₁ = F₂ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂.</p>
 </article>
 <article class="lesson" data-topic="sequencias" data-n="2" data-title="Exemplo resolvido: PA e recorrência" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <p class="lead">Uma PA resolvida a partir de dois termos e uma recorrência calculada termo a termo.</p>
   <div class="worked"><p class="worked-title">Exemplo resolvido</p>
     <p>Numa PA, a₃ = 10 e a₈ = 25. Ache r, a₁, a₁₅ e S₁₅.</p>
     <div class="eq">a₈ − a₃ = 5r ⇒ 15 = 5r ⇒ r = 3<br>a₁ = a₃ − 2r = 10 − 6 = 4<br>a₁₅ = 4 + 14 · 3 = 46<br>S₁₅ = (4 + 46) · 15 / 2 = 375</div>
@@ -539,6 +586,7 @@ body.print-exam details.answer{display:none!important}
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Se é PA ou PG e qual a razão (com a conta que mostra isso), a fórmula usada antes de substituir os valores e, nas somas, quantos termos existem.</p></div>
 </article>
 <article class="lesson" data-topic="sequencias" data-n="3" data-title="Pegadinhas de sequências" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Índices, razão 1 na PG e contagem de termos: os deslizes mais comuns.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>a₁₀ = a₁ + 9r (não 10r).</li>
     <li>PG com q = 1: Sₙ = n · a₁ (a fórmula divide por zero).</li>
@@ -551,17 +599,20 @@ body.print-exam details.answer{display:none!important}
 
 <!-- ===== INDUÇÃO ===== -->
 <article class="lesson" data-topic="inducao" data-n="1" data-title="Princípio da indução e modelo de resposta" data-short="Princípio e modelo de resposta" data-kind="Teoria">
+  <p class="lead">A indução prova uma afirmação para infinitos n em dois passos; aqui está o modelo de resposta que a correção pontua.</p>
   <div class="callout"><p class="callout-title">Definição</p><p><b>Princípio da Indução:</b> seja P(n) uma afirmação sobre inteiros n ≥ n₀. Se (1) P(n₀) é verdadeira (<b>base</b>) e (2) para todo k ≥ n₀, P(k) ⇒ P(k + 1) (<b>passo</b>), então P(n) vale para todo n ≥ n₀.</p></div>
   <h2>Modelo para a prova (copie a estrutura)</h2>
   <ol><li><b>Afirmação:</b> escreva P(n) claramente.</li><li><b>Base:</b> calcule os <i>dois lados</i> para n = n₀ (o menor valor do enunciado) e mostre que são iguais/satisfazem.</li><li><b>Hipótese de indução:</b> "Suponha P(k) verdadeira para algum k ≥ n₀" e escreva P(k).</li><li><b>Passo:</b> escreva o que quer provar, P(k + 1). Parta de um lado, <b>use a HI</b> (indique onde!) e chegue no outro.</li><li><b>Conclusão:</b> "pelo princípio da indução, P(n) vale para todo n ≥ n₀".</li></ol>
+  <p><b>Indução forte</b> (variação): na hipótese supõe-se P(n₀), …, P(k) todas verdadeiras; é útil em recorrências que usam dois termos anteriores, como Fibonacci (aí a base precisa de dois casos).</p>
   <p>Somatórios: separe o último termo. Divisibilidade: escreva a HI como "= m·d" e faça aparecer a expressão de k. Desigualdades: use a HI e depois uma desigualdade simples (como 2k ≥ k + 1).</p>
   <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Os cinco rótulos — Afirmação, Base, Hipótese de indução, Passo (marcando onde usou a HI) e Conclusão. A correção costuma pontuar cada um separadamente.</p></div>
 </article>
 <article class="lesson" data-topic="inducao" data-n="2" data-title="Quatro demonstrações completas" data-short="Demonstrações resolvidas" data-kind="Exemplo">
-  <p>Somatório, divisibilidade e desigualdade: as estruturas que mais caem, escritas por extenso.</p>
+  <p class="lead">Somatório, divisibilidade e desigualdade: as estruturas que mais caem, escritas por extenso com os cinco rótulos.</p>
   <div data-ind="0"></div><div data-ind="3"></div><div data-ind="4"></div><div data-ind="1"></div>
 </article>
 <article class="lesson" data-topic="inducao" data-n="3" data-title="Pegadinhas de indução" data-short="Pegadinhas" data-kind="Revisão">
+  <p class="lead">Os erros que invalidam uma demonstração por indução, mesmo com a conta certa.</p>
   <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
     <li>Não "suponha P(k + 1)" — isso é o que se quer provar.</li>
     <li>Base no n₀ do enunciado (ex.: n! &gt; 2ⁿ começa em n = 4; 2n + 1 &lt; 2ⁿ começa em n = 3).</li>
@@ -595,16 +646,34 @@ body.print-exam details.answer{display:none!important}
 <section class="page" id="p-simulado" hidden>
   <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Simulado</div>
   <h1 class="page-title">Simulado discursivo</h1>
-  <p class="page-sub">8 questões como na prova: 4 do 1º bimestre e 4 do 2º, cada uma de um assunto diferente, valendo 1,25 ponto. Os números mudam a cada "Gerar nova prova". Resolva no papel, abra o gabarito e marque como foi para ver a nota estimada.</p>
+  <p class="page-sub">8 questões como na prova: 4 do 1º bimestre e 4 do 2º, cada uma de um assunto diferente, valendo 1,25 ponto. Relações e Indução sempre caem; os outros assuntos são sorteados. Resolva no papel, clique em "Corrigir prova" e marque como foi cada questão. A prova e as suas marcações ficam salvas neste navegador.</p>
   <div class="card sim-bar">
-    <button class="btn btn-course btn-sm" id="newExam">Gerar nova prova</button>
-    <button class="btn btn-sm" id="tStart">Cronômetro 1h40</button>
-    <span class="timer" id="timer" title="Duplo clique para zerar">1:40:00</span>
-    <button class="btn btn-sm" id="showAll">Mostrar gabaritos</button>
-    <button class="btn btn-sm" id="printExam">Imprimir</button>
-    <span class="sim-score">Nota estimada <b id="simScore">0,00</b> / 10</span>
+    <div class="seg" role="group" aria-label="Formato do simulado"><button type="button" data-mode="real" aria-pressed="true" class="on">Prova real</button><button type="button" data-mode="treino" aria-pressed="false">Treino completo</button></div>
+    <button type="button" class="btn btn-sm timer-btn" id="tToggle" aria-pressed="false" title="Iniciar/pausar o cronômetro de 1h40 (duplo clique zera)"><span aria-hidden="true" id="tIcon">▶</span><span class="timer" id="timer">1:40:00</span><span class="sr-only" id="tState">cronômetro parado</span></button>
+    <button type="button" class="btn btn-primary btn-sm" id="showAll">Corrigir prova</button>
+    <button type="button" class="btn btn-sm" id="newExam">Nova prova</button>
+    <button type="button" class="btn btn-sm" id="printExam">Imprimir</button>
+    <span class="sim-score" aria-live="polite">Nota estimada <b id="simScore">0,00</b> / 10</span>
   </div>
+  <p class="sim-note" id="simNote">Prova real: 2–3 itens por questão, no tamanho de uma prova de 1h40. Treino completo: todos os itens de cada questão.</p>
   <div id="examList"></div>
+</section>
+
+<!-- ================= PROVAS PREVISTAS ================= -->
+<section class="page" id="p-previstas" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Provas previstas</div>
+  <h1 class="page-title">Provas previstas</h1>
+  <p class="page-sub">Três provas completas no formato esperado (8 questões, 1,25 ponto cada), com resolução escrita como se espera na discursiva e os critérios de correção de cada item. Faça com o cronômetro, corrija e marque como foi; suas marcações ficam salvas neste navegador.</p>
+  <div id="prevWrap">
+  <nav class="tabs prev-tabs" id="prevTabs" aria-label="Escolher prova prevista"></nav>
+  <div class="card sim-bar" id="prevBar">
+    <button type="button" class="btn btn-sm timer-btn" id="pToggle" aria-pressed="false" title="Iniciar/pausar o cronômetro de 1h40 (duplo clique zera)"><span aria-hidden="true" id="pIcon">▶</span><span class="timer" id="pTimer">1:40:00</span><span class="sr-only" id="pState">cronômetro parado</span></button>
+    <button type="button" class="btn btn-primary btn-sm" id="prevShow">Corrigir prova</button>
+    <button type="button" class="btn btn-sm" id="prevPrint">Imprimir</button>
+    <span class="sim-score" aria-live="polite">Nota estimada <b id="prevScore">0,00</b> / 10</span>
+  </div>
+  <div id="prevList"></div>
+  </div>
 </section>
 
 <!-- ================= FERRAMENTAS ================= -->
@@ -614,35 +683,35 @@ body.print-exam details.answer{display:none!important}
   <p class="page-sub">Calculadoras que mostram a conta. Digite seus próprios dados (ou os de uma lista de exercícios) e confira o passo a passo. Separe elementos por vírgula; pares no formato (a,b).</p>
   <nav class="tabs" id="toolTabs"></nav>
   <div class="card tool-card" id="tool-conj" data-name="Conjuntos">
-    <h3>Conjuntos</h3><p class="muted">União, interseção, diferenças, complementares, P(A) e A × B.</p>
+    <h2>Conjuntos</h2><p class="muted">União, interseção, diferenças, complementares, P(A) e A × B.</p>
     <div class="form-row"><div class="field"><label for="cA">A</label><input class="input" id="cA" value="1, 2, 3, 5"></div><div class="field"><label for="cB">B</label><input class="input" id="cB" value="2, 4, 5"></div><div class="field"><label for="cU">U (universo)</label><input class="input" id="cU" value="1, 2, 3, 4, 5, 6"></div></div>
     <div class="out" id="cOut"></div>
   </div>
   <div class="card tool-card" id="tool-rel" data-name="Relações">
-    <h3>Relações</h3><p class="muted">Matriz, dígrafo, propriedades com justificativa, fechos, equivalência/ordem parcial e Hasse.</p>
+    <h2>Relações</h2><p class="muted">Matriz, dígrafo, propriedades com justificativa, fechos, equivalência/ordem parcial e Hasse.</p>
     <div class="form-row"><div class="field"><label for="rA">Conjunto A</label><input class="input" id="rA" value="1, 2, 3, 4"></div><div class="field wide"><label for="rR">Pares de R</label><input class="input" id="rR" value="(1,2), (2,3), (3,4), (2,2)"></div></div>
     <div class="toolbar" id="relPresets" style="margin:10px 0 0"></div>
     <div class="out" id="rOut"></div>
   </div>
   <div class="card tool-card" id="tool-mdc" data-name="MDC e MMC">
-    <h3>MDC e MMC</h3><p class="muted">Euclides (tabela), fatoração, mdc · mmc e Bézout. Com 3 ou mais números, usa fatoração.</p>
+    <h2>MDC e MMC</h2><p class="muted">Euclides (tabela), fatoração, mdc · mmc e Bézout. Com 3 ou mais números, usa fatoração.</p>
     <div class="form-row"><div class="field"><label for="mN">Números</label><input class="input" id="mN" value="252, 198"></div></div>
     <div class="out" id="mOut"></div>
   </div>
   <div class="card tool-card" id="tool-cong" data-name="Congruência">
-    <h3>Congruência</h3><p class="muted">Resto de aᵏ mod n, equação ax ≡ b (mod n) e teste a ≡ b (mod n).</p>
-    <h4 class="sub-h">Resto de uma potência</h4>
+    <h2>Congruência</h2><p class="muted">Resto de aᵏ mod n, equação ax ≡ b (mod n) e teste a ≡ b (mod n).</p>
+    <h3 class="sub-h">Resto de uma potência</h3>
     <div class="form-row"><div class="field"><label for="pA">a (base)</label><input class="input" id="pA" value="7" inputmode="numeric"></div><div class="field"><label for="pK">k (expoente)</label><input class="input" id="pK" value="2026" inputmode="numeric"></div><div class="field"><label for="pN">n (módulo)</label><input class="input" id="pN" value="10" inputmode="numeric"></div></div>
     <div class="out" id="pOut"></div>
-    <h4 class="sub-h">Equação ax ≡ b (mod n)</h4>
+    <h3 class="sub-h">Equação ax ≡ b (mod n)</h3>
     <div class="form-row"><div class="field"><label for="lA">a</label><input class="input" id="lA" value="6" inputmode="numeric"></div><div class="field"><label for="lB">b</label><input class="input" id="lB" value="4" inputmode="numeric"></div><div class="field"><label for="lN">n</label><input class="input" id="lN" value="10" inputmode="numeric"></div></div>
     <div class="out" id="lOut"></div>
-    <h4 class="sub-h">Teste a ≡ b (mod n)</h4>
+    <h3 class="sub-h">Teste a ≡ b (mod n)</h3>
     <div class="form-row"><div class="field"><label for="qA">a</label><input class="input" id="qA" value="-17" inputmode="numeric"></div><div class="field"><label for="qB">b</label><input class="input" id="qB" value="3" inputmode="numeric"></div><div class="field"><label for="qN">n</label><input class="input" id="qN" value="5" inputmode="numeric"></div></div>
     <div class="out" id="qOut"></div>
   </div>
   <div class="card tool-card" id="tool-func" data-name="Funções finitas">
-    <h3>Funções finitas</h3><p class="muted">Verifica se é função, domínio/imagem, injetora/sobrejetora/bijetora e a inversa.</p>
+    <h2>Funções finitas</h2><p class="muted">Verifica se é função, domínio/imagem, injetora/sobrejetora/bijetora e a inversa.</p>
     <div class="form-row"><div class="field"><label for="fA">A (domínio)</label><input class="input" id="fA" value="1, 2, 3"></div><div class="field"><label for="fB">B (contradomínio)</label><input class="input" id="fB" value="a, b, c"></div><div class="field"><label for="fF">Pares de f</label><input class="input" id="fF" value="(1,b), (2,c), (3,a)"></div></div>
     <div class="out" id="fOut"></div>
   </div>
@@ -666,7 +735,7 @@ body.print-exam details.answer{display:none!important}
   <h1 class="page-title">Resumo essencial</h1>
   <p class="page-sub">Fórmulas e definições que mais aparecem, mais um guia de como escrever a resposta na prova discursiva.</p>
   <div class="sum-grid">
-    <div class="card wide"><span class="badge exam">Prova discursiva</span><h3>Como escrever a resposta</h3>
+    <div class="card wide"><span class="badge exam">Prova discursiva</span><h2 class="card-h">Como escrever a resposta</h2>
       <ul>
         <li><b>Escreva o que está fazendo</b> antes da conta: "Pelo algoritmo de Euclides…", "Pela definição, a ≡ b (mod n) ⇔ n | (a − b)…". A correção dá ponto pelo raciocínio.</li>
         <li><b>Justifique o "não" com um contraexemplo concreto</b>: "não é transitiva, pois (1,2) ∈ R e (2,3) ∈ R, mas (1,3) ∉ R".</li>
@@ -677,30 +746,30 @@ body.print-exam details.answer{display:none!important}
         <li><b>Destaque a resposta final</b> (caixa ou "Resposta: …") e responda exatamente o que foi perguntado.</li>
         <li><b>Gestão do tempo</b>: 8 questões em ~100 min ⇒ ~12 min cada. Comece pelos assuntos que você domina; não deixe item em branco — escreva a definição e o início do raciocínio.</li>
       </ul></div>
-    <div class="card"><span class="badge course">Conjuntos</span><h3>Contagem com conjuntos</h3>
+    <div class="card"><span class="badge course">Conjuntos</span><h2 class="card-h">Contagem com conjuntos</h2>
       <div class="eq">|A ∪ B| = |A| + |B| − |A ∩ B|<br>|A ∪ B ∪ C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>|A × B| = |A| · |B|<br>|P(A)| = 2<sup>|A|</sup> · P(∅) = {∅}</div>
       <p>De Morgan: (A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′ · A − B = A ∩ B′</p></div>
-    <div class="card"><span class="badge course">Relações</span><h3>Propriedades e fechos</h3>
+    <div class="card"><span class="badge course">Relações</span><h2 class="card-h">Propriedades e fechos</h2>
       <div class="table-wrap"><table><tr><th>Nº de relações</th><td>A→B: 2<sup>m·n</sup> · em A: 2<sup>n²</sup></td></tr><tr><th>Reflexiva</th><td>todo (a, a)</td></tr><tr><th>Simétrica</th><td>(a,b) ⇒ (b,a)</td></tr><tr><th>Antissim.</th><td>(a,b),(b,a) ⇒ a = b</td></tr><tr><th>Transitiva</th><td>(a,b),(b,c) ⇒ (a,c)</td></tr><tr><th>Fechos</th><td>r = R ∪ Δ · s = R ∪ R⁻¹ · t = R ∪ R² ∪ … (Warshall)</td></tr></table></div>
       <p>Equivalência = R + S + T (classes). Ordem parcial = R + AS + T (Hasse).</p></div>
-    <div class="card"><span class="badge course">Hasse</span><h3>Diagrama de Hasse</h3>
+    <div class="card"><span class="badge course">Hasse</span><h2 class="card-h">Diagrama de Hasse</h2>
       <ol><li>tire laços</li><li>tire arestas transitivas</li><li>menores embaixo, sem setas</li></ol>
       <p>Minimal: ninguém abaixo. Mínimo: abaixo de todos (único, se existir).</p></div>
-    <div class="card"><span class="badge course">MDC · MMC</span><h3>Divisibilidade</h3>
+    <div class="card"><span class="badge course">MDC · MMC</span><h2 class="card-h">Divisibilidade</h2>
       <div class="eq">a = b·q + r ⇒ mdc(a, b) = mdc(b, r)<br>mdc(a, b) · mmc(a, b) = a · b<br>ax + by = mdc(a, b) (Bézout)</div>
       <p>mdc: comuns, menor expoente · mmc: todos, maior expoente.</p></div>
-    <div class="card"><span class="badge course">Congruência</span><h3>Aritmética modular</h3>
+    <div class="card"><span class="badge course">Congruência</span><h2 class="card-h">Aritmética modular</h2>
       <div class="eq">a ≡ b (mod n) ⇔ n | (a − b)<br>a ≡ b, c ≡ d ⇒ a+c ≡ b+d, ac ≡ bd, aᵏ ≡ bᵏ<br>Fermat: aᵖ⁻¹ ≡ 1 (mod p), p primo, p ∤ a<br>ax ≡ b (mod n): solução ⇔ d = mdc(a,n) | b; d soluções</div></div>
-    <div class="card"><span class="badge course">Funções</span><h3>Funções, inversa, composta</h3>
+    <div class="card"><span class="badge course">Funções</span><h2 class="card-h">Funções, inversa, composta</h2>
       <div class="table-wrap"><table><tr><th>Injetora</th><td>f(x₁) = f(x₂) ⇒ x₁ = x₂</td></tr><tr><th>Sobrejetora</th><td>Im = CD</td></tr><tr><th>Bijetora</th><td>as duas ⇔ existe f⁻¹</td></tr><tr><th>Nº de funções</th><td>|B|<sup>|A|</sup></td></tr><tr><th>Composta</th><td>(g∘f)(x) = g(f(x)) — f primeiro</td></tr><tr><th>Inversa</th><td>y = f(x), isola x, troca x ↔ y</td></tr></table></div>
       <div class="eq">f⁻¹∘f = id · (g∘f)⁻¹ = f⁻¹∘g⁻¹ · D(f⁻¹) = Im(f)</div></div>
-    <div class="card"><span class="badge course">Contagem</span><h3>Fórmulas</h3>
+    <div class="card"><span class="badge course">Contagem</span><h2 class="card-h">Fórmulas</h2>
       <div class="eq">P(n) = n!<br>A(n, p) = n!/(n − p)!<br>C(n, p) = n!/(p!(n − p)!)<br>anagramas c/ repetição: n!/(α!β!…)<br>A(n, p) = C(n, p) · p!</div>
       <p>Ordem importa → arranjo. Não importa → combinação. "Pelo menos 1" → total − nenhum.</p></div>
-    <div class="card"><span class="badge course">Sequências</span><h3>PA e PG</h3>
+    <div class="card"><span class="badge course">Sequências</span><h2 class="card-h">PA e PG</h2>
       <div class="eq">PA: aₙ = a₁ + (n − 1)r · Sₙ = (a₁ + aₙ)n/2<br>PG: aₙ = a₁qⁿ⁻¹ · Sₙ = a₁(qⁿ − 1)/(q − 1)</div>
       <p>Σ<sub>i=1</sub><sup>n</sup> i = n(n+1)/2 · Σ (2i − 1) = n² · Σ i² = n(n+1)(2n+1)/6 · Σ 2<sup>i−1</sup> = 2ⁿ − 1</p></div>
-    <div class="card"><span class="badge course">Indução</span><h3>Esqueleto da prova</h3>
+    <div class="card"><span class="badge course">Indução</span><h2 class="card-h">Esqueleto da prova</h2>
       <ol><li><b>Base:</b> P(n₀), dois lados calculados.</li><li><b>HI:</b> suponha P(k), k ≥ n₀.</li><li><b>Passo:</b> prove P(k + 1) usando a HI (marque onde).</li><li><b>Conclusão:</b> pelo PIM, vale ∀ n ≥ n₀.</li></ol></div>
   </div>
 </section>
@@ -709,6 +778,7 @@ body.print-exam details.answer{display:none!important}
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="provas-previstas.js" onerror="window.ALG_PROVAS_PREVISTAS = window.ALG_PROVAS_PREVISTAS || null"></script>
 <script>
 /*LIB-START*/
 /* ================= BIBLIOTECA MATEMÁTICA (sem DOM) ================= */
@@ -834,7 +904,7 @@ function digraphSVG(A, R, cap) {
     }
   }
   A.forEach((a, i) => { s += `<circle class="g-n" cx="${f(pos[i][0])}" cy="${f(pos[i][1])}" r="${nr}"/><text class="g-t" x="${f(pos[i][0])}" y="${f(pos[i][1] + 5)}">${fmtEl(a)}</text>`; });
-  return `<figure class="fig"><svg class="g" viewBox="0 0 ${W} 300" width="${W}" height="300" role="img" aria-label="Dígrafo"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="g-a"/></marker></defs>${s}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  return `<figure class="fig"><svg class="g" viewBox="0 0 ${W} 300" width="${W}" height="300" role="img" aria-label="${esc('Dígrafo de R = ' + fpairs(R).replace(/&[a-z#0-9]+;/g, m => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" }[m] || m)))}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="g-a"/></marker></defs>${s}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 }
 function hasseSVG(A, cov, cap, label = fmtEl) {
   const lv = hasseLevels(A, cov), L = Math.max(0, ...lv.values());
@@ -849,46 +919,69 @@ function hasseSVG(A, cov, cap, label = fmtEl) {
   let s = '';
   cov.forEach(([a, b]) => { const [x1, y1] = pos.get(a), [x2, y2] = pos.get(b); s += `<line class="g-h" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`; });
   A.forEach(a => { const [x, y] = pos.get(a), t = label(a), w = Math.max(30, String(t).replace(/&\w+;/g, 'x').length * 8 + 14); s += `<rect class="g-n" x="${(x - w / 2).toFixed(1)}" y="${y - 13}" width="${w}" height="26" rx="13"/><text class="g-t" x="${x.toFixed(1)}" y="${y + 5}">${t}</text>`; });
-  return `<figure class="fig"><svg class="g" viewBox="0 0 ${W.toFixed(0)} ${H}" width="${W.toFixed(0)}" height="${H}" role="img" aria-label="Diagrama de Hasse">${s}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  return `<figure class="fig"><svg class="g" viewBox="0 0 ${W.toFixed(0)} ${H}" width="${W.toFixed(0)}" height="${H}" role="img" aria-label="${esc('Diagrama de Hasse com ' + A.length + ' elementos; arestas (de baixo para cima): ' + (cov.length ? cov.map(([a, b]) => String(label(a)) + ' – ' + String(label(b))).join('; ') : 'nenhuma').replace(/&amp;/g, '&'))}">${s}</svg>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 }
 function matrixHTML(A, B, has) { return `<div class="mx"><table class="mat"><tr><th>R</th>${B.map(b => `<th>${fmtEl(b)}</th>`).join('')}</tr>${A.map(a => `<tr><th>${fmtEl(a)}</th>${B.map(b => `<td class="${has(a, b) ? 'one' : ''}">${has(a, b) ? 1 : 0}</td>`).join('')}</tr>`).join('')}</table></div>`; }
 
 /* ---------- blocos de resolução ---------- */
 const P = (h) => `<p>${h}</p>`;
 const EQ = (...lines) => `<div class="eq">${lines.join('<br>')}</div>`;
-const IT = (l, h) => `<p class="it"><b>${l})</b> ${h}</p>`;
+const IT = (l, h) => `<p class="it"><b>${/[.:]$/.test(l) ? l : l + ')'}</b> ${h}</p>`;
+/* modo do simulado: 'real' (2–3 itens por questão, padrão) ou 'treino' (todos os itens) */
+let _mode = 'real';
+const setMode = m => { _mode = m === 'treino' ? 'treino' : 'real'; };
+const REAL = () => _mode === 'real';
+/* monta enunciado + resolução a partir de itens independentes { q, h, s }, reetiquetando a), b), … */
+function assemble(intro, items, keep) {
+  const it = keep ? keep.map(i => items[i]) : items;
+  return { q: intro + it.map((x, k) => `<br>${'abcdef'[k]}) ${x.q}`).join(''), s: it.map((x, k) => IT('abcdef'[k], x.h || '') + (x.s || '')).join('') };
+}
 const OK = h => `<span class="ok">✓ ${h}</span>`;
 const NO = h => `<span class="no">✗ ${h}</span>`;
 const BOX = h => `<div class="ans">${h}</div>`;
 
 /* ---------- relação: resolução completa ---------- */
 function relSolution(A, R, opt = {}) {
+  /* opt.parts: quais partes mostrar ('mat', 'props', 'clos', 'closT', 'cls'); padrão = tudo.
+     As variáveis genéricas usam x, y, z para não colidir com elementos chamados a, b, c. */
   const an = analyze(A, R); const has = an.has; let h = '';
-  const L = opt.letters || ['a', 'b', 'c', 'd'];
-  h += IT(L[0], 'Matriz (linha = 1º elemento do par, coluna = 2º) e dígrafo (cada par (x, y) vira uma seta x → y; (x, x) vira laço):');
-  h += `<div class="duo">${matrixHTML(A, A, has)}${digraphSVG(A, R, 'Dígrafo de R')}</div>`;
-  h += IT(L[1], 'Propriedades:');
-  h += '<ul class="props">';
-  h += `<li><b>Reflexiva?</b> ${an.refl ? OK('Sim') + ` — todo elemento tem laço: ${A.map(a => fp(a, a)).join(', ')} ∈ R.` : NO('Não') + ` — ${fp(an.missRef[0], an.missRef[0])} ∉ R${an.missRef.length > 1 ? ` (faltam ${an.missRef.map(a => fp(a, a)).join(', ')})` : ''}. Reflexiva exige (a, a) para <i>todo</i> a ∈ A.`}</li>`;
-  const off = R.filter(([a, b]) => a !== b);
-  h += `<li><b>Simétrica?</b> ${an.sym ? OK('Sim') + (off.length ? ' — para cada (a, b) ∈ R o par (b, a) também está em R: ' + off.filter(([a, b]) => A.indexOf(a) < A.indexOf(b)).map(([a, b]) => fp(a, b) + ' e ' + fp(b, a)).join('; ') + '.' : ' — R só tem laços (ou é vazia), então não há contraexemplo.') : NO('Não') + ` — ${fp(...an.symBad[0])} ∈ R mas ${fp(an.symBad[0][1], an.symBad[0][0])} ∉ R.`}</li>`;
-  h += `<li><b>Antissimétrica?</b> ${an.anti ? OK('Sim') + ' — não existem a ≠ b com (a, b) e (b, a) ambos em R.' : NO('Não') + ` — ${fp(...an.antiBad[0])} e ${fp(an.antiBad[0][1], an.antiBad[0][0])} ∈ R com ${fmtEl(an.antiBad[0][0])} ≠ ${fmtEl(an.antiBad[0][1])}.`}</li>`;
-  if (an.trans) h += `<li><b>Transitiva?</b> ${OK('Sim')} — conferindo todos os encadeamentos (a, b), (b, c) ∈ R, o par (a, c) sempre está em R${(() => { const ch = []; for (const [a, b] of R) for (const [c, d] of R) if (b === c && a !== b && c !== d) ch.push(`${fp(a, b)},${fp(c, d)} ⇒ ${fp(a, d)} ✓`); return ch.length ? ': ' + ch.slice(0, 6).join('; ') + (ch.length > 6 ? '; …' : '') : ' (não há encadeamento sem laço que gere par novo)'; })()}.</li>`;
-  else { const [a, b, d] = an.transBad[0]; h += `<li><b>Transitiva?</b> ${NO('Não')} — ${fp(a, b)} ∈ R e ${fp(b, d)} ∈ R, mas ${fp(a, d)} ∉ R.</li>`; }
-  h += '</ul>';
-  if (opt.closures !== false) {
-    h += IT(L[2], 'Fechos (menor relação que contém R e tem a propriedade):');
-    const cr = closRefl(A, R), cs = closSym(A, R), ct = closTrans(A, R);
+  const parts = opt.parts || (opt.closures === false ? ['mat', 'props', 'cls'] : ['mat', 'props', 'clos', 'cls']);
+  const L = opt.letters || ['a', 'b', 'c', 'd']; let li = 0;
+  if (parts.includes('mat')) {
+    h += IT(L[li++], 'Matriz (linha = 1º elemento do par, coluna = 2º) e dígrafo (cada par (x, y) vira uma seta x → y; (x, x) vira laço):');
+    h += `<div class="duo">${matrixHTML(A, A, has)}${digraphSVG(A, R, 'Dígrafo de R')}</div>`;
+  }
+  if (parts.includes('props')) {
+    h += IT(L[li++], 'Propriedades:');
+    h += '<ul class="props">';
+    h += `<li><b>Reflexiva?</b> ${an.refl ? OK('Sim') + ` — todo elemento tem laço: ${A.map(a => fp(a, a)).join(', ')} ∈ R.` : NO('Não') + ` — ${fp(an.missRef[0], an.missRef[0])} ∉ R${an.missRef.length > 1 ? ` (faltam ${an.missRef.map(a => fp(a, a)).join(', ')})` : ''}. Reflexiva exige (x, x) ∈ R para <i>todo</i> x ∈ A.`}</li>`;
+    const off = R.filter(([a, b]) => a !== b);
+    h += `<li><b>Simétrica?</b> ${an.sym ? OK('Sim') + (off.length ? ' — para cada (x, y) ∈ R o par (y, x) também está em R: ' + off.filter(([a, b]) => A.indexOf(a) < A.indexOf(b)).map(([a, b]) => fp(a, b) + ' e ' + fp(b, a)).join('; ') + '.' : ' — R só tem laços (ou é vazia), então não há contraexemplo.') : NO('Não') + ` — ${fp(...an.symBad[0])} ∈ R mas ${fp(an.symBad[0][1], an.symBad[0][0])} ∉ R.`}</li>`;
+    h += `<li><b>Antissimétrica?</b> ${an.anti ? OK('Sim') + ' — não existem x ≠ y com (x, y) e (y, x) ambos em R.' : NO('Não') + ` — ${fp(...an.antiBad[0])} e ${fp(an.antiBad[0][1], an.antiBad[0][0])} ∈ R com ${fmtEl(an.antiBad[0][0])} ≠ ${fmtEl(an.antiBad[0][1])}.`}</li>`;
+    if (an.trans) h += `<li><b>Transitiva?</b> ${OK('Sim')} — conferindo todos os encadeamentos (x, y), (y, z) ∈ R, o par (x, z) sempre está em R${(() => { const ch = []; for (const [a, b] of R) for (const [c, d] of R) if (b === c && a !== b && c !== d) ch.push(`${fp(a, b)},${fp(c, d)} ⇒ ${fp(a, d)} ✓`); return ch.length ? ': ' + ch.slice(0, 6).join('; ') + (ch.length > 6 ? '; …' : '') : ' (não há encadeamento sem laço que gere par novo)'; })()}.</li>`;
+    else { const [a, b, d] = an.transBad[0]; h += `<li><b>Transitiva?</b> ${NO('Não')} — ${fp(a, b)} ∈ R e ${fp(b, d)} ∈ R, mas ${fp(a, d)} ∉ R.</li>`; }
+    h += '</ul>';
+  }
+  const ct = closTrans(A, R);
+  const transBlock = () => {
+    let t = `<p><b>Fecho transitivo</b> t(R): enquanto houver (x, y) e (y, z) em R sem (x, z), acrescente (x, z).</p>`;
+    if (!ct.rounds.length) t += P('R já é transitiva: t(R) = R.');
+    else ct.rounds.forEach((rd, i) => { t += EQ(`Rodada ${i + 1}: ` + rd.map(x => `${fp(...x.via[0])},${fp(...x.via[1])} ⇒ ${fp(...x.p)}`).join('<br>' + '&nbsp;'.repeat(11))); });
+    if (ct.rounds.length) t += P('Na rodada seguinte nenhum par novo aparece, então o processo parou.');
+    t += EQ('t(R) = ' + fpairs(ct.pairs));
+    if (ct.rounds.length) t += digraphSVG(A, ct.pairs, 'Dígrafo do fecho transitivo t(R)');
+    return t;
+  };
+  if (parts.includes('clos')) {
+    h += IT(L[li++], 'Fechos (menor relação que contém R e tem a propriedade):');
+    const cr = closRefl(A, R), cs = closSym(A, R);
     h += `<p><b>Fecho reflexivo</b> r(R) = R ∪ Δ<sub>A</sub>: ${cr.add.length ? 'acrescentamos ' + cr.add.map(p => fp(...p)).join(', ') : 'R já é reflexiva, nada a acrescentar'}.</p>` + EQ('r(R) = ' + fpairs(cr.pairs));
     h += `<p><b>Fecho simétrico</b> s(R) = R ∪ R⁻¹: ${cs.add.length ? 'acrescentamos o inverso dos pares sem volta: ' + cs.add.map(p => fp(...p)).join(', ') : 'R já é simétrica, nada a acrescentar'}.</p>` + EQ('s(R) = ' + fpairs(cs.pairs));
-    h += `<p><b>Fecho transitivo</b> t(R): enquanto houver (a, b) e (b, c) sem (a, c), acrescente (a, c).</p>`;
-    if (!ct.rounds.length) h += P('R já é transitiva: t(R) = R.');
-    else ct.rounds.forEach((rd, i) => { h += EQ(`Rodada ${i + 1}: ` + rd.map(x => `${fp(...x.via[0])},${fp(...x.via[1])} ⇒ ${fp(...x.p)}`).join('<br>' + '&nbsp;'.repeat(11))); });
-    if (ct.rounds.length) h += P('Na rodada seguinte nenhum par novo aparece, então o processo parou.');
-    h += EQ('t(R) = ' + fpairs(ct.pairs));
-    if (ct.rounds.length) h += digraphSVG(A, ct.pairs, 'Dígrafo do fecho transitivo t(R)');
+    h += transBlock();
+  } else if (parts.includes('closT')) {
+    h += IT(L[li++], 'Fecho transitivo (menor relação transitiva que contém R):') + transBlock();
   }
-  h += classify(A, R, an);
+  if (parts.includes('cls')) h += classify(A, R, an);
   return h;
 }
 function classify(A, R, an = analyze(A, R)) {
@@ -904,11 +997,12 @@ function posetSolution(A, R, opt = {}) {
   const cov = hasseCovers(A, R), has = relHas(R); let h = '';
   const L = opt.letters || ['a', 'b', 'c', 'd'];
   if (opt.div) h += IT(L[0], 'A divisibilidade é ordem parcial em inteiros positivos:') + '<ul class="props"><li><b>Reflexiva:</b> a | a, pois a = a · 1.</li><li><b>Antissimétrica:</b> se a | b e b | a, então b = a·k e a = b·m ⇒ a = a·k·m ⇒ k·m = 1 ⇒ k = m = 1 (positivos) ⇒ a = b.</li><li><b>Transitiva:</b> se a | b e b | c, então b = a·k e c = b·m ⇒ c = a·(k·m) ⇒ a | c.</li></ul>';
+  else if (opt.proof) h += IT(L[0], opt.proof);
   else { const an = analyze(A, R); h += IT(L[0], 'Verificação de ordem parcial:') + `<ul class="props"><li>Reflexiva: ${an.refl ? OK('sim') : NO('não')}</li><li>Antissimétrica: ${an.anti ? OK('sim') : NO('não')}</li><li>Transitiva: ${an.trans ? OK('sim') : NO('não')}</li></ul>`; }
   const nontriv = sortPairs(A, R.filter(([a, b]) => a !== b));
   h += IT(L[1], `Pares (a, b) com a ≠ b da relação: ${fpairs(nontriv)}. Para o Hasse tiramos os laços e as arestas que saem por transitividade:`);
   const trans = nontriv.filter(([a, b]) => !cov.some(c => c[0] === a && c[1] === b));
-  if (trans.length) h += EQ(...trans.map(([a, b]) => { const c = A.find(c => c !== a && c !== b && has(a, c) && has(c, b)); return `${fp(a, b)} removida: ${fmtEl(a)} ${opt.div ? '|' : '≤'} ${fmtEl(c)} ${opt.div ? '|' : '≤'} ${fmtEl(b)}`; }));
+  if (trans.length) h += EQ(...trans.map(([a, b]) => { const c = A.find(c => c !== a && c !== b && has(a, c) && has(c, b)); const sy = opt.sym || (opt.div ? '|' : '≼'), lb = opt.label || fmtEl; return `${fp(a, b)} removida: ${lb(a)} ${sy} ${lb(c)} ${sy} ${lb(b)}`; }));
   h += P(`Sobram as relações de cobertura (arestas do diagrama): ${fpairs(cov)}.`);
   h += hasseSVG(A, cov, 'Diagrama de Hasse (o menor fica embaixo; as arestas sobem)', opt.label);
   const ex = extremes(A, R), lab = opt.label || fmtEl;
@@ -943,10 +1037,11 @@ function mdcSolution(nums, opt = {}) {
   h += BOX(`mdc(${nums.join(', ')}) = ${g} &nbsp;·&nbsp; mmc(${nums.join(', ')}) = ${big(l)}`);
   if (nums.length === 2) {
     const [a, b] = nums;
-    h += IT(L[2], `Conferência: mdc · mmc = a · b ⇒ ${g} · ${big(l)} = ${big(g * l)} e ${a} · ${b} = ${big(a * b)} ✓`);
+    const conf = `Conferência: mdc · mmc = a · b ⇒ ${g} · ${big(l)} = ${big(g * l)} e ${a} · ${b} = ${big(a * b)} ✓`;
+    h += opt.merge ? P(conf) : IT(L[2], conf);
     if (opt.bezout) {
       const A0 = Math.max(a, b), B0 = Math.min(a, b), ee = extEuclid(A0, B0);
-      h += IT(L[3], `Bézout: existem x, y inteiros com ${A0}x + ${B0}y = ${ee.g}. Tabela estendida (cada linha: r = ${A0}·s + ${B0}·t; nova linha = anterior − q · atual):`);
+      h += IT(L[opt.merge ? 2 : 3], `Bézout: existem x, y inteiros com ${A0}x + ${B0}y = ${ee.g}. Tabela estendida (cada linha: r = ${A0}·s + ${B0}·t; nova linha = anterior − q · atual):`);
       h += `<div class="mx"><table class="tb2"><tr><th>r</th><th>q</th><th>s</th><th>t</th></tr>${ee.rows.map(r => `<tr><td>${r.r}</td><td>${r.q}</td><td>${mn(r.s)}</td><td>${mn(r.t)}</td></tr>`).join('')}</table></div>`;
       h += BOX(`${A0} · (${mn(ee.s)}) + ${B0} · (${mn(ee.t)}) = ${A0 * ee.s} ${B0 * ee.t < 0 ? '−' : '+'} ${Math.abs(B0 * ee.t)} = ${ee.g}`);
     }
@@ -966,7 +1061,7 @@ function powSolution(a, k, n) {
     const q = Math.floor(k / d), r = k % d, val = modpowBig(a0, r, n);
     h += P(`O ciclo tem tamanho ${d} (${a0}${sup(d)} ≡ 1). Dividindo o expoente: ${k} = ${d} · ${q} + ${r}.`);
     h += EQ(`${a0}${sup(k)} = (${a0}${sup(d)})${sup(q)} · ${a0}${sup(r)} ≡ 1${sup(q)} · ${a0}${sup(r)} ≡ ${val} (mod ${n})`);
-    if (isPrime(n) && a0 % n) h += P(`<small>Alternativa (Fermat): como ${n} é primo e ${n} ∤ ${a0}, ${a0}${sup(n - 1)} ≡ 1 (mod ${n}); o ciclo ${d} sempre divide ${n - 1}.</small>`);
+    if (isPrime(n) && a0 % n) h += P(d === n - 1 ? `<small>Isso confirma o Pequeno Teorema de Fermat: ${n} é primo e ${n} ∤ ${a0}, logo ${a0}${sup(n - 1)} ≡ 1 (mod ${n}).</small>` : `<small>Alternativa (Fermat): como ${n} é primo e ${n} ∤ ${a0}, ${a0}${sup(n - 1)} ≡ 1 (mod ${n}); a ordem ${d} divide p − 1 = ${n - 1}.</small>`);
   } else {
     const bits = k.toString(2); const sq = []; let b = a0; for (let i = 0; i < bits.length; i++) { sq.push(b); b = b * b % n; }
     h += P(`Exponenciação por quadrados: ${k} = ${bits.split('').reverse().map((c, i) => c === '1' ? 2 ** i : 0).filter(Boolean).reverse().join(' + ')} (binário ${bits}).`);
@@ -983,16 +1078,18 @@ function linCongSolution(a, b, n) {
   h += P(`Calculamos d = mdc(${a}, ${n}) = ${d}${e.rows.length > 1 ? ' (Euclides: ' + e.rows.map(r => `${r.a} = ${r.b}·${r.q} + ${r.r}`).join('; ') + ')' : ''}.`);
   if (mod(b, d) !== 0) { h += P(`A congruência ax ≡ b (mod n) tem solução se e só se d | b. Como ${d} ∤ ${b}, <b>não há solução</b>.`); h += BOX('Sem solução'); return { h, sols: [] }; }
   const a1 = a / d, b1 = b / d, n1 = n / d;
-  if (d > 1) h += P(`Como ${d} | ${b}, dividimos tudo por ${d}: ${a1}x ≡ ${b1} (mod ${n1}).`);
+  if (d > 1) h += P(`Como ${d} | ${b}, dividimos tudo por ${d}: ${a1 === 1 ? '' : a1}x ≡ ${b1} (mod ${n1}).`);
   const A1 = mod(a1, n1);
   let inv = 0;
   if (n1 === 1) { h += P('Módulo 1: todo inteiro serve.'); inv = 0; }
+  else if (A1 === 1) { inv = 1; h += P(`O coeficiente já é 1: não é preciso inverso.`); }
   else {
     const ee = extEuclid(n1, A1); inv = mod(ee.t, n1);
     h += P(`Inverso de ${A1} módulo ${n1} (Euclides estendido: ${n1}·(${mn(ee.s)}) + ${A1}·(${mn(ee.t)}) = 1):`) + EQ(`${A1} · ${inv} = ${A1 * inv} = ${n1}·${Math.floor(A1 * inv / n1)} + 1 ⇒ ${A1}⁻¹ ≡ ${inv} (mod ${n1})`);
   }
   const x0 = mod(inv * b1, n1);
-  h += P(`Multiplicando os dois lados por ${inv}:`) + EQ(`x ≡ ${inv} · ${b1} = ${inv * b1} ≡ ${x0} (mod ${n1})`);
+  if (n1 > 1 && A1 !== 1) h += P(`Multiplicando os dois lados por ${inv}:`) + EQ(`x ≡ ${inv} · ${b1} = ${inv * b1} ≡ ${x0} (mod ${n1})`);
+  else if (n1 > 1) h += EQ(`x ≡ ${b1} ≡ ${x0} (mod ${n1})`);
   const sols = range(0, d - 1).map(t => x0 + t * n1);
   if (d > 1) h += P(`Voltando ao módulo ${n}: x = ${x0} + ${n1}t, t = 0, …, ${d - 1} ⇒ ${d} soluções incongruentes.`);
   h += P('Conferência: ' + sols.map(x => `${a}·${x} = ${a * x} ≡ ${mod(a * x, n)}`).join('; ') + ` (mod ${n}) ✓`);
@@ -1000,7 +1097,7 @@ function linCongSolution(a, b, n) {
   return { h, sols };
 }
 function classesHTML(m, extra = []) {
-  return EQ(...range(0, m - 1).map(r => `[${r}] = {…, ${mn(r - 2 * m)}, ${mn(r - m)}, ${r}, ${r + m}, ${r + 2 * m}, …}`)) + (extra.length ? EQ(...extra.map(x => `${mn(x)} = ${m} · (${mn(Math.floor(x / m))}) + ${mod(x, m)} ⇒ ${mn(x)} ∈ [${mod(x, m)}]`)) : '');
+  return EQ(...range(0, m - 1).map(r => `[${r}] = {…, ${mn(r - 2 * m)}, ${mn(r - m)}, ${r}, ${r + m}, ${r + 2 * m}, …}`)) + (extra.length ? EQ(...extra.map(x => `${mn(x)} = ${m} · ${wrap(mn(Math.floor(x / m)))} + ${mod(x, m)} ⇒ ${mn(x)} ∈ [${mod(x, m)}]`)) : '');
 }
 
 /* ---------- funções finitas ---------- */
@@ -1026,16 +1123,18 @@ function funcSolution(A, B, F, opt = {}) {
     return h;
   }
   h += P(`${OK('Sim')}: ${A.map(a => `${nm}(${fmtEl(a)}) = ${fmtEl(fi.img.get(a)[0])}`).join(', ')}.`);
-  h += IT(L[1], `Domínio D(${nm}) = A = ${fset(A)}; contradomínio CD(${nm}) = B = ${fset(B)}; imagem Im(${nm}) = ${fset(fi.Im)}.`);
-  h += IT(L[2], 'Classificação:') + '<ul class="props">';
+  const dom = `Domínio D(${nm}) = A = ${fset(A)}; contradomínio CD(${nm}) = B = ${fset(B)}; imagem Im(${nm}) = ${fset(fi.Im)}.`;
+  if (opt.merge) h += IT(L[1], 'Domínio, imagem e classificação:') + P(dom) + '<ul class="props">';
+  else h += IT(L[1], dom) + IT(L[2], 'Classificação:') + '<ul class="props">';
+  const Li = opt.merge ? L[2] : L[3];
   h += `<li><b>Injetora?</b> ${fi.inj ? OK('Sim') + ' — elementos diferentes de A têm imagens diferentes.' : NO('Não') + ` — ${nm}(${fmtEl(fi.injBad[0])}) = ${nm}(${fmtEl(fi.injBad[1])}) = ${fmtEl(fi.img.get(fi.injBad[0])[0])} com ${fmtEl(fi.injBad[0])} ≠ ${fmtEl(fi.injBad[1])}.`}</li>`;
-  h += `<li><b>Sobrejetora?</b> ${fi.sob ? OK('Sim') + ' — Im = CD = B.' : NO('Não') + ` — ${fset(fi.semPre)} ⊆ B não tem pré-imagem (Im ≠ CD).`}</li>`;
+  h += `<li><b>Sobrejetora?</b> ${fi.sob ? OK('Sim') + ' — Im = CD = B.' : NO('Não') + ` — ${fi.semPre.map(fmtEl).join(', ')} ∈ B ${fi.semPre.length > 1 ? 'não têm' : 'não tem'} pré-imagem (Im ≠ CD).`}</li>`;
   h += `<li><b>Bijetora?</b> ${fi.inj && fi.sob ? OK('Sim') + ' — injetora e sobrejetora.' : NO('Não') + ' — precisa ser injetora <i>e</i> sobrejetora.'}</li></ul>`;
   if (fi.inj && fi.sob) {
     const inv = A.map(a => [fi.img.get(a)[0], a]);
-    h += IT(L[3], `Como ${nm} é bijetora, existe ${nm}⁻¹: B → A, obtida invertendo cada par:`) + EQ(`${nm}⁻¹ = ${fpairs(sortPairs(B, inv, A))}`);
+    h += IT(Li, `Como ${nm} é bijetora, existe ${nm}⁻¹: B → A, obtida invertendo cada par:`) + EQ(`${nm}⁻¹ = ${fpairs(sortPairs(B, inv, A))}`);
     h += P(`Conferência: ${A.map(a => `${nm}⁻¹(${nm}(${fmtEl(a)})) = ${nm}⁻¹(${fmtEl(fi.img.get(a)[0])}) = ${fmtEl(a)}`).join('; ')} ⇒ ${nm}⁻¹ ∘ ${nm} = id<sub>A</sub> ✓`);
-  } else h += IT(L[3], `${nm} não é bijetora, logo <b>não admite inversa</b> (invertendo os pares, ${!fi.inj ? 'um elemento de B teria duas imagens' : 'algum elemento de B ficaria sem imagem'}).`);
+  } else h += IT(Li, `${nm} não é bijetora, logo <b>não admite inversa</b> (invertendo os pares, ${!fi.inj ? 'um elemento de B teria duas imagens' : 'algum elemento de B ficaria sem imagem'}).`);
   return h;
 }
 
@@ -1047,100 +1146,201 @@ const VOG = 'AEIOU';
 
 /* ================= GERADORES ================= */
 const LET = ['a', 'b', 'c', 'd', 'e', 'f'];
+const RLET = ['p', 'q', 'r', 's']; /* elementos-letra das relações: evita colidir com os itens a), b), c) */
+/* bloco de demonstração por indução com os cinco rótulos */
+function proofBlock(x) {
+  return `<div class="proof"><p><b>Afirmação.</b> ${x.P}.</p>` +
+    `<p><span class="pl">1 · Base</span> ${x.base}</p>` +
+    `<p><span class="pl">2 · Hipótese de indução (HI)</span> ${x.hi}</p>` +
+    `<p><span class="pl">3 · Passo indutivo</span> Queremos provar P(k + 1): ${x.goal}.</p>` + EQ(...x.passo) +
+    `<p>Isso é exatamente P(k + 1). <b>Conclusão:</b> pelo Princípio da Indução Matemática, P(n) vale para todo n ≥ ${x.n0 ?? 1}. ∎</p></div>`;
+}
+
+/* ---------- CONJUNTOS ---------- */
 function gConjOps() {
   const N = ri(8, 12), U = range(1, N);
   let A, B; do { A = sortS(sample(U, ri(4, 6))); B = sortS(sample(U, ri(3, 5))); } while (inter(A, B).length < 2 || inter(A, B).length > 3 || sameSet(A, B) || union(A, B).length === N);
-  const I = inter(A, B), Ac = diff(U, A), Bc = diff(U, B), Ic = diff(U, I);
-  const q = `Sejam U = ${fset(U)}, A = ${fset(A)} e B = ${fset(B)}.<br>a) Determine A ∪ B, A ∩ B, A − B e B − A.<br>b) Determine A′, B′ (complementares em U) e verifique a lei de De Morgan (A ∩ B)′ = A′ ∪ B′.<br>c) Escreva o conjunto das partes P(A ∩ B) e diga quantos elementos tem P(A).<br>d) Confira |A ∪ B| = |A| + |B| − |A ∩ B|.`;
-  let s = IT('a', 'Usando a definição de cada operação:') + EQ(`A ∪ B = {x | x ∈ A ou x ∈ B} = ${fset(union(A, B))}`, `A ∩ B = {x | x ∈ A e x ∈ B} = ${fset(I)}`, `A − B = {x | x ∈ A e x ∉ B} = ${fset(diff(A, B))}`, `B − A = ${fset(diff(B, A))}`);
-  s += IT('b', 'Complementar = o que está em U e fora do conjunto:') + EQ(`A′ = U − A = ${fset(Ac)}`, `B′ = U − B = ${fset(Bc)}`, `(A ∩ B)′ = U − ${fset(I)} = ${fset(Ic)}`, `A′ ∪ B′ = ${fset(union(Ac, Bc))}`) + P(sameSet(Ic, union(Ac, Bc)) ? 'Os dois lados são iguais, confirmando (A ∩ B)′ = A′ ∪ B′ ✓' : '');
-  const PI = powerSet(I);
-  s += IT('c', `A ∩ B = ${fset(I)} tem ${I.length} elementos, então P(A ∩ B) tem 2${sup(I.length)} = ${PI.length} elementos (sempre inclui ∅ e o próprio conjunto):`) + EQ(`P(A ∩ B) = ${fsets(PI)}`) + P(`Como |A| = ${A.length}, |P(A)| = 2${sup(A.length)} = ${2 ** A.length}.`);
-  s += IT('d', `|A ∪ B| = ${union(A, B).length} e |A| + |B| − |A ∩ B| = ${A.length} + ${B.length} − ${I.length} = ${A.length + B.length - I.length} ✓`);
-  return { t: 'conjuntos', title: 'Operações e conjunto das partes', q, s };
+  const I = inter(A, B), Ac = diff(U, A), Bc = diff(U, B), Ic = diff(U, I), PI = powerSet(I);
+  const items = [
+    { q: 'Determine A ∪ B, A ∩ B, A − B e B − A.', h: 'Usando a definição de cada operação:', s: EQ(`A ∪ B = {x | x ∈ A ou x ∈ B} = ${fset(union(A, B))}`, `A ∩ B = {x | x ∈ A e x ∈ B} = ${fset(I)}`, `A − B = {x | x ∈ A e x ∉ B} = ${fset(diff(A, B))}`, `B − A = ${fset(diff(B, A))}`) },
+    { q: 'Determine A′ e B′ (complementares em U) e verifique, neste caso, a lei de De Morgan (A ∩ B)′ = A′ ∪ B′.', h: 'Complementar = o que está em U e fora do conjunto:', s: EQ(`A′ = U − A = ${fset(Ac)}`, `B′ = U − B = ${fset(Bc)}`, `(A ∩ B)′ = U − ${fset(I)} = ${fset(Ic)}`, `A′ ∪ B′ = ${fset(union(Ac, Bc))}`) + P(sameSet(Ic, union(Ac, Bc)) ? 'Os dois lados são iguais, confirmando (A ∩ B)′ = A′ ∪ B′ neste caso ✓ (verificar num exemplo não prova a lei; a prova geral é por dupla inclusão).' : '') },
+    { q: 'Escreva o conjunto das partes P(A ∩ B) e diga quantos elementos tem P(A).', h: `A ∩ B = ${fset(I)} tem ${I.length} elementos, então P(A ∩ B) tem 2${sup(I.length)} = ${PI.length} elementos (sempre inclui ∅ e o próprio conjunto):`, s: EQ(`P(A ∩ B) = ${fsets(PI)}`) + P(`Como |A| = ${A.length}, |P(A)| = 2${sup(A.length)} = ${2 ** A.length}.`) },
+    { q: 'Confira |A ∪ B| = |A| + |B| − |A ∩ B|.', h: `|A ∪ B| = ${union(A, B).length} e |A| + |B| − |A ∩ B| = ${A.length} + ${B.length} − ${I.length} = ${A.length + B.length - I.length} ✓` },
+  ];
+  const r = assemble(`Sejam U = ${fset(U)}, A = ${fset(A)} e B = ${fset(B)}.`, items, REAL() ? [0, 1, 2] : null);
+  return { t: 'conjuntos', title: 'Operações e conjunto das partes', ...r };
 }
 function gCartesiano() {
   let A, B;
   const rules = [['a divide b', (a, b) => b % a === 0], ['a < b', (a, b) => a < b], ['a + b é ímpar', (a, b) => (a + b) % 2 === 1], ['b = a + 2', (a, b) => b === a + 2], ['a · b é par', (a, b) => a * b % 2 === 0]];
   let rule, R; do { do { A = sortS(sample(range(1, 5), ri(2, 3))); B = sortS(sample(range(2, 9), ri(2, 3))); } while (sameSet(A, B)); rule = pick(rules); R = cart(A, B).filter(([a, b]) => rule[1](a, b)); } while (R.length < 2 || R.length === A.length * B.length);
-  const q = `Sejam A = ${fset(A)} e B = ${fset(B)}.<br>a) Determine A × B e B × A. Eles são iguais?<br>b) Quantos elementos tem A × B? Quantas relações de A em B existem?<br>c) Liste R = {(a, b) ∈ A × B | ${rule[0]}}, dê o domínio, a imagem e a relação inversa R⁻¹, e represente R por matriz.`;
-  const AB = cart(A, B), BA = cart(B, A);
-  let s = IT('a', 'Produto cartesiano = todos os pares ordenados (1º do primeiro conjunto, 2º do segundo):') + EQ(`A × B = ${fpairs(AB)}`, `B × A = ${fpairs(BA)}`);
+  const AB = cart(A, B), BA = cart(B, A), n = A.length * B.length, has = relHas(R);
   const ex = AB.find(([a, b]) => !BA.some(p => p[0] === a && p[1] === b));
-  s += P(`${NO('A × B ≠ B × A')}: por exemplo ${fp(...ex)} ∈ A × B mas ${fp(...ex)} ∉ B × A (a ordem dos elementos no par importa).`);
-  const n = A.length * B.length;
-  s += IT('b', `|A × B| = |A| · |B| = ${A.length} · ${B.length} = ${n}. Uma relação de A em B é qualquer subconjunto de A × B, então existem |P(A × B)| = 2${sup(n)} = ${big(2 ** n)} relações.`);
-  const has = relHas(R);
-  s += IT('c', `Testando cada par de A × B na condição "${rule[0]}":`) + EQ(`R = ${fpairs(R)}`, `Dom(R) = ${fset(A.filter(a => R.some(p => p[0] === a)))}`, `Im(R) = ${fset(B.filter(b => R.some(p => p[1] === b)))}`, `R⁻¹ = {(b, a) | (a, b) ∈ R} = ${fpairs(sortPairs(B, R.map(([a, b]) => [b, a]), A))}`) + matrixHTML(A, B, has);
-  return { t: 'conjuntos', title: 'Produto cartesiano e relações de A em B', q, s };
+  const items = [
+    { q: 'Determine A × B e B × A. Eles são iguais?', h: 'Produto cartesiano = todos os pares ordenados (1º do primeiro conjunto, 2º do segundo):', s: EQ(`A × B = ${fpairs(AB)}`, `B × A = ${fpairs(BA)}`) + P(`${NO('A × B ≠ B × A')}: por exemplo ${fp(...ex)} ∈ A × B mas ${fp(...ex)} ∉ B × A (a ordem dos elementos no par importa).`) },
+    { q: 'Quantos elementos tem A × B? Quantas relações de A em B existem?', h: `|A × B| = |A| · |B| = ${A.length} · ${B.length} = ${n}. Uma relação de A em B é qualquer subconjunto de A × B, então existem |P(A × B)| = 2${sup(n)} = ${big(2 ** n)} relações.` },
+    { q: `Liste R = {(a, b) ∈ A × B | ${rule[0]}}, dê o domínio, a imagem e a relação inversa R⁻¹, e represente R por matriz.`, h: `Testando cada par de A × B na condição "${rule[0]}":`, s: EQ(`R = ${fpairs(R)}`, `Dom(R) = ${fset(A.filter(a => R.some(p => p[0] === a)))}`, `Im(R) = ${fset(B.filter(b => R.some(p => p[1] === b)))}`, `R⁻¹ = {(b, a) | (a, b) ∈ R} = ${fpairs(sortPairs(B, R.map(([a, b]) => [b, a]), A))}`) + matrixHTML(A, B, has) },
+  ];
+  return { t: 'conjuntos', title: 'Produto cartesiano e relações de A em B', ...assemble(`Sejam A = ${fset(A)} e B = ${fset(B)}.`, items) };
 }
+/* I15: demonstrações gerais de conjuntos (dupla inclusão) */
+const CONJ_PROVAS = [
+  { st: 'A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)', chain: ['x ∈ A ∩ (B ∪ C) ⇔ x ∈ A e (x ∈ B ou x ∈ C)', '⇔ (x ∈ A e x ∈ B) ou (x ∈ A e x ∈ C) &nbsp;&nbsp;(distributividade do "e" sobre o "ou")', '⇔ x ∈ A ∩ B ou x ∈ A ∩ C', '⇔ x ∈ (A ∩ B) ∪ (A ∩ C)'], ex: [[1, 2, 3, 4], [2, 5], [3, 5, 6]], L: (A, B, C) => inter(A, union(B, C)), R: (A, B, C) => union(inter(A, B), inter(A, C)) },
+  { st: '(A ∪ B)′ = A′ ∩ B′ (complementares em relação a U)', chain: ['x ∈ (A ∪ B)′ ⇔ x ∈ U e x ∉ A ∪ B', '⇔ x ∈ U e não (x ∈ A ou x ∈ B)', '⇔ x ∈ U e (x ∉ A e x ∉ B) &nbsp;&nbsp;(negação do "ou")', '⇔ x ∈ A′ e x ∈ B′', '⇔ x ∈ A′ ∩ B′'] },
+  { st: 'A − (B ∪ C) = (A − B) ∩ (A − C)', chain: ['x ∈ A − (B ∪ C) ⇔ x ∈ A e x ∉ B ∪ C', '⇔ x ∈ A e (x ∉ B e x ∉ C) &nbsp;&nbsp;(negação do "ou")', '⇔ (x ∈ A e x ∉ B) e (x ∈ A e x ∉ C)', '⇔ x ∈ A − B e x ∈ A − C', '⇔ x ∈ (A − B) ∩ (A − C)'] },
+  { st: 'A × (B ∩ C) = (A × B) ∩ (A × C)', el: '(x, y)', chain: ['(x, y) ∈ A × (B ∩ C) ⇔ x ∈ A e y ∈ B ∩ C', '⇔ x ∈ A e y ∈ B e y ∈ C', '⇔ (x ∈ A e y ∈ B) e (x ∈ A e y ∈ C)', '⇔ (x, y) ∈ A × B e (x, y) ∈ A × C', '⇔ (x, y) ∈ (A × B) ∩ (A × C)'] },
+  { st: 'A ∪ (A ∩ B) = A (absorção)', chain: null, custom: () => P('<b>(⊆)</b> Seja x ∈ A ∪ (A ∩ B). Então x ∈ A ou x ∈ A ∩ B; no segundo caso também x ∈ A. Em ambos os casos x ∈ A. Logo A ∪ (A ∩ B) ⊆ A.') + P('<b>(⊇)</b> Seja x ∈ A. Então x ∈ A ∪ (A ∩ B), pela definição de união. Logo A ⊆ A ∪ (A ∩ B).') },
+  { st: 'se A ⊆ B, então P(A) ⊆ P(B)', impl: true, custom: () => P('Seja X ∈ P(A) qualquer. Pela definição de conjunto das partes, X ⊆ A. Como A ⊆ B, por transitividade da inclusão (todo x ∈ X está em A, logo está em B) temos X ⊆ B, isto é, X ∈ P(B).') + P('Como X foi arbitrário, todo elemento de P(A) é elemento de P(B): P(A) ⊆ P(B). ∎') },
+];
+function gConjProva() {
+  const i = ri(0, CONJ_PROVAS.length - 1), c = CONJ_PROVAS[i];
+  const q = `Prove que, para quaisquer conjuntos A, B e C contidos num universo U, ${c.st}.${c.impl ? '' : ' Use a dupla inclusão (ou uma cadeia de equivalências com um elemento genérico).'}`;
+  let s;
+  if (c.custom) s = (c.impl ? '' : P('Prova por dupla inclusão, com elemento genérico x:')) + c.custom() + (c.impl ? '' : P('Valem as duas inclusões, logo os conjuntos são iguais. ∎'));
+  else s = P(`Prova com elemento genérico ${c.el || 'x'} (cada passo é uma equivalência, então valem as duas inclusões ⊆ e ⊇ ao mesmo tempo):`) + EQ(...c.chain) + P('Como cada passo vale nos dois sentidos, todo elemento do lado esquerdo está no direito e vice-versa: os conjuntos são iguais. ∎');
+  return { t: 'conjuntos', title: 'Demonstração com conjuntos', q, s, data: { i } };
+}
+
+/* ---------- RELAÇÕES ---------- */
 function randomRelation() {
-  const A = pick([sortS(sample(range(1, 5), ri(3, 4))), LET.slice(0, ri(3, 4))]);
+  const A = pick([sortS(sample(range(1, 5), ri(3, 4))), RLET.slice(0, ri(3, 4))]);
   const kind = pick(['rand', 'rand', 'rand', 'equiv', 'quase']);
   let R;
-  if (kind === 'equiv') { const parts = []; shuffle(A).forEach(x => { if (parts.length && _rng() < 0.55) pick(parts).push(x); else parts.push([x]); }); R = sortPairs(A, parts.flatMap(p => cart(p, p))); if (_rng() < 0.5) { const rem = R.filter(([a, b]) => a !== b); if (rem.length) { const x = pick(rem); R = R.filter(p => !(p[0] === x[0] && p[1] === x[1])); } else R = R.filter(p => p[0] !== A[0] || p[1] !== A[0]); } }
+  if (kind === 'equiv') {
+    do {
+      const parts = []; shuffle(A).forEach(x => { if (parts.length && _rng() < 0.55) pick(parts).push(x); else parts.push([x]); });
+      R = sortPairs(A, parts.flatMap(p => cart(p, p)));
+    } while (R.length === A.length * A.length); /* R = A × A é trivial demais */
+    if (_rng() < 0.5) { const rem = R.filter(([a, b]) => a !== b); if (rem.length) { const x = pick(rem); R = R.filter(p => !(p[0] === x[0] && p[1] === x[1])); } else R = R.filter(p => p[0] !== A[0] || p[1] !== A[0]); }
+  }
   else { do { R = cart(A, A).filter(() => _rng() < (kind === 'quase' ? 0.45 : 0.3)); } while (R.length < 3 || R.length > 8); }
   return { A, R: sortPairs(A, R) };
 }
 function gRelacao() {
-  const { A, R } = randomRelation();
-  const q = `Seja A = ${fset(A)} e R a relação em A dada por<br>R = ${fpairs(R)}.<br>a) Represente R por sua matriz e por seu dígrafo.<br>b) Verifique se R é reflexiva, simétrica, antissimétrica e transitiva. Justifique cada resposta (se não for, exiba o par que falta ou um contraexemplo).<br>c) Determine os fechos reflexivo, simétrico e transitivo de R.`;
-  return { t: 'relacoes', title: 'Relação em A: dígrafo, propriedades e fechos', q, s: relSolution(A, R) };
+  const { A, R } = randomRelation(), an = analyze(A, R), eq = an.refl && an.sym && an.trans;
+  const intro = `Seja A = ${fset(A)} e R a relação em A dada por<br>R = ${fpairs(R)}.`;
+  const qProps = 'Verifique se R é reflexiva, simétrica, antissimétrica e transitiva. Justifique cada resposta (se não for, exiba o par que falta ou um contraexemplo).';
+  let q, s;
+  if (REAL()) {
+    q = intro + `<br>a) ${qProps}<br>b) ${eq ? 'R é de equivalência? Se for, determine as classes de equivalência e a partição de A.' : 'Determine o fecho transitivo t(R), mostrando os pares acrescentados em cada etapa.'}`;
+    s = relSolution(A, R, { parts: eq ? ['props'] : ['props', 'closT'] }) + (eq ? IT('b', 'Classes:') + classify(A, R, an) : '');
+  } else {
+    q = intro + `<br>a) Represente R por sua matriz e por seu dígrafo.<br>b) ${qProps}<br>c) ${eq ? 'R é de equivalência? Se for, determine as classes de equivalência e a partição de A.' : 'Determine os fechos reflexivo, simétrico e transitivo de R.'}`;
+    s = relSolution(A, R, { parts: eq ? ['mat', 'props'] : ['mat', 'props', 'clos', 'cls'] }) + (eq ? IT('c', 'Classes:') + classify(A, R, an) : '');
+  }
+  return { t: 'relacoes', title: 'Relação em A: dígrafo, propriedades e fechos', q, s };
 }
+/* I15: prova de equivalência em ℤ */
+function gRelEquiv() {
+  const m = ri(3, 6), x = -ri(11, 60), y = ri(10, 80);
+  const q = `Em ℤ, defina a R b ⇔ ${m} | (a − b).<br>a) Prove que R é uma relação de equivalência.<br>b) Descreva as classes de equivalência e diga a que classe pertencem ${mn(x)} e ${y}.`;
+  const s = IT('a', 'Verificamos as três propriedades com inteiros genéricos:') + '<ul class="props">' +
+    `<li><b>Reflexiva:</b> para todo a ∈ ℤ, a − a = 0 = ${m} · 0, logo ${m} | (a − a) e a R a.</li>` +
+    `<li><b>Simétrica:</b> se a R b, então a − b = ${m}k para algum k ∈ ℤ. Daí b − a = ${m}(−k), com −k ∈ ℤ, logo ${m} | (b − a) e b R a.</li>` +
+    `<li><b>Transitiva:</b> se a R b e b R c, então a − b = ${m}k e b − c = ${m}t (k, t ∈ ℤ). Somando: a − c = ${m}(k + t), logo ${m} | (a − c) e a R c.</li></ul>` +
+    P(`Reflexiva, simétrica e transitiva ⇒ R é de equivalência (é a congruência módulo ${m}).`) +
+    IT('b', `a R b ⇔ a e b deixam o mesmo resto na divisão por ${m}. Há ${m} classes, uma para cada resto r = 0, …, ${m - 1}: [r] = {r + ${m}k | k ∈ ℤ}.`) + classesHTML(m, [x, y]) +
+    P(`As classes são disjuntas duas a duas e sua união é ℤ: formam uma partição de ℤ.`);
+  return { t: 'relacoes', title: 'Relação de equivalência em ℤ (demonstração)', q, s };
+}
+
+/* ---------- HASSE ---------- */
 const HASSE_N = [12, 18, 20, 24, 28, 30, 36, 40, 42, 44, 45, 48, 50, 54, 56, 60, 63, 66, 70, 72, 75, 80, 84, 90, 100];
 function gHasse() {
-  const n = pick(HASSE_N), D = divisors(n);
-  const S = D.length <= 8 ? D : sortS(sample(D, ri(6, 8)));
+  const n = pick(HASSE_N), D = divisors(n), lim = REAL() ? 6 : 8;
+  const S = D.length <= lim ? D : sortS(sample(D, REAL() ? ri(5, 6) : ri(6, 8)));
   const q = `Considere o conjunto S = ${fset(S)} com a relação de divisibilidade (a R b ⇔ a | b).<br>a) Mostre que R é uma relação de ordem parcial.<br>b) Construa o diagrama de Hasse, explicando quais pares são omitidos.<br>c) Determine os elementos minimais, maximais, o mínimo e o máximo (se existirem).`;
   return { t: 'hasse', title: 'Diagrama de Hasse da divisibilidade', q, s: posetSolution(S, divRel(S), { div: true }) };
 }
+/* I15: Hasse de uma família de subconjuntos com ⊆ */
+function gHasseSub() {
+  const all = powerSet([1, 2, 3]);
+  let F; do { F = sample(all, ri(5, 6)).sort((x, y) => x.length - y.length || x.join().localeCompare(y.join())); } while (!F.some(x => x.length === 1) || !F.some(x => x.length === 2));
+  const Lb = F.map(fset), R = [];
+  F.forEach((x, i) => F.forEach((y, j) => { if (subsetOf(x, y)) R.push([Lb[i], Lb[j]]); }));
+  const q = `Seja F = {${Lb.join(', ')}}, uma família de subconjuntos de {1, 2, 3}, com a relação de inclusão ⊆.<br>a) Justifique que ⊆ é uma ordem parcial em F.<br>b) Desenhe o diagrama de Hasse, explicando quais pares são omitidos.<br>c) Determine os elementos minimais, maximais, o mínimo e o máximo (se existirem).`;
+  const s = posetSolution(Lb, R, { sym: '⊆', proof: '⊆ é ordem parcial: <b>reflexiva</b> (X ⊆ X, todo elemento de X está em X); <b>antissimétrica</b> (X ⊆ Y e Y ⊆ X ⇒ X = Y, pela dupla inclusão); <b>transitiva</b> (X ⊆ Y e Y ⊆ Z ⇒ todo x ∈ X está em Y, logo em Z ⇒ X ⊆ Z).' });
+  return { t: 'hasse', title: 'Diagrama de Hasse da inclusão', q, s };
+}
+
+/* ---------- MDC / MMC ---------- */
 function gMdc() {
   let a, b; do { const g = ri(2, 24); let m, k; do { m = ri(2, 19); k = ri(2, 19); } while (gcd(m, k) !== 1 || m === k); a = g * m; b = g * k; } while (a < 40 || b < 40 || a > 600 || b > 600);
   if (a < b) [a, b] = [b, a];
   const bez = _rng() < 0.6;
+  if (REAL()) {
+    const q = `Sejam a = ${a} e b = ${b}.<br>a) Calcule mdc(a, b) pelo algoritmo de Euclides.<br>b) Calcule mdc(a, b) e mmc(a, b) pela fatoração em primos e verifique que mdc(a, b) · mmc(a, b) = a · b.${bez ? '<br>c) Encontre inteiros x e y tais que ax + by = mdc(a, b).' : ''}`;
+    return { t: 'mdc', title: 'MDC e MMC: Euclides e fatoração', q, s: mdcSolution([a, b], { bezout: bez, merge: true }) };
+  }
   const q = `Sejam a = ${a} e b = ${b}.<br>a) Calcule mdc(a, b) pelo algoritmo de Euclides.<br>b) Calcule mdc(a, b) e mmc(a, b) pela fatoração em primos.<br>c) Verifique que mdc(a, b) · mmc(a, b) = a · b.${bez ? '<br>d) Encontre inteiros x e y tais que ax + by = mdc(a, b).' : ''}`;
   return { t: 'mdc', title: 'MDC e MMC: Euclides e fatoração', q, s: mdcSolution([a, b], { bezout: bez }) };
 }
 function gMdcProblema() {
-  const kind = pick(['mmc', 'mdc']);
+  const kind = pick(['mmc', 'mdc']), steps = ['1.', '2.', '3.', '4.'];
   if (kind === 'mmc') {
-    let x, y; do { x = ri(4, 30); y = ri(4, 30); } while (x === y || gcd(x, y) === 1 || lcm(x, y) > 200);
-    const q = `Dois semáforos ficam verdes juntos às 8h00. Um volta a ficar verde a cada ${x} s e o outro a cada ${y} s. Depois de quantos segundos eles voltarão a ficar verdes juntos pela primeira vez? Justifique usando fatoração e confira com Euclides.`;
-    const s = P('Eles coincidem nos múltiplos comuns de ' + x + ' e ' + y + '; a primeira vez é o <b>mínimo</b> múltiplo comum.') + mdcSolution([x, y]) + BOX(`Voltam a ficar verdes juntos após ${lcm(x, y)} s.`);
+    let x, y; do { x = ri(4, 30); y = ri(4, 30); } while (x === y || gcd(x, y) === 1 || x % y === 0 || y % x === 0 || lcm(x, y) > 200);
+    const g = gcd(x, y), l = lcm(x, y);
+    const q = `Dois semáforos ficam verdes juntos às 8h00. Um volta a ficar verde a cada ${x} s e o outro a cada ${y} s. Depois de quantos segundos eles voltarão a ficar verdes juntos pela primeira vez? Justifique usando fatoração e confira com o algoritmo de Euclides.`;
+    const s = P('Eles coincidem nos múltiplos comuns de ' + x + ' e ' + y + '; a primeira vez é o <b>mínimo</b> múltiplo comum.') + mdcSolution([x, y], { letters: steps }) +
+      P(`Conferência pelo Euclides: como mdc(${x}, ${y}) = ${g}, mmc(${x}, ${y}) = ${x} · ${y} / mdc = ${x * y} / ${g} = ${l} ✓`) + BOX(`Voltam a ficar verdes juntos após ${l} s.`);
     return { t: 'mdc', title: 'Problema de MMC', q, s };
   }
-  let x, y; do { x = ri(4, 30) * 6; y = ri(4, 30) * 4; } while (x === y || x > 400 || y > 400 || gcd(x, y) < 6);
+  let x, y; do { x = ri(4, 30) * 6; y = ri(4, 30) * 4; } while (x === y || x > 400 || y > 400 || gcd(x, y) < 6 || x % y === 0 || y % x === 0);
   const g = gcd(x, y);
   const q = `Duas peças de tecido com ${x} cm e ${y} cm devem ser cortadas em retalhos de mesmo comprimento, o maior possível, sem sobras. Qual o comprimento de cada retalho e quantos retalhos serão obtidos?`;
-  const s = P('O comprimento precisa dividir ' + x + ' e ' + y + ' e ser o maior possível: é o <b>máximo</b> divisor comum.') + mdcSolution([x, y]) + BOX(`Retalhos de ${g} cm; ${x}/${g} + ${y}/${g} = ${x / g} + ${y / g} = ${x / g + y / g} retalhos.`);
+  const s = P('O comprimento precisa dividir ' + x + ' e ' + y + ' e ser o maior possível: é o <b>máximo</b> divisor comum.') + mdcSolution([x, y], { letters: steps }) + BOX(`Retalhos de ${g} cm; ${x}/${g} + ${y}/${g} = ${x / g} + ${y / g} = ${x / g + y / g} retalhos.`);
   return { t: 'mdc', title: 'Problema de MDC', q, s };
 }
+
+/* ---------- CONGRUÊNCIA ---------- */
 function gCong() {
   let a, n, d; do { n = pick([5, 7, 9, 10, 11, 13, 14, 15, 17, 19, 21]); a = ri(2, 60); d = orderOf(mod(a, n), n); } while (!d || d < 2 || d > 10);
   const k = ri(40, 2500);
-  let n2, a2, b2; do { n2 = ri(7, 26); a2 = ri(2, n2 - 1); } while (gcd(a2, n2) > 1 && _rng() < 0.4);
-  const d2 = gcd(a2, n2); b2 = _rng() < 0.85 ? mod(d2 * ri(1, n2), n2) : mod(d2 * ri(1, n2) + 1, n2); if (b2 === 0) b2 = d2;
+  let n2, a2, d2; do { n2 = ri(7, 26); a2 = ri(2, n2 - 1); d2 = gcd(a2, n2); } while ((d2 > 1 && _rng() < 0.4) || d2 > 4 || mod(a2 / d2, n2 / d2) === 1);
+  let b2 = _rng() < 0.85 ? mod(d2 * ri(1, n2), n2) : mod(d2 * ri(1, n2) + 1, n2); if (b2 === 0) b2 = d2;
   const m = ri(3, 7), x = ri(25, 300) * pick([1, -1]), y = x + pick([m * ri(2, 9), m * ri(2, 9) + ri(1, m - 1)]);
-  const q = `a) Determine o resto da divisão de ${a}${sup(k)} por ${n}.<br>b) Resolva a congruência ${a2}x ≡ ${b2} (mod ${n2}).<br>c) Verifique se ${mn(x)} ≡ ${mn(y)} (mod ${m}). Liste as classes de congruência módulo ${m} e diga a que classe pertence ${mn(x)}.`;
-  let s = IT('a', '') + powSolution(a, k, n);
-  s += IT('b', '') + linCongSolution(a2, b2, n2).h;
   const dif = x - y, ok = dif % m === 0;
-  s += IT('c', `Pela definição, a ≡ b (mod m) ⇔ m | (a − b). Aqui ${mn(x)} − (${mn(y)}) = ${mn(dif)}, ${ok ? `e ${mn(dif)} = ${m} · (${mn(dif / m)}), logo ${m} | ${mn(dif)} ⇒ ${OK(`${mn(x)} ≡ ${mn(y)} (mod ${m})`)}` : `que não é múltiplo de ${m} ⇒ ${NO(`${mn(x)} ≢ ${mn(y)} (mod ${m})`)}`}.`);
-  s += P(`Classes módulo ${m} (restos possíveis 0 a ${m - 1}):`) + classesHTML(m, [x]);
-  return { t: 'congruencia', title: 'Potência, equação e classes de congruência', q, s };
+  const items = [
+    { q: `Determine o resto da divisão de ${a}${sup(k)} por ${n}.`, s: powSolution(a, k, n) },
+    { q: `Resolva a congruência ${a2}x ≡ ${b2} (mod ${n2}).`, s: linCongSolution(a2, b2, n2).h },
+    { q: `Verifique se ${mn(x)} ≡ ${mn(y)} (mod ${m}). Liste as classes de congruência módulo ${m} e diga a que classe pertence ${mn(x)}.`, h: `Pela definição, a ≡ b (mod m) ⇔ m | (a − b). Aqui ${mn(x)} − ${wrap(mn(y))} = ${mn(dif)}, ${ok ? `e ${mn(dif)} = ${m} · ${wrap(mn(dif / m))}, logo ${m} | ${mn(dif)} ⇒ ${OK(`${mn(x)} ≡ ${mn(y)} (mod ${m})`)}` : `que não é múltiplo de ${m} ⇒ ${NO(`${mn(x)} ≢ ${mn(y)} (mod ${m})`)}`}.`, s: P(`Classes módulo ${m} (restos possíveis 0 a ${m - 1}):`) + classesHTML(m, [x]) },
+  ];
+  return { t: 'congruencia', title: 'Potência, equação e classes de congruência', ...assemble('', items, REAL() ? pick([[0, 1], [0, 2], [1, 2]]) : null) };
 }
+
+/* ---------- FUNÇÕES ---------- */
 function gFuncFinita() {
   const type = pick(['bij', 'bij', 'inj', 'sob', 'nada', 'naof']);
   let A, B, F;
   const Bl = ['a', 'b', 'c', 'd', 'e'];
-  if (type === 'bij') { const n = ri(3, 4); A = range(1, n); B = Bl.slice(0, n); F = A.map((x, i) => [x, shuffle(B)[0]]); const sh = shuffle(B); F = A.map((x, i) => [x, sh[i]]); }
+  if (type === 'bij') { const n = ri(3, 4); A = range(1, n); B = Bl.slice(0, n); const sh = shuffle(B); F = A.map((x, i) => [x, sh[i]]); }
   else if (type === 'inj') { A = range(1, 3); B = Bl.slice(0, ri(4, 5)); const sh = sample(B, 3); F = A.map((x, i) => [x, sh[i]]); }
-  else if (type === 'sob') { A = range(1, 4); B = Bl.slice(0, 3); const sh = shuffle(B); F = A.map((x, i) => [x, i < 3 ? sh[i] : pick(B)]); F = shuffle(F).sort((p, q) => p[0] - q[0]); const ims = shuffle(F.map(p => p[1])); F = A.map((x, i) => [x, ims[i]]); }
+  else if (type === 'sob') { A = range(1, 4); B = Bl.slice(0, 3); const sh = shuffle(B); F = A.map((x, i) => [x, i < 3 ? sh[i] : pick(B)]); const ims = shuffle(F.map(p => p[1])); F = A.map((x, i) => [x, ims[i]]); }
   else if (type === 'nada') { A = range(1, 4); B = Bl.slice(0, 4); const im = sample(B, 3); im.push(pick(im)); const sh = shuffle(im); F = A.map((x, i) => [x, sh[i]]); }
   else { A = range(1, 4); B = Bl.slice(0, 4); F = A.map(x => [x, pick(B)]); if (_rng() < 0.5) F.splice(ri(0, 3), 1); else { const x = pick(A); F.push([x, pick(B.filter(b => !F.some(p => p[0] === x && p[1] === b)))]); } F = sortPairs(A, F, B); }
-  const q = `Sejam A = ${fset(A)}, B = ${fset(B)} e f = ${fpairs(F)} ⊆ A × B.<br>a) f é uma função de A em B? Justifique.<br>b) Se for, dê domínio, contradomínio e imagem.<br>c) Classifique f em injetora, sobrejetora e bijetora, justificando.<br>d) Se existir, determine f⁻¹ e verifique que f⁻¹ ∘ f = id<sub>A</sub>; se não existir, explique por quê.`;
-  return { t: 'funcoes', title: 'Função entre conjuntos finitos', q, s: funcSolution(A, B, F) };
+  const head = `Sejam A = ${fset(A)}, B = ${fset(B)} e f = ${fpairs(F)} ⊆ A × B.<br>a) f é uma função de A em B? Justifique.`;
+  const inv = 'Se existir, determine f⁻¹ e verifique que f⁻¹ ∘ f = id<sub>A</sub>; se não existir, explique por quê.';
+  const q = REAL() ? head + `<br>b) Se for, dê domínio, contradomínio e imagem e classifique f em injetora, sobrejetora e bijetora, justificando.<br>c) ${inv}`
+    : head + `<br>b) Se for, dê domínio, contradomínio e imagem.<br>c) Classifique f em injetora, sobrejetora e bijetora, justificando.<br>d) ${inv}`;
+  return { t: 'funcoes', title: 'Função entre conjuntos finitos', q, s: funcSolution(A, B, F, { merge: REAL() }) };
 }
+/* I15: classificar funções reais/inteiras com prova */
+const FUNC_PROVAS = [
+  { f: 'f: ℤ → ℤ, f(n) = 2n + 1', im: 'Im(f) = conjunto dos inteiros ímpares', inj: 'Injetora: se f(n₁) = f(n₂), então 2n₁ + 1 = 2n₂ + 1 ⇒ 2n₁ = 2n₂ ⇒ n₁ = n₂. ✓', sob: 'Não sobrejetora: y = 2 ∈ ℤ não tem pré-imagem, pois 2n + 1 = 2 ⇒ n = 1/2 ∉ ℤ. ✗', bij: 'Não é bijetora (falha a sobrejetividade).' },
+  { f: 'f: ℝ → ℝ, f(x) = x² + 1', im: 'Im(f) = [1, +∞), pois x² ≥ 0 ⇒ x² + 1 ≥ 1, e todo y ≥ 1 é f(√(y − 1))', inj: 'Não injetora: f(−1) = f(1) = 2 com −1 ≠ 1. ✗', sob: 'Não sobrejetora: y = 0 não tem pré-imagem, pois x² + 1 = 0 ⇒ x² = −1, impossível em ℝ. ✗', bij: 'Não é bijetora.' },
+  { f: 'f: ℝ − {1} → ℝ − {0}, f(x) = 1/(x − 1)', im: 'Im(f) = ℝ − {0} (todo y ≠ 0 é atingido, como mostra a sobrejetividade; y = 0 nunca, pois 1/(x − 1) ≠ 0)', inj: 'Injetora: 1/(x₁ − 1) = 1/(x₂ − 1) ⇒ x₁ − 1 = x₂ − 1 ⇒ x₁ = x₂. ✓', sob: 'Sobrejetora: dado y ≠ 0, tome x = 1 + 1/y. Então x ≠ 1 (pois 1/y ≠ 0) e f(x) = 1/(1 + 1/y − 1) = 1/(1/y) = y. ✓', bij: 'Injetora e sobrejetora ⇒ bijetora, com f⁻¹(y) = 1 + 1/y.' },
+  { f: 'f: ℕ → ℕ, f(n) = n + 1 (com ℕ = {0, 1, 2, …})', im: 'Im(f) = ℕ − {0} = {1, 2, 3, …}', inj: 'Injetora: n₁ + 1 = n₂ + 1 ⇒ n₁ = n₂. ✓', sob: 'Não sobrejetora: 0 ∈ ℕ não tem pré-imagem, pois n + 1 = 0 ⇒ n = −1 ∉ ℕ. ✗', bij: 'Não é bijetora. (Compare: g: ℤ → ℤ, g(n) = n + 1 é bijetora — depende do domínio/contradomínio.)' },
+  { f: 'f: ℝ → ℝ, f(x) = |x|', im: 'Im(f) = [0, +∞): |x| ≥ 0 e todo y ≥ 0 é f(y)', inj: 'Não injetora: f(−3) = f(3) = 3 com −3 ≠ 3. ✗', sob: 'Não sobrejetora: y = −1 não tem pré-imagem, pois |x| ≥ 0. ✗', bij: 'Não é bijetora.' },
+  { f: 'f: [0, +∞) → [0, +∞), f(x) = x²', im: 'Im(f) = [0, +∞)', inj: 'Injetora: se x₁² = x₂² com x₁, x₂ ≥ 0, então (x₁ − x₂)(x₁ + x₂) = 0; se x₁ + x₂ = 0, ambos são 0; senão x₁ = x₂. Em todo caso x₁ = x₂. ✓', sob: 'Sobrejetora: dado y ≥ 0, x = √y ≥ 0 e f(x) = (√y)² = y. ✓', bij: 'Bijetora, com f⁻¹(y) = √y.' },
+];
+function gFuncProva() {
+  const i = ri(0, FUNC_PROVAS.length - 1), c = FUNC_PROVAS[i];
+  const q = `Seja ${c.f}.<br>a) Determine a imagem de f.<br>b) Classifique f em injetora, sobrejetora e bijetora, provando cada afirmação (prova com elementos genéricos para o "sim", contraexemplo para o "não").`;
+  const s = IT('a', c.im + '.') + IT('b', '') + '<ul class="props">' + [c.inj, c.sob, c.bij].map(x => `<li>${x}</li>`).join('') + '</ul>';
+  return { t: 'funcoes', title: 'Classificação de função com prova', q, s, data: { i } };
+}
+
+/* ---------- INVERSA / COMPOSTA ---------- */
 function affInvStr(a, b) {
   if (a === 1) return fpoly([-b, 1]);
   if (a === -1) return fpoly([b, -1]);
@@ -1150,63 +1350,83 @@ function affInvStr(a, b) {
 const wrap = s => (/^−/.test(s) || /[ +−]/.test(s.slice(1))) ? `(${s})` : s;
 function subAff(a, b, S) { return lin([[a, `(${S})`], [b, '']]); }
 function subPoly(p, S, S2) { return lin(p.map((c, i) => [c, i === 0 ? '' : i === 1 ? `(${S})` : `(${S2 || S})${sup(i)}`]).reverse()); }
+/* prova de sobrejetividade de f(x) = ax + b, com a conta feita */
+function affSob(a, b) {
+  const iy = affInvStr(a, b).replace(/x/g, 'y'), ip = iy.startsWith('(') || /^[−]?y$/.test(iy) ? iy : '(' + iy + ')';
+  return `Sobrejetora: dado y ∈ ℝ, seja x = ${iy} ∈ ℝ (${mn(a)} ≠ 0). Então f(x) = ${mn(a)} · ${ip} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = (${fpoly([-b, 1], 'y')}) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = y.`;
+}
+function affInj(a, b) { return `Injetora: sejam x₁, x₂ ∈ ℝ com f(x₁) = f(x₂). Então ${mn(a)}x₁ ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${mn(a)}x₂ ${b < 0 ? '−' : '+'} ${Math.abs(b)} ⇒ ${mn(a)}x₁ = ${mn(a)}x₂ ⇒ x₁ = x₂ (dividindo por ${mn(a)} ≠ 0).`; }
 function gComposta() {
-  let a, b; do { a = pick([-3, -2, 2, 3, 4, 5]); b = ri(-6, 6); } while (!b);
-  const quad = _rng() < 0.75; let g;
-  if (quad) { do { g = [ri(-5, 5), ri(-4, 4), pick([1, 1, 2, -1])]; } while (!g[0]); } else { do { g = [ri(-6, 6), pick([-2, -1, 2, 3])]; } while (!g[0]); }
-  const f = [b, a], fs = fpoly(f), gs = fpoly(g), fg = pcomp(f, g), gf = pcomp(g, f), k = ri(-3, 3);
-  const q = `Sejam f, g: ℝ → ℝ dadas por f(x) = ${fs} e g(x) = ${gs}.<br>a) Determine (f ∘ g)(x) e (g ∘ f)(x). A composição é comutativa?<br>b) Calcule (f ∘ g)(${mn(k)}) e (g ∘ f)(${mn(k)}) de duas formas.<br>c) Justifique que f é bijetora, determine f⁻¹(x) e verifique que (f ∘ f⁻¹)(x) = x.`;
-  let s = IT('a', '(f ∘ g)(x) = f(g(x)): substituímos g(x) no lugar de x em f.') + EQ(`(f ∘ g)(x) = f(g(x)) = f(${gs}) = ${subAff(a, b, gs)} = ${fpoly(fg)}`);
-  s += P('(g ∘ f)(x) = g(f(x)): substituímos f(x) no lugar de x em g.');
-  if (quad) s += EQ(`(g ∘ f)(x) = g(${fs}) = ${subPoly(g, fs)}`, `(${fs})² = ${fpoly(pmul(f, f))}`, `(g ∘ f)(x) = ${lin([[g[2], `(${fpoly(pmul(f, f))})`], [g[1], `(${fs})`], [g[0], '']])} = ${fpoly(gf)}`);
-  else s += EQ(`(g ∘ f)(x) = g(${fs}) = ${subPoly(g, fs)} = ${fpoly(gf)}`);
-  s += P(`${fpoly(fg)} ≠ ${fpoly(gf)} ⇒ ${NO('f ∘ g ≠ g ∘ f')}: a composição não é comutativa.`);
+  let a, b, g, f, fg, gf;
+  do {
+    do { a = pick([-3, -2, 2, 3, 4, 5]); b = ri(-6, 6); } while (!b);
+    if (_rng() < 0.75) { do { g = [ri(-5, 5), ri(-4, 4), pick([1, 1, 2, -1])]; } while (!g[0]); } else { do { g = [ri(-6, 6), pick([-2, -1, 2, 3])]; } while (!g[0]); }
+    f = [b, a]; fg = pcomp(f, g); gf = pcomp(g, f);
+  } while (fpoly(fg) === fpoly(gf)); /* C1: nunca sortear um par que comuta */
+  const quad = g.length === 3, fs = fpoly(f), gs = fpoly(g), k = ri(-3, 3);
+  let kk; do { kk = [ri(-5, 5), pick([-3, -2, -1, 1, 2, 3, 4])]; } while (!kk[0]);
+  const Pk = pcomp(f, kk);
+  const sa = EQ(`(f ∘ g)(x) = f(g(x)) = f(${gs}) = ${subAff(a, b, gs)} = ${fpoly(fg)}`) + P('(g ∘ f)(x) = g(f(x)): substituímos f(x) no lugar de x em g.') +
+    (quad ? EQ(`(g ∘ f)(x) = g(${fs}) = ${subPoly(g, fs)}`, `(${fs})² = ${fpoly(pmul(f, f))}`, `(g ∘ f)(x) = ${lin([[g[2], `(${fpoly(pmul(f, f))})`], [g[1], `(${fs})`], [g[0], '']])} = ${fpoly(gf)}`) : EQ(`(g ∘ f)(x) = g(${fs}) = ${subPoly(g, fs)} = ${fpoly(gf)}`)) +
+    P(`${fpoly(fg)} ≠ ${fpoly(gf)} ⇒ ${NO('f ∘ g ≠ g ∘ f')}: a composição não é comutativa.`);
   const gk = peval(g, k), fk = peval(f, k);
-  s += IT('b', '') + EQ(`g(${mn(k)}) = ${mn(gk)} ⇒ (f ∘ g)(${mn(k)}) = f(${mn(gk)}) = ${mn(peval(f, gk))}; pela fórmula: ${mn(peval(fg, k))} ✓`, `f(${mn(k)}) = ${mn(fk)} ⇒ (g ∘ f)(${mn(k)}) = g(${mn(fk)}) = ${mn(peval(g, fk))}; pela fórmula: ${mn(peval(gf, k))} ✓`);
-  s += IT('c', `Injetora: f(x₁) = f(x₂) ⇒ ${mn(a)}x₁ ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${mn(a)}x₂ ${b < 0 ? '−' : '+'} ${Math.abs(b)} ⇒ x₁ = x₂. Sobrejetora: para todo y ∈ ℝ, x = ${affInvStr(a, b).replace(/x/g, 'y')} satisfaz f(x) = y. Logo f é bijetora e tem inversa:`);
-  s += EQ(`y = ${fpoly([b, a], 'x')} ⇒ ${fpoly([-b, 1], 'y')} = ${mn(a)}x ⇒ x = ${affInvStr(a, b).replace(/x/g, 'y')}`, `trocando x ↔ y: f⁻¹(x) = ${affInvStr(a, b)}`, `(f ∘ f⁻¹)(x) = ${mn(a)} · ${affInvStr(a, b).startsWith('(') ? affInvStr(a, b) : '(' + affInvStr(a, b) + ')'} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = (${fpoly([-b, 1])}) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = x ✓`);
-  return { t: 'composta', title: 'Composição de funções reais', q, s, data: { f, g, fg, gf } };
+  const items = [
+    { q: 'Determine (f ∘ g)(x) e (g ∘ f)(x). A composição é comutativa?', h: '(f ∘ g)(x) = f(g(x)): substituímos g(x) no lugar de x em f.', s: sa },
+    { q: `Calcule (f ∘ g)(${mn(k)}) e (g ∘ f)(${mn(k)}) de duas formas.`, s: EQ(`g(${mn(k)}) = ${mn(gk)} ⇒ (f ∘ g)(${mn(k)}) = f(${mn(gk)}) = ${mn(peval(f, gk))}; pela fórmula: ${mn(peval(fg, k))} ✓`, `f(${mn(k)}) = ${mn(fk)} ⇒ (g ∘ f)(${mn(k)}) = g(${mn(fk)}) = ${mn(peval(g, fk))}; pela fórmula: ${mn(peval(gf, k))} ✓`) },
+    { q: `Sabendo que (f ∘ h)(x) = ${fpoly(Pk)}, determine a função h(x).`, h: '(f ∘ h)(x) = f(h(x)): a função h fica "dentro" de f.', s: EQ(`f(h(x)) = ${mn(a)} · h(x) ${b < 0 ? '−' : '+'} ${Math.abs(b)}`, `${mn(a)} · h(x) ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${fpoly(Pk)} ⇒ ${mn(a)} · h(x) = ${fpoly(padd(Pk, [-b]))}`, `h(x) = (${fpoly(padd(Pk, [-b]))})/${wrap(mn(a))} = ${fpoly(kk)}`, `conferência: f(${fpoly(kk)}) = ${subAff(a, b, fpoly(kk))} = ${fpoly(Pk)} ✓`) },
+  ];
+  const r = assemble(`Sejam f, g: ℝ → ℝ dadas por f(x) = ${fs} e g(x) = ${gs}.`, items, REAL() ? [0, 2] : null);
+  return { t: 'composta', title: 'Composição de funções reais', ...r, data: { f, g, fg, gf } };
 }
 function gInversa() {
   const v = _rng();
   if (v < 0.6) {
     let a, b, c, d; do { a = ri(-4, 5); b = ri(-6, 6); c = pick([1, 1, 2, -1, 3]); d = ri(-6, 6); } while (a * d - b * c === 0 || !a || !d || !b);
-    const num = fpoly([b, a]), den = fpoly([d, c]);
-    const q = `Seja f(x) = (${num})/(${den}).<br>a) Determine o domínio de f.<br>b) Mostre que f é injetora.<br>c) Determine f⁻¹(x), seu domínio, e conclua qual é a imagem de f.`;
-    let s = IT('a', `O denominador não pode ser zero: ${den} ≠ 0 ⇒ x ≠ ${frac(-d, c)}.`) + BOX(`D(f) = ℝ − {${frac(-d, c)}}`);
-    s += IT('b', 'Se f(x₁) = f(x₂), multiplicando em cruz:') + EQ(`(${fpoly([b, a], 'x₁')})(${fpoly([d, c], 'x₂')}) = (${fpoly([b, a], 'x₂')})(${fpoly([d, c], 'x₁')})`, `${lin([[a * c, 'x₁x₂'], [a * d, 'x₁'], [b * c, 'x₂'], [b * d, '']])} = ${lin([[a * c, 'x₁x₂'], [a * d, 'x₂'], [b * c, 'x₁'], [b * d, '']])}`, `${lin([[a * d - b * c, 'x₁']])} = ${lin([[a * d - b * c, 'x₂']])} ⇒ x₁ = x₂ (pois ad − bc = ${mn(a * d - b * c)} ≠ 0)`);
-    s += IT('c', 'Isolamos x em y = f(x):') + EQ(`y = (${num})/(${den})`, `y(${den}) = ${num}`, `${lin([[c, 'xy'], [d, 'y']])} = ${num}`, `${lin([[c, 'xy'], [-a, 'x']])} = ${lin([[-d, 'y'], [b, '']])}`, `x(${fpoly([-a, c], 'y')}) = ${lin([[-d, 'y'], [b, '']])}`, `x = (${lin([[-d, 'y'], [b, '']])})/(${fpoly([-a, c], 'y')})`);
-    s += P('Trocando x por y:') + BOX(`f⁻¹(x) = (${lin([[-d, 'x'], [b, '']])})/(${fpoly([-a, c])}), &nbsp; D(f⁻¹) = ℝ − {${frac(a, c)}}`);
-    s += P(`Como D(f⁻¹) = Im(f), a imagem de f é Im(f) = ℝ − {${frac(a, c)}} (o valor ${frac(a, c)} = a/c nunca é atingido). Conferência: f(0) = ${frac(b, d)} e f⁻¹(${frac(b, d)}) = 0 ✓`);
+    const num = fpoly([b, a]), den = fpoly([d, c]), D = a * d - b * c, yc = frac(a, c), xc = frac(-d, c);
+    const q = `Seja f(x) = (${num})/(${den}), definida no maior domínio real possível.<br>a) Determine o domínio D(f).<br>b) Mostre que f é injetora.<br>c) Determine a imagem de f e a inversa f⁻¹, com seu domínio.`;
+    let s = IT('a', `O denominador não pode ser zero: ${den} ≠ 0 ⇒ x ≠ ${xc}.`) + BOX(`D(f) = ℝ − {${xc}}`);
+    s += IT('b', 'Sejam x₁, x₂ ∈ D(f) com f(x₁) = f(x₂). Multiplicando em cruz (denominadores ≠ 0):') + EQ(`(${fpoly([b, a], 'x₁')})(${fpoly([d, c], 'x₂')}) = (${fpoly([b, a], 'x₂')})(${fpoly([d, c], 'x₁')})`, `${lin([[a * c, 'x₁x₂'], [a * d, 'x₁'], [b * c, 'x₂'], [b * d, '']])} = ${lin([[a * c, 'x₁x₂'], [a * d, 'x₂'], [b * c, 'x₁'], [b * d, '']])}`, `${lin([[D, 'x₁']])} = ${lin([[D, 'x₂']])} ⇒ x₁ = x₂ (pois o coeficiente ${mn(D)} ≠ 0)`);
+    s += IT('c', 'Isolamos x em y = f(x):') + EQ(`y = (${num})/(${den})`, `y(${den}) = ${num}`, `${lin([[c, 'xy'], [d, 'y']])} = ${num}`, `${lin([[c, 'xy'], [-a, 'x']])} = ${lin([[-d, 'y'], [b, '']])}`, `x(${fpoly([-a, c], 'y')}) = ${lin([[-d, 'y'], [b, '']])}`, `x = (${lin([[-d, 'y'], [b, '']])})/(${fpoly([-a, c], 'y')}), desde que y ≠ ${yc}`);
+    s += P(`<b>Imagem.</b> y = ${yc} nunca é atingido: f(x) = ${yc} ⇒ ${c === 1 ? '' : mn(c) + '·'}(${num}) = ${mn(a)}·(${den}) ⇒ ${mn(b * c)} = ${mn(a * d)}, absurdo. Para y ≠ ${yc}, o x acima é real, satisfaz f(x) = y e está em D(f) (se fosse x = ${xc}, a igualdade y(${den}) = ${num} daria ${num} = 0 em x = ${xc}, mas ${mn(a)} · ${wrap(xc)} ${b < 0 ? '−' : '+'} ${Math.abs(b)} = ${frac(b * c - a * d, c)} ≠ 0). Logo Im(f) = ℝ − {${yc}} e f: ℝ − {${xc}} → ℝ − {${yc}} é bijetora.`);
+    s += P('Trocando x por y:') + BOX(`f⁻¹(x) = (${lin([[-d, 'x'], [b, '']])})/(${fpoly([-a, c])}), &nbsp; D(f⁻¹) = Im(f) = ℝ − {${yc}}`);
+    s += P(`Conferência: f(0) = ${frac(b, d)} e f⁻¹(${frac(b, d)}) = 0 ✓`);
     return { t: 'inversa', title: 'Inversa de função racional', q, s, data: { kind: 'hom', a, b, c, d } };
   }
   if (v < 0.85) {
     let a, b; do { a = pick([-4, -3, -2, 2, 3, 4, 5, 6]); b = ri(-9, 9); } while (!b);
     const k = ri(-3, 4), y = a * k + b;
     const q = `Seja f: ℝ → ℝ, f(x) = ${fpoly([b, a])}.<br>a) Mostre que f é bijetora.<br>b) Determine f⁻¹(x).<br>c) Calcule f⁻¹(${mn(y)}) e verifique que (f⁻¹ ∘ f)(x) = x.`;
-    let s = IT('a', `Injetora: f(x₁) = f(x₂) ⇒ ${mn(a)}x₁ = ${mn(a)}x₂ ⇒ x₁ = x₂. Sobrejetora: dado y ∈ ℝ, tome x = ${affInvStr(a, b).replace(/x/g, 'y')}; então f(x) = y. Logo f é bijetora.`);
+    let s = IT('a', affInj(a, b)) + P(affSob(a, b) + ' Logo f é bijetora.');
     s += IT('b', '') + EQ(`y = ${fpoly([b, a])}`, `${fpoly([-b, 1], 'y')} = ${mn(a)}x`, `x = ${affInvStr(a, b).replace(/x/g, 'y')}`) + BOX(`f⁻¹(x) = ${affInvStr(a, b)}`);
     s += IT('c', `f⁻¹(${mn(y)}) = (${mn(y)} ${b < 0 ? '+' : '−'} ${Math.abs(b)})/${wrap(mn(a))} = ${mn(y - b)}/${wrap(mn(a))} = ${mn(k)}. De fato f(${mn(k)}) = ${mn(y)} ✓.`) + EQ(`(f⁻¹ ∘ f)(x) = f⁻¹(${fpoly([b, a])}) = ((${fpoly([b, a])}) ${b < 0 ? '+' : '−'} ${Math.abs(b)})/${wrap(mn(a))} = ${mn(a)}x/${wrap(mn(a))} = x ✓`);
     return { t: 'inversa', title: 'Inversa de função afim', q, s, data: { kind: 'aff', a, b } };
   }
-  const k = ri(-8, 8) || 1, a = pick([1, 2]);
-  const q = `Seja f: ℝ → ℝ, f(x) = ${a === 1 ? '' : a}x³ ${k < 0 ? '−' : '+'} ${Math.abs(k)}. Justifique que f é invertível e determine f⁻¹(x). Calcule f⁻¹(${a * 8 + k}).`;
-  const s = P(`Injetora: f(x₁) = f(x₂) ⇒ ${a === 1 ? '' : a}x₁³ = ${a === 1 ? '' : a}x₂³ ⇒ x₁³ = x₂³ ⇒ x₁ = x₂ (a raiz cúbica é única em ℝ). Sobrejetora: x³ assume todo valor real. Logo é bijetora.`) + EQ(`y = ${a === 1 ? '' : a}x³ ${k < 0 ? '−' : '+'} ${Math.abs(k)} ⇒ x³ = ${a === 1 ? fpoly([-k, 1], 'y') : '(' + fpoly([-k, 1], 'y') + ')/' + a} ⇒ x = ∛(${a === 1 ? fpoly([-k, 1], 'y') : '(' + fpoly([-k, 1], 'y') + ')/' + a})`) + BOX(`f⁻¹(x) = ∛(${a === 1 ? fpoly([-k, 1]) : '(' + fpoly([-k, 1]) + ')/' + a}) &nbsp;·&nbsp; f⁻¹(${a * 8 + k}) = ∛${a === 1 ? 8 : '(' + 8 * a + '/' + a + ')'} = 2`);
+  const k = ri(-8, 8) || 1, a = pick([1, 2]), A = a === 1 ? '' : a, sg = k < 0 ? '−' : '+';
+  const ins = a === 1 ? fpoly([-k, 1], 'y') : '(' + fpoly([-k, 1], 'y') + ')/' + a;
+  const q = `Seja f: ℝ → ℝ, f(x) = ${A}x³ ${sg} ${Math.abs(k)}. Justifique que f é invertível e determine f⁻¹(x). Calcule f⁻¹(${a * 8 + k}).`;
+  const inj = a === 1 ? `Injetora: sejam x₁, x₂ ∈ ℝ com f(x₁) = f(x₂). Então x₁³ ${sg} ${Math.abs(k)} = x₂³ ${sg} ${Math.abs(k)} ⇒ x₁³ = x₂³ ⇒ x₁ = x₂ (a raiz cúbica real é única).`
+    : `Injetora: sejam x₁, x₂ ∈ ℝ com f(x₁) = f(x₂). Então ${a}x₁³ = ${a}x₂³ ⇒ x₁³ = x₂³ ⇒ x₁ = x₂ (a raiz cúbica real é única).`;
+  const s = P(inj) + P(`Sobrejetora: dado y ∈ ℝ, seja x = ∛(${ins}) ∈ ℝ. Então f(x) = ${A}(∛(${ins}))³ ${sg} ${Math.abs(k)} = ${a === 1 ? fpoly([-k, 1], 'y') : fpoly([-k, 1], 'y')} ${sg} ${Math.abs(k)} = y. Logo f é bijetora.`) +
+    EQ(`y = ${A}x³ ${sg} ${Math.abs(k)} ⇒ x³ = ${ins} ⇒ x = ∛(${ins})`) + BOX(`f⁻¹(x) = ∛(${a === 1 ? fpoly([-k, 1]) : '(' + fpoly([-k, 1]) + ')/' + a}) &nbsp;·&nbsp; f⁻¹(${a * 8 + k}) = ∛${a === 1 ? 8 : '(' + 8 * a + '/' + a + ')'} = 2`);
   return { t: 'inversa', title: 'Inversa de função cúbica', q, s, data: { kind: 'cub', a, k } };
 }
+
+/* ---------- CONTAGEM ---------- */
 const WORDS = ['LIVRO', 'CAMPO', 'PRATO', 'MUNDO', 'GRAFO', 'VETOR', 'CINEMA', 'BRASIL', 'NUMERO', 'FILTRO', 'PIANO', 'TECLADO'];
 const WORDS_REP = ['ARARA', 'BANANA', 'MATEMATICA', 'PARALELA', 'CASCATA', 'ABACATE'];
 function gContagem() {
   const v = pick(['ana', 'ana', 'rep', 'com', 'pod', 'num', 'pfc']);
   if (v === 'ana') {
     const w = pick(WORDS), n = w.length, vs = [...w].filter(c => VOG.includes(c)), cs = [...w].filter(c => !VOG.includes(c)), V = vs.length, Cn = cs.length;
-    const q = `Considere os anagramas da palavra ${w}.<br>a) Quantos são?<br>b) Quantos começam por vogal?<br>c) Quantos começam e terminam por consoante?<br>d) Quantos têm as vogais juntas (em qualquer ordem)?`;
-    const s = P(`${w} tem ${n} letras distintas: vogais ${vs.join(', ')} (${V}) e consoantes ${cs.join(', ')} (${Cn}). Anagrama = permutação simples das letras.`) +
-      IT('a', `P${sub(n)} = ${n}! = ${big(fact(n))}`) +
-      IT('b', `1ª posição: ${V} vogais; as outras ${n - 1} letras permutam: ${V} · ${n - 1}! = ${V} · ${big(fact(n - 1))} = ${big(V * fact(n - 1))}`) +
-      IT('c', `1ª: ${Cn} consoantes; última: ${Cn - 1} (sobrou); meio: ${n - 2}!. Total = ${Cn} · ${Cn - 1} · ${n - 2}! = ${big(Cn * (Cn - 1) * fact(n - 2))}`) +
-      IT('d', `"Colamos" as ${V} vogais num bloco: ficam ${Cn} consoantes + 1 bloco = ${Cn + 1} objetos ⇒ ${Cn + 1}!; dentro do bloco as vogais permutam: ${V}!. Total = ${Cn + 1}! · ${V}! = ${big(fact(Cn + 1))} · ${fact(V)} = ${big(fact(Cn + 1) * fact(V))}`);
-    return { t: 'contagem', title: 'Anagramas (permutação simples)', q, s, data: { w } };
+    const items = [
+      { q: 'Quantos são?', h: `P${sub(n)} = ${n}! = ${big(fact(n))}` },
+      { q: 'Quantos começam por vogal?', h: `1ª posição: ${V} vogais; as outras ${n - 1} letras permutam: ${V} · ${n - 1}! = ${V} · ${big(fact(n - 1))} = ${big(V * fact(n - 1))}` },
+      { q: 'Quantos começam e terminam por consoante?', h: `1ª: ${Cn} consoantes; última: ${Cn - 1} (sobrou); meio: ${n - 2}!. Total = ${Cn} · ${Cn - 1} · ${n - 2}! = ${big(Cn * (Cn - 1) * fact(n - 2))}` },
+      { q: 'Quantos têm as vogais juntas (em qualquer ordem)?', h: `"Colamos" as ${V} vogais num bloco: ficam ${Cn} consoantes + 1 bloco = ${Cn + 1} objetos ⇒ ${Cn + 1}!; dentro do bloco as vogais permutam: ${V}!. Total = ${Cn + 1}! · ${V}! = ${big(fact(Cn + 1))} · ${fact(V)} = ${big(fact(Cn + 1) * fact(V))}` },
+    ];
+    const r = assemble(`Considere os anagramas da palavra ${w}.`, items, REAL() ? [0, 1, 3] : null);
+    r.s = P(`${w} tem ${n} letras distintas: vogais ${vs.join(', ')} (${V}) e consoantes ${cs.join(', ')} (${Cn}). Anagrama = permutação simples das letras.`) + r.s;
+    return { t: 'contagem', title: 'Anagramas (permutação simples)', ...r, data: { w } };
   }
   if (v === 'rep') {
     const w = pick(WORDS_REP), n = w.length, cnt = {}; [...w].forEach(c => { cnt[c] = (cnt[c] || 0) + 1; });
@@ -1216,7 +1436,7 @@ function gContagem() {
     return { t: 'contagem', title: 'Anagramas com letras repetidas', q, s, data: { tot, w } };
   }
   if (v === 'com') {
-    const h = ri(4, 8), m = ri(3, 6), k = ri(3, Math.min(5, h + 1)), T = Cnk(h + m, k);
+    const h = ri(4, 8), m = ri(3, 6), k = ri(3, Math.min(5, h)), T = Cnk(h + m, k); /* M6: k ≤ h */
     const q = `Um grupo tem ${h} homens e ${m} mulheres. Deseja-se formar uma comissão de ${k} pessoas.<br>a) Quantas comissões são possíveis?<br>b) Quantas têm exatamente 2 mulheres?<br>c) Quantas têm pelo menos 1 mulher?`;
     const s = P('Numa comissão a ordem não importa ⇒ <b>combinação</b>: C(n, p) = n!/(p!(n − p)!).') +
       IT('a', `C(${h + m}, ${k}) = ${h + m}!/(${k}! · ${h + m - k}!) = ${big(T)}`) +
@@ -1227,21 +1447,34 @@ function gContagem() {
   if (v === 'pod') {
     const n = ri(6, 12);
     const q = `Uma corrida tem ${n} atletas.<br>a) De quantas formas pode ser formado o pódio (1º, 2º e 3º lugares)?<br>b) De quantas formas podem ser escolhidos 3 atletas para um exame antidoping?<br>c) Explique a relação entre os dois resultados.`;
-    const s = IT('a', `No pódio a ordem importa ⇒ arranjo: A(${n}, 3) = ${n}!/(${n - 3})! = ${n} · ${n - 1} · ${n - 2} = ${Ank(n, 3)}`) + IT('b', `Para o exame a ordem não importa ⇒ combinação: C(${n}, 3) = ${n}!/(3! · ${n - 3}!) = ${Ank(n, 3)}/6 = ${Cnk(n, 3)}`) + IT('c', `Cada grupo de 3 pode ser ordenado de 3! = 6 maneiras: A(${n}, 3) = C(${n}, 3) · 3! ⇒ ${Ank(n, 3)} = ${Cnk(n, 3)} · 6 ✓`);
+    const s = IT('a', `No pódio a ordem importa ⇒ arranjo: A(${n}, 3) = ${n}!/${n - 3}! = ${n} · ${n - 1} · ${n - 2} = ${Ank(n, 3)}`) + IT('b', `Para o exame a ordem não importa ⇒ combinação: C(${n}, 3) = ${n}!/(3! · ${n - 3}!) = ${Ank(n, 3)}/6 = ${Cnk(n, 3)}`) + IT('c', `Cada grupo de 3 pode ser ordenado de 3! = 6 maneiras: A(${n}, 3) = C(${n}, 3) · 3! ⇒ ${Ank(n, 3)} = ${Cnk(n, 3)} · 6 ✓`);
     return { t: 'contagem', title: 'Arranjo × combinação', q, s, data: { n } };
   }
   if (v === 'num') {
-    const D = sortS(sample(range(1, 9), ri(5, 6))), d = ri(3, 4), ev = D.filter(x => x % 2 === 0).length, od = D.length - ev, n = D.length;
+    const zero = _rng() < 0.5;
+    let D; do { D = sortS(sample(range(zero ? 0 : 1, 9), ri(5, 6))); } while (zero !== D.includes(0) || !D.some(x => x % 2 === 0) || !D.some(x => x % 2 === 1));
+    const d = ri(3, 4), evs = D.filter(x => x % 2 === 0), ev = evs.length, od = D.length - ev, n = D.length;
     const q = `Com os algarismos ${fset(D)}, quantos números de ${d} algarismos <b>distintos</b> podemos formar?<br>a) No total.<br>b) Quantos são pares?<br>c) Quantos são ímpares?`;
-    const s = IT('a', `Posições preenchidas uma a uma, sem repetir (PFC / arranjo): ${range(0, d - 1).map(i => n - i).join(' · ')} = ${Ank(n, d)}`) + IT('b', `Começamos pela restrição: o último algarismo deve ser par (${ev} opções: ${D.filter(x => x % 2 === 0).join(', ') || 'nenhuma'}); as outras ${d - 1} posições usam os ${n - 1} restantes: ${ev} · A(${n - 1}, ${d - 1}) = ${ev} · ${Ank(n - 1, d - 1)} = ${ev * Ank(n - 1, d - 1)}`) + IT('c', `Último ímpar (${od} opções): ${od} · ${Ank(n - 1, d - 1)} = ${od * Ank(n - 1, d - 1)}. Conferência: ${ev * Ank(n - 1, d - 1)} + ${od * Ank(n - 1, d - 1)} = ${Ank(n, d)} ✓`);
-    return { t: 'contagem', title: 'Números com algarismos distintos', q, s, data: { n, d, ev } };
+    if (!zero) {
+      const s = IT('a', `Posições preenchidas uma a uma, sem repetir (PFC / arranjo): ${range(0, d - 1).map(i => n - i).join(' · ')} = ${Ank(n, d)}`) + IT('b', `Começamos pela restrição: o último algarismo deve ser par (${ev} opções: ${evs.join(', ')}); as outras ${d - 1} posições usam os ${n - 1} restantes: ${ev} · A(${n - 1}, ${d - 1}) = ${ev} · ${Ank(n - 1, d - 1)} = ${ev * Ank(n - 1, d - 1)}`) + IT('c', `Último ímpar (${od} opções): ${od} · ${Ank(n - 1, d - 1)} = ${od * Ank(n - 1, d - 1)}. Conferência: ${ev * Ank(n - 1, d - 1)} + ${od * Ank(n - 1, d - 1)} = ${Ank(n, d)} ✓`);
+      return { t: 'contagem', title: 'Números com algarismos distintos', q, s, data: { n, d, ev, zero } };
+    }
+    const tot = (n - 1) * Ank(n - 1, d - 1), mid = Ank(n - 2, d - 2), p0 = Ank(n - 1, d - 1), pe = (ev - 1) * (n - 2) * mid, im = od * (n - 2) * mid;
+    const s = P('Atenção ao 0: um número não pode começar por 0. Sempre comece pela posição com restrição.') +
+      IT('a', `1ª posição: ${n - 1} opções (qualquer um menos o 0); as outras ${d - 1} posições usam os ${n - 1} restantes: ${n - 1} · A(${n - 1}, ${d - 1}) = ${n - 1} · ${Ank(n - 1, d - 1)} = ${tot}`) +
+      IT('b', `Separamos pelo último algarismo (casos que se excluem ⇒ soma):`) + EQ(`termina em 0: as ${d - 1} primeiras posições usam os ${n - 1} restantes (nenhum é 0) ⇒ A(${n - 1}, ${d - 1}) = ${p0}`, `termina em par ≠ 0 (${ev - 1} opções): 1ª posição ${n - 2} opções (nem 0 nem o último), meio A(${n - 2}, ${d - 2}) ⇒ ${ev - 1} · ${n - 2} · ${mid} = ${pe}`, `pares = ${p0} + ${pe} = ${p0 + pe}`) +
+      IT('c', `Último ímpar (${od} opções), 1ª posição ${n - 2} opções (nem 0 nem o último), meio A(${n - 2}, ${d - 2}): ${od} · ${n - 2} · ${mid} = ${im}. Conferência: ${p0 + pe} + ${im} = ${tot} ✓`);
+    return { t: 'contagem', title: 'Números com algarismos distintos', q, s, data: { n, d, ev, zero, tot, par: p0 + pe, imp: im, D } };
   }
   const L = ri(2, 3), Dg = ri(3, 4);
   const q = `Uma senha é formada por ${L} letras (26 possíveis) seguidas de ${Dg} algarismos (0 a 9).<br>a) Quantas senhas existem?<br>b) Quantas têm todos os símbolos distintos?<br>c) Quantas têm pelo menos uma repetição?`;
   const all = 26 ** L * 10 ** Dg, dist = Ank(26, L) * Ank(10, Dg);
-  const s = IT('a', `Princípio fundamental da contagem (cada posição é uma etapa independente): 26${sup(L)} · 10${sup(Dg)} = ${big(26 ** L)} · ${big(10 ** Dg)} = ${big(all)}`) + IT('b', `Sem repetir: ${range(0, L - 1).map(i => 26 - i).join(' · ')} · ${range(0, Dg - 1).map(i => 10 - i).join(' · ')} = ${big(Ank(26, L))} · ${big(Ank(10, Dg))} = ${big(dist)}`) + IT('c', `Complementar: total − todas distintas = ${big(all)} − ${big(dist)} = ${big(all - dist)}`);
+  const s = IT('a', `Princípio fundamental da contagem (cada posição é uma etapa com número fixo de opções): 26${sup(L)} · 10${sup(Dg)} = ${big(26 ** L)} · ${big(10 ** Dg)} = ${big(all)}`) + IT('b', `Sem repetir: ${range(0, L - 1).map(i => 26 - i).join(' · ')} · ${range(0, Dg - 1).map(i => 10 - i).join(' · ')} = ${big(Ank(26, L))} · ${big(Ank(10, Dg))} = ${big(dist)}`) + IT('c', `Complementar: total − todas distintas = ${big(all)} − ${big(dist)} = ${big(all - dist)}`);
   return { t: 'contagem', title: 'Princípio fundamental da contagem', q, s, data: { L, Dg } };
 }
+
+/* ---------- SEQUÊNCIAS ---------- */
+const SIG = (a, b) => `Σ<sub>${a}</sub><sup>${b}</sup>`;
 function gSeq() {
   const v = pick(['pa', 'pg', 'rec', 'pa2']);
   if (v === 'pa' || v === 'pa2') {
@@ -1249,25 +1482,56 @@ function gSeq() {
     let p, qq; do { p = ri(2, 6); qq = ri(7, 14); } while (p >= qq);
     const ap = a1 + (p - 1) * r, aq = a1 + (qq - 1) * r, n = ri(15, 40), an = a1 + (n - 1) * r, Sn = (a1 + an) * n / 2;
     const q = `Numa progressão aritmética, a${sub(p)} = ${mn(ap)} e a${sub(qq)} = ${mn(aq)}.<br>a) Determine a razão r e o primeiro termo a₁.<br>b) Determine o termo geral aₙ e o termo a${sub(n)}.<br>c) Calcule a soma S${sub(n)} dos ${n} primeiros termos.`;
-    const s = IT('a', `Pelo termo geral aₙ = a₁ + (n − 1)r:`) + EQ(`a${sub(qq)} − a${sub(p)} = (${qq} − ${p})r ⇒ ${mn(aq)} − (${mn(ap)}) = ${qq - p}r ⇒ ${mn(aq - ap)} = ${qq - p}r ⇒ r = ${mn(r)}`, `a${sub(p)} = a₁ + ${p - 1 === 1 ? '' : p - 1}r ⇒ ${mn(ap)} = ${lin([[1, 'a₁'], [(p - 1) * r, '']])} ⇒ a₁ = ${mn(a1)}`) +
-      IT('b', '') + EQ(`aₙ = ${mn(a1)} + (n − 1)(${mn(r)}) = ${fpoly([a1 - r, r], 'n')}`, `a${sub(n)} = ${mn(a1)} + ${n - 1} · (${mn(r)}) = ${mn(an)}`) +
-      IT('c', '') + EQ(`S${sub(n)} = (a₁ + a${sub(n)}) · n / 2 = (${mn(a1)} + (${mn(an)})) · ${n} / 2 = ${mn(a1 + an)} · ${n} / 2 = ${mn(Sn)}`);
+    const s = IT('a', `Pelo termo geral aₙ = a₁ + (n − 1)r:`) + EQ(`a${sub(qq)} − a${sub(p)} = (${qq} − ${p})r ⇒ ${mn(aq)} − ${wrap(mn(ap))} = ${qq - p}r ⇒ ${mn(aq - ap)} = ${qq - p}r ⇒ r = ${mn(r)}`, `a${sub(p)} = a₁ + ${p - 1 === 1 ? '' : p - 1}r ⇒ ${mn(ap)} = ${lin([[1, 'a₁'], [(p - 1) * r, '']])} ⇒ a₁ = ${mn(a1)}`) +
+      IT('b', '') + EQ(`aₙ = ${mn(a1)} + (n − 1)·${wrap(mn(r))} = ${fpoly([a1 - r, r], 'n')}`, `a${sub(n)} = ${mn(a1)} + ${n - 1} · ${wrap(mn(r))} = ${mn(an)}`) +
+      IT('c', `A soma tem ${n} termos (de a₁ até a${sub(n)}):`) + EQ(`S${sub(n)} = (a₁ + a${sub(n)}) · n / 2 = (${mn(a1)} + ${wrap(mn(an))}) · ${n} / 2 = ${mn(a1 + an)} · ${n} / 2 = ${mn(Sn)}`);
     return { t: 'sequencias', title: 'Progressão aritmética', q, s, data: { a1, r, n, an, Sn } };
   }
   if (v === 'pg') {
-    const a1 = pick([1, 2, 3, 5, -2]), qv = pick([2, 3, -2, 2, 3]), n = ri(5, 8), an = a1 * qv ** (n - 1), Sn = a1 * (qv ** n - 1) / (qv - 1);
+    const a1 = pick([1, 2, 3, 5, -2]), qv = pick([2, 3, -2, 2, 3]), n = ri(5, 8), an = a1 * qv ** (n - 1), Sn = a1 * (qv ** n - 1) / (qv - 1), Q = wrap(mn(qv));
     const q = `Considere a progressão geométrica (${[0, 1, 2, 3].map(i => mn(a1 * qv ** i)).join(', ')}, …).<br>a) Determine a razão q e o termo geral aₙ.<br>b) Calcule a${sub(n)}.<br>c) Calcule a soma dos ${n} primeiros termos.`;
-    const s = IT('a', `q = a₂/a₁ = ${mn(a1 * qv)}/${wrap(mn(a1))} = ${mn(qv)}; aₙ = a₁ · qⁿ⁻¹ = ${mn(a1)} · (${mn(qv)})ⁿ⁻¹`) + IT('b', `a${sub(n)} = ${mn(a1)} · (${mn(qv)})${sup(n - 1)} = ${mn(a1)} · ${mn(qv ** (n - 1))} = ${mn(an)}`) + IT('c', '') + EQ(`S${sub(n)} = a₁(qⁿ − 1)/(q − 1) = ${mn(a1)} · ((${mn(qv)})${sup(n)} − 1)/(${mn(qv)} − 1) = ${mn(a1)} · (${mn(qv ** n)} − 1)/${wrap(mn(qv - 1))} = ${mn(Sn)}`) + P(`Conferência somando: ${range(0, n - 1).map(i => mn(a1 * qv ** i)).join(' + ')} = ${mn(Sn)} ✓`);
+    const s = IT('a', `q = a₂/a₁ = ${mn(a1 * qv)}/${wrap(mn(a1))} = ${mn(qv)}; aₙ = a₁ · qⁿ⁻¹ = ${mn(a1)} · ${Q}ⁿ⁻¹`) + IT('b', `a${sub(n)} = ${mn(a1)} · ${Q}${sup(n - 1)} = ${mn(a1)} · ${wrap(mn(qv ** (n - 1)))} = ${mn(an)}`) + IT('c', '') + EQ(`S${sub(n)} = a₁(qⁿ − 1)/(q − 1) = ${mn(a1)} · (${Q}${sup(n)} − 1)/(${mn(qv)} − 1) = ${mn(a1)} · (${mn(qv ** n)} − 1)/${wrap(mn(qv - 1))} = ${mn(Sn)}`) + P(`Conferência somando: ${range(0, n - 1).map(i => mn(a1 * qv ** i)).join(' + ').replace(/\+ −/g, '− ')} = ${mn(Sn)} ✓`);
     return { t: 'sequencias', title: 'Progressão geométrica', q, s, data: { a1, qv, n, an, Sn } };
   }
+  /* recursiva: I16 — conjecturar a fórmula fechada e provar por indução */
   const kind = pick(['afim', 'fib', 'soma']);
-  let a1, terms = [], def;
-  if (kind === 'afim') { a1 = ri(-2, 5); const k = pick([2, 3, -1, 2]), c = ri(-3, 4); def = `a₁ = ${mn(a1)} e aₙ = ${lin([[k, 'aₙ₋₁'], [c, '']])}, para n ≥ 2`; terms = [a1]; for (let i = 1; i < 6; i++) terms.push(k * terms[i - 1] + c); var step = i => `a${sub(i + 1)} = ${mn(k)}·${wrap(mn(terms[i - 1]))} ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${mn(terms[i])}`; }
-  else if (kind === 'fib') { a1 = ri(1, 4); const a2 = ri(1, 5); def = `a₁ = ${a1}, a₂ = ${a2} e aₙ = aₙ₋₁ + aₙ₋₂, para n ≥ 3`; terms = [a1, a2]; for (let i = 2; i < 6; i++) terms.push(terms[i - 1] + terms[i - 2]); var step = i => i === 1 ? `a₂ = ${a2} (dado)` : `a${sub(i + 1)} = a${sub(i)} + a${sub(i - 1)} = ${terms[i - 1]} + ${terms[i - 2]} = ${terms[i]}`; }
-  else { a1 = ri(1, 3); const c = pick([1, 2, 3]); def = `a₁ = ${a1} e aₙ = aₙ₋₁ + ${c === 1 ? '' : c}n, para n ≥ 2`; terms = [a1]; for (let i = 1; i < 6; i++) terms.push(terms[i - 1] + c * (i + 1)); var step = i => `a${sub(i + 1)} = a${sub(i)} + ${c === 1 ? '' : c + '·'}${i + 1} = ${terms[i - 1]} + ${c * (i + 1)} = ${terms[i]}`; }
-  const q = `Uma sequência é definida recursivamente por ${def}.<br>a) Calcule os seis primeiros termos.<br>b) Calcule a soma desses seis termos, usando a notação Σ.<br>c) Explique a diferença entre definição recursiva e termo geral (fórmula fechada).`;
-  const s = IT('a', 'Aplicamos a regra a partir do(s) termo(s) inicial(is):') + EQ(`a₁ = ${mn(terms[0])}`, ...range(1, 5).map(step)) + BOX(`(${terms.map(mn).join(', ')}, …)`) + IT('b', '') + EQ(`Σ${sub('k=1')}⁶ aₖ = ${terms.map(mn).join(' + ').replace(/\+ −/g, '− ')} = ${mn(terms.reduce((a, b) => a + b, 0))}`) + IT('c', 'Na definição recursiva cada termo é calculado a partir dos anteriores (precisa do caso base); no termo geral aₙ é dado diretamente em função de n. Uma fórmula fechada conjecturada para uma sequência recursiva costuma ser provada por indução.');
-  return { t: 'sequencias', title: 'Sequência definida recursivamente', q, s, data: { terms } };
+  let a1, terms = [], def, step, qc, proof;
+  if (kind === 'afim') {
+    let K, c, Lf; do { K = pick([2, 3, -1, 2]); c = ri(-4, 4); a1 = ri(-2, 5); Lf = c / (1 - K); } while (!c || !Number.isInteger(Lf) || a1 === Lf);
+    const A0 = a1 - Lf;
+    def = `a₁ = ${mn(a1)} e aₙ = ${lin([[K, 'aₙ₋₁'], [c, '']])}, para n ≥ 2`;
+    terms = [a1]; for (let i = 1; i < 6; i++) terms.push(K * terms[i - 1] + c);
+    step = i => `a${sub(i + 1)} = ${mn(K)}·${wrap(mn(terms[i - 1]))} ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${mn(terms[i])}`;
+    const pw = e => `${A0 === 1 ? '' : A0 === -1 ? '−' : mn(A0) + ' · '}${wrap(mn(K))}${e}`, Ls = Lf ? ` ${Lf < 0 ? '−' : '+'} ${Math.abs(Lf)}` : '';
+    const closed = n => `${pw(n)}${Ls}`;
+    qc = `Prove, por indução, que aₙ = ${closed('ⁿ⁻¹')} para todo n ≥ 1.`;
+    proof = proofBlock({ P: `P(n): aₙ = ${closed('ⁿ⁻¹')}`, base: `n = 1: a₁ = ${mn(a1)} e ${closed('⁰')} = ${mn(A0)}${Ls} = ${mn(a1)} ⇒ P(1) verdadeira.`, hi: `Suponha, para algum k ≥ 1, que aₖ = ${closed('ᵏ⁻¹')}.`, goal: `aₖ₊₁ = ${closed('ᵏ')}`,
+      passo: [`aₖ₊₁ = ${lin([[K, 'aₖ'], [c, '']])} &nbsp;&nbsp;(definição recursiva, pois k + 1 ≥ 2)`, `= ${K === -1 ? '−' : K + '·'}[${closed('ᵏ⁻¹')}] ${c < 0 ? '−' : '+'} ${Math.abs(c)} &nbsp;&nbsp;(HI)`, `= ${pw('ᵏ')} ${K * Lf < 0 ? '−' : '+'} ${Math.abs(K * Lf)} ${c < 0 ? '−' : '+'} ${Math.abs(c)}`, `= ${closed('ᵏ')} &nbsp;&nbsp;(pois ${mn(K)} · ${wrap(mn(Lf))} ${c < 0 ? '−' : '+'} ${Math.abs(c)} = ${mn(Lf)})`] });
+  } else if (kind === 'fib') {
+    a1 = ri(1, 4); const a2 = ri(1, 5);
+    def = `a₁ = ${a1}, a₂ = ${a2} e aₙ = aₙ₋₁ + aₙ₋₂, para n ≥ 3`;
+    terms = [a1, a2]; for (let i = 2; i < 6; i++) terms.push(terms[i - 1] + terms[i - 2]);
+    step = i => i === 1 ? `a₂ = ${a2} (dado)` : `a${sub(i + 1)} = a${sub(i)} + a${sub(i - 1)} = ${terms[i - 1]} + ${terms[i - 2]} = ${terms[i]}`;
+    qc = `Prove, por indução, que ${SIG('i=1', 'n')} aᵢ = aₙ₊₂ − ${a2} para todo n ≥ 1.`;
+    proof = proofBlock({ P: `P(n): ${SIG('i=1', 'n')} aᵢ = aₙ₊₂ − ${a2}`, base: `n = 1: lado esquerdo = a₁ = ${a1}; lado direito = a₃ − ${a2} = ${terms[2]} − ${a2} = ${a1} ⇒ P(1) verdadeira.`, hi: `Suponha, para algum k ≥ 1, que ${SIG('i=1', 'k')} aᵢ = aₖ₊₂ − ${a2}.`, goal: `${SIG('i=1', 'k+1')} aᵢ = aₖ₊₃ − ${a2}`,
+      passo: [`${SIG('i=1', 'k+1')} aᵢ = ${SIG('i=1', 'k')} aᵢ + aₖ₊₁ = (aₖ₊₂ − ${a2}) + aₖ₊₁ &nbsp;&nbsp;(HI)`, `= (aₖ₊₂ + aₖ₊₁) − ${a2}`, `= aₖ₊₃ − ${a2} &nbsp;&nbsp;(recorrência, pois k + 3 ≥ 3)`] });
+  } else {
+    a1 = ri(1, 3); const c = pick([1, 2, 3]), C0 = a1 - c;
+    def = `a₁ = ${a1} e aₙ = aₙ₋₁ + ${c === 1 ? '' : c}n, para n ≥ 2`;
+    terms = [a1]; for (let i = 1; i < 6; i++) terms.push(terms[i - 1] + c * (i + 1));
+    step = i => `a${sub(i + 1)} = a${sub(i)} + ${c === 1 ? '' : c + '·'}${i + 1} = ${terms[i - 1]} + ${c * (i + 1)} = ${terms[i]}`;
+    const cf = (x, x1) => `${c === 2 ? `${x}(${x1})` : `${c === 1 ? '' : c + '·'}${x}(${x1})/2`}${C0 ? ` ${C0 < 0 ? '−' : '+'} ${Math.abs(C0)}` : ''}`;
+    qc = `Prove, por indução, que aₙ = ${cf('n', 'n + 1')} para todo n ≥ 1.`;
+    proof = proofBlock({ P: `P(n): aₙ = ${cf('n', 'n + 1')}`, base: `n = 1: a₁ = ${a1} e ${c === 2 ? '1·2' : (c === 1 ? '' : c + '·') + '1·2/2'}${C0 ? ` ${C0 < 0 ? '−' : '+'} ${Math.abs(C0)}` : ''} = ${a1} ⇒ P(1) verdadeira.`, hi: `Suponha, para algum k ≥ 1, que aₖ = ${cf('k', 'k + 1')}.`, goal: `aₖ₊₁ = ${cf('(k + 1)', 'k + 2')}`,
+      passo: [`aₖ₊₁ = aₖ + ${c === 1 ? '' : c}(k + 1) &nbsp;&nbsp;(definição recursiva, pois k + 1 ≥ 2)`, `= ${cf('k', 'k + 1')} + ${c === 1 ? '' : c}(k + 1) &nbsp;&nbsp;(HI)`, `= ${c === 1 ? '' : c + '·'}(k + 1)·[k/2 + 1]${C0 ? ` ${C0 < 0 ? '−' : '+'} ${Math.abs(C0)}` : ''} &nbsp;&nbsp;(pondo ${c === 1 ? '' : c}(k + 1) em evidência)`, `= ${cf('(k + 1)', 'k + 2')}`] });
+  }
+  const items = [
+    { q: 'Calcule os seis primeiros termos.', h: 'Aplicamos a regra a partir do(s) termo(s) inicial(is):', s: EQ(`a₁ = ${mn(terms[0])}`, ...range(1, 5).map(step)) + BOX(`(${terms.map(mn).join(', ')}, …)`) },
+    { q: 'Calcule a soma desses seis termos, usando a notação Σ.', s: EQ(`${SIG('k=1', 6)} aₖ = ${terms.map(mn).join(' + ').replace(/\+ −/g, '− ')} = ${mn(terms.reduce((a, b) => a + b, 0))}`) },
+    { q: qc, h: 'Demonstração por indução (a fórmula confere com os termos do item anterior):', s: proof },
+  ];
+  const r = assemble(`Uma sequência é definida recursivamente por ${def}.`, items, REAL() ? [0, 2] : null);
+  return { t: 'sequencias', title: 'Sequência recursiva e indução', ...r, data: { terms, kind } };
 }
 
 /* ---------- indução: banco de demonstrações ---------- */
@@ -1279,88 +1543,115 @@ const IND = [
     passo: ['1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1)  &nbsp;&nbsp;(pela HI)', '= (k + 1)·[k/2 + 1]  &nbsp;&nbsp;(pondo k + 1 em evidência)', '= (k + 1)(k + 2)/2'] },
   { st: '1 + 3 + 5 + … + (2n − 1) = n², para todo n ≥ 1', P: 'P(n): 1 + 3 + … + (2n − 1) = n²',
     base: 'n = 1: lado esquerdo = 1; lado direito = 1² = 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1 + 3 + … + (2k − 1) = k² para algum k ≥ 1.',
+    hi: 'Suponha, para algum k ≥ 1, que 1 + 3 + … + (2k − 1) = k².',
     goal: '1 + 3 + … + (2k − 1) + (2k + 1) = (k + 1)²',
     passo: ['1 + 3 + … + (2k − 1) + (2(k + 1) − 1) = k² + (2k + 1)  &nbsp;&nbsp;(pela HI)', '= k² + 2k + 1', '= (k + 1)²'] },
   { st: '1² + 2² + … + n² = n(n + 1)(2n + 1)/6, para todo n ≥ 1', P: 'P(n): 1² + … + n² = n(n + 1)(2n + 1)/6',
     base: 'n = 1: lado esquerdo = 1; lado direito = 1·2·3/6 = 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1² + … + k² = k(k + 1)(2k + 1)/6.',
+    hi: 'Suponha, para algum k ≥ 1, que 1² + … + k² = k(k + 1)(2k + 1)/6.',
     goal: '1² + … + k² + (k + 1)² = (k + 1)(k + 2)(2k + 3)/6',
     passo: ['1² + … + k² + (k + 1)² = k(k + 1)(2k + 1)/6 + (k + 1)²  &nbsp;&nbsp;(HI)', '= (k + 1)[k(2k + 1) + 6(k + 1)]/6', '= (k + 1)(2k² + 7k + 6)/6', '= (k + 1)(k + 2)(2k + 3)/6  &nbsp;&nbsp;(pois (k + 2)(2k + 3) = 2k² + 7k + 6)'] },
   { st: '2ⁿ > n, para todo n ≥ 1', P: 'P(n): 2ⁿ > n',
     base: 'n = 1: 2¹ = 2 > 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 2ᵏ > k para algum k ≥ 1.',
+    hi: 'Suponha, para algum k ≥ 1, que 2ᵏ > k.',
     goal: '2ᵏ⁺¹ > k + 1',
     passo: ['2ᵏ⁺¹ = 2 · 2ᵏ > 2k  &nbsp;&nbsp;(HI, multiplicando por 2 > 0)', '2k = k + k ≥ k + 1  &nbsp;&nbsp;(pois k ≥ 1)', 'logo 2ᵏ⁺¹ > k + 1'] },
   { st: '3 divide n³ − n, para todo n ≥ 1', P: 'P(n): 3 | (n³ − n)',
     base: 'n = 1: 1³ − 1 = 0 = 3 · 0 ⇒ 3 | 0 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 3 | (k³ − k), isto é, k³ − k = 3m para algum inteiro m.',
+    hi: 'Suponha, para algum k ≥ 1, que 3 | (k³ − k), isto é, k³ − k = 3m para algum inteiro m.',
     goal: '3 | ((k + 1)³ − (k + 1))',
     passo: ['(k + 1)³ − (k + 1) = k³ + 3k² + 3k + 1 − k − 1', '= (k³ − k) + 3k² + 3k', '= 3m + 3(k² + k)  &nbsp;&nbsp;(HI)', '= 3(m + k² + k), que é múltiplo de 3'] },
   { st: '1 + 2 + 2² + … + 2ⁿ⁻¹ = 2ⁿ − 1, para todo n ≥ 1', P: 'P(n): 1 + 2 + … + 2ⁿ⁻¹ = 2ⁿ − 1',
     base: 'n = 1: lado esquerdo = 1; lado direito = 2¹ − 1 = 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1 + 2 + … + 2ᵏ⁻¹ = 2ᵏ − 1.',
+    hi: 'Suponha, para algum k ≥ 1, que 1 + 2 + … + 2ᵏ⁻¹ = 2ᵏ − 1.',
     goal: '1 + 2 + … + 2ᵏ⁻¹ + 2ᵏ = 2ᵏ⁺¹ − 1',
     passo: ['1 + 2 + … + 2ᵏ⁻¹ + 2ᵏ = (2ᵏ − 1) + 2ᵏ  &nbsp;&nbsp;(HI)', '= 2 · 2ᵏ − 1', '= 2ᵏ⁺¹ − 1'] },
-  { st: 'n! > 2ⁿ, para todo n ≥ 4', P: 'P(n): n! > 2ⁿ',
+  { st: 'n! > 2ⁿ, para todo n ≥ 4', n0: 4, P: 'P(n): n! > 2ⁿ',
     base: 'n = 4 (o primeiro valor do enunciado!): 4! = 24 > 2⁴ = 16 ⇒ P(4) verdadeira.',
-    hi: 'Suponha k! > 2ᵏ para algum k ≥ 4.',
+    hi: 'Suponha, para algum k ≥ 4, que k! > 2ᵏ.',
     goal: '(k + 1)! > 2ᵏ⁺¹',
-    passo: ['(k + 1)! = (k + 1) · k! > (k + 1) · 2ᵏ  &nbsp;&nbsp;(HI)', '(k + 1) · 2ᵏ > 2 · 2ᵏ  &nbsp;&nbsp;(pois k + 1 ≥ 5 > 2)', '= 2ᵏ⁺¹'] },
+    passo: ['(k + 1)! = (k + 1) · k! > (k + 1) · 2ᵏ  &nbsp;&nbsp;(HI, multiplicando por k + 1 > 0)', '(k + 1) · 2ᵏ > 2 · 2ᵏ = 2ᵏ⁺¹  &nbsp;&nbsp;(pois k + 1 ≥ 5 > 2)', 'logo (k + 1)! > 2ᵏ⁺¹'] },
   { st: '6 divide n³ + 5n, para todo n ≥ 1', P: 'P(n): 6 | (n³ + 5n)',
     base: 'n = 1: 1 + 5 = 6 = 6 · 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha k³ + 5k = 6m, m inteiro.',
+    hi: 'Suponha, para algum k ≥ 1, que k³ + 5k = 6m, com m inteiro.',
     goal: '6 | ((k + 1)³ + 5(k + 1))',
-    passo: ['(k + 1)³ + 5(k + 1) = k³ + 3k² + 3k + 1 + 5k + 5', '= (k³ + 5k) + 3k² + 3k + 6', '= 6m + 3k(k + 1) + 6  &nbsp;&nbsp;(HI)', 'k(k + 1) é produto de dois consecutivos ⇒ é par: k(k + 1) = 2t ⇒ 3k(k + 1) = 6t', '= 6(m + t + 1), múltiplo de 6'] },
-  { st: '1·2 + 2·3 + … + n(n + 1) = n(n + 1)(n + 2)/3, para todo n ≥ 1', P: 'P(n): Σ i(i + 1) = n(n + 1)(n + 2)/3',
+    passo: ['(k + 1)³ + 5(k + 1) = k³ + 3k² + 3k + 1 + 5k + 5', '= (k³ + 5k) + 3k² + 3k + 6', '= 6m + 3k(k + 1) + 6  &nbsp;&nbsp;(HI)', 'k(k + 1) é produto de dois inteiros consecutivos, e um deles é par ⇒ k(k + 1) = 2t ⇒ 3k(k + 1) = 6t', '= 6(m + t + 1), múltiplo de 6'] },
+  { st: '1·2 + 2·3 + … + n(n + 1) = n(n + 1)(n + 2)/3, para todo n ≥ 1', P: `P(n): ${SIG('i=1', 'n')} i(i + 1) = n(n + 1)(n + 2)/3`,
     base: 'n = 1: lado esquerdo = 1·2 = 2; lado direito = 1·2·3/3 = 2 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1·2 + … + k(k + 1) = k(k + 1)(k + 2)/3.',
+    hi: 'Suponha, para algum k ≥ 1, que 1·2 + … + k(k + 1) = k(k + 1)(k + 2)/3.',
     goal: '1·2 + … + k(k + 1) + (k + 1)(k + 2) = (k + 1)(k + 2)(k + 3)/3',
-    passo: ['= k(k + 1)(k + 2)/3 + (k + 1)(k + 2)  &nbsp;&nbsp;(HI)', '= (k + 1)(k + 2)[k/3 + 1]', '= (k + 1)(k + 2)(k + 3)/3'] },
+    passo: ['1·2 + … + k(k + 1) + (k + 1)(k + 2) = k(k + 1)(k + 2)/3 + (k + 1)(k + 2)  &nbsp;&nbsp;(HI)', '= (k + 1)(k + 2)[k/3 + 1]', '= (k + 1)(k + 2)(k + 3)/3'] },
   { st: '3 divide 4ⁿ − 1, para todo n ≥ 1', P: 'P(n): 3 | (4ⁿ − 1)',
     base: 'n = 1: 4 − 1 = 3 = 3 · 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 4ᵏ − 1 = 3m, m inteiro.',
+    hi: 'Suponha, para algum k ≥ 1, que 4ᵏ − 1 = 3m, com m inteiro.',
     goal: '3 | (4ᵏ⁺¹ − 1)',
     passo: ['4ᵏ⁺¹ − 1 = 4 · 4ᵏ − 1 = 4 · 4ᵏ − 4 + 3', '= 4(4ᵏ − 1) + 3', '= 4 · 3m + 3  &nbsp;&nbsp;(HI)', '= 3(4m + 1), múltiplo de 3'] },
   { st: 'se a₁ = 1 e aₙ = 2aₙ₋₁ + 1 (n ≥ 2), então aₙ = 2ⁿ − 1 para todo n ≥ 1', P: 'P(n): aₙ = 2ⁿ − 1',
     base: 'n = 1: a₁ = 1 e 2¹ − 1 = 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha aₖ = 2ᵏ − 1 para algum k ≥ 1.',
+    hi: 'Suponha, para algum k ≥ 1, que aₖ = 2ᵏ − 1.',
     goal: 'aₖ₊₁ = 2ᵏ⁺¹ − 1',
-    passo: ['aₖ₊₁ = 2aₖ + 1  &nbsp;&nbsp;(definição recursiva)', '= 2(2ᵏ − 1) + 1  &nbsp;&nbsp;(HI)', '= 2ᵏ⁺¹ − 2 + 1 = 2ᵏ⁺¹ − 1'] },
-  { st: '1/(1·2) + 1/(2·3) + … + 1/(n(n + 1)) = n/(n + 1), para todo n ≥ 1', P: 'P(n): Σ 1/(i(i + 1)) = n/(n + 1)',
-    base: 'n = 1: lado esquerdo = 1/2; lado direito = 1/2 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1/(1·2) + … + 1/(k(k + 1)) = k/(k + 1).',
-    goal: '… + 1/((k + 1)(k + 2)) = (k + 1)/(k + 2)',
-    passo: ['= k/(k + 1) + 1/((k + 1)(k + 2))  &nbsp;&nbsp;(HI)', '= [k(k + 2) + 1]/((k + 1)(k + 2))', '= (k² + 2k + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2))', '= (k + 1)/(k + 2)'] },
+    passo: ['aₖ₊₁ = 2aₖ + 1  &nbsp;&nbsp;(definição recursiva, pois k + 1 ≥ 2)', '= 2(2ᵏ − 1) + 1  &nbsp;&nbsp;(HI)', '= 2ᵏ⁺¹ − 2 + 1 = 2ᵏ⁺¹ − 1'] },
+  { st: '1/(1·2) + 1/(2·3) + … + 1/(n(n + 1)) = n/(n + 1), para todo n ≥ 1', P: `P(n): ${SIG('i=1', 'n')} 1/(i(i + 1)) = n/(n + 1)`,
+    base: 'n = 1: lado esquerdo = 1/(1·2) = 1/2; lado direito = 1/2 ⇒ P(1) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 1, que 1/(1·2) + … + 1/(k(k + 1)) = k/(k + 1).',
+    goal: '1/(1·2) + … + 1/(k(k + 1)) + 1/((k + 1)(k + 2)) = (k + 1)/(k + 2)',
+    passo: ['1/(1·2) + … + 1/(k(k + 1)) + 1/((k + 1)(k + 2)) = k/(k + 1) + 1/((k + 1)(k + 2))  &nbsp;&nbsp;(HI)', '= [k(k + 2) + 1]/((k + 1)(k + 2))', '= (k² + 2k + 1)/((k + 1)(k + 2)) = (k + 1)²/((k + 1)(k + 2))', '= (k + 1)/(k + 2)'] },
   { st: '1³ + 2³ + … + n³ = [n(n + 1)/2]², para todo n ≥ 1', P: 'P(n): 1³ + … + n³ = [n(n + 1)/2]²',
     base: 'n = 1: 1 = (1·2/2)² = 1 ⇒ P(1) verdadeira.',
-    hi: 'Suponha 1³ + … + k³ = k²(k + 1)²/4.',
+    hi: 'Suponha, para algum k ≥ 1, que 1³ + … + k³ = k²(k + 1)²/4.',
     goal: '1³ + … + k³ + (k + 1)³ = (k + 1)²(k + 2)²/4',
-    passo: ['= k²(k + 1)²/4 + (k + 1)³  &nbsp;&nbsp;(HI)', '= (k + 1)²[k²/4 + (k + 1)] = (k + 1)²(k² + 4k + 4)/4', '= (k + 1)²(k + 2)²/4 = [(k + 1)(k + 2)/2]²'] },
-  { st: '2n + 1 < 2ⁿ, para todo n ≥ 3', P: 'P(n): 2n + 1 < 2ⁿ',
+    passo: ['1³ + … + k³ + (k + 1)³ = k²(k + 1)²/4 + (k + 1)³  &nbsp;&nbsp;(HI)', '= (k + 1)²[k²/4 + (k + 1)] = (k + 1)²(k² + 4k + 4)/4', '= (k + 1)²(k + 2)²/4 = [(k + 1)(k + 2)/2]²'] },
+  { st: '2n + 1 < 2ⁿ, para todo n ≥ 3', n0: 3, P: 'P(n): 2n + 1 < 2ⁿ',
     base: 'n = 3: 2·3 + 1 = 7 < 2³ = 8 ⇒ P(3) verdadeira. (Para n = 2 é falsa: 5 > 4 — por isso a base é 3.)',
-    hi: 'Suponha 2k + 1 < 2ᵏ para algum k ≥ 3.',
+    hi: 'Suponha, para algum k ≥ 3, que 2k + 1 < 2ᵏ.',
     goal: '2(k + 1) + 1 < 2ᵏ⁺¹',
     passo: ['2(k + 1) + 1 = (2k + 1) + 2 < 2ᵏ + 2  &nbsp;&nbsp;(HI)', '2 ≤ 2ᵏ (pois k ≥ 1) ⇒ 2ᵏ + 2 ≤ 2ᵏ + 2ᵏ = 2ᵏ⁺¹', 'logo 2(k + 1) + 1 < 2ᵏ⁺¹'] },
+  /* M17: enunciados inéditos (não aparecem nas aulas nem nos exercícios) */
+  { st: '5 divide 6ⁿ − 1, para todo n ≥ 1', P: 'P(n): 5 | (6ⁿ − 1)',
+    base: 'n = 1: 6 − 1 = 5 = 5 · 1 ⇒ P(1) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 1, que 6ᵏ − 1 = 5m, com m inteiro.',
+    goal: '5 | (6ᵏ⁺¹ − 1)',
+    passo: ['6ᵏ⁺¹ − 1 = 6 · 6ᵏ − 6 + 5', '= 6(6ᵏ − 1) + 5', '= 6 · 5m + 5  &nbsp;&nbsp;(HI)', '= 5(6m + 1), múltiplo de 5'] },
+  { st: '3 + 5 + 7 + … + (2n + 1) = n² + 2n, para todo n ≥ 1', P: `P(n): ${SIG('i=1', 'n')} (2i + 1) = n² + 2n`,
+    base: 'n = 1: lado esquerdo = 3; lado direito = 1 + 2 = 3 ⇒ P(1) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 1, que 3 + 5 + … + (2k + 1) = k² + 2k.',
+    goal: '3 + 5 + … + (2k + 1) + (2k + 3) = (k + 1)² + 2(k + 1)',
+    passo: ['3 + 5 + … + (2k + 1) + (2k + 3) = k² + 2k + (2k + 3)  &nbsp;&nbsp;(HI)', '= k² + 4k + 3', '= (k² + 2k + 1) + (2k + 2) = (k + 1)² + 2(k + 1)'] },
+  { st: '3ⁿ ≥ 2n + 1, para todo n ≥ 0', n0: 0, P: 'P(n): 3ⁿ ≥ 2n + 1',
+    base: 'n = 0: 3⁰ = 1 ≥ 2·0 + 1 = 1 ⇒ P(0) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 0, que 3ᵏ ≥ 2k + 1.',
+    goal: '3ᵏ⁺¹ ≥ 2(k + 1) + 1 = 2k + 3',
+    passo: ['3ᵏ⁺¹ = 3 · 3ᵏ ≥ 3(2k + 1) = 6k + 3  &nbsp;&nbsp;(HI, multiplicando por 3 > 0)', '6k + 3 ≥ 2k + 3  &nbsp;&nbsp;(pois 4k ≥ 0)', 'logo 3ᵏ⁺¹ ≥ 2k + 3'] },
+  { st: '7 divide 8ⁿ − 1, para todo n ≥ 1', P: 'P(n): 7 | (8ⁿ − 1)',
+    base: 'n = 1: 8 − 1 = 7 = 7 · 1 ⇒ P(1) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 1, que 8ᵏ − 1 = 7m, com m inteiro.',
+    goal: '7 | (8ᵏ⁺¹ − 1)',
+    passo: ['8ᵏ⁺¹ − 1 = 8 · 8ᵏ − 8 + 7', '= 8(8ᵏ − 1) + 7', '= 8 · 7m + 7  &nbsp;&nbsp;(HI)', '= 7(8m + 1), múltiplo de 7'] },
+  { st: '1 + 4 + 4² + … + 4ⁿ⁻¹ = (4ⁿ − 1)/3, para todo n ≥ 1', P: 'P(n): 1 + 4 + … + 4ⁿ⁻¹ = (4ⁿ − 1)/3',
+    base: 'n = 1: lado esquerdo = 1; lado direito = (4 − 1)/3 = 1 ⇒ P(1) verdadeira.',
+    hi: 'Suponha, para algum k ≥ 1, que 1 + 4 + … + 4ᵏ⁻¹ = (4ᵏ − 1)/3.',
+    goal: '1 + 4 + … + 4ᵏ⁻¹ + 4ᵏ = (4ᵏ⁺¹ − 1)/3',
+    passo: ['1 + 4 + … + 4ᵏ⁻¹ + 4ᵏ = (4ᵏ − 1)/3 + 4ᵏ  &nbsp;&nbsp;(HI)', '= (4ᵏ − 1 + 3 · 4ᵏ)/3', '= (4 · 4ᵏ − 1)/3 = (4ᵏ⁺¹ − 1)/3'] },
 ];
-function indProof(i) {
-  const x = IND[i];
-  return `<div class="proof"><p><b>Afirmação.</b> ${x.P}.</p>` +
-    `<p><span class="pl">1 · Base</span> ${x.base}</p>` +
-    `<p><span class="pl">2 · Hipótese de indução (HI)</span> ${x.hi}</p>` +
-    `<p><span class="pl">3 · Passo indutivo</span> Queremos provar P(k + 1): ${x.goal}.</p>` + EQ(...x.passo) +
-    `<p>Isso é exatamente P(k + 1). <b>Conclusão:</b> pelo Princípio da Indução Matemática, P(n) vale para todo n no domínio do enunciado. ∎</p></div>`;
-}
+function indProof(i) { return proofBlock(IND[i]); }
 function gInducao() { const i = ri(0, IND.length - 1); return { t: 'inducao', title: 'Demonstração por indução', q: `Prove, por indução matemática, que ${IND[i].st}.`, s: indProof(i), data: { i } }; }
 
 const TOPICS = [
   ['conjuntos', 'Conjuntos', 1], ['relacoes', 'Relações', 1], ['hasse', 'Diagrama de Hasse', 1], ['mdc', 'MDC e MMC', 1], ['congruencia', 'Congruência', 1],
   ['funcoes', 'Funções', 2], ['inversa', 'Função inversa', 2], ['composta', 'Função composta', 2], ['contagem', 'Contagem', 2], ['sequencias', 'Sequências', 2], ['inducao', 'Indução', 2]];
-const GEN = { conjuntos: [gConjOps, gCartesiano], relacoes: [gRelacao], hasse: [gHasse], mdc: [gMdc, gMdc, gMdcProblema], congruencia: [gCong], funcoes: [gFuncFinita], inversa: [gInversa], composta: [gComposta], contagem: [gContagem], sequencias: [gSeq], inducao: [gInducao] };
-function genExam() {
-  const b1 = sample(TOPICS.filter(t => t[2] === 1), 4), b2 = sample(TOPICS.filter(t => t[2] === 2), 4);
-  const ord = t => TOPICS.findIndex(x => x[0] === t[0]);
-  return [...b1.sort((x, y) => ord(x) - ord(y)), ...b2.sort((x, y) => ord(x) - ord(y))].map(t => ({ ...pick(GEN[t[0]])(), bim: t[2] }));
+const GEN = { conjuntos: [gConjOps, gCartesiano, gConjProva], relacoes: [gRelacao, gRelacao, gRelEquiv], hasse: [gHasse, gHasse, gHasseSub], mdc: [gMdc, gMdc, gMdcProblema], congruencia: [gCong], funcoes: [gFuncFinita, gFuncProva], inversa: [gInversa], composta: [gComposta], contagem: [gContagem], sequencias: [gSeq], inducao: [gInducao] };
+/* C2: Relações e Indução têm vaga fixa; as outras 3 vagas de cada bimestre são sorteadas.
+   mode: 'real' (padrão, 2–3 itens por questão) ou 'treino' (todos os itens). seed opcional torna a prova reproduzível. */
+const FIXED = { 1: 'relacoes', 2: 'inducao' };
+function genExam(mode = 'real', seed) {
+  const prevMode = _mode; setMode(mode);
+  if (seed !== undefined) seedRng(seed);
+  try {
+    const ord = t => TOPICS.findIndex(x => x[0] === t[0]);
+    const pickB = b => { const fx = TOPICS.find(t => t[0] === FIXED[b]); return [fx, ...sample(TOPICS.filter(t => t[2] === b && t !== fx), 3)].sort((x, y) => ord(x) - ord(y)); };
+    const sel = [...pickB(1), ...pickB(2)];
+    return sel.map(t => ({ ...pick(GEN[t[0]])(), bim: t[2] }));
+  } finally { setMode(prevMode); if (seed !== undefined) unseedRng(); }
 }
 /*LIB-END*/
 
@@ -1384,8 +1675,8 @@ const EX = [
   s: () => relSolution([1, 2, 3], parsePairs('(1,1),(1,2),(2,1),(2,2),(3,3)'), { closures: false }) },
 { t: 'relacoes', q: 'Seja A = {1, 2, 3, 4} e R = {(1, 2), (2, 3), (3, 4), (2, 2)}. a) Desenhe o dígrafo. b) Verifique se R é reflexiva, simétrica, antissimétrica e transitiva. c) Determine os fechos reflexivo, simétrico e transitivo.',
   s: () => relSolution([1, 2, 3, 4], parsePairs('(1,2),(2,3),(3,4),(2,2)')) },
-{ t: 'relacoes', q: 'Seja A = {a, b, c} e R = {(a, b), (b, a), (b, c)}. Determine os três fechos de R. Atenção ao fecho transitivo.',
-  s: () => relSolution(['a', 'b', 'c'], parsePairs('(a,b),(b,a),(b,c)')) },
+{ t: 'relacoes', q: 'Seja A = {p, q, r} e R = {(p, q), (q, p), (q, r)}. a) Represente R por matriz e dígrafo. b) Verifique as propriedades reflexiva, simétrica, antissimétrica e transitiva. c) Determine os três fechos de R (atenção ao fecho transitivo).',
+  s: () => relSolution(['p', 'q', 'r'], parsePairs('(p,q),(q,p),(q,r)')) },
 { t: 'relacoes', q: 'Em A = {1, 2, 3}, dê um exemplo (justificando) de relação: a) simétrica mas não transitiva; b) reflexiva mas não simétrica; c) transitiva e antissimétrica mas não reflexiva. A relação vazia em A é reflexiva? Simétrica? Transitiva?',
   s: () => IT('a', 'R = {(1, 2), (2, 1)}: simétrica (o par de volta está lá). Não transitiva: (1, 2), (2, 1) ∈ R mas (1, 1) ∉ R.') + IT('b', 'R = {(1, 1), (2, 2), (3, 3), (1, 2)}: todos os laços ⇒ reflexiva. (1, 2) ∈ R e (2, 1) ∉ R ⇒ não simétrica.') + IT('c', 'R = {(1, 2)}: transitiva por vacuidade (não existe (1, 2), (2, c) em R); antissimétrica ((2, 1) ∉ R); não reflexiva ((1, 1) ∉ R).') + P('<b>Relação vazia:</b> não é reflexiva, pois (1, 1) ∉ ∅. É simétrica e transitiva (e antissimétrica) por vacuidade: as implicações "se (a, b) ∈ R então …" nunca têm hipótese verdadeira, então não há contraexemplo.') },
 { t: 'relacoes', q: 'Em ℤ, defina a R b ⇔ a − b é par. Prove que R é relação de equivalência e descreva as classes de equivalência.',
@@ -1415,7 +1706,7 @@ const EX = [
 { t: 'mdc', q: 'Duas fitas de 84 cm e 120 cm devem ser cortadas em pedaços iguais, do maior tamanho possível, sem sobra. Qual o tamanho de cada pedaço e quantos pedaços teremos?',
   s: () => P('O tamanho precisa dividir 84 e 120 e ser máximo: é o mdc.') + mdcSolution([120, 84]) + BOX('Pedaços de 12 cm; 84/12 + 120/12 = 7 + 10 = 17 pedaços.') },
 { t: 'mdc', q: 'a) Sabendo que mdc(a, b) = 6 e a · b = 2160, calcule mmc(a, b). b) Prove que, se mdc(a, b) = 1, então mmc(a, b) = a · b. c) Calcule mdc e mmc de 24, 36 e 60.',
-  s: () => IT('a', 'mdc · mmc = a · b ⇒ mmc = 2160 / 6 = 360.') + IT('b', 'Pela relação mdc(a, b) · mmc(a, b) = a · b, com mdc = 1 obtemos mmc = a · b. (Intuição: sem primos em comum, o mmc precisa de todos os fatores de a e de b.) ∎') + IT('c', 'Com três números, use fatoração:') + mdcSolution([24, 36, 60]) },
+  s: () => IT('a', 'mdc · mmc = a · b ⇒ mmc = 2160 / 6 = 360.') + IT('b', 'Sejam a, b inteiros positivos com mdc(a, b) = 1. (i) a · b é múltiplo comum de a e de b. (ii) Seja m > 0 um múltiplo comum qualquer: a | m ⇒ m = a·t para algum inteiro t; como b | a·t e mdc(a, b) = 1, pelo lema de Euclides b | t, isto é, t = b·s. Logo m = a·b·s e a·b | m, portanto a·b ≤ m. De (i) e (ii), a·b é o menor múltiplo comum positivo: mmc(a, b) = a·b. ∎') + P('<small>Atalho aceito quando o teorema mdc · mmc = a · b já foi visto em aula: com mdc = 1, mmc = a · b / 1 = a · b.</small>') + IT('c', 'Com três números, use fatoração:') + mdcSolution([24, 36, 60]) },
 { t: 'mdc', q: 'Use o algoritmo de Euclides para mostrar que 89 e 55 são primos entre si e escreva 1 como combinação 89x + 55y.',
   s: () => mdcSolution([89, 55], { bezout: true }) + P('Como o mdc é 1, 89 e 55 são primos entre si. (São números de Fibonacci consecutivos — o pior caso do Euclides: todos os quocientes valem 1, exceto o último.)') },
 /* ---------- CONGRUÊNCIA ---------- */
@@ -1495,7 +1786,7 @@ const EX = [
 { t: 'sequencias', q: 'Na PG (2, 6, 18, …), determine a razão, o 6º termo e a soma dos 6 primeiros termos.',
   s: () => EQ('q = 6/2 = 3', 'a₆ = 2 · 3⁵ = 2 · 243 = 486', 'S₆ = 2(3⁶ − 1)/(3 − 1) = 2 · 728/2 = 728', 'conferência: 2 + 6 + 18 + 54 + 162 + 486 = 728 ✓') },
 { t: 'sequencias', q: 'Uma sequência é definida por a₁ = 2 e aₙ = 3aₙ₋₁ − 1 para n ≥ 2. Calcule os cinco primeiros termos.',
-  s: () => EQ('a₁ = 2', 'a₂ = 3·2 − 1 = 5', 'a₃ = 3·5 − 1 = 14', 'a₄ = 3·14 − 1 = 41', 'a₅ = 3·41 − 1 = 122') + P('(Pode-se mostrar por indução que aₙ = (3ⁿ⁻¹ · 3 + 1)/2 = (3ⁿ + 1)/2: a₁ = 4/2 = 2 ✓, a₅ = 244/2 = 122 ✓.)') },
+  s: () => EQ('a₁ = 2', 'a₂ = 3·2 − 1 = 5', 'a₃ = 3·5 − 1 = 14', 'a₄ = 3·14 − 1 = 41', 'a₅ = 3·41 − 1 = 122') + P('(Pode-se mostrar por indução que aₙ = (3ⁿ + 1)/2: a₁ = 4/2 = 2 ✓, a₅ = 244/2 = 122 ✓.)') },
 { t: 'sequencias', q: 'Escreva os 10 primeiros termos da sequência de Fibonacci (F₁ = F₂ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂) e calcule Σ<sub>i=1</sub><sup>10</sup> Fᵢ.',
   s: () => EQ('1, 1, 2, 3, 5, 8, 13, 21, 34, 55', 'Σ = 1+1+2+3+5+8+13+21+34+55 = 143') + P('Curiosidade: Σ<sub>i=1</sub><sup>n</sup> Fᵢ = F<sub>n+2</sub> − 1 ⇒ F₁₂ − 1 = 144 − 1 = 143 ✓ (provável por indução).') },
 { t: 'sequencias', q: 'Calcule a soma de todos os múltiplos de 3 entre 1 e 100.',
@@ -1539,13 +1830,16 @@ const IC = {
   sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   tools: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
   sum: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  prev: '<path d="M7 3h10l3 3v15H4V3z"/><path d="M8 9h8M8 13h8M8 17h5"/><path d="M15 3v4h4"/>',
   vid: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
 };
 const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
 /* ---------- barra lateral ---------- */
-const NAV = [['inicio', 'Visão geral', 'home', ''], ['exercicios', 'Exercícios resolvidos', 'ex', EX.length], ['simulado', 'Simulado', 'sim', '8 questões'], ['ferramentas', 'Ferramentas', 'tools', 5], ['resumo', 'Resumo', 'sum', ''], ['videos', 'Vídeos', 'vid', VIDEOS.length]];
+const NAV = [['inicio', 'Visão geral', 'home', ''], ['exercicios', 'Exercícios resolvidos', 'ex', EX.length], ['simulado', 'Simulado', 'sim', '8 questões'], ['previstas', 'Provas previstas', 'prev', Array.isArray(window.ALG_PROVAS_PREVISTAS) ? window.ALG_PROVAS_PREVISTAS.length : ''], ['ferramentas', 'Ferramentas', 'tools', 5], ['resumo', 'Resumo', 'sum', ''], ['videos', 'Vídeos', 'vid', VIDEOS.length]];
+$('#courseNav').setAttribute('aria-label', 'Seções do curso');
+$('#tpTabs').setAttribute('aria-label', 'Partes do módulo');
 $('#courseNav').innerHTML = NAV.map(([id, n, ic, c]) => `<a href="#${id}" data-nav="${id}">${icon(ic)}<span>${n}</span>${c !== '' ? `<span class="count">${c}</span>` : ''}</a>`).join('');
 function renderModuleNav() {
   let h = '';
@@ -1583,7 +1877,7 @@ function calcNota() {
 }
 { const n = store.get('notas', ['', '']); $('#n1').value = n[0]; $('#n2').value = n[1]; }
 $('#n1').addEventListener('input', calcNota); $('#n2').addEventListener('input', calcNota); calcNota();
-$('#homeStats').innerHTML = [[TOPICS.length, 'módulos'], [EX.length, 'exercícios resolvidos'], [new Set(Object.values(GEN).flat()).size, 'geradores de questão'], [VIDEOS.length, 'vídeos']].map(([n, l]) => `<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('');
+$('#homeLine').textContent = `${TOPICS.length} módulos · ${EX.length} exercícios resolvidos · ${VIDEOS.length} vídeos`;
 function renderHome() {
   const last = lessonByKey(store.get('last', '')), nx = last && !done.has(last.key) ? last : nextUndone(), allDone = done.size === LESSONS.length;
   $('#contMod').textContent = `Módulo ${TIDX[nx.t] + 1} · ${TNAME[nx.t]} · ${TBIM[nx.t]}º bimestre`;
@@ -1639,17 +1933,17 @@ function renderTopic(t, sub) {
     const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
     const nextHref = next ? (next.t === t ? '#t/' + next.key : `#t/${t}/exercicios`) : '#simulado';
     const nextTxt = next ? (next.t === t ? 'Marcar como concluída e avançar →' : 'Concluir e praticar exercícios →') : 'Concluir e fazer o simulado →';
-    ft.innerHTML = (prev ? `<a class="btn" href="#t/${prev.key}">← ${prev.t === t ? 'Aula anterior' : 'Módulo anterior'}</a>` : '<span></span>') + `<a class="btn btn-course" href="${nextHref}" data-complete="${L.key}">${nextTxt}</a>`;
+    ft.innerHTML = (prev ? `<a class="btn" href="#t/${prev.key}">← ${prev.t === t ? 'Aula anterior' : 'Módulo anterior'}</a>` : '<span></span>') + `<a class="btn btn-primary" href="${nextHref}" data-complete="${L.key}">${nextTxt}</a>`;
     ft.hidden = false;
   } else if (tab === 'exercicios') {
-    ex.innerHTML = `<div class="toolbar"><button class="btn btn-sm" id="tpOpenAll">Abrir todas as resoluções</button></div>` + exs.map(e => qCard('Exercício ' + (e.i + 1), t, e.q, 'ex' + e.i)).join('');
+    ex.innerHTML = `<div class="toolbar"><button class="btn btn-sm" id="tpOpenAll">Abrir todas as resoluções</button></div>` + exs.map((e, j) => qCard(`Exercício ${j + 1} de ${exs.length}`, t, e.q, 'ex' + e.i, { extra: `<span class="q-meta">nº ${e.i + 1} na lista geral</span>` })).join('');
     $('#tpOpenAll').onclick = () => toggleAll('#tpExtra details.answer', $('#tpOpenAll'), 'Abrir todas as resoluções', 'Fechar todas as resoluções');
     const nt = TOPICS[TIDX[t] + 1];
-    ft.innerHTML = `<a class="btn" href="#t/${t}/videos">Vídeos do módulo</a>` + (nt ? `<a class="btn btn-course" href="#t/${nt[0]}/1">Próximo módulo: ${nt[1]} →</a>` : `<a class="btn btn-course" href="#simulado">Fazer o simulado →</a>`);
+    ft.innerHTML = `<a class="btn" href="#t/${t}/videos">Vídeos do módulo</a>` + (nt ? `<a class="btn btn-primary" href="#t/${nt[0]}/1">Próximo módulo: ${nt[1]} →</a>` : `<a class="btn btn-primary" href="#simulado">Fazer o simulado →</a>`);
     ft.hidden = false;
   } else {
     ex.innerHTML = `<div class="grid">${vs.map(videoCard).join('')}</div>`;
-    ft.innerHTML = `<a class="btn" href="${aulaHref}">← Voltar à aula</a><a class="btn btn-course" href="#t/${t}/exercicios">Praticar exercícios →</a>`;
+    ft.innerHTML = `<a class="btn" href="${aulaHref}">← Voltar à aula</a><a class="btn btn-primary" href="#t/${t}/exercicios">Praticar exercícios →</a>`;
     ft.hidden = false;
   }
 }
@@ -1670,34 +1964,92 @@ function renderEx() {
 $('#openAll').onclick = () => toggleAll('#exList details.answer', $('#openAll'), 'Abrir todas as resoluções', 'Fechar todas as resoluções');
 renderEx();
 
-/* ---------- simulado ---------- */
-let exam = null, grades = {};
-function newExam() {
-  exam = genExam(); grades = {};
+/* ---------- cronômetro reutilizável (1h40), com estado salvo ---------- */
+const fmtT = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function makeTimer(ids, key) {
+  const FULL = 100 * 60, btn = $(ids.btn), clock = $(ids.clock), ic = $(ids.icon), st = $(ids.state);
+  let s = store.get(key, null) || { left: FULL, end: 0 }, int = null;
+  const left = () => s.end ? Math.max(0, Math.round((s.end - Date.now()) / 1000)) : s.left;
+  const paint = () => { const run = !!s.end; clock.textContent = fmtT(left()); ic.textContent = run ? '❚❚' : '▶'; btn.setAttribute('aria-pressed', run); st.textContent = run ? 'cronômetro rodando; clique para pausar' : 'cronômetro parado; clique para iniciar'; };
+  const save = () => store.set(key, s);
+  const tick = () => { if (s.end && left() === 0) { s = { left: FULL, end: 0 }; save(); clearInterval(int); int = null; toast('Tempo esgotado!'); } paint(); };
+  const run = () => { clearInterval(int); int = s.end ? setInterval(tick, 1000) : null; paint(); };
+  btn.onclick = () => { if (s.end) s = { left: left(), end: 0 }; else s = { left: s.left, end: Date.now() + s.left * 1000 }; save(); run(); };
+  btn.ondblclick = () => { s = { left: FULL, end: 0 }; save(); run(); toast('Cronômetro zerado'); };
+  const api = { reset() { s = { left: FULL, end: 0 }; save(); run(); }, started: () => !!s.end || s.left < FULL, load(k) { key = k; s = store.get(key, null) || { left: FULL, end: 0 }; run(); } };
+  if (s.end && left() === 0) s = { left: FULL, end: 0 };
+  run();
+  return api;
+}
+const gradeBar = (i, g) => `<div class="self-grade" data-i="${i}" role="group" aria-label="Autoavaliação da questão ${i + 1}">Minha resposta: ${[['0', 'Errei'], ['0.5', 'Metade'], ['0.75', 'Quase'], ['1', 'Certa']].map(([v, l]) => `<button type="button" class="btn btn-sm" data-g="${v}" aria-pressed="${g !== undefined && +v === g}">${l}</button>`).join('')}</div>`;
+const sumGrades = (gr, pts) => Object.entries(gr).reduce((a, [i, g]) => a + g * (pts ? pts(i) : 1.25), 0);
+
+/* ---------- simulado (prova e marcações salvas; restaura ao recarregar) ---------- */
+let exam = null, simState = store.get('sim', null); /* { seed, mode, grades } */
+let simMode = (simState && simState.mode) || 'real';
+const simTimer = makeTimer({ btn: '#tToggle', clock: '#timer', icon: '#tIcon', state: '#tState' }, 'simTimer');
+function paintMode() { $$('#p-simulado .seg button').forEach(b => { const on = b.dataset.mode === simMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+function renderExam() {
+  exam = genExam(simState.mode, simState.seed);
   Object.keys(SOLS).filter(k => k.startsWith('sim')).forEach(k => delete SOLS[k]);
   let h = '', last = 0;
   exam.forEach((q, i) => {
     if (q.bim !== last) { last = q.bim; h += `<h2 class="bim-h">${q.bim}º bimestre <span>4 questões · 5,0 pontos</span></h2>`; }
     SOLS['sim' + i] = q.s;
-    h += qCard('Questão ' + (i + 1), q.t, q.q, 'sim' + i, { extra: '<span class="badge">1,25 pt</span>', label: 'Ver gabarito', after: `<div class="self-grade" data-i="${i}">Minha resposta: <button class="btn btn-sm" data-g="0">Errei</button><button class="btn btn-sm" data-g="0.5">Metade</button><button class="btn btn-sm" data-g="0.75">Quase</button><button class="btn btn-sm" data-g="1">Certa</button></div>` });
+    h += qCard('Questão ' + (i + 1), q.t, q.q, 'sim' + i, { extra: '<span class="badge">1,25 pt</span>', label: 'Ver gabarito', after: gradeBar(i, simState.grades[i]) });
   });
-  $('#examList').innerHTML = h; scoreUpdate();
-  $$('.self-grade button').forEach(b => b.onclick = () => { const p = b.parentElement, i = p.dataset.i; grades[i] = +b.dataset.g; p.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); scoreUpdate(); });
-  $('#showAll').textContent = 'Mostrar gabaritos';
+  $('#examList').innerHTML = h; simScore(); paintMode();
+  $('#showAll').textContent = 'Corrigir prova';
 }
-function scoreUpdate() { const s = Object.values(grades).reduce((a, g) => a + g * 1.25, 0); $('#simScore').textContent = fmt2(s); }
-$('#newExam').onclick = () => { newExam(); toast('Nova prova gerada'); };
-$('#showAll').onclick = () => toggleAll('#examList details.answer', $('#showAll'), 'Mostrar gabaritos', 'Esconder gabaritos');
-$('#printExam').onclick = () => { document.body.classList.add('print-exam'); window.print(); };
+function simScore() { $('#simScore').textContent = fmt2(sumGrades(simState.grades)); }
+const simProgress = () => simState && (Object.keys(simState.grades).length > 0 || simTimer.started());
+function newExam(mode = simMode) {
+  simMode = mode; simState = { seed: (Math.random() * 2 ** 31) >>> 0, mode, grades: {} }; store.set('sim', simState);
+  simTimer.reset(); renderExam();
+}
+$('#examList').addEventListener('click', e => {
+  const b = e.target.closest('.self-grade button'); if (!b) return;
+  const p = b.parentElement, i = p.dataset.i; simState.grades[i] = +b.dataset.g; store.set('sim', simState);
+  p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); simScore();
+});
+const confirmLose = () => !simProgress() || confirm('Gerar outra prova apaga a prova atual, suas marcações e o cronômetro. Continuar?');
+$('#newExam').onclick = () => { if (!confirmLose()) return; newExam(); toast('Nova prova gerada'); };
+$$('#p-simulado .seg button').forEach(b => b.onclick = () => { if (b.dataset.mode === simMode) return; if (!confirmLose()) return; newExam(b.dataset.mode); toast(b.dataset.mode === 'real' ? 'Prova real: 2–3 itens por questão' : 'Treino completo: todos os itens'); });
+const correctAll = (sel, btn) => { const ds = $$(sel), open = !ds.every(d => d.open); ds.forEach(d => { d.open = open; }); btn.textContent = open ? 'Esconder gabaritos' : 'Corrigir prova'; if (open) toast('Gabaritos abertos: marque como foi cada questão'); };
+$('#showAll').onclick = () => correctAll('#examList details.answer', $('#showAll'));
+const printPage = () => { document.body.classList.add('print-exam'); window.print(); };
+$('#printExam').onclick = printPage;
 window.addEventListener('afterprint', () => document.body.classList.remove('print-exam'));
-let tEnd = 0, tLeft = 100 * 60, tInt = null;
-const fmtT = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-function tick() { tLeft = Math.max(0, Math.round((tEnd - Date.now()) / 1000)); $('#timer').textContent = fmtT(tLeft); if (!tLeft) { clearInterval(tInt); tInt = null; $('#tStart').textContent = 'Reiniciar (1h40)'; tLeft = 100 * 60; toast('Tempo esgotado!'); } }
-$('#tStart').onclick = () => {
-  if (tInt) { clearInterval(tInt); tInt = null; $('#tStart').textContent = 'Continuar'; return; }
-  tEnd = Date.now() + tLeft * 1000; tInt = setInterval(tick, 1000); tick(); $('#tStart').textContent = 'Pausar';
-};
-$('#timer').ondblclick = () => { clearInterval(tInt); tInt = null; tLeft = 100 * 60; $('#timer').textContent = fmtT(tLeft); $('#tStart').textContent = 'Cronômetro 1h40'; };
+
+/* ---------- provas previstas ---------- */
+const PREV = Array.isArray(window.ALG_PROVAS_PREVISTAS) ? window.ALG_PROVAS_PREVISTAS : null;
+let prevId = null, prevGrades = {};
+const prevTimer = PREV ? makeTimer({ btn: '#pToggle', clock: '#pTimer', icon: '#pIcon', state: '#pState' }, 'prevTimer.' + PREV[0].id) : null;
+const prevQs = () => PREV.find(p => p.id === prevId).questoes;
+function prevScore() { const qs = prevQs(); $('#prevScore').textContent = fmt2(sumGrades(prevGrades, i => qs[i].pts || 1.25)); }
+function renderPrev(id) {
+  if (!PREV) { $('#prevWrap').innerHTML = '<div class="callout"><p class="callout-title">Indisponível</p><p>As provas previstas não foram carregadas (arquivo <code>provas-previstas.js</code> ausente). Use o Simulado enquanto isso.</p></div>'; return; }
+  const P = PREV.find(p => p.id === id) || PREV[0];
+  if (prevId !== P.id) { prevId = P.id; prevGrades = store.get('prev.' + P.id, {}); prevTimer.load('prevTimer.' + P.id); }
+  $('#prevTabs').innerHTML = PREV.map(p => `<a href="#previstas/${p.id}" class="${p.id === P.id ? 'active' : ''}"${p.id === P.id ? ' aria-current="page"' : ''}>${esc(p.titulo)}</a>`).join('');
+  Object.keys(SOLS).filter(k => k.startsWith('prev')).forEach(k => delete SOLS[k]);
+  let h = '', last = 0;
+  P.questoes.forEach((q, i) => {
+    if (q.bimestre !== last) { last = q.bimestre; h += `<h2 class="bim-h">${q.bimestre}º bimestre <span>4 questões · 5,0 pontos</span></h2>`; }
+    SOLS['prev' + i] = q.r + (q.k && q.k.length ? `<div class="crit"><h3>Critérios de correção</h3><ul>${q.k.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '');
+    h += `<article class="question"><div class="q-head"><span class="q-num">Questão ${q.n}</span><span class="badge">${fmt2(q.pts || 1.25)} pt</span><span class="q-meta">${esc(q.topico)}</span></div><div class="q-text">${q.q}</div><details class="answer" data-sol="prev${i}"><summary>Ver resolução e critérios</summary><div class="answer-body"></div></details>${gradeBar(i, prevGrades[i])}</article>`;
+  });
+  $('#prevList').innerHTML = h; prevScore(); $('#prevShow').textContent = 'Corrigir prova';
+}
+if (PREV) {
+  $('#prevList').addEventListener('click', e => {
+    const b = e.target.closest('.self-grade button'); if (!b) return;
+    const p = b.parentElement, i = p.dataset.i; prevGrades[i] = +b.dataset.g; store.set('prev.' + prevId, prevGrades);
+    p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); prevScore();
+  });
+  $('#prevShow').onclick = () => correctAll('#prevList details.answer', $('#prevShow'));
+  $('#prevPrint').onclick = printPage;
+}
 
 /* ---------- ferramentas ---------- */
 const TOOLS = $$('.tool-card').map(c => [c.id.replace('tool-', ''), c.dataset.name]);
@@ -1771,21 +2123,22 @@ function renderVideos() {
   $('#vgrid').innerHTML = list.map(videoCard).join('');
   $('#vCount').textContent = `${list.length} vídeos`;
 }
-$('#vlist').innerHTML = '<tr><th>#</th><th>Módulo</th><th>Vídeo</th><th></th></tr>' + VIDEOS.map((v, i) => `<tr><td>${i + 1}</td><td>${TNAME[v.t]}</td><td><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a><br><span class="small muted">${esc(v.ch)}</span></td><td><button class="btn btn-sm btn-ghost" data-copy="${ytUrl(v.id)}">Copiar</button></td></tr>`).join('');
+$('#vlist').innerHTML = '<tr><th>#</th><th>Módulo</th><th>Vídeo</th><th><span class="sr-only">Ação</span></th></tr>' + VIDEOS.map((v, i) => `<tr><td>${i + 1}</td><td>${TNAME[v.t]}</td><td><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a><br><span class="small muted">${esc(v.ch)}</span></td><td><button class="btn btn-sm btn-ghost" data-copy="${ytUrl(v.id)}">Copiar</button></td></tr>`).join('');
 
 /* ---------- rotas ---------- */
-const PAGES = ['inicio', 'topic', 'exercicios', 'simulado', 'ferramentas', 'videos', 'resumo'];
+const PAGES = ['inicio', 'topic', 'exercicios', 'simulado', 'previstas', 'ferramentas', 'videos', 'resumo'];
+let firstRoute = true;
 function route() {
   let parts = (location.hash || '#inicio').slice(1).split('/');
   if (parts[0] === 'teoria') parts = ['t', 'conjuntos', '1'];
   let page = parts[0];
-  if (page === 't' && !TNAME[parts[1]]) page = 'inicio';
-  if (page === 't') page = 'topic';
-  if (!PAGES.includes(page)) page = 'inicio';
+  if (page === 't') { if (!TNAME[parts[1]] || (parts[2] && !/^(\d+|exercicios|videos)$/.test(parts[2])) || (/^\d+$/.test(parts[2] || '') && !lessonsOf(parts[1]).some(l => l.n === +parts[2]))) { location.replace('#inicio'); return; } page = 'topic'; }
+  if (!PAGES.includes(page)) { location.replace('#inicio'); return; }
   $$('.page').forEach(s => { s.hidden = s.id !== 'p-' + page; });
   if (page === 'topic') renderTopic(parts[1], parts[2] && /^(\d+|exercicios|videos)$/.test(parts[2]) ? parts[2] : '1');
   if (page === 'inicio') renderHome();
-  if (page === 'simulado' && !exam) newExam();
+  if (page === 'simulado' && !exam) { if (simState && simState.seed !== undefined) { simState.grades = simState.grades || {}; renderExam(); } else newExam(); }
+  if (page === 'previstas') renderPrev(parts[1]);
   if (page === 'ferramentas') showTool(parts[1]);
   if (page === 'videos') { vf = TNAME[parts[1]] ? parts[1] : ''; renderVideos(); }
   // destaque na barra lateral
@@ -1796,6 +2149,10 @@ function route() {
   if (page === 'topic') { const m = $(`#moduleNav .module[data-mod="${parts[1]}"]`); if (m && !m.classList.contains('open')) { m.classList.add('open'); m.querySelector('button').setAttribute('aria-expanded', 'true'); } }
   document.title = (page === 'topic' ? $('#tpTitle').textContent : page === 'inicio' ? 'Visão geral' : $('#p-' + page + ' .page-title').textContent) + ' · Álgebra para Computação';
   window.scrollTo({ top: 0 });
+  /* acessibilidade: leva o foco ao título da view (exceto no primeiro carregamento) */
+  const h1 = $('#p-' + page + ' .page-title');
+  if (h1) { h1.setAttribute('tabindex', '-1'); if (!firstRoute) h1.focus({ preventScroll: true }); }
+  firstRoute = false;
 }
 window.addEventListener('hashchange', route);
 renderModuleNav();
