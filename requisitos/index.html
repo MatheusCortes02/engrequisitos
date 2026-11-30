@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engenharia de Requisitos · Estudos UVV</title>
-<meta name="description" content="Curso de Engenharia de Requisitos e UML: 16 módulos em aulas curtas, laboratório UML com correção automática, 138 questões objetivas, 36 discursivas com resposta-modelo, simulado com tempo, 48 vídeos e resumo.">
+<meta name="description" content="Curso de Engenharia de Requisitos e UML: 16 módulos em aulas curtas, laboratório UML com correção automática, 139 questões objetivas, 36 discursivas com resposta-modelo, simulado com tempo, 48 vídeos e resumo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M11 9h10M11 16h8M11 23h10M11 9v14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <script src="../assets/plataforma.js"></script>
 <link rel="stylesheet" href="../assets/plataforma.css">
@@ -356,7 +356,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
   <p class="page-sub">O que mais cai, em tabelas curtas, para a última leitura antes da prova.</p>
   <div class="card pdf-card">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/></svg>
-    <div><h3>Resumo, diagramas e questões (PDF)</h3><p class="muted">Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito. Bom para imprimir ou ler offline.</p></div>
+    <div><h3>Resumo, diagramas e questões (PDF)</h3><p class="muted">Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito. Bom para imprimir ou ler offline.</p><p class="muted" style="margin-top:6px"><b>Atenção:</b> o PDF é anterior à revisão do conteúdo. As soluções de <b>Classes 2</b> (Departamento 0..1 — * Funcionario) e dos exercícios de <b>Estados</b> (Conta de usuário sem <code>entry</code> zerando o contador, Porta e Chamado com eventos e guardas corrigidos) que valem são as do site, no Laboratório UML.</p></div>
     <a class="btn btn-primary" href="Resumo%2C%20diagramas%20e%20quest%C3%B5es%20-%20Engenharia%20de%20Requisitos.pdf" target="_blank" rel="noopener">Abrir PDF</a>
   </div>
   <div class="resumo-grid" id="resumoCards"></div>
@@ -616,7 +616,7 @@ const MODS = [
 <div class="card"><span class="tag">norma</span><h3>ISO/IEC 25010 (qualidade do produto)</h3>
 <p>A versão de 2011 tem <b>8 características</b>:</p>
 <ol><li><b>Adequação funcional</b> (completude, correção, adequação)</li><li><b>Eficiência de desempenho</b> (tempo, recursos, capacidade)</li><li><b>Compatibilidade</b> (coexistência, interoperabilidade)</li><li><b>Usabilidade</b> (aprendizagem, operabilidade, acessibilidade…)</li><li><b>Confiabilidade</b> (maturidade, disponibilidade, tolerância a falhas, recuperabilidade)</li><li><b>Segurança</b> (confidencialidade, integridade, não repúdio, responsabilização, autenticidade)</li><li><b>Manutenibilidade</b> (modularidade, reusabilidade, analisabilidade, modificabilidade, testabilidade)</li><li><b>Portabilidade</b> (adaptabilidade, instalabilidade, substituibilidade)</li></ol>
-<p style="font-size:13.5px;color:var(--muted)">A revisão de 2023 passou a 9 características: acrescentou <b>proteção (safety)</b> e renomeou usabilidade para "capacidade de interação" e portabilidade para "flexibilidade". Ela substituiu a antiga ISO 9126.</p></div>
+<p style="font-size:13.5px;color:var(--muted)">A revisão de 2023 passou a 9 características: acrescentou <b>proteção (safety)</b> e renomeou usabilidade para "capacidade de interação" e portabilidade para "flexibilidade". A versão de 2011 é a que substituiu a antiga ISO/IEC 9126.</p></div>
 
 <div class="card"><span class="tag">modelo</span><h3>FURPS+</h3>
 <div class="tscroll"><table class="t">
@@ -696,7 +696,7 @@ Dependências: RF02 (Autenticar cliente)</pre></div>
 <tr><td class="bad-r">O sistema deve cadastrar e excluir clientes e gerar relatórios.</td><td>Não singular (3 requisitos)</td><td class="good-r">RF01 Cadastrar cliente; RF02 Excluir cliente; RF03 Gerar relatório de clientes ativos.</td></tr>
 <tr><td class="bad-r">O sistema deve estar sempre disponível.</td><td>Irrealista, não verificável</td><td class="good-r">Disponibilidade mínima de 99,5% ao mês, excluídas janelas de manutenção comunicadas com 48 h de antecedência.</td></tr>
 <tr><td class="bad-r">O relatório deve mostrar os dados relevantes do aluno.</td><td>"Relevantes" é ambíguo</td><td class="good-r">O relatório deve mostrar matrícula, nome, curso, CR e situação (ativo/trancado).</td></tr>
-<tr><td class="bad-r">O sistema deve ser seguro.</td><td>Vago</td><td class="good-r">Senhas devem ser armazenadas com hash bcrypt (custo ≥ 10); a conta é bloqueada por 15 min após 5 tentativas erradas.</td></tr>
+<tr><td class="bad-r">O sistema deve ser seguro.</td><td>Vago</td><td class="good-r">Senhas nunca devem ser armazenadas em texto claro: devem usar função de hash com sal resistente a força bruta (conforme OWASP ASVS); 100% do tráfego deve usar TLS 1.2 ou superior.</td></tr>
 <tr><td class="bad-r">O usuário pode exportar o relatório, se possível em PDF.</td><td>"Pode" e "se possível" (opcional?)</td><td class="good-r">O sistema deve permitir exportar o relatório em PDF e CSV.</td></tr>
 </table></div></div>
 
@@ -725,8 +725,8 @@ Dependências: RF02 (Autenticar cliente)</pre></div>
 <div class="card"><span class="tag">ieee 830</span><h3>Estrutura sugerida</h3>
 <ol>
 <li><b>Introdução</b>: 1.1 Propósito · 1.2 Escopo · 1.3 Definições, acrônimos e abreviações · 1.4 Referências · 1.5 Visão geral do documento</li>
-<li><b>Descrição geral</b>: 2.1 Perspectiva do produto · 2.2 Funções do produto · 2.3 Características dos usuários · 2.4 Restrições · 2.5 Suposições e dependências</li>
-<li><b>Requisitos específicos</b>: interfaces externas, funções (RF), desempenho, restrições de projeto, atributos de qualidade, outros</li>
+<li><b>Descrição geral</b>: 2.1 Perspectiva do produto · 2.2 Funções do produto · 2.3 Características dos usuários · 2.4 Restrições · 2.5 Suposições e dependências · 2.6 Repartição de requisitos (o que fica para versões futuras)</li>
+<li><b>Requisitos específicos</b>: interfaces externas, funções (RF), desempenho, requisitos lógicos de banco de dados, restrições de projeto, atributos de qualidade do sistema, outros</li>
 </ol>
 <p>+ Apêndices e Índice.</p></div>
 <div class="card"><span class="tag">quem lê</span><h3>Leitores do documento</h3>
@@ -783,6 +783,9 @@ Dependências: RF02 (Autenticar cliente)</pre></div>
 <li><b>RICE</b>: (Reach × Impact × Confidence) ÷ Effort.</li>
 <li><b>Escala numérica</b> (1–5) ou <b>alta/média/baixa</b>.</li>
 <li>No Scrum: o <b>PO ordena</b> o backlog por valor, risco e dependências.</li></ul></div>
+<div class="card"><span class="tag">pressman</span><h3>QFD e negociação Win-Win</h3>
+<p><b>QFD</b> (Quality Function Deployment), citado por Pressman, classifica os requisitos em <b>normais</b> (pedidos explicitamente pelo cliente), <b>esperados</b> (implícitos: o cliente nem cita, mas a falta gera insatisfação) e <b>excitantes</b> (vão além do esperado e encantam). É o paralelo de Kano: esperado ≈ obrigatório, normal ≈ unidimensional, excitante ≈ atrativo.</p>
+<p><b>Win-Win</b> (Boehm): identificar os stakeholders-chave, levantar as "condições de vitória" de cada um e negociar até chegar a um conjunto de requisitos em que <b>todos ganham</b> algo.</p></div>
 <div class="card"><span class="tag">critérios</span><h3>O que pesa na prioridade</h3>
 <ul><li>Valor de negócio para o cliente</li><li>Custo / esforço de implementação</li><li>Risco técnico (fazer cedo o arriscado)</li><li>Dependências entre requisitos</li><li>Obrigação legal</li><li>Volatilidade (requisito instável pode esperar)</li></ul></div>
 </div>
@@ -980,6 +983,7 @@ Cenário: livro reservado
 <tr><td><b>Pós-condições</b></td><td>Empréstimo registrado; exemplar marcado como "emprestado"</td></tr>
 <tr><td><b>Regras de negócio</b></td><td>RN01 máximo de 3 livros por aluno; RN02 prazo de 7 dias</td></tr>
 </table></div>
+<p><b>Campos de Cockburn</b> (Writing Effective Use Cases): <b>escopo</b> (sistema ou organização), <b>nível</b> (resumo/"nuvem", objetivo do usuário/"nível do mar", subfunção/"peixe"), <b>ator primário</b>, <b>stakeholders e interesses</b>, <b>gatilho</b> (evento que inicia o caso de uso), <b>garantias mínimas</b> (valem mesmo em falha, ex.: "nenhum empréstimo parcial fica gravado") × <b>garantias de sucesso</b> (as pós-condições). Formatos: <b>breve</b> (um parágrafo), <b>casual</b> (alguns parágrafos) e <b>completo</b> (fully dressed, o modelo acima).</p>
 <p><b>Fluxo alternativo</b> = outro caminho que <b>ainda atinge o objetivo</b>. <b>Fluxo de exceção</b> = erro que <b>impede</b> o objetivo. Também aparecem: ID, nome, descrição/objetivo, ponto de extensão, requisitos especiais (RNF).</p></div>
 </div>
 <div class="traps"><h4>Pegadinhas</h4><ul>
@@ -990,6 +994,8 @@ Cenário: livro reservado
 <li>Abusar de «include» para decompor funcionalmente tudo ✗</li>
 <li>"Fazer login" costuma ser pré-condição ou include, e não um caso de uso de valor por si (depende do professor).</li>
 <li>Ator é <b>papel</b>: "João" ✗, "Cliente" ✓.</li>
+<li>O <b>Tempo</b> como ator é a convenção mais cobrada para tarefas agendadas, mas alguns autores preferem modelar o agendador como <b>gatilho</b> do caso de uso. As duas formas são aceitas quando justificadas.</li>
+<li>Cadastros simples costumam virar um caso de uso <b>"Manter X"</b> (CRUD: incluir, consultar, alterar, excluir) em vez de quatro elipses.</li>
 </ul></div>`},
 
 {id: 'classes', t: 'Diagrama de classes', s: 'Associação, multiplicidade, agregação, herança', v: ['cl', 'agg'], h: `
@@ -1011,10 +1017,11 @@ Cenário: livro reservado
 <div class="tscroll"><table class="t">
 <tr><th></th><th>Agregação ◇</th><th>Composição ◆</th></tr>
 <tr><td>Ideia</td><td>"tem um", todo-parte <b>fraco</b></td><td>"é feito de", todo-parte <b>forte</b></td></tr>
-<tr><td>Parte sem o todo?</td><td><b>Existe</b> independente</td><td><b>Morre</b> junto com o todo</td></tr>
+<tr><td>Parte sem o todo?</td><td><b>Existe</b> independente</td><td><b>Morre</b> junto com o todo (mas pode ser retirada antes de o todo ser destruído)</td></tr>
 <tr><td>Compartilhar parte?</td><td>Pode pertencer a vários todos</td><td>Pertence a <b>um</b> todo só (multiplicidade do todo 1 ou 0..1)</td></tr>
 <tr><td>Losango</td><td>vazio, no lado do <b>todo</b></td><td>cheio, no lado do <b>todo</b></td></tr>
-<tr><td>Ex.</td><td>Time ◇— Jogador</td><td>Pedido ◆— ItemPedido</td></tr></table></div></div>
+<tr><td>Ex.</td><td>Time ◇— Jogador</td><td>Pedido ◆— ItemPedido</td></tr></table></div>
+<p style="font-size:13.5px;color:var(--muted)">A UML 2.5 diz que a semântica da agregação (compartilhada) "varia conforme a aplicação": use-a para um todo-parte fraco e justifique. Na composição, o que não pode acontecer é a parte pertencer a dois todos ao mesmo tempo.</p></div>
 <div class="card"><span class="tag">multiplicidade</span><h3>Como ler</h3>
 <div class="tscroll"><table class="t"><tr><td><code>1</code></td><td>exatamente um</td></tr><tr><td><code>0..1</code></td><td>zero ou um (opcional)</td></tr><tr><td><code>*</code> ou <code>0..*</code></td><td>zero ou muitos</td></tr><tr><td><code>1..*</code></td><td>pelo menos um</td></tr><tr><td><code>2..5</code></td><td>de 2 a 5</td></tr></table></div>
 <div class="ex">Cliente <b>1</b> —— <b>0..*</b> Pedido<br>Lê-se: um cliente faz zero ou muitos pedidos; cada pedido é de exatamente um cliente. O número fica <b>perto da classe que ele quantifica</b>.</div></div>
@@ -1037,8 +1044,8 @@ Cenário: livro reservado
 <div class="traps"><h4>Pegadinhas</h4><ul>
 <li>Losango fica no lado do <b>todo</b>, não da parte.</li>
 <li>Triângulo da herança aponta para a <b>superclasse</b> (mais geral).</li>
-<li>Sublinhado = <b>estático</b>; itálico = <b>abstrato</b>. Não confundir.</li>
-<li>Herança é "<b>é um</b>"; composição é "<b>tem/é feito de</b>". Carro <i>é um</i> Veículo; Carro <i>tem</i> Motor.</li>
+<li>Sublinhado = <b>estático</b>; itálico = <b>abstrato</b>. Não confundir. O itálico vale para o <b>nome da classe</b> abstrata e para cada <b>método abstrato</b>; métodos concretos de uma classe abstrata ficam em fonte normal.</li>
+<li>Herança é "<b>é um</b>"; todo-parte é "<b>tem/é parte de</b>". Carro <i>é um</i> Veículo; Pedido <i>é composto de</i> ItemPedido. Se a parte sobrevive e pode ir para outro todo (um motor trocado de carro), é <b>agregação</b>; se nasce e morre com o todo, <b>composição</b>.</li>
 <li>Atributo que é chave estrangeira (clienteId) não aparece no diagrama de classes conceitual: a <b>associação</b> já representa a ligação.</li>
 </ul></div>`},
 
@@ -1157,7 +1164,7 @@ const RESUMO = [
 ['Validação', 'V&amp;V', '<p><b>Validação</b>: produto <b>certo</b> (o que o cliente quer). <b>Verificação</b>: produto <b>corretamente</b> (conforme especificação).</p><p>Técnicas: revisão, inspeção (formal, moderador), walkthrough, protótipo, casos de teste, checklist.</p>'],
 ['Ágil', 'User stories', '<p><b>Como</b> papel, <b>quero</b> ação, <b>para</b> benefício. 3C: card, conversation, confirmation.</p><p><b>INVEST</b>: independente, negociável, valiosa, estimável, pequena, testável.</p><p><b>Dado</b> contexto / <b>Quando</b> ação / <b>Então</b> resultado. Épico = história grande.</p>'],
 ['Casos de uso', 'include × extend', '<table><tr><td><b>«include»</b></td><td>sempre; seta base → incluído</td></tr><tr><td><b>«extend»</b></td><td>às vezes; seta extensão → base</td></tr><tr><td><b>generalização</b></td><td>triângulo vazio no mais geral</td></tr></table><p>Ator = papel externo (pessoa, sistema, tempo). Banco de dados não é ator. Nome: verbo no infinitivo.</p>'],
-['Especificação', 'Caso de uso textual', '<p>ID, nome, atores, <b>pré-condições</b>, <b>fluxo principal</b>, <b>alternativos</b> (ainda atingem o objetivo), <b>exceção</b> (impedem o objetivo), <b>pós-condições</b>, regras de negócio, pontos de extensão.</p>'],
+['Especificação', 'Caso de uso textual', '<p>ID, nome, atores, <b>pré-condições</b>, <b>fluxo principal</b>, <b>alternativos</b> (ainda atingem o objetivo), <b>exceção</b> (impedem o objetivo), <b>pós-condições</b>, regras de negócio, pontos de extensão.</p><p><b>Cockburn</b> acrescenta: escopo, nível (nuvem, nível do mar, peixe), stakeholders e interesses, <b>gatilho</b> e <b>garantias mínimas</b> (valem mesmo em falha) × garantias de sucesso.</p>'],
 ['Classes', 'Relacionamentos', '<table><tr><td>Associação</td><td>linha</td></tr><tr><td>Herança</td><td>linha + ▷ vazio na superclasse</td></tr><tr><td>Realização</td><td>tracejado + ▷ na interface</td></tr><tr><td>Dependência</td><td>tracejado + seta aberta</td></tr><tr><td>Agregação ◇</td><td>parte existe sem o todo</td></tr><tr><td>Composição ◆</td><td>parte morre com o todo</td></tr></table><p><code>+</code> público <code>-</code> privado <code>#</code> protegido <code>~</code> pacote · sublinhado = estático · itálico = abstrato · / = derivado.</p>'],
 ['Multiplicidade', 'Leitura', '<p><code>1</code> exatamente um · <code>0..1</code> opcional · <code>*</code>/<code>0..*</code> muitos · <code>1..*</code> pelo menos um. O número fica junto da classe que ele conta.</p>'],
 ['Estados', 'Máquina de estados', '<p>Rótulo: <b>evento [guarda] / ação</b>. Guarda falsa = não dispara. Evento sem transição = ignorado.</p><p><code>entry</code> ao entrar · <code>do</code> durante · <code>exit</code> ao sair. Autotransição executa exit+entry; transição interna não. H = histórico. <code>after()</code> tempo, <code>when()</code> mudança.</p>'],
@@ -1210,7 +1217,8 @@ function measure(n) {
   if (n.type === 'class') {
     const a = (n.attrs || '').split('\n').filter(Boolean), m = (n.methods || '').split('\n').filter(Boolean);
     const w = Math.max(130, ...[n.name + '   ', ...a, ...m].map(l => l.length * 7.1 + 20));
-    return {w, h: 30 + Math.max(1, a.length) * 16 + 8 + Math.max(1, m.length) * 16 + 8, a, m};
+    const top = n.stereo ? 44 : 30;
+    return {w, h: top + Math.max(1, a.length) * 16 + 8 + Math.max(1, m.length) * 16 + 8, a, m, top};
   }
   return {w: 80, h: 40};
 }
@@ -1236,12 +1244,12 @@ function nodeSVG(n, sel) {
   } else if (n.type === 'choice') {
     g = `<path d="M${x + 15},${y} L${x + 30},${y + 15} L${x + 15},${y + 30} L${x},${y + 15} z" fill="#fff" stroke="${st}" stroke-width="${sw}"/>`;
   } else if (n.type === 'class') {
-    const {a, m} = measure(n);
-    const y2 = y + 30, y3 = y2 + Math.max(1, a.length) * 16 + 8;
+    const {a, m, top} = measure(n);
+    const y2 = y + top, y3 = y2 + Math.max(1, a.length) * 16 + 8;
     const abs = n.abstract;
     g = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" stroke="${st}" stroke-width="${sw}"/>` +
-      (n.stereo ? `<text x="${x + w / 2}" y="${y - 4}" text-anchor="middle" font-size="11">«${esc(n.stereo)}»</text>` : '') +
-      `<text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="13.5" font-weight="700" ${abs ? 'font-style="italic"' : ''}>${esc(n.name)}</text>
+      (n.stereo ? `<text x="${x + w / 2}" y="${y + 16}" text-anchor="middle" font-size="11">«${esc(n.stereo)}»</text>` : '') +
+      `<text x="${x + w / 2}" y="${y + (n.stereo ? 34 : 20)}" text-anchor="middle" font-size="13.5" font-weight="700" ${abs ? 'font-style="italic"' : ''}>${esc(n.name)}</text>
       <line x1="${x}" x2="${x + w}" y1="${y2}" y2="${y2}" stroke="${st}"/><line x1="${x}" x2="${x + w}" y1="${y3}" y2="${y3}" stroke="${st}"/>` +
       a.map((l, i) => `<text x="${x + 8}" y="${y2 + 16 + i * 16}" font-size="12" font-family="JetBrains Mono,monospace">${esc(l)}</text>`).join('') +
       m.map((l, i) => `<text x="${x + 8}" y="${y3 + 16 + i * 16}" font-size="12" font-family="JetBrains Mono,monospace">${esc(l)}</text>`).join('');
@@ -1268,7 +1276,11 @@ function edgeSVG(e, nodes, sel) {
     x1 += ox; y1 += oy; x2 += ox; y2 += oy;
   }
   let d = `M${x1},${y1} L${x2},${y2}`, lx = (x1 + x2) / 2, ly = (y1 + y2) / 2;
-  if (e.from === e.to) { // autotransição
+  let loopCls = false;
+  if (e.from === e.to && a.type === 'class') { // associação reflexiva: laço à direita da classe
+    const {w, h} = ma; loopCls = true; x1 = a.x + w; y1 = a.y + h * .3; x2 = a.x + w; y2 = a.y + h * .75;
+    d = `M${x1},${y1} C${x1 + 70},${y1 - 20} ${x2 + 70},${y2 + 20} ${x2},${y2}`; lx = x1 + 100; ly = (y1 + y2) / 2 - 4;
+  } else if (e.from === e.to) { // autotransição
     const {w} = ma; x1 = a.x + w * .65; y1 = a.y; x2 = a.x + w * .35; y2 = a.y;
     d = `M${x1},${y1} C${x1 + 10},${y1 - 50} ${x2 - 10},${y2 - 50} ${x2},${y2}`; lx = (x1 + x2) / 2; ly = y1 - 44;
   }
@@ -1285,7 +1297,7 @@ function edgeSVG(e, nodes, sel) {
   return `<g class="edge" data-id="${e.id}" style="cursor:pointer"><path d="${d}" stroke="transparent" stroke-width="14" fill="none"/>
     <path d="${d}" stroke="${col}" stroke-width="${sel ? 2.4 : 1.5}" fill="none" ${dash} ${mk}/>
     ${label ? `<text x="${lx + nx}" y="${ly + ny + 4}" text-anchor="middle" font-size="12" style="paint-order:stroke" stroke="#fbfcfe" stroke-width="4" fill="#14213d">${esc(label)}</text>` : ''}
-    ${mult(e.m1, x1, y1, 1)}${mult(e.m2, x2, y2, -1)}</g>`;
+    ${loopCls ? [[e.m1, x1 + 14, y1 - 8], [e.m2, x2 + 14, y2 + 16]].map(([m, px, py]) => m ? `<text x="${px}" y="${py}" text-anchor="start" font-size="12" font-family="JetBrains Mono,monospace">${esc(m)}</text>` : '').join('') : mult(e.m1, x1, y1, 1) + mult(e.m2, x2, y2, -1)}</g>`;
 }
 function renderDiagram(d, selId) {
   _curEdges = d.edges;
@@ -1313,38 +1325,38 @@ const EX = [
     [['assoc', 'Aluno', 'Consultar acervo'], ['assoc', 'Bibliotecário', 'Emprestar livro'], ['assoc', 'Bibliotecário', 'Devolver livro'], ['include', 'Emprestar livro', 'Verificar situação do aluno'], ['extend', 'Calcular multa', 'Devolver livro']])},
  {id: 'uc2', kind: 'uc', title: 'Casos de uso 2 — App de delivery',
   task: 'O <b>Cliente</b> <b>faz pedido</b>; ao fazer o pedido o sistema <b>sempre realiza o pagamento</b>, que é processado pelo ator externo <b>Gateway de pagamento</b>. <b>Opcionalmente</b>, o cliente pode <b>aplicar cupom</b> durante o pedido. O <b>Restaurante</b> <b>aceita o pedido</b>. O <b>Cliente VIP</b> é um tipo de Cliente (generalização).',
-  req: {nodes: [['actor', 'cliente'], ['actor', 'restaurante'], ['actor', 'gateway'], ['actor', 'vip'], ['usecase', 'fazer'], ['usecase', 'pagamento'], ['usecase', 'cupom'], ['usecase', 'aceitar']],
+  req: {nodes: [['actor', 'cliente', {not: ['vip']}], ['actor', 'restaurante'], ['actor', 'gateway'], ['actor', 'vip'], ['usecase', 'fazer'], ['usecase', 'pagamento'], ['usecase', 'cupom'], ['usecase', 'aceitar']],
         edges: [['assoc', 'cliente', 'fazer'], ['include', 'fazer', 'pagamento'], ['assoc', 'gateway', 'pagamento'], ['extend', 'cupom', 'fazer'], ['assoc', 'restaurante', 'aceitar'], ['gen', 'vip', 'cliente']]},
   sol: () => sol([N('boundary', 'App de Delivery', 220, 20, {w: 440, h: 500}), N('actor', 'Cliente', 70, 120), N('actor', 'Cliente VIP', 70, 330), N('actor', 'Restaurante', 770, 90), N('actor', 'Gateway de pagamento', 760, 330),
     N('usecase', 'Fazer pedido', 300, 150), N('usecase', 'Realizar pagamento', 380, 350), N('usecase', 'Aplicar cupom', 470, 240), N('usecase', 'Aceitar pedido', 440, 70)],
     [['assoc', 'Cliente', 'Fazer pedido'], ['include', 'Fazer pedido', 'Realizar pagamento'], ['assoc', 'Gateway de pagamento', 'Realizar pagamento'], ['extend', 'Aplicar cupom', 'Fazer pedido'], ['assoc', 'Restaurante', 'Aceitar pedido'], ['gen', 'Cliente VIP', 'Cliente']])},
  {id: 'cl1', kind: 'cl', title: 'Classes 1 — Loja virtual',
   task: 'Um <b>Cliente</b> (nome, cpf) faz <b>zero ou muitos</b> <b>Pedidos</b> (data, status); cada pedido é de <b>exatamente um</b> cliente. Um Pedido é <b>composto</b> de <b>um ou mais</b> <b>ItemPedido</b> (quantidade) — o item não existe sem o pedido. Cada ItemPedido refere-se a <b>um Produto</b> (nome, preco). Pedido tem o método <code>+ calcularTotal(): double</code>.',
-  req: {nodes: [['class', 'cliente'], ['class', 'pedido'], ['class', 'itempedido'], ['class', 'produto']],
+  req: {nodes: [['class', 'cliente'], ['class', 'pedido', {not: ['item']}], ['class', 'itempedido'], ['class', 'produto']],
         edges: [['assoc', 'cliente', 'pedido', {m: ['1', '*']}], ['comp', 'pedido', 'itempedido', {m: ['1', '1..*']}], ['assoc', 'itempedido', 'produto']],
         extra: [['method', 'pedido', 'calculartotal']]},
   sol: () => sol([N('class', 'Cliente', 40, 60, {attrs: '- nome: String\n- cpf: String', methods: ''}), N('class', 'Pedido', 360, 60, {attrs: '- data: Date\n- status: String', methods: '+ calcularTotal(): double'}),
     N('class', 'ItemPedido', 360, 330, {attrs: '- quantidade: int', methods: '+ subtotal(): double'}), N('class', 'Produto', 690, 330, {attrs: '- nome: String\n- preco: double', methods: ''})],
     [['assoc', 'Cliente', 'Pedido', {m1: '1', m2: '0..*', label: 'faz'}], ['comp', 'Pedido', 'ItemPedido', {m1: '1', m2: '1..*'}], ['assoc', 'ItemPedido', 'Produto', {m1: '0..*', m2: '1'}]])},
  {id: 'cl2', kind: 'cl', title: 'Classes 2 — Universidade',
-  task: '<b>Funcionario</b> é <b>abstrata</b> (nome, salario). <b>Professor</b> (titulacao) e <b>Tecnico</b> (setor) <b>herdam</b> de Funcionario. Um <b>Departamento</b> <b>agrega</b> vários funcionários (o funcionário continua existindo se o departamento for extinto). <b>Professor</b> e <b>Disciplina</b> têm relação muitos-para-muitos.',
+  task: '<b>Funcionario</b> é <b>abstrata</b> (nome, salario). <b>Professor</b> (titulacao) e <b>Tecnico</b> (setor) <b>herdam</b> de Funcionario. Um <b>Departamento</b> <b>agrega</b> vários funcionários; um funcionário pertence a <b>no máximo um</b> departamento e continua existindo se o departamento for extinto. <b>Professor</b> e <b>Disciplina</b> têm relação muitos-para-muitos.',
   req: {nodes: [['class', 'funcionario'], ['class', 'professor'], ['class', 'tecnico'], ['class', 'departamento'], ['class', 'disciplina']],
-        edges: [['gen', 'professor', 'funcionario'], ['gen', 'tecnico', 'funcionario'], ['agg', 'departamento', 'funcionario'], ['assoc', 'professor', 'disciplina', {m: ['*', '*']}]],
+        edges: [['gen', 'professor', 'funcionario'], ['gen', 'tecnico', 'funcionario'], ['agg', 'departamento', 'funcionario', {m: ['0..1', '*']}], ['assoc', 'professor', 'disciplina', {m: ['*|1..*', '*|1..*']}]],
         extra: [['abstract', 'funcionario']]},
   sol: () => sol([N('class', 'Funcionario', 340, 40, {abstract: true, attrs: '# nome: String\n# salario: double', methods: '+ calcularSalario(): double'}), N('class', 'Departamento', 700, 50, {attrs: '- sigla: String', methods: ''}),
     N('class', 'Professor', 170, 300, {attrs: '- titulacao: String', methods: ''}), N('class', 'Tecnico', 520, 300, {attrs: '- setor: String', methods: ''}), N('class', 'Disciplina', 120, 460, {attrs: '- codigo: String', methods: ''})],
-    [['gen', 'Professor', 'Funcionario'], ['gen', 'Tecnico', 'Funcionario'], ['agg', 'Departamento', 'Funcionario', {m1: '1', m2: '*'}], ['assoc', 'Professor', 'Disciplina', {m1: '*', m2: '*', label: 'leciona'}]])},
+    [['gen', 'Professor', 'Funcionario'], ['gen', 'Tecnico', 'Funcionario'], ['agg', 'Departamento', 'Funcionario', {m1: '0..1', m2: '*'}], ['assoc', 'Professor', 'Disciplina', {m1: '*', m2: '*', label: 'leciona'}]])},
  {id: 'st1', kind: 'st', title: 'Estados 1 — Pedido',
   task: 'Um pedido começa <b>Aberto</b>. Com o evento <code>pagar</code> vai para <b>Pago</b>; com <code>enviar</code> vai para <b>Enviado</b>; com <code>confirmarEntrega</code> vai para <b>Entregue</b> e termina (estado final). De Aberto, o evento <code>cancelar</code> leva a <b>Cancelado</b>. De Pago também é possível <code>cancelar</code>, gerando a ação <code>estornar</code>. Cancelado também termina.',
   req: {nodes: [['initial', ''], ['state', 'aberto'], ['state', 'pago'], ['state', 'enviado'], ['state', 'entregue'], ['state', 'cancelado'], ['final', '']],
-        edges: [['trans', '@initial', 'aberto'], ['trans', 'aberto', 'pago', {lab: 'pagar'}], ['trans', 'pago', 'enviado', {lab: 'enviar'}], ['trans', 'enviado', 'entregue', {lab: 'entrega'}], ['trans', 'aberto', 'cancelado', {lab: 'cancelar'}], ['trans', 'pago', 'cancelado', {lab: 'estornar'}], ['trans', 'entregue', '@final'], ['trans', 'cancelado', '@final']]},
+        edges: [['trans', '@initial', 'aberto'], ['trans', 'aberto', 'pago', {ev: 'pagar'}], ['trans', 'pago', 'enviado', {ev: 'enviar'}], ['trans', 'enviado', 'entregue', {ev: 'confirmarentrega', hint: 'confirmarEntrega'}], ['trans', 'aberto', 'cancelado', {ev: 'cancelar'}], ['trans', 'pago', 'cancelado', {ev: 'cancelar', act: 'estornar'}], ['trans', 'entregue', '@final'], ['trans', 'cancelado', '@final']]},
   sol: () => sol([N('initial', 'início', 30, 110), N('state', 'Aberto', 90, 96), N('state', 'Pago', 280, 96), N('state', 'Enviado', 460, 96), N('state', 'Entregue', 740, 96), N('state', 'Cancelado', 260, 330), N('final', 'fim', 780, 340)],
     [['trans', 'início', 'Aberto'], ['trans', 'Aberto', 'Pago', {label: 'pagar'}], ['trans', 'Pago', 'Enviado', {label: 'enviar'}], ['trans', 'Enviado', 'Entregue', {label: 'confirmarEntrega'}], ['trans', 'Aberto', 'Cancelado', {label: 'cancelar'}], ['trans', 'Pago', 'Cancelado', {label: 'cancelar / estornar'}], ['trans', 'Entregue', 'fim'], ['trans', 'Cancelado', 'fim']])},
  {id: 'st2', kind: 'st', title: 'Estados 2 — Porta com fechadura',
   task: 'A porta começa <b>Fechada</b>. <code>abrir</code> → <b>Aberta</b>; <code>fechar</code> → Fechada. Estando Fechada, <code>trancar [possui chave]</code> → <b>Trancada</b>; <code>destrancar [possui chave]</code> → Fechada. Na Aberta, coloque <code>entry / acenderLuz</code> (escreva no campo "atividades internas" do estado).',
   req: {nodes: [['initial', ''], ['state', 'fechada'], ['state', 'aberta'], ['state', 'trancada']],
-        edges: [['trans', '@initial', 'fechada'], ['trans', 'fechada', 'aberta', {lab: 'abrir'}], ['trans', 'aberta', 'fechada', {lab: 'fechar'}], ['trans', 'fechada', 'trancada', {lab: 'chave'}], ['trans', 'trancada', 'fechada', {lab: 'chave'}]],
-        extra: [['internal', 'aberta', 'entry']]},
+        edges: [['trans', '@initial', 'fechada'], ['trans', 'fechada', 'aberta', {ev: 'abrir'}], ['trans', 'aberta', 'fechada', {ev: 'fechar'}], ['trans', 'fechada', 'trancada', {ev: 'trancar', guard: ['chave']}], ['trans', 'trancada', 'fechada', {ev: 'destrancar', guard: ['chave']}]],
+        extra: [['internal', 'aberta', 'entry/acenderluz']]},
   sol: () => sol([N('initial', 'início', 60, 250), N('state', 'Fechada', 200, 236), N('state', 'Aberta', 560, 80, {attrs: 'entry / acenderLuz'}), N('state', 'Trancada', 560, 400)],
     [['trans', 'início', 'Fechada'], ['trans', 'Fechada', 'Aberta', {label: 'abrir'}], ['trans', 'Aberta', 'Fechada', {label: 'fechar'}], ['trans', 'Fechada', 'Trancada', {label: 'trancar [possui chave]'}], ['trans', 'Trancada', 'Fechada', {label: 'destrancar [possui chave]'}]])},
  {id: 'uc3', kind: 'uc', title: 'Casos de uso 3 — Clínica médica',
@@ -1355,12 +1367,12 @@ const EX = [
     N('usecase', 'Agendar consulta', 260, 110), N('usecase', 'Verificar disponibilidade', 430, 200), N('usecase', 'Cancelar consulta', 260, 320), N('usecase', 'Cobrar taxa de cancelamento', 400, 430), N('usecase', 'Registrar prontuário', 470, 300)],
     [['assoc', 'Paciente', 'Agendar consulta'], ['assoc', 'Paciente', 'Cancelar consulta'], ['assoc', 'Recepcionista', 'Agendar consulta'], ['include', 'Agendar consulta', 'Verificar disponibilidade'], ['extend', 'Cobrar taxa de cancelamento', 'Cancelar consulta'], ['assoc', 'Médico', 'Registrar prontuário']])},
  {id: 'uc4', kind: 'uc', title: 'Casos de uso 4 — Caixa eletrônico',
-  task: 'O <b>Cliente</b> pode <b>sacar dinheiro</b>, <b>consultar saldo</b> e <b>transferir valores</b>. Saque e transferência <b>sempre</b> exigem <b>autenticar cliente</b> (um «include» em cada). O saque é confirmado pelo ator externo <b>Sistema Bancário</b>. <b>Opcionalmente</b>, ao sacar, o cliente pode <b>emitir comprovante</b>. O ator <b>Tempo</b> dispara <b>gerar relatório diário</b>.',
+  task: 'O <b>Cliente</b> pode <b>sacar dinheiro</b>, <b>consultar saldo</b> e <b>transferir valores</b>. As três operações <b>sempre</b> exigem <b>autenticar cliente</b> (um «include» em cada). O saque é confirmado pelo ator externo <b>Sistema Bancário</b>. <b>Opcionalmente</b>, ao sacar, o cliente pode <b>emitir comprovante</b>. O ator <b>Tempo</b> dispara <b>gerar relatório diário</b>.',
   req: {nodes: [['actor', 'cliente'], ['actor', 'bancario'], ['actor', 'tempo'], ['usecase', 'sacar'], ['usecase', 'saldo'], ['usecase', 'transferir'], ['usecase', 'autenticar'], ['usecase', 'comprovante'], ['usecase', 'relatorio']],
-        edges: [['assoc', 'cliente', 'sacar'], ['assoc', 'cliente', 'saldo'], ['assoc', 'cliente', 'transferir'], ['include', 'sacar', 'autenticar'], ['include', 'transferir', 'autenticar'], ['assoc', 'bancario', 'sacar'], ['extend', 'comprovante', 'sacar'], ['assoc', 'tempo', 'relatorio']]},
+        edges: [['assoc', 'cliente', 'sacar'], ['assoc', 'cliente', 'saldo'], ['assoc', 'cliente', 'transferir'], ['include', 'sacar', 'autenticar'], ['include', 'saldo', 'autenticar'], ['include', 'transferir', 'autenticar'], ['assoc', 'bancario', 'sacar'], ['extend', 'comprovante', 'sacar'], ['assoc', 'tempo', 'relatorio']]},
   sol: () => sol([N('boundary', 'Caixa Eletrônico', 200, 20, {w: 480, h: 520}), N('actor', 'Cliente', 70, 210), N('actor', 'Sistema Bancário', 790, 120), N('actor', 'Tempo', 790, 410),
     N('usecase', 'Consultar saldo', 240, 70), N('usecase', 'Sacar dinheiro', 240, 190), N('usecase', 'Transferir valores', 240, 330), N('usecase', 'Autenticar cliente', 470, 270), N('usecase', 'Emitir comprovante', 470, 80), N('usecase', 'Gerar relatório diário', 440, 440)],
-    [['assoc', 'Cliente', 'Sacar dinheiro'], ['assoc', 'Cliente', 'Consultar saldo'], ['assoc', 'Cliente', 'Transferir valores'], ['include', 'Sacar dinheiro', 'Autenticar cliente'], ['include', 'Transferir valores', 'Autenticar cliente'], ['assoc', 'Sistema Bancário', 'Sacar dinheiro'], ['extend', 'Emitir comprovante', 'Sacar dinheiro'], ['assoc', 'Tempo', 'Gerar relatório diário']])},
+    [['assoc', 'Cliente', 'Sacar dinheiro'], ['assoc', 'Cliente', 'Consultar saldo'], ['assoc', 'Cliente', 'Transferir valores'], ['include', 'Sacar dinheiro', 'Autenticar cliente'], ['include', 'Consultar saldo', 'Autenticar cliente'], ['include', 'Transferir valores', 'Autenticar cliente'], ['assoc', 'Sistema Bancário', 'Sacar dinheiro'], ['extend', 'Emitir comprovante', 'Sacar dinheiro'], ['assoc', 'Tempo', 'Gerar relatório diário']])},
  {id: 'cl3', kind: 'cl', title: 'Classes 3 — Pagamentos (interface e dependência)',
   task: 'Crie <b>Pagavel</b> com estereótipo <code>interface</code> (campo "Estereótipo") e o método <code>+ pagar(valor: double): boolean</code>. <b>CartaoCredito</b> (numero) e <b>Pix</b> (chave) <b>implementam</b> Pagavel (realização). <b>Pedido</b> (total) apenas <b>usa</b> um Pagavel como parâmetro em <code>+ finalizar(p: Pagavel): void</code> (dependência). Um <b>Cliente</b> faz <b>zero ou muitos</b> Pedidos; cada pedido é de <b>exatamente um</b> cliente.',
   req: {nodes: [['class', 'pagavel'], ['class', 'cartaocredito'], ['class', 'pix'], ['class', 'pedido'], ['class', 'cliente']],
@@ -1371,27 +1383,35 @@ const EX = [
     [['real', 'CartaoCredito', 'Pagavel'], ['real', 'Pix', 'Pagavel'], ['dep', 'Pedido', 'Pagavel'], ['assoc', 'Cliente', 'Pedido', {m1: '1', m2: '0..*', label: 'faz'}]])},
  {id: 'cl4', kind: 'cl', title: 'Classes 4 — Banco',
   task: 'Um <b>Banco</b> é <b>composto</b> de <b>uma ou mais</b> <b>Agencias</b> (a agência não existe sem o banco). Cada Agencia mantém <b>zero ou muitas</b> <b>Contas</b>; cada conta pertence a <b>exatamente uma</b> agência. <b>Conta</b> é <b>abstrata</b> (numero, saldo) com <code>+ sacar(valor: double): boolean</code>; <b>ContaCorrente</b> (limite) e <b>Poupanca</b> (rendimento) <b>herdam</b> de Conta. Um <b>Cliente</b> é titular de <b>uma ou mais</b> contas e cada conta tem <b>um ou mais</b> titulares.',
-  req: {nodes: [['class', 'banco'], ['class', 'agencia'], ['class', 'conta'], ['class', 'contacorrente'], ['class', 'poupanca'], ['class', 'cliente']],
+  req: {nodes: [['class', 'banco'], ['class', 'agencia'], ['class', 'conta', {not: ['corrente']}], ['class', 'contacorrente'], ['class', 'poupanca'], ['class', 'cliente']],
         edges: [['comp', 'banco', 'agencia', {m: ['1', '1..*']}], ['assoc', 'agencia', 'conta', {m: ['1', '*']}], ['gen', 'contacorrente', 'conta'], ['gen', 'poupanca', 'conta'], ['assoc', 'cliente', 'conta', {m: ['1..*', '1..*']}]],
         extra: [['abstract', 'conta'], ['method', 'conta', 'sacar']]},
   sol: () => sol([N('class', 'Banco', 30, 50, {attrs: '- nome: String', methods: ''}), N('class', 'Agencia', 300, 50, {attrs: '- numero: String', methods: ''}), N('class', 'Conta', 620, 40, {abstract: true, attrs: '# numero: String\n# saldo: double', methods: '+ sacar(valor: double): boolean'}),
     N('class', 'ContaCorrente', 500, 350, {attrs: '- limite: double', methods: ''}), N('class', 'Poupanca', 720, 350, {attrs: '- rendimento: double', methods: ''}), N('class', 'Cliente', 250, 330, {attrs: '- nome: String\n- cpf: String', methods: ''})],
     [['comp', 'Banco', 'Agencia', {m1: '1', m2: '1..*'}], ['assoc', 'Agencia', 'Conta', {m1: '1', m2: '0..*', label: 'mantém'}], ['gen', 'ContaCorrente', 'Conta'], ['gen', 'Poupanca', 'Conta'], ['assoc', 'Cliente', 'Conta', {m1: '1..*', m2: '1..*', label: 'titular'}]])},
  {id: 'st3', kind: 'st', title: 'Estados 3 — Conta de usuário (login)',
-  task: 'A conta começa <b>Ativa</b>, com <code>entry / zerarTentativas</code> (campo "atividades internas"). Em Ativa, <code>errarSenha [tentativas &lt; 2] / incrementar</code> é uma <b>autotransição</b> (origem e destino = Ativa). <code>errarSenha [tentativas = 2]</code> leva a <b>Bloqueada</b>. Em Bloqueada, <code>after(30 min)</code> volta para Ativa. De Ativa <b>e</b> de Bloqueada, <code>encerrar</code> leva a <b>Encerrada</b>, que termina (estado final).',
+  task: 'A conta começa <b>Ativa</b>: a transição inicial executa <code>/ zerarTentativas</code>. Em Ativa, <code>errarSenha [tentativas &lt; 2] / incrementar</code> é uma <b>autotransição</b> (origem e destino = Ativa). <code>errarSenha [tentativas = 2]</code> leva a <b>Bloqueada</b>. Em Bloqueada, <code>after(30 min) / zerarTentativas</code> volta para Ativa. De Ativa <b>e</b> de Bloqueada, <code>encerrar</code> leva a <b>Encerrada</b>, que termina (estado final). <i>Atenção: não use <code>entry / zerarTentativas</code> em Ativa. A autotransição executa exit e entry de novo e zeraria o contador a cada erro, e a conta nunca bloquearia.</i>',
   req: {nodes: [['initial', ''], ['state', 'ativa'], ['state', 'bloqueada'], ['state', 'encerrada'], ['final', '']],
-        edges: [['trans', '@initial', 'ativa'], ['trans', 'ativa', 'ativa', {lab: 'incrementar'}], ['trans', 'ativa', 'bloqueada', {lab: 'errarsenha'}], ['trans', 'bloqueada', 'ativa', {lab: 'after'}], ['trans', 'ativa', 'encerrada', {lab: 'encerrar'}], ['trans', 'bloqueada', 'encerrada', {lab: 'encerrar'}], ['trans', 'encerrada', '@final']],
-        extra: [['internal', 'ativa', 'entry']]},
-  sol: () => sol([N('initial', 'início', 40, 160), N('state', 'Ativa', 140, 140, {attrs: 'entry / zerarTentativas'}), N('state', 'Bloqueada', 600, 140), N('state', 'Encerrada', 380, 400), N('final', 'fim', 790, 410)],
-    [['trans', 'início', 'Ativa'], ['trans', 'Ativa', 'Ativa', {label: 'errarSenha [tentativas < 2] / incrementar'}], ['trans', 'Ativa', 'Bloqueada', {label: 'errarSenha [tentativas = 2]'}], ['trans', 'Bloqueada', 'Ativa', {label: 'after(30 min)'}],
+        edges: [['trans', '@initial', 'ativa', {act: 'zerar', hint: '/ zerarTentativas'}], ['trans', 'ativa', 'ativa', {ev: 'errarsenha', guard: ['tentativas<2', 'tentativas<=1'], act: 'incrementar', hint: 'errarSenha [tentativas < 2] / incrementar'}], ['trans', 'ativa', 'bloqueada', {ev: 'errarsenha', guard: ['tentativas=2', 'tentativas==2', 'tentativas>=2'], hint: 'errarSenha [tentativas = 2]'}], ['trans', 'bloqueada', 'ativa', {ev: 'after', act: 'zerar', hint: 'after(30 min) / zerarTentativas'}], ['trans', 'ativa', 'encerrada', {ev: 'encerrar'}], ['trans', 'bloqueada', 'encerrada', {ev: 'encerrar'}], ['trans', 'encerrada', '@final']],
+        extra: [['noentry', 'ativa', 'zerar']]},
+  sol: () => sol([N('initial', 'início', 164, 330), N('state', 'Ativa', 120, 170), N('state', 'Bloqueada', 600, 170), N('state', 'Encerrada', 380, 420), N('final', 'fim', 790, 430)],
+    [['trans', 'início', 'Ativa', {label: '/ zerarTentativas'}], ['trans', 'Ativa', 'Ativa', {label: 'errarSenha [tentativas < 2] / incrementar'}], ['trans', 'Ativa', 'Bloqueada', {label: 'errarSenha [tentativas = 2]'}], ['trans', 'Bloqueada', 'Ativa', {label: 'after(30 min) / zerarTentativas'}],
      ['trans', 'Ativa', 'Encerrada', {label: 'encerrar'}], ['trans', 'Bloqueada', 'Encerrada', {label: 'encerrar'}], ['trans', 'Encerrada', 'fim']])},
  {id: 'st4', kind: 'st', title: 'Estados 4 — Chamado de suporte (escolha)',
-  task: 'Um chamado começa <b>Aberto</b>. <code>atribuir</code> → <b>Em análise</b>. Em análise, o evento <code>avaliar</code> leva a um <b>ponto de escolha</b> (losango ◇): <code>[resolvido]</code> → <b>Resolvido</b>; <code>[precisa de peça]</code> → <b>Aguardando peça</b>. Em Aguardando peça, <code>pecaChegou</code> → Em análise. De Resolvido, <code>confirmar</code> → estado final, e <code>reabrir</code> → Em análise.',
+  task: 'Um chamado começa <b>Aberto</b>. <code>atribuir</code> → <b>Em análise</b>. Em análise, o evento <code>avaliar</code> leva a um <b>ponto de escolha</b> (losango ◇): <code>[resolvido]</code> → <b>Resolvido</b>; <code>[else]</code> (precisa de peça) → <b>Aguardando peça</b>. As guardas de uma escolha devem cobrir todos os casos, por isso o <code>[else]</code>. Em Aguardando peça, <code>pecaChegou</code> → Em análise. De Resolvido, <code>confirmar</code> → estado final, e <code>reabrir</code> → Em análise.',
   req: {nodes: [['initial', ''], ['state', 'aberto'], ['state', 'analise'], ['choice', ''], ['state', 'resolvido'], ['state', 'aguardando'], ['final', '']],
-        edges: [['trans', '@initial', 'aberto'], ['trans', 'aberto', 'analise', {lab: 'atribuir'}], ['trans', 'analise', 'escolha', {lab: 'avaliar'}], ['trans', 'escolha', 'resolvido', {lab: 'resolvido'}], ['trans', 'escolha', 'aguardando', {lab: 'peca'}], ['trans', 'aguardando', 'analise', {lab: 'pecachegou'}], ['trans', 'resolvido', '@final', {lab: 'confirmar'}], ['trans', 'resolvido', 'analise', {lab: 'reabrir'}]]},
+        edges: [['trans', '@initial', 'aberto'], ['trans', 'aberto', 'analise', {ev: 'atribuir'}], ['trans', 'analise', '@choice', {ev: 'avaliar'}], ['trans', '@choice', 'resolvido', {guard: ['resolvido']}], ['trans', '@choice', 'aguardando', {guard: ['else', 'precisadepeca', 'peca']}], ['trans', 'aguardando', 'analise', {ev: 'pecachegou', hint: 'pecaChegou'}], ['trans', 'resolvido', '@final', {ev: 'confirmar'}], ['trans', 'resolvido', 'analise', {ev: 'reabrir'}]]},
   sol: () => sol([N('initial', 'início', 30, 95), N('state', 'Aberto', 90, 80), N('state', 'Em análise', 360, 80), N('choice', 'escolha', 400, 270), N('state', 'Resolvido', 620, 256), N('state', 'Aguardando peça', 110, 400), N('final', 'fim', 820, 265)],
-    [['trans', 'início', 'Aberto'], ['trans', 'Aberto', 'Em análise', {label: 'atribuir'}], ['trans', 'Em análise', 'escolha', {label: 'avaliar'}], ['trans', 'escolha', 'Resolvido', {label: '[resolvido]'}], ['trans', 'escolha', 'Aguardando peça', {label: '[precisa de peça]'}],
+    [['trans', 'início', 'Aberto'], ['trans', 'Aberto', 'Em análise', {label: 'atribuir'}], ['trans', 'Em análise', 'escolha', {label: 'avaliar'}], ['trans', 'escolha', 'Resolvido', {label: '[resolvido]'}], ['trans', 'escolha', 'Aguardando peça', {label: '[else]'}],
      ['trans', 'Aguardando peça', 'Em análise', {label: 'pecaChegou'}], ['trans', 'Resolvido', 'fim', {label: 'confirmar'}], ['trans', 'Resolvido', 'Em análise', {label: 'reabrir'}]])},
+ {id: 'cl5', kind: 'cl', title: 'Classes 5 — Matrícula e coordenação',
+  task: 'Um <b>Aluno</b> (matricula) cursa várias <b>Disciplinas</b> (codigo), e cada disciplina tem vários alunos. É preciso guardar <b>nota</b> e <b>frequencia</b> de cada aluno em cada disciplina: crie a classe <b>Matricula</b> (nota, frequencia) e ligue <b>Aluno 1 — 0..* Matricula</b> e <b>Disciplina 1 — 0..* Matricula</b> (é a forma equivalente à classe associativa, cuja linha tracejada até a associação o editor não desenha). Um <b>Professor</b> (nome) <b>coordena</b> zero ou muitos professores, e cada professor tem <b>no máximo um</b> coordenador: associação <b>reflexiva</b> (origem e destino = Professor) com multiplicidades <b>0..1</b> e <b>*</b>.',
+  req: {nodes: [['class', 'aluno'], ['class', 'disciplina'], ['class', 'matricula'], ['class', 'professor']],
+        edges: [['assoc', 'aluno', 'matricula', {m: ['1', '*']}], ['assoc', 'disciplina', 'matricula', {m: ['1', '*']}], ['assoc', 'professor', 'professor', {m: ['0..1', '*']}]],
+        extra: [['attr', 'matricula', 'nota'], ['attr', 'matricula', 'frequencia']]},
+  sol: () => sol([N('class', 'Aluno', 40, 60, {attrs: '- matricula: String', methods: ''}), N('class', 'Matricula', 340, 60, {attrs: '- nota: double\n- frequencia: double', methods: ''}), N('class', 'Disciplina', 660, 60, {attrs: '- codigo: String', methods: ''}),
+    N('class', 'Professor', 360, 360, {attrs: '- nome: String', methods: ''})],
+    [['assoc', 'Aluno', 'Matricula', {m1: '1', m2: '0..*'}], ['assoc', 'Disciplina', 'Matricula', {m1: '1', m2: '0..*'}], ['assoc', 'Professor', 'Professor', {m1: '0..1', m2: '*', label: 'coordena'}]])},
  {id: 'free', kind: 'all', title: 'Modo livre — desenhe o que quiser', task: 'Use todas as ferramentas para treinar qualquer diagrama (casos de uso, classes ou estados). Não há correção automática neste modo.', req: null, sol: () => ({nodes: [], edges: []})},
 ];
 // ajustar posições das arestas sobrepostas em st2 (fechada<->aberta) com rótulos distintos – aceitável
@@ -1409,7 +1429,7 @@ const Q_NEW = [
 ['Fundamentos','Qual a ordem típica das atividades da Engenharia de Requisitos?',['Elicitação → análise e negociação → especificação → validação, com gerenciamento ao longo de todo o processo','Especificação → elicitação → validação → análise','Validação → elicitação → especificação → análise','Codificação → especificação → validação'],0,'Na prática as atividades são iterativas (espiral), mas essa é a sequência lógica.'],
 ['Fundamentos','A priorização e a resolução de conflitos entre requisitos são atividades típicas da fase de:',['Análise e negociação','Elicitação','Validação','Implantação'],0,'Na análise os requisitos são classificados, organizados, priorizados e negociados.'],
 ['Fundamentos','O estudo de viabilidade, que antecede a elicitação em Sommerville, avalia principalmente:',['Se o sistema contribui para os objetivos da organização e pode ser feito com a tecnologia e o orçamento disponíveis','A interface gráfica final','A lista de casos de teste','O esquema do banco de dados'],0,'Viabilidade = vale a pena e é possível fazer? Gera a decisão de seguir ou não.'],
-['Fundamentos','Requisitos de usuário e requisitos de sistema são:',['Níveis de detalhe diferentes: os de usuário são de alto nível; os de sistema, detalhados — e ambos podem ser funcionais ou não funcionais','Sinônimos de requisitos funcionais e não funcionais','Requisitos escritos pelo usuário e pelo sistema operacional','Fases diferentes de teste'],0,'Não confunda nível de detalhe (usuário × sistema) com tipo (funcional × não funcional).'],
+['Fundamentos','Na negociação Win-Win (Boehm), o analista procura:',['Identificar as "condições de vitória" de cada stakeholder-chave e chegar a um conjunto de requisitos em que todos ganham algo','Impor a vontade do patrocinador sem discussão','Eliminar os requisitos não funcionais','Votar e descartar a opinião da minoria'],0,'Win-Win: tornar explícitas as condições de vitória de cada parte e negociar uma solução aceitável para todos.'],
 ['Fundamentos','A dificuldade de um especialista em explicar algo que ele sabe fazer automaticamente é chamada de:',['Conhecimento tácito','Requisito inverso','Volatilidade','Rastreabilidade'],0,'Conhecimento tácito é o que se sabe fazer mas é difícil verbalizar; técnicas de observação ajudam a capturá-lo.'],
 ['Fundamentos','Na engenharia de requisitos, o papel do analista de requisitos é principalmente:',['Conduzir elicitação, análise e documentação, fazendo a ponte entre a linguagem do negócio e a equipe técnica','Programar as regras de negócio','Aprovar o orçamento do projeto','Executar os testes de carga'],0,'O analista traduz necessidades em requisitos claros e verificáveis.'],
 ['Fundamentos','No Scrum, quem é responsável por ordenar o Product Backlog?',['O Product Owner','O Scrum Master','O time de desenvolvimento por votação','O cliente final diretamente'],0,'O PO é o responsável por maximizar o valor do produto e ordenar o backlog.'],
@@ -1490,9 +1510,10 @@ const Q_NEW = [
 ['Classes','Em "Pedido 1 ◆—— 1..* ItemPedido", destruir um Pedido implica:',['Destruir também seus itens','Os itens continuarem existindo sem pedido','Os itens serem transferidos para outro pedido automaticamente','Nada, pois é agregação'],0,'Composição: o ciclo de vida da parte depende do todo.'],
 ['Classes','Uma enumeração StatusPedido {ABERTO, PAGO, ENVIADO} é representada com o estereótipo:',['«enumeration»','«interface»','«abstract»','«include»'],0,'Enumeração = tipo com conjunto fixo de valores literais.'],
 // ---------- Estados ----------
-['Estados','Qual é o formato correto do rótulo de uma transição?',['evento [guarda] / ação','[guarda] evento / ação','ação / evento [guarda]','evento / ação [guarda]'],0,'Primeiro o gatilho, depois a condição entre colchetes, por fim a ação após a barra.'],
-['Estados','Em "Ativa → Bloqueada" rotulada "errarSenha [tentativas = 3] / notificarUsuario", qual parte é a ação?',['notificarUsuario','errarSenha','tentativas = 3','Bloqueada'],0,'Ação vem depois da barra; guarda entre colchetes; evento no início.'],
-['Estados','Qual diagrama é o mais adequado para modelar o ciclo de vida de um Pedido (Aberto, Pago, Enviado, Entregue)?',['Máquina de estados','Casos de uso','Classes','Implantação'],0,'Ciclo de vida de um objeto = estados.'],
+['Priorização','No QFD citado por Pressman, requisitos que o cliente nem menciona, mas cuja ausência gera grande insatisfação, são os requisitos:',['Esperados','Normais','Excitantes','Inversos'],0,'Normais = pedidos explicitamente; esperados = implícitos (falta irrita); excitantes = vão além e encantam. Paralelo com Kano: esperado ≈ obrigatório.'],
+['Estados','Em "Ativa → Bloqueada" rotulada "errarSenha [tentativas = 2] / notificarUsuario", qual parte é a ação?',['notificarUsuario','errarSenha','tentativas = 2','Bloqueada'],0,'Ação vem depois da barra; guarda entre colchetes; evento no início.'],
+['Estados','O estado Ativa tem "entry / tentativas = 0" e uma AUTOtransição "errarSenha [tentativas < 2] / tentativas++". O que acontece a cada senha errada?',['O exit e o entry são re-executados, o contador volta a 0 e a conta nunca chega ao bloqueio','O contador sobe normalmente, pois autotransição não executa entry','A conta vai para o estado final','A guarda é ignorada'],0,'Autotransição sai e volta ao estado (exit + entry). Para contar tentativas, use transição interna ou zere o contador nas transições que entram em Ativa.'],
+['Casos de uso','Na especificação de casos de uso de Cockburn, "garantias mínimas" são:',['O que o sistema assegura mesmo quando o objetivo falha (ex.: nenhum pagamento parcial fica registrado)','As pós-condições do caminho feliz','Os requisitos de desempenho mínimos','A lista mínima de atores'],0,'Cockburn separa garantias mínimas (valem sempre, inclusive em falha) de garantias de sucesso (pós-condições quando o objetivo é atingido).'],
 // ---------- Atividades e sequência ----------
 ['Atividades e sequência','No diagrama de atividades, a barra grossa que divide um fluxo em dois que executam em paralelo é o:',['Fork (bifurcação)','Nó de decisão','Merge','Nó final de fluxo'],0,'Fork divide em fluxos paralelos; join sincroniza. Decisão (losango) escolhe UM caminho.'],
 ['Atividades e sequência','No diagrama de atividades, as raias (swimlanes/partições) servem para mostrar:',['Quem (ator, setor ou sistema) é responsável por cada ação','A ordem das mensagens entre objetos','Os estados de um objeto','A multiplicidade'],0,'Cada raia é um responsável; as ações ficam na raia de quem as executa.'],
@@ -1587,13 +1608,13 @@ k: ['a e e funcionais', 'b produto (desempenho)', 'c organizacional', 'd externo
 r: '<p><b>Requisitos de domínio</b> derivam do domínio de aplicação: leis, cálculos, padrões e terminologia da área (ex.: "o cálculo do INSS segue a tabela progressiva vigente"; "prescrições devem seguir a nomenclatura da ANVISA").</p><p><b>Regras de negócio</b> são políticas da organização (ex.: "aluno com 3 livros emprestados não pode pegar outro"; "desconto máximo de 10% sem aprovação do gerente").</p><p>Ambos podem gerar requisitos <b>funcionais</b> (um cálculo, um bloqueio) ou <b>não funcionais</b> (uma restrição de padrão ou de segurança). O importante é identificá-los, porque desenvolvedores não conhecem o domínio e tendem a omiti-los.</p>',
 k: ['Definição de cada um', 'Exemplos', 'Podem ser RF ou RNF']},
 {t: 'Tipos de requisitos', q: 'Cite as características de qualidade da ISO/IEC 25010 e escreva um requisito não funcional mensurável para três delas.',
-r: '<p>ISO/IEC 25010 (2011): adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade e portabilidade. (A revisão de 2023 acrescentou proteção/safety.)</p><p>Exemplos:<br><b>Eficiência</b>: "Com 500 usuários simultâneos, 95% das buscas devem responder em até 1,5 s."<br><b>Confiabilidade</b>: "Disponibilidade mínima de 99,5% ao mês, excluídas manutenções programadas."<br><b>Usabilidade</b>: "Um usuário novo deve concluir o cadastro em até 2 min, sem ajuda, em 90% dos testes com 10 usuários."<br><b>Segurança</b>: "A conta deve ser bloqueada por 15 min após 5 tentativas de senha inválidas."</p>',
+r: '<p>ISO/IEC 25010 (2011): adequação funcional, eficiência de desempenho, compatibilidade, usabilidade, confiabilidade, segurança, manutenibilidade e portabilidade. (A revisão de 2023 acrescentou proteção/safety.)</p><p>Exemplos:<br><b>Eficiência</b>: "Com 500 usuários simultâneos, 95% das buscas devem responder em até 1,5 s."<br><b>Confiabilidade</b>: "Disponibilidade mínima de 99,5% ao mês, excluídas manutenções programadas."<br><b>Usabilidade</b>: "Um usuário novo deve concluir o cadastro em até 2 min, sem ajuda, em 90% dos testes com 10 usuários."<br><b>Segurança</b>: "100% das comunicações devem usar TLS 1.2 ou superior, e os dados pessoais devem ser cifrados em repouso."</p>',
 k: ['8 características listadas', '3 RNF com métrica e condição']},
 {t: 'Qualidade e SRS', q: 'Reescreva os requisitos ambíguos tornando-os verificáveis e explique o problema de cada um: (a) "O sistema deve ser fácil de usar." (b) "O sistema deve ser rápido." (c) "O sistema deve estar sempre disponível."',
 r: '<p>(a) "Fácil" é subjetivo, não testável. → "Um usuário sem treinamento deve concluir uma compra em até 3 minutos, com no máximo 1 erro, em pelo menos 90% dos testes de usabilidade com 10 usuários."</p><p>(b) "Rápido" não tem métrica nem condição. → "Com até 300 usuários simultâneos, 95% das páginas devem carregar em até 2 s em conexão de 10 Mbps."</p><p>(c) "Sempre" é irrealista e não verificável. → "O sistema deve ter disponibilidade mínima de 99,5% ao mês, excluídas manutenções programadas comunicadas com 48 h de antecedência."</p>',
 k: ['Problema identificado em cada', 'Métrica + condição + unidade', 'Requisito testável']},
 {t: 'Qualidade e SRS', q: 'Analise o requisito "O sistema deve cadastrar, alterar e excluir clientes e produtos e gerar relatórios rapidamente, se possível em PDF." Aponte todos os problemas e reescreva.',
-r: '<p>Problemas: <b>não singular</b> (vários requisitos numa frase: cadastrar/alterar/excluir clientes, idem produtos, relatórios); <b>ambíguo</b> ("rapidamente"); <b>opcionalidade</b> ("se possível" — é obrigatório ou não?); <b>incompleto</b> (quais relatórios? quais dados?); difícil de rastrear e priorizar.</p><p>Reescrita:<br>RF01 O sistema deve permitir cadastrar, alterar e excluir clientes (CRUD de clientes).<br>RF02 O sistema deve permitir cadastrar, alterar e excluir produtos.<br>RF03 O sistema deve gerar o relatório de vendas por período com cliente, produto, quantidade e valor.<br>RF04 O sistema deve exportar o relatório do RF03 em PDF.<br>RNF01 O relatório do RF03 deve ser gerado em até 5 s para períodos de até 12 meses.</p>',
+r: '<p>Problemas: <b>não singular</b> (vários requisitos numa frase: cadastrar/alterar/excluir clientes, idem produtos, relatórios); <b>ambíguo</b> ("rapidamente"); <b>opcionalidade</b> ("se possível" — é obrigatório ou não?); <b>incompleto</b> (quais relatórios? quais dados?); difícil de rastrear e priorizar.</p><p>Reescrita:<br>RF01 O sistema deve permitir cadastrar cliente.<br>RF02 O sistema deve permitir alterar os dados de um cliente.<br>RF03 O sistema deve permitir excluir cliente.<br>RF04 a RF06 Idem para produto (cadastrar, alterar, excluir).<br>RF07 O sistema deve gerar o relatório de vendas por período com cliente, produto, quantidade e valor.<br>RF08 O sistema deve exportar o relatório do RF07 em PDF.<br>RNF01 O relatório do RF07 deve ser gerado em até 5 s para períodos de até 12 meses.</p><p>Observação: num diagrama de casos de uso é comum agrupar como "Manter cliente" (CRUD), mas na SRS cada operação recebe seu próprio ID, para ser testada e rastreada separadamente.</p>',
 k: ['Não singular', 'Ambiguidade (rapidamente)', '"Se possível"', 'Requisitos separados com IDs', 'RNF mensurável']},
 {t: 'Qualidade e SRS', q: 'Explique as características de uma boa especificação segundo a IEEE 830 e diferencie "verificável" de "rastreável".',
 r: '<p>Correta, não ambígua, completa, consistente, classificada por importância/estabilidade, verificável, modificável e rastreável.</p><p><b>Verificável</b>: existe um procedimento finito e de custo viável (teste, inspeção, análise) para checar se o software atende ao requisito — exige métrica e critério objetivo.<br><b>Rastreável</b>: a origem do requisito é clara e ele pode ser referenciado nos artefatos seguintes (projeto, código, testes), o que exige identificador único.</p><p>Um requisito pode ser rastreável e não verificável ("RF07 – o sistema deve ser amigável", com ID e origem) e vice-versa.</p>',
@@ -1632,7 +1653,7 @@ k: ['Diferenças de tamanho, foco e duração', 'Situação para cada', 'Possibi
 r: '<p><b>«include»</b>: o caso base <b>sempre</b> executa o caso incluído; usado para reaproveitar comportamento obrigatório comum a vários casos de uso. O caso base fica incompleto sem ele. Seta tracejada <b>do base para o incluído</b>. Ex.: Sacar dinheiro ⇢ Validar senha.</p><p><b>«extend»</b>: o caso de extensão acrescenta comportamento <b>opcional/condicional</b> ao caso base, num <b>ponto de extensão</b>; o base é completo sem a extensão. Seta tracejada <b>da extensão para o base</b>. Ex.: Calcular multa ⇢ Devolver livro (só se houver atraso).</p>',
 k: ['Obrigatório × condicional', 'Direção das setas', 'Base completo/incompleto', 'Exemplos']},
 {t: 'Casos de uso', q: 'Escreva a especificação textual completa do caso de uso "Sacar dinheiro" de um caixa eletrônico (atores, pré e pós-condições, fluxo principal, ao menos um fluxo alternativo e dois de exceção).',
-r: '<p><b>UC03 – Sacar dinheiro.</b> Ator primário: Cliente. Ator secundário: Sistema bancário central.<br><b>Pré-condições</b>: caixa em funcionamento e com cédulas; cliente com cartão.<br><b>Fluxo principal</b>: 1. Cliente insere o cartão. 2. Sistema solicita a senha. 3. Cliente digita a senha. 4. Sistema valida a senha com o sistema bancário (include Validar senha). 5. Cliente escolhe "Saque" e informa o valor. 6. Sistema verifica saldo e limite diário com o sistema bancário. 7. Sistema debita a conta, entrega as cédulas e o cartão. 8. Sistema oferece comprovante. Fim.<br><b>A1 (passo 5)</b>: cliente escolhe um valor rápido pré-definido (R$ 50, 100…); segue no passo 6.<br><b>A2 (passo 8)</b>: cliente pede comprovante (extend Emitir comprovante).<br><b>E1 (passo 4)</b>: senha inválida — sistema informa e pede de novo; na 3ª tentativa bloqueia o cartão e o retém. Fim.<br><b>E2 (passo 6)</b>: saldo ou limite insuficiente — sistema informa e volta ao menu sem debitar.<br><b>E3 (passo 7)</b>: cédulas insuficientes no caixa — sistema informa valores disponíveis.<br><b>Pós-condições</b>: valor debitado da conta, saque registrado, cédulas entregues.<br><b>Regras</b>: limite diário de R$ 1.000; múltiplos de R$ 10.</p>',
+r: '<p><b>UC03 – Sacar dinheiro.</b> Ator primário: Cliente. Ator secundário: Sistema bancário central.<br><b>Pré-condições</b>: caixa em funcionamento e com cédulas; cliente com cartão.<br><b>Fluxo principal</b>: 1. Cliente insere o cartão. 2. Sistema solicita a senha. 3. Cliente digita a senha. 4. Sistema valida a senha com o sistema bancário (include Autenticar cliente). 5. Cliente escolhe "Saque" e informa o valor. 6. Sistema verifica saldo e limite diário com o sistema bancário. 7. Sistema debita a conta, entrega as cédulas e o cartão. 8. Sistema oferece comprovante. Fim.<br><b>A1 (passo 5)</b>: cliente escolhe um valor rápido pré-definido (R$ 50, 100…); segue no passo 6.<br><b>A2 (passo 8)</b>: cliente pede comprovante (extend Emitir comprovante).<br><b>E1 (passo 4)</b>: senha inválida — sistema informa e pede de novo; na 3ª tentativa bloqueia o cartão e o retém. Fim.<br><b>E2 (passo 6)</b>: saldo ou limite insuficiente — sistema informa e volta ao menu sem debitar.<br><b>E3 (passo 7)</b>: cédulas insuficientes no caixa — sistema informa valores disponíveis.<br><b>Pós-condições</b>: valor debitado da conta, saque registrado, cédulas entregues.<br><b>Regras</b>: limite diário de R$ 1.000; múltiplos de R$ 10.</p>',
 k: ['Atores primário e secundário', 'Pré e pós-condições', 'Fluxo principal numerado ator ↔ sistema', 'Alternativo (ainda atinge o objetivo)', 'Exceções (impedem o objetivo)']},
 {t: 'Casos de uso', q: 'Modele (descreva) o diagrama de casos de uso de um sistema de academia: o Aluno consulta a ficha de treino e agenda aulas; o Instrutor monta a ficha; a Recepção matricula alunos; toda matrícula sempre registra o pagamento, processado por um Gateway; ao agendar aula, se a turma estiver cheia, o aluno pode entrar na lista de espera.',
 r: '<p><b>Fronteira</b>: Sistema da Academia.<br><b>Atores</b>: Aluno, Instrutor, Recepção (primários); Gateway de pagamento (secundário).<br><b>Casos de uso e associações</b>: Aluno — Consultar ficha de treino; Aluno — Agendar aula; Instrutor — Montar ficha de treino; Recepção — Matricular aluno; Gateway — Registrar pagamento.<br><b>Relacionamentos</b>: Matricular aluno ⇢ «include» ⇢ Registrar pagamento (sempre); Entrar na lista de espera ⇢ «extend» ⇢ Agendar aula (condição: turma cheia).</p><p>Pode-se acrescentar generalização se houver papéis especializados (ex.: Aluno Premium → Aluno).</p>',
@@ -1659,13 +1680,13 @@ k: ['Estado inicial e final(is)', 'Todas as transições com eventos', 'Ação e
 r: '<p><b>Evento</b>: gatilho que pode disparar a transição (chamada, sinal, <code>after()</code> de tempo, <code>when()</code> de mudança). <b>Guarda</b>: condição booleana avaliada quando o evento ocorre; se falsa, a transição não dispara. <b>Ação</b>: comportamento rápido executado durante a transição.</p><p><b>entry/</b> executa ao entrar no estado; <b>do/</b> é atividade contínua enquanto o objeto está no estado (pode ser interrompida); <b>exit/</b> executa ao sair.</p><p><b>Autotransição</b>: seta que sai e volta ao mesmo estado — executa exit e entry de novo. <b>Transição interna</b> (evento/ação escrita dentro do estado): executa a ação sem sair do estado, portanto sem exit/entry.</p>',
 k: ['Evento, guarda e ação', 'entry/do/exit', 'Autotransição × interna (exit/entry)']},
 {t: 'Estados', q: 'Modele os estados de uma conta de usuário: ela começa Ativa; cada senha errada incrementa o contador; na terceira senha errada vai para Bloqueada; após 30 minutos volta a Ativa (zerando o contador); a conta pode ser encerrada a partir de Ativa ou Bloqueada.',
-r: '<p>● → <b>Ativa</b> (entry / tentativas = 0)<br>Ativa —<code>errarSenha [tentativas &lt; 2] / tentativas++</code>→ Ativa (autotransição; também pode ser transição interna)<br>Ativa —<code>errarSenha [tentativas = 2] / notificarUsuario</code>→ <b>Bloqueada</b><br>Bloqueada —<code>after(30 min)</code>→ Ativa (o entry zera o contador)<br>Ativa —<code>encerrar</code>→ <b>Encerrada</b> → ◉<br>Bloqueada —<code>encerrar</code>→ Encerrada</p><p>Repare nas guardas: na 3ª senha errada o contador valia 2 antes do evento. Também é aceito usar contador incrementado antes e guarda [tentativas = 3], desde que coerente.</p>',
-k: ['Guardas mutuamente exclusivas', 'Ação de incremento', 'after(30 min)', 'Estado final']},
+r: '<p>● → <b>Ativa</b> (entry / tentativas = 0)<br>Ativa: transição interna <code>errarSenha [tentativas &lt; 2] / tentativas++</code>, escrita dentro do estado. Não use autotransição aqui: ela re-executaria o <code>entry</code> e zeraria o contador a cada erro. Se quiser a autotransição, tire o <code>entry</code> e coloque <code>/ tentativas = 0</code> nas transições que entram em Ativa.<br>Ativa —<code>errarSenha [tentativas = 2] / notificarUsuario</code>→ <b>Bloqueada</b><br>Bloqueada —<code>after(30 min)</code>→ Ativa (o entry zera o contador)<br>Ativa —<code>encerrar</code>→ <b>Encerrada</b> → ◉<br>Bloqueada —<code>encerrar</code>→ Encerrada</p><p>Repare nas guardas: na 3ª senha errada o contador valia 2 antes do evento. Também é aceito usar contador incrementado antes e guarda [tentativas = 3], desde que coerente.</p>',
+k: ['Guardas mutuamente exclusivas', 'Ação de incremento', 'Transição interna (ou zeramento fora do entry)', 'after(30 min)', 'Estado final']},
 {t: 'Atividades e sequência', q: 'Desenhe (descreva) um diagrama de atividades com raias para o processo de compra online: Cliente finaliza o pedido; Sistema verifica estoque; se não houver, avisa o cliente e encerra; se houver, em paralelo a Loja separa os itens e o Financeiro emite a nota; depois a Transportadora entrega.',
 r: '<p><b>Raias</b>: Cliente | Sistema | Loja | Financeiro | Transportadora.</p><p>● → [Cliente] <i>Finalizar pedido</i> → [Sistema] <i>Verificar estoque</i> → ◇ decisão<br>◇ <code>[sem estoque]</code> → [Sistema] <i>Avisar cliente</i> → ◉ final<br>◇ <code>[com estoque]</code> → <b>fork</b> (barra) → [Loja] <i>Separar itens</i> ‖ [Financeiro] <i>Emitir nota fiscal</i> → <b>join</b> (barra) → [Transportadora] <i>Entregar pedido</i> → ◉ final</p>',
 k: ['Raias corretas', 'Decisão com guardas', 'Fork e join para o paralelo', 'Nós inicial e final']},
 {t: 'Atividades e sequência', q: 'Descreva um diagrama de sequência para o cenário "cliente realiza login": Cliente → TelaLogin → ControladorLogin → UsuarioDAO; se a senha estiver correta mostra o painel, senão mostra erro.',
-r: '<p>Linhas de vida: Cliente (ator), :TelaLogin, :ControladorLogin, :UsuarioDAO.</p><p>1. Cliente → TelaLogin: <code>informarCredenciais(email, senha)</code><br>2. TelaLogin → ControladorLogin: <code>autenticar(email, senha)</code> (síncrona)<br>3. ControladorLogin → UsuarioDAO: <code>buscarPorEmail(email)</code><br>4. UsuarioDAO ⇠ retorno: <code>usuario</code> (tracejada)<br>5. ControladorLogin: <code>verificarSenha()</code> (automensagem)<br>6. Fragmento <b>alt</b>: <code>[senha válida]</code> ControladorLogin ⇠ TelaLogin: <code>ok</code>; TelaLogin → Cliente: <code>exibirPainel()</code> — <code>[else]</code> ControladorLogin ⇠ TelaLogin: <code>erro</code>; TelaLogin → Cliente: <code>exibirErro()</code>.</p><p>O tempo corre de cima para baixo; barras de ativação nas chamadas.</p>',
+r: '<p>Linhas de vida: Cliente (ator), :TelaLogin, :ControladorLogin, :UsuarioDAO.</p><p>1. Cliente → TelaLogin: <code>informarCredenciais(email, senha)</code><br>2. TelaLogin → ControladorLogin: <code>autenticar(email, senha)</code> (síncrona)<br>3. ControladorLogin → UsuarioDAO: <code>buscarPorEmail(email)</code><br>4. UsuarioDAO --<code>usuario</code>--&gt; ControladorLogin (retorno, linha tracejada)<br>5. ControladorLogin: <code>verificarSenha()</code> (automensagem)<br>6. Fragmento <b>alt</b>: <code>[senha válida]</code> ControladorLogin --<code>ok</code>--&gt; TelaLogin (retorno); TelaLogin → Cliente: <code>exibirPainel()</code> — <code>[else]</code> ControladorLogin --<code>erro</code>--&gt; TelaLogin (retorno); TelaLogin → Cliente: <code>exibirErro()</code>.</p><p>O tempo corre de cima para baixo; barras de ativação nas chamadas.</p>',
 k: ['Linhas de vida', 'Mensagens na ordem', 'Retornos tracejados', 'Fragmento alt com guardas']},
 ];
 
@@ -1675,7 +1696,7 @@ k: ['Linhas de vida', 'Mensagens na ordem', 'Retornos tracejados', 'Fragmento al
 const CL = [
  ['O sistema deve permitir que o professor lance as notas dos alunos.', 'RF', 'Descreve um serviço que o usuário executa.'],
  ['A página de notas deve carregar em até 2 segundos com 500 usuários simultâneos.', 'RNF', 'Desempenho (RNF de produto) — mensurável.'],
- ['As senhas devem ser armazenadas com hash bcrypt.', 'RNF', 'Segurança (RNF de produto).'],
+ ['As senhas devem ser armazenadas com hash bcrypt.', 'RNF', 'Segurança (RNF de produto). Como nomeia a tecnologia, é também uma restrição de implementação; o ideal seria "hash com sal resistente a força bruta".'],
  ['O sistema deve emitir o histórico escolar em PDF.', 'RF', 'Funcionalidade (serviço) do sistema.'],
  ['O sistema deve estar disponível 99,5% do tempo no período letivo.', 'RNF', 'Confiabilidade/disponibilidade.'],
  ['O sistema deve tratar dados pessoais conforme a LGPD.', 'RNF', 'RNF externo (legal).'],
@@ -1690,12 +1711,12 @@ const CL = [
  ['O código deve ter cobertura mínima de 80% em testes automatizados.', 'RNF', 'Manutenibilidade/testabilidade; também pode ser visto como organizacional (padrão de desenvolvimento).'],
  ['O sistema deve gerar o relatório mensal de vendas por vendedor.', 'RF', 'Serviço (relatório) que o sistema oferece.'],
  ['Após uma falha do servidor, o sistema deve voltar a operar em até 5 minutos.', 'RNF', 'Confiabilidade (recuperabilidade).'],
- ['O sistema deve trocar dados com o eSocial no formato XML do governo.', 'RNF', 'RNF externo (interoperabilidade/regulatório). A troca em si pode gerar RF, mas a imposição do formato é externa.'],
+ ['Os arquivos enviados ao eSocial devem seguir o leiaute XML oficial vigente.', 'RNF', 'RNF externo (regulatório/interoperabilidade): o formato é imposto pelo governo. O envio em si seria um RF separado.'],
  ['O usuário deve poder redefinir a senha pelo e-mail cadastrado.', 'RF', 'Serviço de autenticação disponível ao usuário.'],
  ['O aplicativo deve ocupar no máximo 50 MB no celular.', 'RNF', 'Eficiência (espaço) — RNF de produto.'],
- ['O sistema deve registrar em log quem alterou cada nota e quando.', 'RF', 'Comportamento (auditoria) que o sistema executa; motivado por segurança (responsabilização).'],
+ ['O sistema deve permitir que o coordenador consulte o histórico de alterações de cada nota (quem alterou e quando).', 'RF', 'Serviço de consulta oferecido a um usuário. (A exigência genérica "toda alteração deve ser auditável" seria RNF de segurança/responsabilização.)'],
  ['A interface deve seguir as diretrizes de acessibilidade WCAG 2.1 nível AA.', 'RNF', 'Usabilidade/acessibilidade (pode ser também externo, se exigido por lei).'],
- ['O sistema não deve armazenar o número completo do cartão de crédito.', 'RNF', 'Requisito inverso de segurança (restrição), normalmente imposto por norma externa (PCI-DSS).'],
+ ['O sistema não deve armazenar o número completo do cartão de crédito, conforme exigido pelo PCI-DSS.', 'RNF', 'Restrição de segurança imposta por norma externa (PCI-DSS). É um requisito inverso: alguns autores o tratam como restrição funcional, mas aqui a origem normativa o torna RNF externo.'],
  ['O sistema deve permitir que o cliente acompanhe a entrega em tempo real no mapa.', 'RF', 'Funcionalidade visível ao usuário.'],
 ];
 
@@ -1703,7 +1724,7 @@ const CL = [
 const TOPICS = ['Fundamentos', 'Elicitação', 'Tipos de requisitos', 'Qualidade e SRS', 'Priorização', 'Rastreabilidade e validação', 'Ágil', 'Casos de uso', 'Classes', 'Estados', 'Atividades e sequência'];
 const Q = (() => {
   const conv = ([t, q, o, a, e], src) => {
-    if (t === 'Requisitos') t = /elicitação/i.test(q) ? 'Elicitação' : /rastreável|NÃO verificável/i.test(q) ? 'Qualidade e SRS' : 'Tipos de requisitos';
+    if (t === 'Requisitos') t = /usuário e de sistema/i.test(q) ? 'Fundamentos' : /elicitação/i.test(q) ? 'Elicitação' : /rastreável|NÃO verificável/i.test(q) ? 'Qualidade e SRS' : 'Tipos de requisitos';
     return {t, q, o: [...o], a, e, src};
   };
   const all = [...Q_OLD.map(x => conv(x, 'Prova original')), ...Q_NEW.map(x => conv(x, 'Banco ampliado'))];
@@ -1718,7 +1739,7 @@ const HERO = [
   ['O sistema deve ser rápido.', 'Com 500 usuários simultâneos, 95% das buscas respondem em até 2 s.', 'sem métrica → métrica + condição'],
   ['O sistema deve cadastrar clientes e emitir notas.', 'RF01 Cadastrar cliente. RF02 Emitir nota fiscal.', 'não singular → um requisito por ID'],
   ['O sistema deve estar sempre disponível.', 'Disponibilidade mínima de 99,5% ao mês, fora manutenções programadas.', 'irrealista → verificável'],
-  ['O sistema deve ser seguro.', 'Bloquear a conta por 15 min após 5 tentativas de senha inválidas.', 'genérico → critério testável'],
+  ['O sistema deve ser seguro.', 'Senhas nunca em texto claro (hash com sal, OWASP ASVS); 100% do tráfego em TLS 1.2+.', 'genérico → critério testável'],
   ['Exportar o relatório, se possível em PDF.', 'O sistema deve exportar o relatório em PDF e CSV.', '"se possível" → obrigação clara'],
 ];
 
@@ -2213,41 +2234,87 @@ $('#bSol').onclick = () => { solUsed[cur.id] = 1; D = JSON.parse(JSON.stringify(
 
 /* ---------- correção ---------- */
 const TYPE_PT = {actor: 'ator', usecase: 'caso de uso', boundary: 'fronteira do sistema', class: 'classe', state: 'estado', initial: 'estado inicial', final: 'estado final', choice: 'ponto de escolha'};
-function findNode(type, key) {
-  if (key === '' || key.startsWith('@')) return D.nodes.find(n => n.type === type);
-  return D.nodes.find(n => n.type === type && norm(n.name).includes(key));
+const liteN = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '');
+function parseLab(l) {
+  l = String(l || ''); const i = l.indexOf('['), j = l.indexOf(']', i), k = l.indexOf('/', j >= 0 ? j : 0);
+  const evEnd = i >= 0 ? i : (k >= 0 ? k : l.length);
+  return {ev: norm(l.slice(0, evEnd)), gd: i >= 0 && j > i ? liteN(l.slice(i + 1, j)) : '', ac: k >= 0 ? norm(l.slice(k + 1)) : ''};
 }
+const PSEUDO = {'@initial': 'initial', '@final': 'final', '@choice': 'choice'};
+function matchNode(n, type, key, opt) {
+  if (n.type !== type) return false;
+  if (key === '' || key.startsWith('@')) return true;
+  const nm = norm(n.name);
+  return nm.includes(key) && !((opt && opt.not) || []).some(x => nm.includes(x));
+}
+function findNode(type, key, opt) { return D.nodes.find(n => matchNode(n, type, key, opt)); }
 function nodeByKey(key) {
-  if (key === '@initial') return D.nodes.find(n => n.type === 'initial');
-  if (key === '@final') return D.nodes.filter(n => n.type === 'final');
-  return D.nodes.filter(n => norm(n.name).includes(key) && n.type !== 'boundary');
+  if (PSEUDO[key]) return D.nodes.filter(n => n.type === PSEUDO[key]);
+  const spec = cur.req.nodes.find(([, k]) => k === key);
+  if (!spec) return D.nodes.filter(n => n.type !== 'boundary' && norm(n.name) === key);
+  return D.nodes.filter(n => matchNode(n, spec[0], key, spec[2]));
+}
+function labOk(e, ex) {
+  const p = parseLab(e.label);
+  if (ex.ev && !p.ev.startsWith(ex.ev)) return false;
+  if (ex.guard && !ex.guard.some(g => p.gd.includes(liteN(g)))) return false;
+  if (ex.act && !p.ac.includes(ex.act)) return false;
+  return true;
 }
 function check() {
-  const R = cur.req, items = [];
-  R.nodes.forEach(([t, k]) => { const ok = !!findNode(t, k); items.push([ok, `${TYPE_PT[t]}${k && !k.startsWith('@') ? ' "' + k + '…"' : ''}`]); });
+  const R = cur.req, items = [], used = new Set();
+  const nm = n => n ? (n.type === 'initial' ? 'início' : n.type === 'final' ? 'fim' : n.name) : '?';
+  R.nodes.forEach(([t, k, opt]) => { const ok = !!findNode(t, k, opt); items.push([ok, `${TYPE_PT[t]}${k && !k.startsWith('@') ? ' "' + k + '…"' : ''}`]); });
   R.edges.forEach(([t, f, to, ex = {}]) => {
-    const A = [].concat(nodeByKey(f) || []), B = [].concat(nodeByKey(to) || []);
+    const A = nodeByKey(f), B = nodeByKey(to);
     const sym = t === 'assoc';
-    const cand = D.edges.filter(e => A.some(a => a && a.id === e.from) && B.some(b => b && b.id === e.to) || (sym && B.some(b => b && b.id === e.from) && A.some(a => a && a.id === e.to)));
-    const sameType = cand.filter(e => e.type === t);
+    const cand = D.edges.filter(e => A.some(a => a.id === e.from) && B.some(b => b.id === e.to) || (sym && B.some(b => b.id === e.from) && A.some(a => a.id === e.to)));
+    cand.forEach(e => used.add(e.id));
+    let sameType = cand.filter(e => e.type === t);
     let ok = sameType.length > 0, msg = `${EDGE_TYPES[t].label.split(' (')[0]}: ${f.replace('@', '')} → ${to.replace('@', '')}`;
     if (!ok) {
       const rev = D.edges.find(e => e.type === t && A.some(a => a.id === e.to) && B.some(b => b.id === e.from));
-      if (rev) msg += ' — <b>direção invertida!</b>';
+      if (rev) { used.add(rev.id); msg += ' — <b>direção invertida!</b>'; }
       else if (cand.length) msg += ` — existe ligação, mas o tipo deveria ser <b>${EDGE_TYPES[t].label.split(' (')[0]}</b>`;
     }
-    if (ok && ex.lab) { const has = sameType.some(e => norm(e.label).includes(ex.lab)); if (!has) { ok = false; msg += ` — falta o rótulo "${ex.lab}…"`; } }
-    if (ok && ex.m) { const e = sameType[0]; const flip = !A.some(a => a.id === e.from); const [m1, m2] = flip ? [e.m2, e.m1] : [e.m1, e.m2];
-      const good = (s, exp) => { const v = String(s || '').replace(/\s/g, ''); return exp === '*' ? ['*', '0..*'].includes(v) : v === exp; };
-      if (!good(m1, ex.m[0]) || !good(m2, ex.m[1])) { ok = false; msg += ` — confira a multiplicidade (esperado ${ex.m[0]} … ${ex.m[1]})`; } }
+    if (ok && (ex.ev || ex.guard || ex.act)) {
+      const good = sameType.filter(e => labOk(e, ex));
+      if (!good.length) {
+        ok = false;
+        const want = ex.hint || `${ex.ev || '…'}${ex.guard ? ' [' + ex.guard[0] + ']' : ''}${ex.act ? ' / ' + ex.act + '…' : ''}`;
+        msg += ` — confira o rótulo (esperado <code>${esc(want)}</code>)`;
+      } else sameType = good;
+    }
+    if (ok && ex.m) {
+      const multOk = e => {
+        const flip = !A.some(a => a.id === e.from);
+        const [m1, m2] = flip ? [e.m2, e.m1] : [e.m1, e.m2];
+        const g = (v, exp) => { v = String(v || '').replace(/\s/g, ''); if (v === '1..1') v = '1'; if (v === '0..*') v = '*'; return exp.split('|').map(x => x === '0..*' ? '*' : x).includes(v); };
+        return (g(m1, ex.m[0]) && g(m2, ex.m[1])) || (e.from === e.to && g(m2, ex.m[0]) && g(m1, ex.m[1]));
+      };
+      if (!sameType.some(multOk)) { ok = false; msg += ` — confira a multiplicidade (esperado ${ex.m[0].split('|')[0]} … ${ex.m[1].split('|')[0]})`; }
+    }
     items.push([ok, msg]);
   });
+  D.edges.filter(e => !used.has(e.id)).forEach(e => {
+    const a = D.nodes.find(n => n.id === e.from), b = D.nodes.find(n => n.id === e.to);
+    items.push([false, `ligação não pedida no enunciado: ${EDGE_TYPES[e.type] ? EDGE_TYPES[e.type].label.split(' (')[0] : e.type} ${esc(nm(a))} → ${esc(nm(b))} (apague ou revise)`]);
+  });
+  const bnd = D.nodes.find(n => n.type === 'boundary');
+  if (cur.kind === 'uc' && bnd) {
+    const inside = n => { const m = measure(n), cx = n.x + m.w / 2, cy = n.y + m.h / 2; return cx > bnd.x && cx < bnd.x + (bnd.w || 440) && cy > bnd.y && cy < bnd.y + (bnd.h || 380); };
+    const ucOut = D.nodes.filter(n => n.type === 'usecase' && !inside(n)), acIn = D.nodes.filter(n => n.type === 'actor' && inside(n));
+    items.push([!ucOut.length, 'casos de uso dentro da fronteira' + (ucOut.length ? ` — fora: ${ucOut.map(n => esc(n.name)).join(', ')}` : '')]);
+    items.push([!acIn.length, 'atores fora da fronteira' + (acIn.length ? ` — dentro: ${acIn.map(n => esc(n.name)).join(', ')}` : '')]);
+  }
   (R.extra || []).forEach(([kind, k, v]) => {
-    const n = D.nodes.find(x => norm(x.name) === k) || D.nodes.find(x => norm(x.name).includes(k));
+    const n = D.nodes.find(x => norm(x.name) === k) || D.nodes.find(x => x.type !== 'boundary' && norm(x.name).includes(k));
     if (kind === 'stereo') items.push([!!n && norm(n.stereo).includes(v), `${k} com estereótipo «${v}»`]);
     if (kind === 'method') items.push([!!n && norm(n.methods).includes(v), `método ${v}() em ${k}`]);
+    if (kind === 'attr') items.push([!!n && norm(n.attrs).includes(v), `atributo ${v} em ${k}`]);
     if (kind === 'abstract') items.push([!!n && !!n.abstract, `${k} marcada como abstrata`]);
-    if (kind === 'internal') items.push([!!n && norm(n.attrs).includes(v), `atividade interna "${v} / …" no estado ${k}`]);
+    if (kind === 'internal') items.push([!!n && liteN(n.attrs).replace(/\(\)/g, '').includes(v), `atividade interna "${v.replace('/', ' / ')}" no estado ${k}`]);
+    if (kind === 'noentry') items.push([!(n && /entry/i.test(n.attrs || '') && norm(n.attrs).includes(v)), `sem "entry / ${v}…" em ${k} (a autotransição re-executaria o entry)`]);
   });
   const okN = items.filter(i => i[0]).length;
   if (okN === items.length && !solUsed[cur.id]) { umlOk[cur.id] = 1; try { localStorage.setItem('req-uml-ok', JSON.stringify(umlOk)); } catch (e) {} if (typeof homeStats === 'function') homeStats(); }
