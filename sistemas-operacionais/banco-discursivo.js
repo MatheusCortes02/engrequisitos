@@ -12,6 +12,7 @@ window.SO_DISC = [
 { id: 'hist-01', mod: 'História e software livre', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q1 Fundações',
   q: `<p><b>Fundações.</b> Cite e defina duas organizações/fundações sem fins lucrativos que tiveram papel relevante no desenvolvimento e consolidação dos sistemas operacionais.</p>`,
+  c: "<p><b>FSF</b> (Free Software Foundation, Stallman, 1985): fundação sem fins lucrativos que financia o Projeto GNU e defende o software livre (licença GPL). <b>Linux Foundation</b>: consórcio sem fins lucrativos que coordena o desenvolvimento do kernel Linux (emprega Linus Torvalds) e o promove junto às empresas.</p>",
   r: `<p><b>1. FSF – Free Software Foundation</b> (1985, Richard Stallman): fundação sem fins lucrativos criada para <b>financiar o Projeto GNU</b> e defender o software livre. Mantém a licença <b>GPL</b> (copyleft) e as quatro liberdades (executar, estudar/modificar, redistribuir e distribuir versões modificadas).</p>
 <p><b>2. Linux Foundation</b> (2000, segundo a aula): consórcio sem fins lucrativos que <b>mantém o desenvolvimento do kernel Linux</b> (emprega o Linus Torvalds), padroniza e promove o Linux junto às empresas.</p>
 <p>Também valem: <b>Linux International</b> (1995, presidida por Jon "maddog" Hall, promove o uso do Linux); <b>OSI – Open Source Initiative</b> (1998, Eric Raymond e Bruce Perens: define o termo "open source" e aprova licenças); Apache Software Foundation; Mozilla Foundation.</p>
@@ -21,6 +22,7 @@ window.SO_DISC = [
 { id: 'hist-02', mod: 'História e software livre', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q2 UNIX',
   q: `<p><b>UNIX.</b> Nos sistemas operacionais UNIX, qual conceito designa processos em execução em segundo plano, e qual projeto o adotou como símbolo de sua identidade?</p>`,
+  c: "<p>É o <b>daemon</b>: processo que roda em segundo plano, sem terminal, prestando um serviço (ex.: <code>sshd</code>, <code>crond</code>). O projeto que o adotou como símbolo é o <b>BSD</b> (UNIX de Berkeley), cujo mascote é o diabinho Beastie, o “BSD Daemon”.</p>",
   r: `<p>O conceito é o <b>daemon</b>: um processo que roda em <b>segundo plano (background)</b>, sem terminal associado, prestando serviços continuamente (ex.: <code>sshd</code>, <code>crond</code>, <code>cupsd</code>; por isso os nomes costumam terminar em "d"). O termo nasceu no <b>CTSS</b> (time-sharing do MIT, equipe de Fernando Corbató), inspirado no "demônio de Maxwell", que trabalha invisível.</p>
 <p>O projeto que adotou o daemon como símbolo é o <b>BSD</b> (Berkeley Software Distribution, o UNIX acadêmico de Berkeley, 1975): seu mascote é o <b>Beastie, o "BSD Daemon"</b>, um diabinho com tridente, usado pelo FreeBSD e derivados.</p>`,
   k: ['Identifica o conceito: daemon', 'Define como processo em segundo plano/sem terminal', 'Identifica o BSD (mascote Beastie / BSD Daemon)'] },
@@ -28,16 +30,18 @@ window.SO_DISC = [
 { id: 'dist-01', mod: 'Distribuições e pacotes', pts: 2, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q3 Distribuições Linux',
   q: `<p><b>Distribuições Linux.</b> Cite duas distribuições da família Red Hat e aborde seus modelos de negócios.</p>`,
+  c: "<p><b>RHEL</b> (Red Hat Enterprise Linux): versão empresarial. O código é livre (GPL), então a Red Hat vende a <b>assinatura</b>: suporte técnico, atualizações de segurança por longo prazo, certificação e treinamento. <b>Fedora</b>: versão comunitária e gratuita, patrocinada pela Red Hat, que serve de laboratório: as novidades testadas nele entram depois no RHEL. (CentOS: clone gratuito do RHEL, sem suporte.) Modelo: software livre, venda de serviço.</p>",
   r: `<p>A família Red Hat (Red Hat, 1994, Marc Ewing) usa pacotes <b>.rpm</b>, com <code>rpm</code> (baixo nível) e <code>yum</code>/<code>dnf</code> (alto nível).</p>
 <ul><li><b>RHEL – Red Hat Enterprise Linux</b> (2002): versão <b>empresarial paga</b>. Como o código é GPL, a Red Hat não vende o software em si, e sim a <b>assinatura</b> (subscription): suporte técnico, atualizações de segurança por longo prazo, certificação de hardware e software e treinamento. É o modelo "software livre + serviço".</li>
 <li><b>Fedora</b> (2003): distribuição <b>comunitária e gratuita, patrocinada pela Red Hat</b>. Funciona como laboratório: as novidades são testadas no Fedora e depois entram no RHEL. A Red Hat ganha com a comunidade testando e desenvolvendo.</li>
-<li><b>CentOS</b> (2003, Community ENTerprise OS): recompilação <b>gratuita</b> do código do RHEL, sem o suporte pago; atende quem quer a estabilidade do RHEL sem pagar.</li></ul>
+<li><b>CentOS</b> (2004, Community ENTerprise OS): recompilação <b>gratuita</b> do código do RHEL, sem o suporte pago; atende quem quer a estabilidade do RHEL sem pagar.</li></ul>
 <p><i>Complemento:</i> desde 2021 o CentOS virou CentOS Stream (antecede o RHEL); Rocky Linux e AlmaLinux ocuparam o espaço de clone gratuito. A IBM comprou a Red Hat em 2019.</p>`,
   k: ['Cita duas distros corretas da família Red Hat (RHEL, Fedora, CentOS, Rocky, Alma...)', 'Explica o modelo do RHEL: assinatura paga de suporte/atualizações, não venda de licença', 'Explica o modelo da outra: comunitária gratuita patrocinada (Fedora) ou clone gratuito (CentOS)', 'Menciona .rpm / dnf como traço da família (bônus)'] },
 
 { id: 'term-01', mod: 'Terminal e shell', pts: 1.5, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q4 Editores',
   q: `<p><b>Editores.</b> Cite três editores de texto embutidos no terminal e indique a principal característica de cada um.</p>`,
+  c: "<p><b>vi/vim</b>: modal (modo de comando e de inserção: <code>i</code> insere, <code>:wq</code> salva e sai); vem em todo UNIX. <b>nano</b>: simples, sem modos, atalhos no rodapé (<code>Ctrl+O</code> salva, <code>Ctrl+X</code> sai). <b>emacs</b>: extensível (Lisp), atalhos com Ctrl/Alt (<code>C-x C-s</code> salva).</p>",
   r: `<ul><li><b>vi / vim</b>: editor <b>modal</b> (modo de comando e modo de inserção: <code>i</code> insere, <code>Esc</code> volta, <code>:wq</code> salva e sai, <code>:q!</code> sai sem salvar). Vem instalado em praticamente todo UNIX/Linux.</li>
 <li><b>nano</b>: editor <b>simples, para iniciantes</b>, sem modos; os atalhos ficam listados no rodapé (<code>Ctrl+O</code> salva, <code>Ctrl+X</code> sai).</li>
 <li><b>emacs</b> (Richard Stallman, 1976 / GNU Emacs 1984): editor <b>extensível</b> (Lisp), baseado em combinações de teclas com Ctrl e Alt (<code>C-x C-s</code> salva, <code>C-x C-c</code> sai). No terminal abre com <code>emacs -nw arquivo</code>.</li></ul>`,
@@ -46,6 +50,7 @@ window.SO_DISC = [
 { id: 'term-02', mod: 'Terminal e shell', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q5 Terminal',
   q: `<p><b>Terminal.</b> No terminal de comandos, quando o usuário <code>aluno</code> executa os comandos:</p><p><code>cd ; cd / ; cd - ; cd .. ; pwd</code></p><p>Qual é o retorno recebido do sistema?</p>`,
+  c: "<p><code>cd</code> vai para /home/aluno; <code>cd /</code> vai para a raiz; <code>cd -</code> volta ao anterior e <b>imprime /home/aluno</b>; <code>cd ..</code> sobe para /home; <code>pwd</code> <b>imprime /home</b>. Retorno: <code>/home/aluno</code> e depois <code>/home</code>.</p>",
   r: `<p>O <code>;</code> executa os comandos em sequência:</p>
 <ol><li><code>cd</code> → vai para a home: <code>/home/aluno</code> (nada é impresso).</li>
 <li><code>cd /</code> → vai para a raiz <code>/</code>.</li>
@@ -59,6 +64,7 @@ window.SO_DISC = [
 { id: 'cmd-01', mod: 'Comandos', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q6 Comandos básicos',
   q: `<p><b>Comandos básicos.</b> Este comando permite exibir valores de variáveis de ambiente ou do shell, imprimindo informações no terminal. <b>De que comando se trata? Como ele pode ser usado para exibir os caminhos dos executáveis disponíveis no sistema?</b></p>`,
+  c: "<p>É o <b><code>echo</code></b>. Os caminhos dos executáveis estão na variável PATH: <code>echo $PATH</code> mostra a lista de diretórios, separados por <code>:</code>, onde o shell procura os programas (ex.: <code>/usr/local/bin:/usr/bin:/bin</code>).</p>",
   r: `<p>É o <b><code>echo</code></b>, que imprime texto e, com <code>$</code>, o valor de variáveis (ex.: <code>echo $HOME</code> → <code>/home/linus</code>).</p>
 <p>Os caminhos onde o shell procura os executáveis estão na variável <b><code>PATH</code></b>:</p>
 <pre>$ echo $PATH
@@ -69,11 +75,7 @@ window.SO_DISC = [
 { id: 'cmd-02', mod: 'Comandos', pts: 0.5, tipo: 'objetiva',
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q7 Comando cd (formato ENADE)',
   q: `<p><b>Comando cd (formato ENADE).</b> Considerando o comando <code>cd</code> no Linux, atribua V ou F:</p>
-<p>( ) O comando <code># cd -</code> irá mudar para o diretório pai se existir.<br>
-( ) O comando <code>$ cd</code> irá mudar para o diretório pessoal do usuário.<br>
-( ) O comando <code>$ cd .</code> irá mudar para o diretório invisível ".".<br>
-( ) O comando <code>$ cd /</code> irá mudar para o diretório atual.<br>
-( ) O comando <code>$ cd ~</code> irá mudar para o diretório pessoal do usuário.</p>
+<ol class="vf-list"><li>( ) O comando <code># cd -</code> irá mudar para o diretório pai se existir.</li><li>( ) O comando <code>$ cd</code> irá mudar para o diretório pessoal do usuário.</li><li>( ) O comando <code>$ cd .</code> irá mudar para o diretório invisível ".".</li><li>( ) O comando <code>$ cd /</code> irá mudar para o diretório atual.</li><li>( ) O comando <code>$ cd ~</code> irá mudar para o diretório pessoal do usuário.</li></ol>
 <p>Assinale a sequência correta, de cima para baixo.</p>`,
   o: ['V, V, V, F, F', 'F, V, F, F, V', 'V, F, V, V, F', 'V, V, F, F, V', 'F, F, F, V, V'], a: 1,
   r: `<p><b>B (F, V, F, F, V).</b> <code>cd -</code> volta ao diretório <b>anterior</b> (OLDPWD), não ao pai (pai é <code>cd ..</code>) → F. <code>cd</code> sozinho vai para a home → V. <code>.</code> é o próprio diretório atual: <code>cd .</code> não muda nada, não existe "diretório invisível" → F. <code>cd /</code> vai para a <b>raiz</b>, não para o atual → F. <code>~</code> é a home → V.</p>`,
@@ -83,15 +85,9 @@ window.SO_DISC = [
   fonte: 'Prova antiga 1º bim', prova: 'CC · 1º bim · Q8 Diretórios',
   q: `<p><b>Diretórios.</b> Associe um diretório do Linux à sua funcionalidade.</p>
 <p>Diretórios: 1-/sbin 2-/etc 3-/mnt 4-/var 5-/tmp 6-/bin 7-/opt 8-/home</p>
-<p>( ) Contém os programas executáveis essenciais do sistema necessários para executar comandos básicos durante o uso normal do sistema.<br>
-( ) Armazena arquivos de configuração do sistema; configurações globais e de aplicativos instalados.<br>
-( ) Todos os diretórios dos usuários são encontrados aqui; cada usuário tem um subdiretório que é sua área de trabalho pessoal.<br>
-( ) Armazena arquivos propensos a mudanças durante a operação normal: logs, spools de impressão, caches de pacotes e outros dados variáveis.<br>
-( ) Programas essenciais para tarefas de administração do sistema, como configuração de rede, inicialização e manutenção.<br>
-( ) Frequentemente usado como ponto de montagem temporário para sistemas de arquivos externos (HD, USB, compartilhamentos de rede).<br>
-( ) Usado para armazenar arquivos temporários; geralmente limpo automaticamente na inicialização.<br>
-( ) Usado para instalar aplicativos de terceiros ou pacotes que não fazem parte da distribuição principal.</p>
+<ol class="vf-list"><li>( ) Contém os programas executáveis essenciais do sistema necessários para executar comandos básicos durante o uso normal do sistema.</li><li>( ) Armazena arquivos de configuração do sistema; configurações globais e de aplicativos instalados.</li><li>( ) Todos os diretórios dos usuários são encontrados aqui; cada usuário tem um subdiretório que é sua área de trabalho pessoal.</li><li>( ) Armazena arquivos propensos a mudanças durante a operação normal: logs, spools de impressão, caches de pacotes e outros dados variáveis.</li><li>( ) Programas essenciais para tarefas de administração do sistema, como configuração de rede, inicialização e manutenção.</li><li>( ) Frequentemente usado como ponto de montagem temporário para sistemas de arquivos externos (HD, USB, compartilhamentos de rede).</li><li>( ) Usado para armazenar arquivos temporários; geralmente limpo automaticamente na inicialização.</li><li>( ) Usado para instalar aplicativos de terceiros ou pacotes que não fazem parte da distribuição principal.</li></ol>
 <p>Defina a sequência correta.</p>`,
+  c: "<p>Sequência: <b>6 – 2 – 8 – 4 – 1 – 3 – 5 – 7</b> (/bin, /etc, /home, /var, /sbin, /mnt, /tmp, /opt).</p>",
   r: `<p>Sequência: <b>6 – 2 – 8 – 4 – 1 – 3 – 5 – 7</b></p>
 <ul><li>/bin (6): comandos essenciais (hoje link para /usr/bin);</li><li>/etc (2): configuração;</li><li>/home (8): pastas dos usuários (/home/aluno);</li><li>/var (4): conteúdo variável, ex.: /var/log;</li><li>/sbin (1): comandos de administração (link para /usr/sbin);</li><li>/mnt (3): montagem manual pelo administrador;</li><li>/tmp (5): temporários, apagados no boot;</li><li>/opt (7): programas de fora da distro (ex.: Chrome).</li></ul>`,
   k: ['Sequência 6-2-8-4-1-3-5-7', 'Distingue /bin (comuns) de /sbin (administração)', 'Distingue /var (variável/logs) de /tmp (temporário)'] },
@@ -121,14 +117,16 @@ window.SO_DISC = [
 { id: 'hist-03', mod: 'História e software livre', pts: 1.5, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q1 UNIX, GNU e Linux',
   q: `<p><b>UNIX, GNU e Linux.</b> Explique a relação entre UNIX, GNU e Linux.</p>`,
+  c: "<p>O <b>UNIX</b> foi criado por Thompson e Ritchie no Bell Labs (1969–70) e virou proprietário (AT&amp;T). Em reação, Stallman criou o <b>GNU</b> (1983): um sistema livre compatível com o UNIX, que fez as ferramentas (gcc, bash, emacs), mas cujo kernel (Hurd) não ficou pronto. Em 1991 Linus Torvalds escreveu o <b>Linux</b>, que é só o kernel, sob a GPL. Juntos formam o <b>GNU/Linux</b>, um sistema UNIX-like sem código da AT&amp;T.</p>",
   r: `<p>O <b>UNIX</b> foi criado em 1969–70 por Ken Thompson e Dennis Ritchie no Bell Labs (AT&amp;T) e reescrito em C em 1973, o que o tornou portável, multiusuário e multitarefa. Em 1978 a AT&amp;T fechou o código (v7).</p>
 <p>Em reação, Richard Stallman lançou em 1983 o <b>Projeto GNU</b> ("GNU's Not Unix", acrônimo recursivo): um sistema <b>compatível com o UNIX, mas livre</b> e sem código da AT&amp;T. O GNU produziu as ferramentas (gcc, bash, emacs, coreutils), mas o seu kernel, o <b>Hurd</b>, não ficou pronto.</p>
 <p>Em 1991 Linus Torvalds criou o <b>Linux</b>, que é apenas o <b>kernel</b> (núcleo), inspirado no Minix, e o licenciou pela GPL. O GNU tinha os aplicativos sem kernel e o Linux tinha o kernel sem os aplicativos: juntos formam o sistema completo <b>GNU/Linux</b>, um "UNIX-like" (segue a norma POSIX) que não descende do código da AT&amp;T.</p>`,
   k: ['UNIX como origem (Bell Labs, Thompson/Ritchie, proprietário da AT&T)', 'GNU como projeto livre compatível com UNIX, sem kernel pronto (Hurd)', 'Linux = apenas o kernel (Torvalds, 1991)', 'Conclusão: GNU + Linux = sistema completo GNU/Linux, UNIX-like'] },
 
 { id: 'term-03', mod: 'Terminal e shell', pts: 1.5, tipo: 'discursiva',
-  fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q2 Conceitos de SO',
+  fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q2 Conceitos de SO (valor 1,5 parcialmente legível na foto)',
   q: `<p><b>Conceitos de Sistemas Operacionais.</b> Qual é a diferença entre terminal, prompt de comando e shell?</p>`,
+  c: "<p><b>Terminal</b>: o ambiente/janela de texto onde se digita e se lê a saída. <b>Prompt</b>: o indicador mostrado pelo shell de que está pronto para um comando (ex.: <code>aluno@uvv:~$</code>). <b>Shell</b>: o interpretador de comandos (ex.: bash), que lê o comando, interpreta e pede ao kernel para executar.</p>",
   r: `<ul><li><b>Terminal</b>: o <b>ambiente de texto</b> de entrada e saída onde se digita e se lê (originalmente um equipamento físico, o console/teletipo; hoje um programa que emula isso, o pseudo-terminal <code>/dev/pts/0</code>, ou os consoles virtuais <code>tty</code> com Ctrl+Alt+F3).</li>
 <li><b>Prompt</b>: o <b>indicador</b> exibido pelo shell mostrando que o sistema está <b>pronto para receber um comando</b>, ex.: <code>aluno@uvv:~$</code> (usuário, máquina, diretório atual; <code>$</code> usuário comum, <code>#</code> root).</li>
 <li><b>Shell</b>: o <b>interpretador de comandos</b>, a "casca" em volta do kernel: lê o que foi digitado, interpreta e pede ao sistema para executar (sh, bash, zsh).</li></ul>
@@ -138,6 +136,7 @@ window.SO_DISC = [
 { id: 'pac-01', mod: 'Distribuições e pacotes', pts: 1.5, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q3 Pacotes/Programas',
   q: `<p><b>Pacotes/Programas.</b> Descreva três métodos de instalação de pacotes em distribuições GNU/Linux.</p>`,
+  c: "<p>(1) <b>Gerenciador de alto nível com repositórios</b>: baixa e resolve dependências (<code>apt install x</code>, <code>dnf install x</code>). (2) <b>Pacote local com baixo nível</b>: instala o arquivo já baixado, sem resolver dependências (<code>dpkg -i x.deb</code>, <code>rpm -i x.rpm</code>). (3) <b>Pacotes universais</b> ou <b>código-fonte</b>: <code>snap/flatpak install x</code>, isolados e com as dependências; ou <code>./configure ; make ; make install</code>.</p>",
   r: `<ol><li><b>Gerenciador de alto nível a partir de repositórios</b>: baixa da internet e <b>resolve as dependências</b> automaticamente. Ex.: <code>apt install figlet</code> (Debian/Ubuntu; repositórios em <code>/etc/apt/sources.list</code>, sempre <code>apt update</code> antes), <code>dnf install x</code> (Fedora/Red Hat), <code>pacman -S x</code> (Arch).</li>
 <li><b>Pacote local com gerenciador de baixo nível</b>: instala um arquivo já baixado, <b>sem resolver dependências</b> (se faltar alguma, falha). Ex.: <code>dpkg -i pacote.deb</code> ou <code>rpm -iv pacote.rpm</code>.</li>
 <li><b>Pacotes universais</b>: funcionam em qualquer distro e trazem as dependências junto, isolados em contêiner. Ex.: <code>snap install x</code> (Canonical, 2016) e <code>flatpak install flathub x</code> (2015, Flathub).</li></ol>
@@ -147,12 +146,14 @@ window.SO_DISC = [
 { id: 'term-04', mod: 'Terminal e shell', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q4 Interpretador de comandos',
   q: `<p><b>Interpretador de comandos.</b> Qual é o nome do interpretador de comandos amplamente utilizado nos sistemas Unix e Linux, desenvolvido como parte do projeto GNU?</p>`,
+  c: "<p>O <b>bash</b> (Bourne-Again SHell), escrito por Brian Fox para o Projeto GNU em 1989, sucessor livre do Bourne shell (sh). É o shell padrão da maioria das distros.</p>",
   r: `<p>É o <b>Bash – Bourne-Again SHell</b>, escrito por <b>Brian Fox</b> para a FSF/Projeto GNU em <b>1989</b>, sob licença GPL. É o sucessor livre do Bourne shell (<code>sh</code>, Stephen Bourne, AT&amp;T, 1977), daí o trocadilho "born again". É o shell padrão do Debian e da maioria das distribuições (o macOS usa zsh desde 2019). Fica em <code>/bin/bash</code>, que aparece no último campo do <code>/etc/passwd</code>.</p>`,
   k: ['Bash (Bourne-Again SHell)', 'Contexto: Brian Fox / GNU / 1989 / sucessor do sh', 'Padrão na maioria das distros'] },
 
 { id: 'fhs-02', mod: 'Diretórios e caminhos', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q5 Diretórios',
   q: `<p><b>Diretórios.</b> Quando um sistema Linux é inicializado e o usuário chamado 'aluno' é logado, qual é o caminho do diretório onde o usuário se encontra?</p>`,
+  c: "<p>Na home do usuário: <b><code>/home/aluno</code></b>, que o prompt mostra como <code>~</code> (confere com <code>pwd</code>).</p>",
   r: `<p>No diretório pessoal (home) do usuário: <b><code>/home/aluno</code></b>, abreviado no prompt como <code>~</code> (<code>aluno@maquina:~$</code>). O caminho vem do 6º campo da linha do aluno no <code>/etc/passwd</code> (<code>aluno:x:1000:1000::/home/aluno:/bin/bash</code>) e pode ser confirmado com <code>pwd</code> ou <code>echo $HOME</code>.</p>
 <p>Atenção: se fosse o root, a home seria <code>/root</code>, e não <code>/home/root</code>.</p>`,
   k: ['Resposta /home/aluno', 'Relaciona com ~ / $HOME / pwd', 'Origem no /etc/passwd ou exceção do /root (bônus)'] },
@@ -160,6 +161,7 @@ window.SO_DISC = [
 { id: 'cmd-05', mod: 'Comandos', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: '1º bim (versão B) · Q6 Comandos básicos',
   q: `<p><b>Comandos básicos.</b> Este comando no ambiente de shell do Linux é usado para verificar a presença de arquivos em um determinado local. Uma opção pode ser usada para exibir detalhes sobre os arquivos, incluindo permissões, proprietário, tamanho e data de modificação. De que comando se trata (junto com a opção)?</p>`,
+  c: "<p><b><code>ls -l</code></b>: lista em formato longo, com tipo e permissões, número de links, dono, grupo, tamanho, data de modificação e nome.</p>",
   r: `<p><b><code>ls -l</code></b> (list, formato longo). Exemplo:</p>
 <pre>-rw-r--r-- 1 linus linus 195 Oct 6 08:40 backup.sh</pre>
 <p>Colunas: tipo e permissões (<code>-rw-r--r--</code>), número de hard links, dono, grupo, tamanho em bytes, data da última modificação e nome. Pode combinar com <code>-h</code> (tamanhos legíveis), <code>-a</code> (ocultos), <code>-t</code> (por data).</p>`,
@@ -171,6 +173,7 @@ window.SO_DISC = [
 { id: 'so-01', mod: 'Conceitos de SO', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q1 Time Sharing',
   q: `<p><b>Time Sharing.</b> Defina o conceito de time sharing (tempo compartilhado) em sistemas operacionais.</p>`,
+  c: "<p>Técnica em que o SO divide o tempo da CPU em <b>fatias (quantum)</b> e alterna rapidamente entre vários usuários/processos, dando a cada um a impressão de usar a máquina sozinho, de forma interativa. Base do multiusuário e da multitarefa (CTSS, Corbató, 1961).</p>",
   r: `<p>Time sharing é a técnica em que o <b>tempo do processador é dividido em pequenas fatias (quantum)</b> distribuídas entre vários usuários/programas, alternando entre eles tão rapidamente que <b>cada usuário, em seu terminal, tem a impressão de ter o computador só para si</b>, de forma interativa.</p>
 <p>Foi proposto por John McCarthy (MIT, 1959) e implementado no <b>CTSS</b> de Fernando Corbató (1961), onde surgiram as senhas e o termo daemon; depois inspirou o MULTICS e o UNIX. É a base dos sistemas <b>multiusuário e multitarefa</b>: diferente do processamento em lote, o usuário interage e recebe resposta rápida.</p>`,
   k: ['CPU dividida em fatias de tempo entre vários usuários/processos', 'Ilusão de uso simultâneo/exclusivo e interatividade', 'Contexto histórico (McCarthy/CTSS) ou relação com multitarefa/multiusuário'] },
@@ -178,6 +181,7 @@ window.SO_DISC = [
 { id: 'so-02', mod: 'Conceitos de SO', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q2 Camadas',
   q: `<p><b>Camadas.</b> Cite e defina as três camadas que caracterizam um sistema operacional, tal como foram conceitualizadas na criação do sistema UNIX.</p>`,
+  c: "<p><b>Kernel</b>: núcleo, em contato com o hardware; gerencia processos, memória, arquivos e dispositivos. <b>Shell</b>: interpretador de comandos, interface entre o usuário e o kernel. <b>Aplicativos/utilitários</b>: os programas do usuário (ls, cp, editores), que usam o kernel por chamadas de sistema.</p>",
   r: `<ol><li><b>Kernel (núcleo)</b>: camada mais interna, em contato com o hardware. Gerencia processos (escalonamento), memória, sistema de arquivos e dispositivos de E/S, e oferece as chamadas de sistema.</li>
 <li><b>Shell</b>: o <b>interpretador de comandos</b>, a "casca" em volta do kernel. É a interface entre o usuário e o núcleo: lê os comandos, interpreta e pede ao kernel que os execute (sh, depois bash).</li>
 <li><b>Utilitários / aplicações</b>: os programas usados pelo usuário (ls, cp, grep, sort, editores, compiladores). Seguindo a filosofia UNIX, são pequenos, fazem uma coisa bem feita e se combinam por pipes.</li></ol>
@@ -187,6 +191,7 @@ window.SO_DISC = [
 { id: 'dist-02', mod: 'Distribuições e pacotes', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q3 Distribuições',
   q: `<p><b>Distribuições.</b> Cite duas diferenças e duas semelhanças entre as distribuições GNU/Linux.</p>`,
+  c: "<p><b>Diferenças</b>: (1) gerenciador e formato de pacotes (.deb/apt no Debian × .rpm/dnf no Red Hat); (2) ciclo de lançamento e público (versão fixa × rolling release; servidor, desktop, segurança). <b>Semelhanças</b>: (1) todas usam o kernel Linux com as ferramentas GNU; (2) mesmos comandos (cd, ls) e mesma árvore de diretórios (FHS).</p>",
   r: `<p><b>Diferenças:</b></p><ul><li><b>Gerenciador e formato de pacotes</b>: Debian/Ubuntu usam .deb com dpkg/apt; Red Hat/Fedora usam .rpm com rpm/yum/dnf; Arch usa pacman. O apt não funciona no Red Hat.</li>
 <li><b>Modelo de lançamento e público</b>: versões fixas e estáveis (Debian, RHEL) × rolling release (Arch); finalidade (Kali para segurança, Mint/Zorin para iniciantes); modelo comercial (RHEL pago × Debian comunitário).</li></ul>
 <p><b>Semelhanças:</b></p><ul><li>Todas usam o <b>mesmo kernel Linux</b> com as <b>ferramentas GNU</b> (bash, coreutils): distro = kernel + GNU + aplicativos.</li>
@@ -196,12 +201,14 @@ window.SO_DISC = [
 { id: 'term-05', mod: 'Terminal e shell', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q4 Interpretador de comandos',
   q: `<p><b>Interpretador de comandos.</b> No sistema operacional, como se chama o tipo de interface (e.g. zsh ou bash) que aceita, interpreta e executa comandos ou programas do usuário?</p>`,
+  c: "<p>É o <b>shell</b> (interpretador de comandos): a interface de linha de comando que lê o que o usuário digita, interpreta e pede ao kernel para executar.</p>",
   r: `<p>É o <b>shell</b> (interpretador de comandos), uma interface de linha de comando (<b>CLI</b>). Ele é a "casca" entre o usuário e o kernel: lê a linha digitada, expande curingas e variáveis, e executa o programa pedido. Exemplos: <code>sh</code> (Bourne, 1977), <code>bash</code> (GNU, 1989, padrão no Linux), <code>zsh</code> (padrão no macOS). Troca-se com <code>chsh -s /bin/zsh</code>.</p>`,
   k: ['Resposta: shell (interpretador de comandos / CLI)', 'Define a função (interpreta e executa, entre usuário e kernel)', 'Exemplos'] },
 
 { id: 'term-06', mod: 'Terminal e shell', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q5 Prompt do Bash',
   q: `<p><b>Prompt do Bash.</b> Utilizando o bash e logando-se como usuário chamado "aluno", numa máquina chamada "uvv", como aparecerá o prompt do terminal?</p>`,
+  c: "<p><b><code>aluno@uvv:~$</code></b>: usuário @ máquina : diretório atual (<code>~</code> = home) e <code>$</code> de usuário comum (<code>#</code> seria root).</p>",
   r: `<pre>aluno@uvv:~$</pre>
 <p><code>aluno</code> = usuário logado · <code>@uvv</code> = nome da máquina (hostname) · <code>:~</code> = diretório atual (<code>~</code> = home, <code>/home/aluno</code>) · <code>$</code> = usuário comum (seria <code>#</code> para o root: <code>root@uvv:~#</code>).</p>`,
   k: ['Formato aluno@uvv:~$', 'Explica ~ como home', 'Explica $ (comum) × # (root)'] },
@@ -209,17 +216,14 @@ window.SO_DISC = [
 { id: 'term-07', mod: 'Terminal e shell', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q6 Comandos básicos',
   q: `<p><b>Comandos básicos.</b> "Este comando permite mudar de usuário em um ambiente shell. Caso o nome do usuário não seja fornecido, assume-se que o objetivo é se tornar o usuário root." De que comando se trata?</p>`,
+  c: "<p>É o <b><code>su</code></b> (substitute user). Sem nome, vira root e pede a senha do root.</p>",
   r: `<p>É o <b><code>su</code></b> (substitute/switch user). <code>su</code> sem nome vira root; <code>su linus</code> troca para linus mantendo o ambiente atual; <code>su - linus</code> (com hífen) carrega o ambiente dele e vai para a home; <code>su -c "cmd" user</code> roda um só comando. O <code>su</code> pede a <b>senha do usuário de destino</b> (diferente do <code>sudo</code>, que pede a senha do próprio usuário).</p>`,
   k: ['Identifica su', 'Sem argumento = root', 'Diferença su × su - ou su × sudo (bônus)'] },
 
 { id: 'cmd-06', mod: 'Comandos', pts: 1, tipo: 'objetiva',
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q7 Comando ls (formato ENADE)',
   q: `<p><b>Comando ls (formato ENADE).</b> Em um diretório existem apenas os arquivos <code>file1</code>, <code>file2</code>, <code>file3</code> e <code>file04</code>. Atribua V ou F:</p>
-<p>( ) Os comandos <code>#ls -l file1 file2 file3 file04</code> e <code>#ls -l file*</code> exibirão o mesmo resultado.<br>
-( ) O comando <code>#ls -l file?</code> exibirá como resultado os quatro arquivos contidos no diretório.<br>
-( ) O comando <code>#ls -l file[2-3]</code> exibirá como resultado apenas os arquivos file2 e file3.<br>
-( ) O comando <code>#ls -l file0* file[1-3]</code> exibirá como resultado os quatro arquivos do diretório.<br>
-( ) O comando <code>#ls ~</code> exibirá uma lista de todos os arquivos excluídos do diretório.</p>`,
+<ol class="vf-list"><li>( ) Os comandos <code>#ls -l file1 file2 file3 file04</code> e <code>#ls -l file*</code> exibirão o mesmo resultado.</li><li>( ) O comando <code>#ls -l file?</code> exibirá como resultado os quatro arquivos contidos no diretório.</li><li>( ) O comando <code>#ls -l file[2-3]</code> exibirá como resultado apenas os arquivos file2 e file3.</li><li>( ) O comando <code>#ls -l file0* file[1-3]</code> exibirá como resultado os quatro arquivos do diretório.</li><li>( ) O comando <code>#ls ~</code> exibirá uma lista de todos os arquivos excluídos do diretório.</li></ol>`,
   o: ['V, V, V, F, F', 'V, V, F, F, V', 'V, F, V, V, F', 'F, V, V, F, F', 'F, F, F, V, V'], a: 2,
   r: `<p><b>C (V, F, V, V, F).</b> <code>file*</code> (zero ou mais caracteres) casa os quatro → V. <code>?</code> casa <b>exatamente um</b> caractere: file04 tem dois depois de "file" → só 3 arquivos → F. <code>[2-3]</code> = um caractere entre 2 e 3 → file2 e file3 → V. <code>file0*</code> pega file04 e <code>file[1-3]</code> pega os outros três → V. <code>~</code> é a home do usuário, não uma lixeira → F.</p>`,
   k: ['Alternativa C', '? = exatamente 1 caractere', '~ = home, não arquivos excluídos'] },
@@ -228,7 +232,8 @@ window.SO_DISC = [
   fonte: 'Prova antiga 1º bim', prova: 'SI3N · 06/10/22 · Q8 Comandos básicos',
   q: `<p><b>Comandos básicos.</b> Associe o comando à sua funcionalidade.</p>
 <p>Comandos: 1-cat 2-cd 3-cp 4-ls 5-mkdir 6-mv 7-pwd 8-rmdir</p>
-<p>( ) Exibe o caminho completo do diretório atual.<br>( ) Navega até um determinado diretório.<br>( ) Mostra o conteúdo de um arquivo de texto.<br>( ) Deleta um diretório vazio.<br>( ) Move ou renomeia um arquivo.<br>( ) Visualiza conteúdos em um diretório.<br>( ) Copia arquivos ou diretórios para outro local.<br>( ) Cria novos diretórios em um sistema de arquivos.</p><p>Defina a sequência correta.</p>`,
+<ol class="vf-list"><li>( ) Exibe o caminho completo do diretório atual.</li><li>( ) Navega até um determinado diretório.</li><li>( ) Mostra o conteúdo de um arquivo de texto.</li><li>( ) Deleta um diretório vazio.</li><li>( ) Move ou renomeia um arquivo.</li><li>( ) Visualiza conteúdos em um diretório.</li><li>( ) Copia arquivos ou diretórios para outro local.</li><li>( ) Cria novos diretórios em um sistema de arquivos.</li></ol><p>Defina a sequência correta.</p>`,
+  c: "<p>Sequência: <b>7 – 2 – 1 – 8 – 6 – 4 – 3 – 5</b> (pwd, cd, cat, rmdir, mv, ls, cp, mkdir).</p>",
   r: `<p>Sequência: <b>7 – 2 – 1 – 8 – 6 – 4 – 3 – 5</b></p>
 <p>pwd (caminho atual) · cd (navega) · cat (mostra arquivo) · rmdir (apaga diretório vazio; com conteúdo seria <code>rm -r</code>) · mv (move/renomeia) · ls (lista diretório) · cp (copia; diretório exige <code>-r</code>) · mkdir (cria; <code>-p</code> cria os intermediários).</p>`,
   k: ['Sequência 7-2-1-8-6-4-3-5', 'rmdir só para diretório vazio', 'mv move e renomeia'] },
@@ -262,6 +267,7 @@ window.SO_DISC = [
 { id: 'part-01', mod: 'Discos e partições', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: 'CC4Mb · 29/11/22 · Q2 Particionamento',
   q: `<p><b>Particionamento.</b> Cite dois padrões de particionamento de unidades de armazenamento utilizados pelos gerenciadores de boot para iniciar o processo de carregamento de sistemas operacionais em um computador. Explique uma diferença entre os dois.</p>`,
+  c: "<p><b>MBR</b> (Master Boot Record, com BIOS) e <b>GPT</b> (GUID Partition Table, com UEFI). Diferença: o MBR endereça setores com <b>32 bits</b> (limite de 2 TB) e tem só 4 partições primárias; a GPT usa <b>64 bits</b> (até 9,4 ZB) e não tem o limite de 4.</p>",
   r: `<p>Os padrões são o <b>MBR (Master Boot Record)</b>, usado com o BIOS, e a <b>GPT (GUID Partition Table)</b>, que veio com o UEFI.</p>
 <p><b>Diferença (qualquer uma):</b></p><ul><li><b>Endereçamento/limite</b>: o MBR usa <b>32 bits</b> para endereçar setores: 2³² × 512 B = <b>2 TB</b> no máximo. A GPT usa <b>64 bits</b> e chega a <b>9,4 ZB</b>.</li>
 <li><b>Número de partições</b>: a tabela do MBR tem só <b>4 entradas de 16 bytes</b> (4 primárias, ou 3 + 1 estendida com lógicas encadeadas por EBRs). A GPT não tem o limite de 4.</li>
@@ -278,6 +284,7 @@ window.SO_DISC = [
 { id: 'link-01', mod: 'Links', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: 'CC4Mb · 29/11/22 · Q4 Soft Link e Hard Link',
   q: `<p><b>Soft Link e Hard Link.</b> Explique a diferença entre Soft Link e Hard Link.</p>`,
+  c: "<p><b>Hard link</b>: outro nome para o <b>mesmo inode</b>; só na mesma partição, não vale para diretórios, e o arquivo continua existindo se o original for apagado. <b>Soft link</b>: arquivo com <b>inode próprio</b> que guarda o caminho do alvo (atalho); pode apontar para diretórios e outras partições, mas <b>quebra</b> se o alvo for apagado ou renomeado.</p>",
   r: `<p><b>Hard link</b> (<code>ln origem nome</code>): é <b>outro nome para o mesmo inode</b>, controlado pelo diretório; não copia dados. Por usar o mesmo inode (<code>ls -i</code> mostra o mesmo número), <b>só funciona na mesma partição</b> e <b>não pode ser aplicado a diretórios</b>. Se o original for apagado, o arquivo continua acessível pelo outro nome: só é liberado quando o último nome some (contador na 2ª coluna do <code>ls -l</code>).</p>
 <p><b>Soft link / link simbólico</b> (<code>ln -s origem nome</code>): é um arquivo com <b>inode próprio</b> que guarda o <b>caminho (nome)</b> do alvo, como um atalho. Aparece como <code>l</code> e seta no ls -l (<code>bin -&gt; usr/bin</code>). <b>Pode apontar para diretórios e para outras partições</b>, mas <b>quebra</b> se o original for renomeado ou removido.</p>`,
   k: ['Hard link = mesmo inode / outro nome', 'Soft link = inode próprio que aponta para o caminho', 'Restrições do hard (mesma partição, sem diretórios) × soft (atravessa)', 'Comportamento ao apagar o original'] },
@@ -299,6 +306,7 @@ window.SO_DISC = [
 { id: 'proc-02', mod: 'Processos', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: 'CC4Mb · 29/11/22 · Q7 Estados de Processos',
   q: `<p><b>Estados de Processos.</b> Cite três estados de processos e as razões pelas quais eles podem entrar em tais estados.</p>`,
+  c: "<p><b>Pronto</b>: espera a CPU; entra ao ser criado, ao perder a CPU por fim do quantum ou quando o evento esperado ocorre. <b>Em execução</b>: está na CPU; entra quando o escalonador o seleciona. <b>Bloqueado (espera)</b>: não pode continuar; entra ao pedir E/S ou esperar um evento.</p>",
   r: `<ul><li><b>Pronto (ready)</b>: o processo tem tudo para rodar e só espera a CPU, na fila de prontos. Entra nele quando é <b>criado/admitido</b>, quando <b>sofre preempção</b> (acabou seu quantum ou chegou processo de maior prioridade) ou quando o <b>evento que esperava ocorreu</b>.</li>
 <li><b>Em execução (running)</b>: suas instruções estão sendo executadas na CPU. Entra nele quando o <b>escalonador o seleciona</b> da fila de prontos (despacho).</li>
 <li><b>Bloqueado / em espera (waiting)</b>: não pode continuar até que algo aconteça. Entra nele quando, em execução, <b>pede uma E/S ou espera um evento</b> (leitura de disco, teclado, rede, um sinal, um recurso).</li></ul>
@@ -308,6 +316,7 @@ window.SO_DISC = [
 { id: 'mem-01', mod: 'Memória', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: 'CC4Mb · 29/11/22 · Q8 Memória Virtual',
   q: `<p><b>Memória Virtual.</b> Cite um ponto em comum e uma diferença entre paginação e segmentação.</p>`,
+  c: "<p><b>Em comum</b>: as duas são técnicas de memória virtual que dividem o processo em partes não contíguas e traduzem endereço lógico em físico por uma tabela (MMU). <b>Diferença</b>: a paginação usa blocos de <b>tamanho fixo</b> (páginas), invisíveis ao programador, com fragmentação interna; a segmentação usa blocos de <b>tamanho variável</b> (segmentos lógicos: código, dados, pilha), com fragmentação externa.</p>",
   r: `<p><b>Em comum:</b> as duas são técnicas de <b>memória virtual</b> que dividem o processo em partes, <b>traduzem endereços lógicos em físicos</b> por meio de uma tabela (tabela de páginas/segmentos, consultada pela MMU) e permitem que o processo fique <b>em pedaços não contíguos</b> na RAM, carregando só o necessário (o resto vai para o disco/swap) e dando proteção entre processos.</p>
 <p><b>Diferença:</b> a <b>paginação</b> divide a memória em blocos de <b>tamanho fixo</b> (páginas, que cabem em molduras/frames da RAM), divisão física e invisível ao programador, sem fragmentação externa, mas com <b>fragmentação interna</b> na última página. A <b>segmentação</b> divide em blocos de <b>tamanho variável</b> conforme a <b>lógica do programa</b> (código, dados, pilha), visíveis ao programador, sem fragmentação interna, mas com <b>fragmentação externa</b>.</p>`,
   k: ['Ponto em comum correto (memória virtual, tradução lógico→físico por tabela/MMU, alocação não contígua)', 'Diferença: tamanho fixo (página) × variável (segmento lógico)', 'Consequência na fragmentação (interna × externa) ou visibilidade ao programador'] },
@@ -342,10 +351,11 @@ window.SO_DISC = [
 { id: 'disk-02', mod: 'Discos e partições', pts: 2, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q2 Montagem de partições',
   q: `<p><b>Montagem de partições.</b> Explique o processo de montagem e desmontagem de sistemas de arquivos em sistemas operacionais, abordando a importância da montagem de partições (montagem durante o boot, automática) e dos identificadores estáveis de sistemas de arquivos.</p>`,
+  c: "<p><b>Montar</b> é associar o sistema de arquivos de uma partição (ex.: <code>/dev/sdb1</code>) a um diretório existente, o ponto de montagem: <code>mount /dev/sdb1 /mnt</code>. <b>Desmontar</b> (<code>umount</code>) grava no disco o que estava no cache e libera o dispositivo, evitando perda de dados. A <b>montagem no boot</b> é automática pelo <code>/etc/fstab</code>, garantindo que /, /home e swap estejam disponíveis sem intervenção. Os nomes sda/sdb podem trocar conforme a ordem de detecção; por isso usa-se o <b>UUID</b>, identificador estável do filesystem, no fstab.</p>",
   r: `<p><b>Montagem</b> é associar o sistema de arquivos de uma partição (um arquivo de dispositivo de bloco, ex.: <code>/dev/sdb1</code>) a um <b>diretório já existente</b> da árvore única do Linux, o <b>ponto de montagem</b>. A partir daí o conteúdo aparece dentro desse diretório: <code>mount /dev/sdb1 /mnt</code> (<code>-r</code> somente leitura, <code>-w</code> leitura e escrita, padrão).</p>
 <p><b>Desmontagem</b> (<code>umount /mnt</code>) libera o dispositivo. É importante porque o sistema mantém as alterações um tempo no <b>cache de escrita (write-back)</b> para ganhar desempenho; o umount <b>grava tudo no disco</b> antes de liberar, evitando perda e corrupção de dados (por isso não se arranca o pendrive).</p>
 <p><b>Montagem no boot</b>: o arquivo <b><code>/etc/fstab</code></b> (file systems table) diz quais partições montar, onde, com qual filesystem e opções. Na inicialização elas são montadas automaticamente (<code>mount -a</code> monta tudo o que está no fstab), garantindo que <code>/</code>, <code>/home</code>, <code>/boot/efi</code> e swap estejam disponíveis sem intervenção.</p>
-<p><b>Identificadores estáveis</b>: os nomes <code>sda</code>, <code>sdb</code> dependem da ordem em que os discos são detectados e podem trocar (ex.: ao plugar outro disco). Por isso usa-se o <b>UUID</b>, identificador universal de <b>128 bits</b> do filesystem, que não muda: <code>mount UUID="103B-E5B5" /mnt</code> e, no fstab, <code>UUID=... / ext4 defaults 0 1</code>. <code>lsblk -f</code> ou <code>blkid</code> mostram os UUIDs.</p>`,
+<p><b>Identificadores estáveis</b>: os nomes <code>sda</code>, <code>sdb</code> dependem da ordem em que os discos são detectados e podem trocar (ex.: ao plugar outro disco). Por isso usa-se o <b>UUID</b>, identificador universal de <b>128 bits</b> do filesystem, que não muda: <code>mount UUID="103B-E5B5" /mnt</code> (em FAT o “UUID” é um número de série curto, de 32 bits; em ext4 é o UUID de 128 bits) e, no fstab, <code>UUID=... / ext4 defaults 0 1</code>. <code>lsblk -f</code> ou <code>blkid</code> mostram os UUIDs.</p>`,
   k: ['Define montagem: associar FS do dispositivo a um diretório (ponto de montagem) com mount', 'Desmontagem com umount e o motivo (cache write-back / integridade)', 'Montagem automática no boot via /etc/fstab (mount -a)', 'UUID como identificador estável (128 bits) e por que sdX não é estável'] },
 
 { id: 'fs-03', mod: 'Sistemas de arquivos', pts: 0.5, tipo: 'objetiva',
@@ -358,9 +368,11 @@ window.SO_DISC = [
 { id: 'fs-04', mod: 'Sistemas de arquivos', pts: 2, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q4 Sistemas de arquivos jornalados',
   q: `<p><b>Sistemas de arquivos jornalados.</b> Explique como os sistemas de arquivos jornalados (journaling filesystems) ajudam a mitigar perdas e danos causados por desligamentos abruptos do sistema.</p>`,
+  c: "<p>Gravar um arquivo exige vários passos; um desligamento no meio deixa a área de controle e a de dados <b>inconsistentes</b>. O FS jornalado registra antes, num <b>log (jornal)</b>, as alterações que vai fazer, como as transações de um banco de dados; só depois as aplica e marca como concluídas. Após a queda, o sistema lê o jornal: <b>refaz</b> as operações confirmadas e <b>descarta</b> as incompletas, voltando a um estado consistente em segundos, sem o <code>fsck</code> varrer o disco. Ele não recupera o que não foi gravado: evita a corrupção. Ex.: Ext3/4, NTFS, XFS.</p>",
   r: `<p><b>O problema:</b> gravar um arquivo exige vários passos em ordem (a "sincronização crítica"): (1) liberar a indexação antiga, (2) escrever o conteúdo na área de dados, (3) registrar nome e localização na área de controle. Um desligamento no meio deixa <b>área de controle e área de dados inconsistentes</b>: dados órfãos sem inode, ou inode apontando para dados que não foram gravados. Sem journal (FAT, Ext2) é preciso rodar o <code>fsck</code>, que varre o disco inteiro e leva minutos.</p>
 <p><b>A solução:</b> o filesystem jornalado mantém um <b>log (jornal)</b> das alterações, como o <b>log de transações de um banco de dados</b>: antes de alterar as estruturas, ele registra no jornal o que vai fazer; depois aplica as mudanças e marca a operação como concluída. O jornal é um <b>buffer circular</b> de tamanho fixo.</p>
 <p><b>Após uma queda</b>, o sistema só lê o jornal: operações registradas e completas são refeitas (replay), as incompletas são descartadas, e o FS volta a um estado consistente. Isso <b>protege contra falhas durante a gravação</b> e <b>reduz a recuperação a alguns segundos</b>, em vez dos minutos do fsck.</p>
+<p><b>O que o journal não faz:</b> ele não recupera o conteúdo que ainda não tinha sido gravado; garante que o sistema de arquivos não fique corrompido (metadados coerentes). No modo padrão do ext3/ext4 (<i>ordered</i>) só os metadados vão para o jornal; no modo <i>journal</i> os dados também, com mais segurança e menos desempenho.</p>
 <p>Exemplos: <b>Ext3</b> (Ext2 + journal, 2001), <b>Ext4</b>, <b>NTFS</b>, <b>XFS</b>, <b>JFS</b>, ReiserFS.</p>`,
   k: ['Explica o problema: escrita em vários passos e inconsistência controle × dados em queda', 'Define o journal: log das alterações antes de aplicá-las (como transações de BD), buffer circular', 'Recuperação: replay/descarte após a queda, segundos × minutos do fsck', 'Exemplos de FS jornalados'] },
 
@@ -381,6 +393,7 @@ window.SO_DISC = [
 { id: 'proc-04', mod: 'Processos', pts: 2, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q7 Mudanças de Estados de Processos',
   q: `<p><b>Mudanças de Estados de Processos.</b> Imagine um sistema operacional que gerencia processos em um ambiente multitarefa. Esses processos podem passar por diferentes estados (em execução, espera, pronto). Liste as 4 mudanças de estados e as razões pelas quais ocorrem tais mudanças.</p>`,
+  c: "<p>(1) <b>Pronto → Execução</b>: o escalonador escolhe o processo e lhe dá a CPU. (2) <b>Execução → Pronto</b>: acabou o quantum (interrupção do relógio) ou chegou processo de maior prioridade (preempção). (3) <b>Execução → Espera</b>: o processo pede E/S ou espera um evento. (4) <b>Espera → Pronto</b>: o evento ocorre (fim da E/S, interrupção); volta à fila de prontos, não direto à CPU.</p>",
   r: `<ol><li><b>Pronto → Execução</b> (despacho / dispatch): o <b>escalonador</b> escolhe o processo na fila de prontos e entrega a CPU a ele (troca de contexto).</li>
 <li><b>Execução → Pronto</b> (preempção / timer runout): o processo perde a CPU sem ter terminado porque <b>acabou sua fatia de tempo (quantum)</b>, sinalizada pela interrupção do relógio, ou porque chegou um processo de <b>maior prioridade</b>. Volta para a fila de prontos.</li>
 <li><b>Execução → Espera/Bloqueado</b> (event wait / block): o próprio processo <b>pede uma operação de E/S</b> ou passa a <b>esperar um evento</b> (dado do disco, tecla, pacote de rede, semáforo). Libera a CPU para outro.</li>
@@ -391,6 +404,7 @@ window.SO_DISC = [
 { id: 'proc-14', mod: 'Processos', pts: 1, tipo: 'discursiva',
   fonte: 'Prova antiga 2º bim', prova: '2º bim (versão B) · Q8 Gerenciamento de Processo e da Memória',
   q: `<p><b>Gerenciamento de Processo e da Memória.</b> O bloco de controle de processo (PCB) é uma estrutura fundamental em um sistema operacional, contendo todas as informações necessárias para gerenciar um processo na memória. Liste e defina quatro componentes de um PCB.</p>`,
+  c: "<p>O PCB é a estrutura do kernel que representa cada processo. (1) <b>PID</b>: identifica o processo. (2) <b>Estado</b>: pronto, execução, espera…, usado pelo escalonador. (3) <b>Contador de programa e registradores</b>: salvos na troca de contexto para o processo retomar de onde parou. (4) <b>Informações de memória</b>: tabela de páginas/segmentos e limites do processo. (Também: prioridade, arquivos abertos.)</p>",
   r: `<p>O <b>PCB (Process Control Block)</b> é a estrutura de dados que o kernel mantém para <b>cada processo</b>; é por ele que o SO conhece e controla o processo. Quatro componentes (qualquer quatro valem):</p>
 <ol><li><b>Identificador (PID)</b>: número único do processo, junto com o PID do pai (PPID) e o dono (UID/GID). É por ele que se faz <code>ps</code> ou <code>kill</code>.</li>
 <li><b>Estado do processo</b>: novo, pronto, em execução, em espera (bloqueado) ou terminado. O escalonador usa esse campo para saber quem pode receber a CPU.</li>
@@ -422,17 +436,26 @@ window.SO_DISC = [
   k: ['Alternativa E', 'UID é o 3º campo do /etc/passwd; root = UID 0', 'Distingue passwd (contas/UID) × shadow (hash) × sudoers (quem usa sudo)'] },
 
 /* Relatadas pelo aluno (prova recente) */
+{ id: 'usr-09', mod: 'Usuários e sudo', pts: 0.5, tipo: 'objetiva',
+  fonte: 'Relatada pelo aluno (prova recente)', prova: 'Relatadas pelo aluno · Onde fica o sudo',
+  q: `<p><b>Onde fica?</b> Em um Debian/Ubuntu atual, qual é o caminho do <b>executável</b> do comando <code>sudo</code>?</p>`,
+  o: ['<code>/usr/bin/sudo</code>', '<code>/etc/sudoers</code>', '<code>/sbin/sudo.conf</code>', '<code>/var/lib/sudo</code>', '<code>/dev/sudo</code>'], a: 0,
+  r: `<p><b>A (<code>/usr/bin/sudo</code>).</b> O <code>which sudo</code> mostra o caminho; como no Debian 12 <code>/bin</code> é link para <code>usr/bin</code>, <code>/bin/sudo</code> chega ao mesmo arquivo. O <code>ls -l /usr/bin/sudo</code> mostra <code>-rwsr-xr-x root</code>: o <b>s</b> é o setuid, que faz o programa rodar como o dono (root). Pegadinha: <code>/etc/sudoers</code> é a <b>configuração</b> (quem pode usar), não o executável.</p>`,
+  k: ['Alternativa A', 'Executável em /usr/bin; configuração em /etc/sudoers', 'Bit setuid (bônus)'] },
+
 { id: 'proc-05', mod: 'Processos', pts: 1.5, tipo: 'discursiva',
-  fonte: 'Prova antiga 2º bim', prova: 'relatada pelo aluno · Estados de Processos',
+  fonte: 'Relatada pelo aluno (prova recente)', prova: 'Relatadas pelo aluno · Estados de Processos',
   q: `<p><b>Estados de Processos.</b> Descreva as três principais transições de estado envolvendo (1) a intervenção do escalonador, (2) a entrada em espera por evento (<i>event wait</i>) e (3) a finalização da espera por evento (<i>event completion</i>). Indique os estados envolvidos e situações em que cada uma ocorre.</p>`,
+  c: "<p>(1) <b>Escalonador</b>: Pronto → Execução (despacho); e Execução → Pronto no fim do quantum (preempção). (2) <b>Event wait</b>: Execução → Espera, quando o processo pede E/S ou aguarda um recurso. (3) <b>Event completion</b>: Espera → Pronto, quando a E/S termina (interrupção); o processo volta à fila de prontos, não direto à CPU.</p>",
   r: `<p><b>(1) Intervenção do escalonador — Pronto ⇄ Execução.</b> O escalonador escolhe um processo da fila de <b>prontos</b> e o coloca <b>em execução</b> (despacho). Na outra direção, ele <b>retira</b> o processo da CPU e o devolve a <b>pronto</b> (preempção) quando termina o quantum (interrupção do relógio, no time-sharing) ou chega um processo de maior prioridade. Situação: vários processos disputando uma CPU num sistema multitarefa.</p>
 <p><b>(2) Event wait — Execução → Espera (bloqueado).</b> O processo em execução precisa de algo que ainda não está disponível e se bloqueia voluntariamente, liberando a CPU. Situações: pediu leitura de disco ou de rede, aguarda o usuário digitar no teclado, espera um semáforo/recurso ou o fim de um processo filho.</p>
 <p><b>(3) Event completion — Espera → Pronto.</b> O evento aguardado acontece (a controladora termina a E/S e gera uma interrupção, chega o dado, o recurso é liberado). O processo é desbloqueado e vai para a fila de <b>prontos</b>, e não direto para a execução: precisa esperar novamente o escalonador.</p>`,
   k: ['(1) Pronto→Execução (despacho) e/ou Execução→Pronto (preempção/quantum) pelo escalonador', '(2) Execução→Espera ao pedir E/S ou esperar evento, com exemplo', '(3) Espera→Pronto quando o evento ocorre (interrupção), não direto para execução', 'Estados nomeados corretamente em cada transição'] },
 
 { id: 'so-03', mod: 'Conceitos de SO', pts: 2, tipo: 'discursiva',
-  fonte: 'Prova antiga 2º bim', prova: 'relatada pelo aluno · Gerenciamento de um SO',
+  fonte: 'Relatada pelo aluno (prova recente)', prova: 'Relatadas pelo aluno · Gerenciamento de um SO',
   q: `<p><b>Gerenciamento de um SO.</b> Nas funções de um sistema operacional destacam-se cinco categorias fundamentais de gerenciamento. Liste e defina quatro delas.</p>`,
+  c: "<p><b>Processos</b>: cria e encerra processos e escalona a CPU. <b>Memória</b>: aloca e protege a memória e implementa a memória virtual. <b>Arquivos</b>: organiza os dados em arquivos e diretórios (filesystem), com permissões. <b>Dispositivos de E/S</b>: controla os periféricos por drivers e interrupções. (5ª: segurança/proteção, com usuários e permissões.)</p>",
   r: `<ol><li><b>Gerenciamento de processos</b>: cria e encerra processos, mantém o PCB de cada um, decide pelo <b>escalonador</b> quem usa a CPU e por quanto tempo (time-sharing, preempção), controla os estados (pronto, execução, espera) e oferece comunicação e sincronização entre processos.</li>
 <li><b>Gerenciamento de memória</b>: controla quais partes da RAM estão livres ou ocupadas, aloca e libera memória para os processos, protege um processo do outro e implementa a <b>memória virtual</b> (paginação/segmentação, MMU, swap).</li>
 <li><b>Gerenciamento de arquivos / armazenamento</b>: organiza os dados em arquivos e diretórios por meio do <b>sistema de arquivos</b> (Ext4, NTFS, FAT), cuida da alocação de blocos, dos inodes, da montagem de partições e das permissões de acesso.</li>
@@ -541,7 +564,7 @@ window.SO_DISC = [
   q: `<p>Qual a diferença entre <code>su</code>, <code>su -</code> e <code>sudo</code>? Qual senha cada um pede?</p>`,
   r: `<ul><li><code>su usuario</code>: troca de usuário <b>mantendo o ambiente atual</b> (continua no mesmo diretório). Sem nome, vira root. Pede a <b>senha do usuário de destino</b> (root → senha do root).</li>
 <li><code>su - usuario</code>: troca e <b>carrega o ambiente de login</b> do destino (variáveis, vai para a home dele). <code>su -</code> = login como root.</li>
-<li><code>sudo comando</code>: executa <b>um comando com privilégios de root</b> sem trocar de conta. Pede a <b>senha do próprio usuário</b> e só funciona se ele estiver autorizado no <code>/etc/sudoers</code> (ex.: grupo sudo). Mais seguro: ninguém precisa saber a senha do root. <code>sudo -i</code> abre um shell de root (= <code>sudo su</code>).</li></ul>`,
+<li><code>sudo comando</code>: executa <b>um comando com privilégios de root</b> sem trocar de conta. Pede a <b>senha do próprio usuário</b> e só funciona se ele estiver autorizado no <code>/etc/sudoers</code> (ex.: grupo sudo). Mais seguro: ninguém precisa saber a senha do root. <code>sudo -i</code> abre um shell de login de root (≈ <code>sudo su -</code>); <code>sudo -s</code> ≈ <code>sudo su</code>.</li></ul>`,
   k: ['su troca de usuário (mantém ambiente); su - carrega o ambiente/home', 'sudo executa comando como root sem trocar de conta', 'Senhas: su = do destino; sudo = do próprio usuário', 'Papel do /etc/sudoers'] },
 
 { id: 'term-10', mod: 'Terminal e shell', pts: 1.5, tipo: 'discursiva',
@@ -681,7 +704,7 @@ bin:/bin</pre>
   r: `<ul><li><b>/proc</b>: sistema de arquivos <b>virtual gerado pelo kernel</b> em memória (não ocupa disco): informações dos processos (<code>/proc/1234/</code> para o PID 1234) e do sistema (<code>/proc/cpuinfo</code>, <code>/proc/meminfo</code>, <code>/proc/mounts</code>).</li>
 <li><b>/sys</b>: também virtual, <b>interface com o kernel e o hardware</b> (dispositivos, drivers).</li>
 <li><b>/mnt</b>: montagem <b>manual</b> pelo administrador. <b>/media</b>: montagem <b>automática</b> de mídias removíveis (pendrive, CD).</li>
-<li><b>/usr</b> (Unix Shared Resources): programas e bibliotecas <b>da distribuição</b> (<code>/usr/bin</code>, <code>/usr/lib</code>). <b>/opt</b>: programas <b>de fora da distro</b> (ex.: Chrome).</li></ul>`,
+<li><b>/usr</b> (originalmente <i>user</i>; retroacrônimo Unix System Resources): programas e bibliotecas <b>da distribuição</b> (<code>/usr/bin</code>, <code>/usr/lib</code>). <b>/opt</b>: programas <b>de fora da distro</b> (ex.: Chrome).</li></ul>`,
   k: ['/proc virtual: processos e info do kernel', '/sys: kernel/hardware', '/mnt manual × /media automático', '/usr distro × /opt terceiros'] },
 
 /* =====================================================================
@@ -851,7 +874,7 @@ bin:/bin</pre>
 { id: 'usr-04', mod: 'Usuários e sudo', pts: 1.5, tipo: 'discursiva',
   fonte: 'Inédita (estilo do professor)',
   q: `<p>Explique o formato <code>$id$salt$hashed</code> do <code>/etc/shadow</code>. Qual a função do salt e por que o hash é seguro?</p>`,
-  r: `<p><b>$id</b> indica o algoritmo: <code>$1$</code> MD5, <code>$2a$</code> Blowfish, <code>$5$</code> SHA-256, <code>$6$</code> SHA-512. <b>$salt</b> é um valor aleatório <b>combinado à senha</b> antes de calcular o hash. <b>$hashed</b> é o resultado do hash.</p>
+  r: `<p><b>$id</b> indica o algoritmo: <code>$1$</code> MD5, <code>$2a$</code> Blowfish, <code>$5$</code> SHA-256, <code>$6$</code> SHA-512 (complemento: o Debian 12 usa <code>$y$</code>, yescrypt). <b>$salt</b> é um valor aleatório <b>combinado à senha</b> antes de calcular o hash. <b>$hashed</b> é o resultado do hash.</p>
 <p>O <b>salt</b> faz com que <b>duas senhas iguais gerem hashes diferentes</b> e inutiliza as <b>rainbow tables</b> (tabelas de hashes pré-calculados). O hash é uma função <b>unidirecional</b>: obtém-se a partir da senha, mas não se volta dela para a senha; mudar um bit da entrada muda totalmente a saída. No login, o sistema calcula o hash da senha digitada com o mesmo salt e compara.</p>`,
   k: ['id = algoritmo (exemplos)', 'salt: senhas iguais → hashes diferentes / contra rainbow tables', 'hash irreversível e comparação no login'] },
 
@@ -965,7 +988,7 @@ deluser tux              # remove o usuário (--remove-home apaga a home)</pre>
 <tr><td>Carregador</td><td>nos <b>446 bytes</b> do primeiro setor (MBR)</td><td><b>arquivo .efi</b> na partição EFI (FAT32, /boot/efi)</td></tr>
 <tr><td>Partições/limite</td><td>4 primárias ou 3 + estendida; <b>2 TB</b> (32 bits)</td><td>sem o limite de 4; <b>9,4 ZB</b> (64 bits)</td></tr>
 <tr><td>Segurança</td><td>código do MBR fácil de trocar por malware</td><td><b>Secure Boot</b>: só carrega SO e drivers com assinatura digital</td></tr></table>
-<p>Histórico: nos anos 90 a Intel criou o EFI para substituir o BIOS da IBM; em 2009, com AMD, Apple, Dell, HP, IBM e Lenovo, virou UEFI.</p>`,
+<p>Histórico: nos anos 90 a Intel criou o EFI para substituir o BIOS da IBM; segundo a aula, em 2009, com AMD, Apple, Dell, HP, IBM e Lenovo, virou UEFI.</p>`,
   k: ['CMOS × NVRAM', '446 B do MBR × arquivo .efi na partição EFI FAT32', '2 TB/32 bits × 9,4 ZB/64 bits', 'Secure Boot'] },
 
 { id: 'boot-04', mod: 'Boot', pts: 1, tipo: 'discursiva',
@@ -989,7 +1012,7 @@ deluser tux              # remove o usuário (--remove-home apaga a home)</pre>
   fonte: 'Inédita (estilo do professor)',
   q: `<p>O que é um bootloader? Explique os estágios do GRUB e a ordem de busca dos gerenciadores de boot (LILO/GRUB) segundo a aula.</p>`,
   r: `<p><b>Bootloader</b> (gerenciador de boot) é o programa que <b>carrega o kernel do SO na memória</b> e passa o controle a ele; o GRUB também permite <b>escolher entre sistemas</b> (dual boot). Ex.: <b>LILO</b> (LInux LOader, antigo) e <b>GRUB</b> (GRand Unified Bootloader).</p>
-<p><b>Estágios do GRUB</b> (com MBR): <b>estágio 1</b>, nos 446 bytes do MBR, só sabe localizar e carregar o próximo; <b>estágio 1.5</b> (core.img), no espaço entre o MBR e a 1ª partição, traz o driver do sistema de arquivos; <b>estágio 2</b>, em <code>/boot/grub</code>, lê o <code>grub.cfg</code>, mostra o <b>menu</b> e carrega kernel e initramfs. (O resto do bootloader, com a interface de seleção, fica fora do MBR.)</p>
+<p><b>Estágios do GRUB</b> (com MBR; nomes do GRUB Legacy — no GRUB 2 são <code>boot.img</code>, no MBR, e <code>core.img</code>, logo após ele; a ideia de estágios é a mesma): <b>estágio 1</b>, nos 446 bytes do MBR, só sabe localizar e carregar o próximo; <b>estágio 1.5</b> (core.img), no espaço entre o MBR e a 1ª partição, traz o driver do sistema de arquivos; <b>estágio 2</b>, em <code>/boot/grub</code>, lê o <code>grub.cfg</code>, mostra o <b>menu</b> e carrega kernel e initramfs. (O resto do bootloader, com a interface de seleção, fica fora do MBR.)</p>
 <p><b>Ordem de busca (aula):</b> (1) procura um boot loader no <b>início do disco</b>; (2) se não houver, a <b>partição primária ativa</b>; (3) se não houver, <b>outro dispositivo</b> da sequência de boot; (4) se nada funcionar, <b>mensagem de erro</b> na tela.</p>`,
   k: ['Define bootloader (carrega o kernel / escolhe o SO)', 'Estágios do GRUB (1 no MBR, 1.5, 2 com menu em /boot/grub)', 'Ordem de busca: início do disco → partição ativa → outro dispositivo → erro'] },
 
@@ -1058,7 +1081,7 @@ deluser tux              # remove o usuário (--remove-home apaga a home)</pre>
 <li><code>vfat</code>: <b>tipo</b> de filesystem (FAT32 da partição EFI);</li>
 <li><code>umask=0077</code>: <b>opções</b> de montagem (aqui, só o root acessa; outras: defaults, ro, rw, noauto);</li>
 <li><code>0</code>: <b>dump</b> (backup; 0 = não);</li>
-<li><code>1</code>: ordem do <b>fsck</b> no boot (1 = raiz primeiro, 2 = demais, 0 = não verifica).</li></ol>
+<li><code>1</code>: ordem do <b>fsck</b> no boot (1 = verificado primeiro: a raiz, e o instalador do Debian também põe 1 na partição EFI; 2 = depois; 0 = não verifica).</li></ol>
 <p>O UUID (identificador de <b>128 bits</b> do filesystem) é <b>estável</b>; os nomes sda/sdb dependem da ordem de detecção dos discos e podem trocar, fazendo o sistema montar a partição errada ou falhar no boot.</p>`,
   k: ['Seis campos na ordem (dispositivo, ponto, tipo, opções, dump, fsck)', 'UUID estável × sdX variável', 'fstab = montagem automática no boot'] },
 
