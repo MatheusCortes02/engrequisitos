@@ -25,7 +25,9 @@
    * arrows: [[origem, destino], ...]  (índices das caixas)
    * gaps: índices ANTES dos quais desenhar um separador "..." (regiões diferentes) */
   var _id = 0;
-  var COR = { lime: '#c6f36b', amber: '#ffb347', cyan: '#6be4f3', pink: '#ff7aa8', muted: '#8b97ad' };
+  /* cores por papel: as classes fx-c-* são pintadas pela página com variáveis de tema
+   * (claro/escuro). cyan = variável comum, lime = ponteiro, amber/pink = destaque, muted = neutro */
+  var COR = { lime: 1, amber: 1, cyan: 1, pink: 1, muted: 1 };
   function diag(cells, arrows, legenda, gaps) {
     arrows = arrows || []; gaps = gaps || [];
     var W = 128, H = 56, G = 30, TOP = 30, n = cells.length;
@@ -38,70 +40,36 @@
     var height = TOP + H + (arrows.length ? 26 + 22 * Math.min(arrows.length, 3) : 14);
     var id = 'fxarr' + (++_id);
     var s = '<figure class="fx-fig"><svg class="fx-svg" viewBox="0 0 ' + width + ' ' + height +
-      '" style="max-width:' + width + 'px" role="img" aria-label="' + esc(legenda || 'diagrama de memória') + '">';
-    s += '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c6f36b"/></marker></defs>';
+      '" style="max-width:' + width + 'px;min-width:' + Math.round(width * 0.62) + 'px" role="img" aria-label="' + esc(legenda ? legenda.replace(/<[^>]+>/g, '') : 'diagrama de memória') + '">';
+    s += '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fx-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>';
     gaps.forEach(function (g) {
       if (g > 0 && g < n) {
         var gx = xs[g] - 32;
-        s += '<text x="' + (gx + 16) + '" y="' + (TOP + H / 2 + 5) + '" text-anchor="middle" fill="#8b97ad" font-size="18">…</text>';
+        s += '<text class="fx-dots" x="' + (gx + 16) + '" y="' + (TOP + H / 2 + 5) + '" text-anchor="middle">…</text>';
       }
     });
     cells.forEach(function (c, i) {
-      var cx = xs[i], col = COR[c[3] || 'cyan'] || COR.cyan;
-      s += '<text x="' + (cx + W / 2) + '" y="' + (TOP - 9) + '" text-anchor="middle" fill="' + col + '" font-size="13" font-weight="700" font-family="ui-monospace,Consolas,monospace">' + esc(c[0]) + '</text>';
-      s += '<rect x="' + cx + '" y="' + TOP + '" width="' + W + '" height="' + H + '" rx="9" fill="#121a27" stroke="' + col + '" stroke-width="1.6"/>';
-      s += '<text x="' + (cx + W / 2) + '" y="' + (TOP + 16) + '" text-anchor="middle" fill="#8b97ad" font-size="11" font-family="ui-monospace,Consolas,monospace">' + esc(c[1]) + '</text>';
-      s += '<text x="' + (cx + W / 2) + '" y="' + (TOP + 41) + '" text-anchor="middle" fill="#e9edf5" font-size="15" font-family="ui-monospace,Consolas,monospace">' + esc(c[2]) + '</text>';
+      var cx = xs[i], col = 'fx-c-' + (COR[c[3]] ? c[3] : 'cyan');
+      s += '<g class="' + col + '">';
+      s += '<text class="fx-name" x="' + (cx + W / 2) + '" y="' + (TOP - 9) + '" text-anchor="middle">' + esc(c[0]) + '</text>';
+      s += '<rect class="fx-box" x="' + cx + '" y="' + TOP + '" width="' + W + '" height="' + H + '" rx="9"/>';
+      s += '<text class="fx-addr" x="' + (cx + W / 2) + '" y="' + (TOP + 16) + '" text-anchor="middle">' + esc(c[1]) + '</text>';
+      s += '<text class="fx-val" x="' + (cx + W / 2) + '" y="' + (TOP + 41) + '" text-anchor="middle">' + esc(c[2]) + '</text>';
+      s += '</g>';
     });
     arrows.forEach(function (a, k) {
       var x1 = xs[a[0]] + W / 2 + (a[0] < a[1] ? 14 : -14), x2 = xs[a[1]] + W / 2 + (a[0] < a[1] ? -14 : 14);
       var yb = TOP + H, dy = 26 + 22 * (k % 3);
-      s += '<path d="M' + x1 + ',' + yb + ' C' + x1 + ',' + (yb + dy) + ' ' + x2 + ',' + (yb + dy) + ' ' + x2 + ',' + (yb + 3) +
-        '" fill="none" stroke="#c6f36b" stroke-width="1.8" marker-end="url(#' + id + ')"/>';
+      s += '<path class="fx-arrow" d="M' + x1 + ',' + yb + ' C' + x1 + ',' + (yb + dy) + ' ' + x2 + ',' + (yb + dy) + ' ' + x2 + ',' + (yb + 3) +
+        '" marker-end="url(#' + id + ')"/>';
     });
     s += '</svg>';
     if (legenda) s += '<figcaption>' + legenda + '</figcaption>';
     return s + '</figure>';
   }
 
-  var CSS = R`<style>
-.fx-fig{margin:14px 0 18px;padding:12px 12px 8px;background:#0b0f17;border:1px solid #223049;border-radius:12px;overflow-x:auto}
-.fx-svg{width:100%;height:auto;display:block}
-.fx-fig figcaption{color:#8b97ad;font-size:.86em;margin-top:6px;line-height:1.45}
-.fx-toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
-.fx-toc a{font-size:.82em;padding:4px 10px;border:1px solid #223049;border-radius:999px;color:#c6f36b;text-decoration:none;background:#121a27}
-.fx-toc a:hover{border-color:#c6f36b}
-.fx-h{scroll-margin-top:70px}
-.fx-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
-.fx-card{background:#121a27;border:1px solid #223049;border-radius:12px;padding:12px 14px}
-.fx-card h4{margin:0 0 6px;color:#6be4f3;font-size:.95em}
-.fx-card p{margin:4px 0;color:#e9edf5;font-size:.92em}
-.fx-lay{display:flex;gap:10px;align-items:stretch;margin:14px 0}
-.fx-cap{padding:5px 12px;color:#8b97ad;font-size:.78em;font-family:ui-monospace,Consolas,monospace;background:#0b0f17;border-bottom:1px solid #223049;text-align:center}.fx-cap:last-child{border-bottom:0;border-top:1px solid #223049}
-.fx-stack{flex:1;display:flex;flex-direction:column;border:1px solid #223049;border-radius:12px;overflow:hidden;background:#0b0f17}
-.fx-seg{padding:8px 12px;border-bottom:1px solid #223049;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.9em}
-.fx-seg:last-child{border-bottom:0}
-.fx-seg b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
-.fx-seg span{color:#8b97ad;font-size:.88em;text-align:right}
-.fx-k{background:#1a1222}.fx-k b{color:#8b97ad}
-.fx-st{background:#0f1d24}.fx-st b{color:#6be4f3}
-.fx-free{background:repeating-linear-gradient(45deg,#0b0f17 0 8px,#0e1420 8px 16px);min-height:64px}.fx-free b{color:#8b97ad}
-.fx-hp{background:#241a10}.fx-hp b{color:#ffb347}
-.fx-bss{background:#1d1420}.fx-bss b{color:#ff7aa8}
-.fx-dat{background:#21131a}.fx-dat b{color:#ff7aa8}
-.fx-ro{background:#16200f}.fx-ro b{color:#c6f36b}
-.fx-tx{background:#121a27}.fx-tx b{color:#c6f36b}
-.fx-nul{background:#0b0f17}.fx-nul b{color:#8b97ad}
-.fx-flow{margin:14px 0;display:flex;flex-direction:column;gap:8px}
-.fx-q{background:#121a27;border:1px solid #223049;border-left:3px solid #ffb347;border-radius:10px;padding:9px 12px}
-.fx-q .fx-yes{color:#c6f36b}.fx-q .fx-no{color:#ff7aa8}
-.fx-q small{color:#8b97ad}
-.fx-res{display:inline-block;padding:1px 8px;border-radius:6px;font-family:ui-monospace,Consolas,monospace;font-size:.86em;border:1px solid #223049;background:#0b0f17;color:#6be4f3}
-.fx-sum{border:1px dashed #c6f36b;border-radius:12px;padding:10px 14px;margin:14px 0;background:#0e1513}
-.fx-sum h4{margin:0 0 6px;color:#c6f36b}
-.fx-bad{border-left:3px solid #ff7aa8}
-.fx-ok{border-left:3px solid #c6f36b}
-</style>`;
+  /* estilos dos blocos fx-* ficam em index.html (tokens de tema claro/escuro) */
+  var CSS = '';
 
   /* =====================================================================
    *  LIÇÃO 1 — PONTEIROS EM C
@@ -125,7 +93,7 @@
 <tr><td>qualquer ponteiro (<code>char*</code>, <code>int*</code>, <code>int**</code>, <code>void*</code>, ponteiro p/ função)</td><td>8</td><td>em sistema de 32 bits (ex.: RV32I) seriam 4</td></tr>
 <tr><td><code>size_t</code> (tipo de <code>sizeof</code>) / <code>ptrdiff_t</code></td><td>8</td><td>imprimir com <code>%zu</code> / <code>%td</code></td></tr>
 </table>
-<div class="crit"><b>Frase de prova:</b> "Um ponteiro é uma variável que armazena o endereço de outra posição de memória; ele próprio também tem endereço e ocupa 8 bytes em uma arquitetura de 64 bits."</div>
+<div class="callout exam"><b>Frase de prova:</b> "Um ponteiro é uma variável que armazena o endereço de outra posição de memória; ele próprio também tem endereço e ocupa 8 bytes em uma arquitetura de 64 bits."</div>
 
 <h3 id="p-ops" class="fx-h">2. Os operadores &amp; e *</h3>
 <table>
@@ -202,7 +170,7 @@ ${diag([['a', '0x7ffc0c', '9', 'cyan'], ['b', '0x7ffc08', '10', 'cyan'], ['p', '
 
 <h3 id="p-arit" class="fx-h">5. Aritmética de ponteiros (escalada pelo sizeof)</h3>
 <p><code>p + i</code> <b>não</b> soma i bytes: soma <code>i * sizeof(*p)</code> bytes. Assim <code>p+1</code> sempre aponta para o <b>próximo elemento</b> do tipo apontado.</p>
-<div class="crit"><b>Fórmula:</b> endereço(<code>p + i</code>) = endereço(<code>p</code>) + i × sizeof(T), onde p é <code>T*</code>.</div>
+<div class="callout exam"><b>Fórmula:</b> endereço(<code>p + i</code>) = endereço(<code>p</code>) + i × sizeof(T), onde p é <code>T*</code>.</div>
 <table>
 <tr><th>Ponteiro</th><th>sizeof(*p)</th><th>p = 0x1000 → p+1</th><th>p+3</th></tr>
 <tr><td><code>char *p</code></td><td>1</td><td>0x1001</td><td>0x1003</td></tr>
@@ -218,7 +186,7 @@ ${diag([['a', '0x7ffc0c', '9', 'cyan'], ['b', '0x7ffc08', '10', 'cyan'], ['p', '
 
 <h3 id="p-vet" class="fx-h">6. Vetores × ponteiros</h3>
 <p>Em quase toda expressão, o nome de um vetor <b>decai</b> (é convertido) para um ponteiro para o seu primeiro elemento: <code>v</code> vira ${K('&v[0]')}. Por isso:</p>
-<div class="crit"><code>v[i]</code> ≡ <code>*(v + i)</code> ≡ <code>*(i + v)</code> ≡ <code>i[v]</code> (sim, <code>2[v]</code> compila e vale 30 no exemplo abaixo).</div>
+<div class="callout exam"><code>v[i]</code> ≡ <code>*(v + i)</code> ≡ <code>*(i + v)</code> ≡ <code>i[v]</code> (sim, <code>2[v]</code> compila e vale 30 no exemplo abaixo).</div>
 ${C(R`
 int v[5] = {10, 20, 30, 40, 50};
 int *p = v;                         /* p = &v[0] */
@@ -253,7 +221,7 @@ double dd[4];  (dd + 3) - dd    /* 3 elementos = 24 bytes        */
 <li><code>q - p</code> = (endereço q − endereço p) / sizeof(T). O resultado é em <b>elementos</b>.</li>
 <li>Só é definido para ponteiros <b>do mesmo tipo</b> e <b>dentro do mesmo vetor</b> (ou uma posição depois do fim). <code>int*</code> − <code>double*</code> nem compila.</li>
 <li>Comparação relacional (${K('<')}, ${K('>')}) entre ponteiros de objetos diferentes é indefinida; <code>==</code> e <code>!=</code> sempre podem.</li>
-<li>Uso clássico: <code>meu_strlen</code> com <code>return p - s;</code> (ver seção 10).</li>
+<li>Uso clássico: <code>meu_strlen</code> com <code>return p - s;</code> (ver <a href="#p-str">Strings: char s[] × char *s</a>).</li>
 </ul>
 
 <h3 id="p-prec" class="fx-h">8. Precedência: *p++, (*p)++, *++p, ++*p</h3>
@@ -355,7 +323,7 @@ void meu_strcpy(char *d, const char *s) {
 }
 `)}
 <p>Teste real: <code>meu_strcpy(buf, "prova")</code> e <code>meu_strlen(buf)</code> → <code>prova 5</code>.</p>
-<div class="crit"><b>Esquecer o '\0'</b> é o erro nº 1: <code>char s[3] = "abc";</code> compila em C (sem terminador!) e <code>malloc(strlen(s))</code> aloca 1 byte a menos — o correto é <code>malloc(strlen(s) + 1)</code>.</div>
+<div class="callout exam"><b>Esquecer o '\0'</b> é o erro nº 1: <code>char s[3] = "abc";</code> compila em C (sem terminador!) e <code>malloc(strlen(s))</code> aloca 1 byte a menos — o correto é <code>malloc(strlen(s) + 1)</code>.</div>
 
 <h3 id="p-const" class="fx-h">11. const e ponteiros</h3>
 <p>Leia a declaração <b>da direita para a esquerda</b>: o <code>const</code> protege o que está imediatamente à sua esquerda (ou à direita, se estiver no começo).</p>
@@ -416,7 +384,7 @@ ${diag([['argv', '(pilha)', '→ vetor', 'amber'], ['argv[0]', '', '→ "./prog"
 
 <h3 id="p-mat" class="fx-h">14. Matrizes estáticas e ordem por linhas (row-major)</h3>
 <p>C guarda <code>T m[L][C]</code> como L×C elementos contíguos, <b>linha após linha</b>:</p>
-<div class="crit">endereço(<code>m[i][j]</code>) = endereço(<code>m</code>) + (i × C + j) × sizeof(T)</div>
+<div class="callout exam">endereço(<code>m[i][j]</code>) = endereço(<code>m</code>) + (i × C + j) × sizeof(T)</div>
 ${C(R`
 int m[3][4];          /* 48 bytes; m[0] é um int[4] de 16 bytes */
 &m[2][1] - &m[0][0]   /* 2*4 + 1 = 9 elementos = 36 bytes       */
@@ -481,7 +449,7 @@ int cmp_int(const void *a, const void *b) {
 int v[] = {42, -7, 15, 0, 8};
 qsort(v, 5, sizeof v[0], cmp_int);     /* -7 0 8 15 42 */
 `)}
-<p>Cast entre tipos de ponteiro muda <b>a interpretação</b> dos bytes, não os bytes: <code>(unsigned char *)&amp;x</code> deixa você ler x byte a byte (seção 19).</p>
+<p>Cast entre tipos de ponteiro muda <b>a interpretação</b> dos bytes, não os bytes: <code>(unsigned char *)&amp;x</code> deixa você ler x byte a byte (ver <a href="#p-endian">little-endian</a>).</p>
 
 <h3 id="p-bugs" class="fx-h">18. Bugs clássicos de ponteiro</h3>
 <table>
@@ -495,7 +463,7 @@ qsort(v, 5, sizeof v[0], cmp_int);     /* -7 0 8 15 42 */
 <tr><td><b>Buffer overflow</b></td><td><code>char n[8]; strcpy(n, entrada);</code></td><td>sobrescreve vizinhos na pilha (até o endereço de retorno)</td><td><code>snprintf</code>, <code>strncpy</code> + <code>'\0'</code>, <code>fgets</code>, checar tamanho</td></tr>
 <tr><td><b>Off-by-one</b></td><td><code>for (i = 0; i &lt;= n; i++) v[i] = 0;</code></td><td>escreve um elemento além do fim</td><td>usar <code>i &lt; n</code></td></tr>
 </table>
-<div class="crit">Todos esses são <b>comportamento indefinido (UB)</b>: o padrão não garante nada — pode "funcionar", dar segfault ou corromper outro dado. Em prova, escreva "comportamento indefinido; na prática no Linux costuma …" — <b>nunca</b> afirme uma saída garantida.</div>
+<div class="callout exam">Todos esses são <b>comportamento indefinido (UB)</b>: o padrão não garante nada — pode "funcionar", dar segfault ou corromper outro dado. Em prova, escreva "comportamento indefinido; na prática no Linux costuma …" — <b>nunca</b> afirme uma saída garantida.</div>
 
 <h3 id="p-endian" class="fx-h">19. Vendo os bytes: little-endian</h3>
 ${C(R`
@@ -511,7 +479,7 @@ printf("%02x %02x %02x %02x\n", b[0], b[1], b[2], b[3]);   /* 44 33 22 11 */
 <p>Little-endian = byte <b>menos</b> significativo no <b>menor</b> endereço. Outros testes reais: <code>int -1</code> → <code>ff ff ff ff</code>; <code>short 0x0102</code> → primeiro byte <code>02</code>. Teste de endianness em uma linha: <code>unsigned int um = 1; int little = *(unsigned char *)&amp;um == 1;</code>.</p>
 
 <h3 id="p-check" class="fx-h">20. Checklist para a prova</h3>
-<div class="fx-sum"><h4>Antes de responder qualquer questão de ponteiro</h4>
+<div class="callout tip"><p class="callout-title">Antes de responder qualquer questão de ponteiro</p>
 <ol>
 <li>Escreva o <b>tipo</b> de cada expressão (<code>p</code>, <code>*p</code>, ${K('&p')}, <code>p+1</code>) — metade dos erros some.</li>
 <li>Desenhe caixas (nome / endereço / valor) e setas; marque em qual <b>segmento</b> cada caixa mora.</li>
@@ -522,7 +490,7 @@ printf("%02x %02x %02x %02x\n", b[0], b[1], b[2], b[3]);   /* 44 33 22 11 */
 <li>Todo <code>malloc</code> testado contra NULL e pareado com um <code>free</code>; matriz dinâmica: libera linhas antes do vetor.</li>
 <li>Diga explicitamente quando algo é <b>comportamento indefinido</b>.</li>
 </ol></div>
-<div class="fx-sum" style="border-color:#ff7aa8"><h4 style="color:#ff7aa8">Erros que derrubam nota</h4>
+<div class="callout danger"><p class="callout-title">Erros que derrubam nota</p>
 <ul>
 <li>Dizer que <code>p + 1</code> soma 1 byte num <code>int*</code>.</li>
 <li>Dizer que <code>sizeof(v)</code> dentro da função dá o tamanho do vetor.</li>
@@ -601,7 +569,7 @@ grande  (mmap)   0x7e6428700010     <- malloc(1 MiB): vai para a região de mmap
 <p>Um <b>frame</b> por chamada de função ativa: variáveis locais automáticas (inclusive <code>const</code> locais e vetores locais), parâmetros salvos, endereço de retorno, registradores salvos. Desalocada automaticamente no <code>return</code>.</p>
 <p><code>int n = 3;</code> · <code>const int k = 7;</code> · <code>char local[] = "abc";</code> · <code>char *p = "x";</code> (o ponteiro p)</p></div>
 </div>
-<div class="crit"><b>O detalhe que mais derruba:</b> separar o <b>ponteiro</b> do <b>apontado</b>. Em <code>char *p = "literal";</code> dentro de uma função há DUAS coisas: <code>p</code> (8 bytes, pilha) e <code>"literal"</code> (8 bytes, RODATA). Em <code>int *v = malloc(12);</code>: <code>v</code> na pilha, o bloco de 12 bytes no heap. Em <code>char *buffer;</code> global: <code>buffer</code> na BSS, e o bloco que receber depois do malloc no heap.</div>
+<div class="callout danger"><b>O detalhe que mais derruba:</b> separar o <b>ponteiro</b> do <b>apontado</b>. Em <code>char *p = "literal";</code> dentro de uma função há DUAS coisas: <code>p</code> (8 bytes, pilha) e <code>"literal"</code> (8 bytes, RODATA). Em <code>int *v = malloc(12);</code>: <code>v</code> na pilha, o bloco de 12 bytes no heap. Em <code>char *buffer;</code> global: <code>buffer</code> na BSS, e o bloco que receber depois do malloc no heap.</div>
 
 <h3 id="s-fluxo" class="fx-h">3. Fluxograma: em que segmento está?</h3>
 <div class="fx-flow">
@@ -633,7 +601,7 @@ grande  (mmap)   0x7e6428700010     <- malloc(1 MiB): vai para a região de mmap
 <tr><td><code>const int MAX = 100;</code> (fora)</td><td>estática</td><td>arquivo</td><td>externa</td><td>RODATA</td><td>R</td></tr>
 <tr><td><code>static int f(void)</code></td><td colspan="3">função com ligação interna</td><td>TEXT</td><td>t</td></tr>
 </table>
-<div class="crit"><b>static tem dois significados:</b> dentro de função muda a <b>duração</b> (a variável sobrevive entre chamadas, inicializada uma única vez, antes de main); fora de função muda a <b>ligação</b> (esconde o nome dos outros arquivos). Nos dois casos o objeto fica em DATA/BSS.</div>
+<div class="callout exam"><b>static tem dois significados:</b> dentro de função muda a <b>duração</b> (a variável sobrevive entre chamadas, inicializada uma única vez, antes de main); fora de função muda a <b>ligação</b> (esconde o nome dos outros arquivos). Nos dois casos o objeto fica em DATA/BSS.</div>
 ${C(R`
 int proximo_id(void) {
     static int id = 0;    /* BSS; inicializado UMA vez, não a cada chamada */
@@ -879,7 +847,7 @@ int main(void) {
 <tr><td><code>extern int g;</code></td><td>só declaração (a definição decide)</td><td>—</td><td>U no .o</td></tr>
 <tr><td><code>printf</code>, <code>malloc</code> (libc)</td><td>TEXT da biblioteca compartilhada (região mmap)</td><td>—</td><td>U no executável</td></tr>
 </table>
-<div class="crit"><b>Receita de resposta para "classifique cada identificador":</b> uma tabela com <i>identificador | segmento | justificativa</i>; separe ponteiro e apontado; cite a regra (duração estática? const? valor inicial zero?); diga que locais/heap não aparecem no <code>nm</code>; lembre que <code>size</code> soma .rodata em "text".</div>
+<div class="callout exam"><b>Receita de resposta para "classifique cada identificador":</b> uma tabela com <i>identificador | segmento | justificativa</i>; separe ponteiro e apontado; cite a regra (duração estática? const? valor inicial zero?); diga que locais/heap não aparecem no <code>nm</code>; lembre que <code>size</code> soma .rodata em "text".</div>
 `;
 
   /* =====================================================================

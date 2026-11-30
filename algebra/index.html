@@ -3,710 +3,670 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prova · Álgebra para Computação</title>
-<meta name="description" content="Teoria, exercícios resolvidos no estilo discursivo, simulado com questões geradas, calculadoras que mostram o passo a passo, vídeos e resumo para a prova de Álgebra para Computação.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Cpath d='M9 24V14a7 7 0 0 1 14 0v10' fill='none' stroke='%23b69cff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Álgebra para Computação · Estudos UVV</title>
+<meta name="description" content="Curso de revisão para a recuperação de Álgebra para Computação: aulas por módulo, exercícios resolvidos no estilo discursivo, simulado gerado, calculadoras com passo a passo, vídeos e resumo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d4fc2'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<script src="../assets/plataforma.js"></script>
+<link rel="stylesheet" href="../assets/plataforma.css">
 <style>
-:root{
-  --bg:#0b0f17; --bg2:#0f1520; --card:#121a27; --card2:#172133; --line:#223049; --line2:#2d3e5c;
-  --ink:#e9edf5; --muted:#8b97ad; --dim:#5d6a82;
-  --accent:#b69cff; --accent-ink:#170f2e; --accent-bg:#1b1530; --amber:#ffb347; --cyan:#6be4f3; --pink:#ff7aa8;
-  --ok:#5ee6a0; --ok-bg:#0f2e22; --bad:#ff6b7d; --bad-bg:#341620;
-  --r:16px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(900px 500px at 85% -10%,#b69cff18,transparent 60%),radial-gradient(700px 500px at -10% 110%,#6be4f310,transparent 60%),
-  linear-gradient(var(--bg),var(--bg));}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:44px 44px}
-main,header,.drawer,.fab{position:relative;z-index:1}
-code,.mono{font-family:"JetBrains Mono",Consolas,monospace}
-code{background:#0b111c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.86em;color:#dfe7f3}
-a{color:var(--accent)}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* ---------- topo ---------- */
-header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
-.chip-ic{width:34px;height:34px;border-radius:9px;background:#0b0f17;border:1px solid var(--line2);display:grid;place-items:center;flex:none}
-.brand b{font-weight:600;letter-spacing:-.01em}
-.brand small{display:block;color:var(--muted);font-size:12px;font-family:"JetBrains Mono";letter-spacing:.06em}
-.topr{display:flex;gap:8px;align-items:center;flex:none}
-.back{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;border:1px solid var(--line2);border-radius:999px;padding:8px 13px;transition:.2s;white-space:nowrap}
-.back:hover{color:var(--accent);border-color:var(--accent)}
-.menu-btn{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;transition:.2s}
-.menu-btn:hover{border-color:var(--accent);color:var(--accent)}
-.burger{width:18px;height:12px;position:relative}
-.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
-.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
-
-/* ---------- drawer ---------- */
-.scrim{position:fixed;inset:0;background:#03060bcc;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:#0d131e;border-right:1px solid var(--line2);z-index:50;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px 16px;overflow-y:auto}
-body.menu-open .drawer{transform:none}
-body.menu-open .scrim{opacity:1;pointer-events:auto}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 18px}
-.drawer .dh span{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);letter-spacing:.12em}
-.x-btn{background:none;border:1px solid var(--line2);color:var(--ink);width:34px;height:34px;border-radius:9px;font-size:18px;line-height:1}
-.drawer nav{display:flex;flex-direction:column;gap:4px}
-.drawer nav a{display:flex;gap:14px;align-items:center;padding:12px 12px;border-radius:12px;color:var(--ink);text-decoration:none;transition:.15s}
-.drawer nav a .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim);width:22px}
-.drawer nav a b{font-weight:600;display:block;font-size:15.5px}
-.drawer nav a small{color:var(--muted);font-size:12.5px}
-.drawer nav a:hover{background:var(--card)}
-.drawer nav a.on{background:var(--card2);box-shadow:inset 3px 0 0 var(--accent)}
-.drawer nav a.on .n{color:var(--accent)}
-.drawer .foot{margin-top:auto;padding:16px 8px 0;font-size:12.5px;color:var(--dim)}
-.drawer .foot a{color:var(--muted)}
-
-/* ---------- views ---------- */
-.view{display:none;animation:fade .35s ease}
-.view.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.vhead{padding:18px 0 22px}
-.kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.vhead h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.02;margin:6px 0 8px;letter-spacing:-.01em}
-.vhead h2 em{color:var(--accent)}
-.vhead p{color:var(--muted);margin:0;max-width:720px}
-
-/* ---------- início ---------- */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:26px 0 30px}
-@media(max-width:880px){.hero{grid-template-columns:1fr}}
-.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,8vw,88px);line-height:.95;margin:10px 0 16px;letter-spacing:-.02em}
-.hero h1 em{color:var(--accent);font-style:italic}
-.hero p{color:var(--muted);font-size:17px;max-width:540px;margin:0 0 22px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--card);color:var(--ink);text-decoration:none;transition:.2s}
-.btn:hover{border-color:var(--accent)}
-.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.pri:hover{filter:brightness(1.06)}
-.btn.sm{padding:7px 14px;font-size:13px}
-.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.exam{background:linear-gradient(180deg,#121a27,#0e1520);border:1px solid var(--line2);border-radius:20px;padding:20px;box-shadow:0 30px 80px -30px #000}
-.exam .rh{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono";font-size:11.5px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
-.count{display:flex;align-items:baseline;gap:12px;margin:2px 0 6px}
-.count b{font-family:"Instrument Serif",serif;font-weight:400;font-size:76px;line-height:.9;color:var(--accent)}
-.count span{color:var(--muted);font-size:15px}
-.bims{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.bims div{background:#0a0f19;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:#cdd5e3}
-.bims small{display:block;font-size:10.5px;color:var(--accent);font-family:"JetBrains Mono";letter-spacing:.08em;margin-bottom:3px}
-.hero .exam p.note{font-size:12.5px;color:var(--dim);margin:10px 0 0;max-width:none}
-.calc{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-top:14px}
-.calc label{font-size:12px;color:var(--muted);font-family:"JetBrains Mono";display:block}
-.calc input{width:100%;font-family:"JetBrains Mono";font-size:16px;background:#0a0f19;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:9px 10px;margin-top:4px}
-.calc input:focus{outline:none;border-color:var(--accent)}
-.calc .res{background:var(--accent-bg);border:1px solid #b69cff55;border-radius:10px;padding:8px 12px;min-width:110px;text-align:center}
-.calc .res small{display:block;font-size:10.5px;color:var(--muted);font-family:"JetBrains Mono"}
-.calc .res b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1;color:var(--accent)}
-#calcMsg{font-size:13px;color:var(--muted);margin-top:8px}
-@media(max-width:480px){.calc{grid-template-columns:1fr 1fr}.calc .res{grid-column:span 2}.bims{grid-template-columns:1fr}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:40px}
-.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;color:var(--ink);text-decoration:none;overflow:hidden;transition:.25s;min-height:168px;display:flex;flex-direction:column}
-.tile:hover{border-color:var(--accent);transform:translateY(-3px);background:var(--card2)}
-.tile .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim)}
-.tile h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:auto 0 4px;line-height:1}
-.tile p{margin:0;color:var(--muted);font-size:14px}
-.tile .glyph{position:absolute;right:16px;top:14px;font-family:"JetBrains Mono";font-size:12px;color:var(--accent);border:1px solid #b69cff40;border-radius:999px;padding:2px 9px}
-.tile.big{grid-column:span 2;background:linear-gradient(135deg,#221a3d,#121a27 60%);border-color:#b69cff55}
-@media(max-width:560px){.tile.big{grid-column:auto}}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 26px;font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted)}
-.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;color:var(--ink);line-height:1}
-
-/* ---------- chips / filtros ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chips button{border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500}
-.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:4px;flex-wrap:wrap}
-.seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
-.seg button.on{background:var(--accent);color:var(--accent-ink)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.stickybar{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding:10px 0 6px;margin:0 -4px}
-
-/* ---------- teoria ---------- */
-.tsec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px;margin-bottom:18px;scroll-margin-top:70px}
-.tsec>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
-.tsec h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(30px,4.5vw,40px);margin:0;line-height:1.05}
-.tsec h3 em{color:var(--accent)}
-.tsec h4{font-size:16px;margin:20px 0 6px;color:var(--ink)}
-.tsec h4::before{content:"› ";color:var(--accent)}
-.tsec p,.tsec li{color:#cdd5e3;font-size:15.5px}
-.tsec ul,.tsec ol{padding-left:22px;margin:6px 0}
-.badge{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid #b69cff44;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.def{border-left:3px solid var(--accent);background:#0d1320;border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0}
-.def b:first-child{color:var(--accent)}
-.peg{background:#2a1d10;border:1px solid #ffb34744;border-radius:14px;padding:12px 16px;margin:14px 0 4px}
-.peg>b{color:var(--amber);font-family:"JetBrains Mono";font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.peg ul{margin:6px 0 0}
-.peg li{font-size:14.5px}
-.worked{background:#0a0f19;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.worked>b.wt{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase}
-table.tt{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
-table.tt td,table.tt th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
-table.tt th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11.5px}
-.tscroll{overflow-x:auto}
-.watch{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13.5px;margin-top:4px}
-.watch a{color:var(--accent);text-decoration:none;border:1px solid #b69cff33;border-radius:999px;padding:4px 11px;background:#140f24;overflow-wrap:anywhere}
-.watch a:hover{border-color:var(--accent)}
-.watch span{color:var(--dim);font-family:"JetBrains Mono";font-size:11.5px}
-
-/* ---------- matemática / resoluções ---------- */
-.eq{font-family:"JetBrains Mono",Consolas,monospace;font-size:13.8px;line-height:1.75;background:#0a0f19;border:1px solid var(--line);border-left:3px solid #b69cff88;border-radius:10px;padding:10px 14px;margin:8px 0;overflow-x:auto;overflow-wrap:anywhere;color:#e3e8f2}
-.it{margin:14px 0 4px}
-.it>b:first-child{color:var(--accent);font-family:"JetBrains Mono"}
-.ans{display:inline-block;background:var(--accent-bg);border:1px solid #b69cff66;border-radius:10px;padding:7px 12px;margin:6px 0;font-family:"JetBrains Mono";font-size:14px;color:#efe9ff;max-width:100%;overflow-wrap:anywhere}
-.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
-.props{list-style:none;padding-left:0!important}
-.props li{padding:6px 0 6px 2px;border-bottom:1px dashed var(--line)}
+/* ---- Álgebra: só o que a plataforma não cobre ---- */
+body{--course-ink:#5b3db5}
+html[data-theme=dark] body{--course-soft:#2a2540!important;--course-ink:#b4a3f2} /* !important: vence o --course-soft inline do <body> */
+[hidden]{display:none!important}
+@media (min-width:961px){.sidebar-backdrop{display:none}} /* fora do celular o fundo escuro não pode virar coluna da grade */
+.math,.eq,.lesson td,.mat,.tb2{font-variant-numeric:lining-nums tabular-nums}
+.math{font-size:1.04em;font-weight:500;color:var(--text)}
+.eq{background:var(--surface-2);border-left:3px solid var(--course);border-radius:var(--r-sm);padding:12px 16px;margin:12px 0;font-size:1.04em;line-height:1.85;overflow-x:auto;overflow-wrap:normal}
+.it{margin:20px 0 6px}
+.it>b:first-child{color:var(--course-ink)}
+.ans{display:inline-block;max-width:100%;background:var(--course-soft);border:1px solid var(--course);border-radius:8px;padding:8px 14px;margin:8px 0;font-weight:600;overflow-wrap:anywhere}
+.ok{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}.err{color:var(--bad)}
+.props{list-style:none;padding-left:0!important;margin:8px 0}
+.props li{padding:8px 0;margin:0;border-bottom:1px solid var(--border)}
 .props li:last-child{border-bottom:0}
-.cls{background:#0d1320;border-radius:10px;padding:10px 12px}
-.duo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:8px 0}
-.fig{margin:8px 0;text-align:center;max-width:100%}
-.fig figcaption{font-size:12px;color:var(--dim);font-family:"JetBrains Mono";margin-top:2px}
-svg.g{max-width:100%;height:auto;background:#0a0f19;border:1px solid var(--line);border-radius:12px}
-.g-n{fill:#1d1636;stroke:var(--accent);stroke-width:1.6}
-.g-t{fill:var(--ink);font:600 13px "JetBrains Mono",monospace;text-anchor:middle}
-.g-e{stroke:#9aa6bd;stroke-width:1.6;fill:none}
-.g-a{fill:#9aa6bd}
-.g-h{stroke:var(--accent);stroke-width:2}
+.cls{background:var(--surface-2);border-radius:var(--r-sm);padding:10px 14px}
+.duo{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start;margin:10px 0}
 .mx{overflow-x:auto;max-width:100%}
-table.mat{border-collapse:collapse;font-family:"JetBrains Mono";font-size:13.5px;margin:4px 0}
-table.mat td,table.mat th{width:34px;height:30px;text-align:center;border:1px solid var(--line)}
-table.mat th{color:var(--muted);font-weight:500;background:#0d1320}
-table.mat td{color:var(--dim)}
-table.mat td.one{color:var(--accent-ink);background:var(--accent);font-weight:700}
-table.tb2{border-collapse:collapse;font-family:"JetBrains Mono";font-size:13.5px;margin:6px 0}
-table.tb2 td,table.tb2 th{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-table.tb2 th{color:var(--muted);font-weight:500;font-size:11.5px}
-.proof{background:#0a0f19;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
-.proof p{margin:8px 0}
-.pl{display:inline-block;font-family:"JetBrains Mono";font-size:11.5px;letter-spacing:.06em;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:1px 8px;margin-right:6px;text-transform:uppercase}
+.fig{margin:10px 0;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);text-align:center;max-width:100%;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig figcaption{font-size:.8125rem;color:var(--text-3);margin-top:4px}
+.g-n{fill:var(--surface);stroke:var(--course-ink);stroke-width:1.6}
+.g-t{fill:var(--text);font:600 13px var(--font);text-anchor:middle}
+.g-e{stroke:var(--text-3);stroke-width:1.5;fill:none}
+.g-a{fill:var(--text-3)}
+.g-h{stroke:var(--course-ink);stroke-width:2}
+table.mat,table.tb2{width:auto;margin:6px 0;font-size:.9375rem}
+table.mat th,table.mat td{width:36px;height:32px;padding:0;text-align:center;border:1px solid var(--border)}
+table.mat td{color:var(--text-3)}
+table.mat td.one{background:var(--course);color:#fff;font-weight:700}
+table.tb2 th,table.tb2 td{text-align:right;white-space:nowrap;padding:6px 12px}
+.proof{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 18px;margin:12px 0}
+.proof p{margin:10px 0}
+.pl{display:inline-block;font-size:.8125rem;font-weight:600;color:var(--course-ink);background:var(--course-soft);border-radius:6px;padding:1px 8px;margin-right:6px}
+.worked{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 22px;margin:1.2em 0;box-shadow:var(--shadow)}
+.worked-title{font-weight:700;font-size:1rem;margin:0 0 6px;color:var(--course-ink)}
+.worked>:last-child{margin-bottom:0}
+.callout ul{margin:.4em 0 0;padding-left:1.2em}
+.lesson .callout{font-size:1rem}
+details.answer{background:var(--surface)}
+details.answer>summary{color:var(--course-ink)}
+details.answer>.answer-body>:first-child{margin-top:14px}
+.q-text{font-size:1.0625rem;line-height:1.65}
+.answer-body{line-height:1.7}
 
-/* ---------- exercícios / simulado ---------- */
-.ex{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:12px}
-.ex .meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-family:"JetBrains Mono";font-size:12px;color:var(--muted);margin-bottom:8px}
-.ex .meta .num{color:var(--accent);font-weight:700;font-size:13px}
-.ex .meta .tp{color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
-.ex .meta .pts{margin-left:auto;color:var(--cyan)}
-.ex .q{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
-.ex details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.ex summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none;display:inline-flex;align-items:center;gap:8px;border:1px solid #b69cff55;border-radius:999px;padding:6px 14px}
-.ex summary::-webkit-details-marker{display:none}
-.ex summary::before{content:"▸";transition:.2s}
-.ex details[open] summary::before{transform:rotate(90deg)}
-.ex .sol{margin-top:10px;overflow-wrap:anywhere}
-.ex .sol p{margin:8px 0}
-.ex .watch{margin-top:10px}
-.selfg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--muted)}
-.selfg button{border:1px solid var(--line2);background:#0e1521;color:var(--muted);border-radius:999px;padding:4px 11px;font-size:12.5px}
-.selfg button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:16px}
-.timer{font-family:"JetBrains Mono";color:var(--amber);font-size:22px;min-width:92px}
-.simscore{margin-left:auto;font-family:"JetBrains Mono";font-size:13px;color:var(--muted)}
-.simscore b{color:var(--accent);font-size:18px}
-.bimh{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:18px 0 10px}
-.bimh small{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);margin-left:8px}
+/* barra lateral: grupos de bimestre */
+.side-group{padding:16px 20px 6px;font-size:.8125rem;font-weight:600;color:var(--text-2)}
+.side-group span{font-weight:400;color:var(--text-3)}
+.course-nav a svg{width:18px;height:18px;color:var(--text-3);flex:none}
+.course-nav a.active svg{color:var(--course-ink)}
+.module .m-num{color:var(--course-ink)}
 
-/* ---------- ferramentas ---------- */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
-.panel h3{margin:0 0 4px;font-size:19px}
-.panel .muted{color:var(--muted);font-size:14px;margin:0 0 12px}
-.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-bottom:10px}
-.frow label{font-size:12px;color:var(--muted);font-family:"JetBrains Mono"}
-.inp{width:100%;font-family:"JetBrains Mono";font-size:15px;background:#0a0f19;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;margin-top:3px}
-.inp:focus{outline:none;border-color:var(--accent)}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.presets button{font-family:"JetBrains Mono";font-size:12px;border:1px solid var(--line2);background:#0e1521;color:var(--muted);border-radius:8px;padding:5px 9px}
-.presets button:hover{color:var(--accent);border-color:var(--accent)}
-.out{border-top:1px solid var(--line);margin-top:12px;padding-top:8px;overflow-wrap:anywhere}
-.err{color:var(--bad)}
+/* visão geral */
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:28px}
+.exam-card .big{font-size:2.6rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+.exam-card .row{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin:10px 0 16px}
+.bim-split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bim-split>div{background:var(--surface-2);border-radius:var(--r);padding:12px 14px;font-size:.9375rem}
+.bim-split b{display:block;font-size:.875rem;margin-bottom:2px}
+.continue-card{display:flex;flex-direction:column;gap:10px}
+.continue-card .next{font-weight:600;font-size:1.0625rem;line-height:1.35}
+.continue-card .btn{align-self:flex-start;margin-top:auto}
+.btn-course{background:var(--course);border-color:var(--course);color:#fff}
+.btn-course:hover{background:var(--course-ink);border-color:var(--course-ink);color:#fff}
+html[data-theme=dark] .btn-course:hover{color:#1b1530}
+.calc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin-top:12px}
+.field label{display:block;font-size:.875rem;font-weight:600;margin-bottom:5px;color:var(--text-2)}
+.calc-res{background:var(--course-soft);border-radius:8px;padding:8px 12px;text-align:center}
+.calc-res small{display:block;font-size:.75rem;color:var(--text-2)}
+.calc-res b{font-size:1.5rem;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 32px}
+.stats .card{padding:16px 18px}
+.section-h{font-size:1.25rem;margin:32px 0 4px}
+.section-sub{margin:0 0 14px;color:var(--text-2)}
+.mod-list{display:flex;flex-direction:column;gap:10px}
+.mod-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 18px;color:var(--text);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.mod-row:hover{border-color:var(--border-strong);box-shadow:var(--shadow);color:var(--text)}
+.mod-row .n{width:44px;height:44px;border-radius:10px;background:var(--course-soft);color:var(--course-ink);display:grid;place-items:center;font-weight:700}
+.mod-row h3{margin:0;font-size:1.0625rem}
+.mod-row p{margin:2px 0 0;font-size:.875rem;color:var(--text-2)}
+.mod-row .pct{font-size:.8125rem;color:var(--text-3);white-space:nowrap;text-align:right}
+.mod-row .pct .progress{width:90px;margin-top:6px}
 
-/* ---------- vídeos ---------- */
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;padding-bottom:40px}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.player{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
-.player img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
-.player:hover img{opacity:1;transform:scale(1.03)}
-.player .play{position:absolute;inset:0;display:grid;place-items:center}
-.player .play span{width:64px;height:64px;border-radius:50%;background:#b69cffe6;display:grid;place-items:center;box-shadow:0 10px 30px #0008;transition:.2s}
-.player:hover .play span{transform:scale(1.08)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.vbody .tp{font-family:"JetBrains Mono";font-size:11px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
-.vbody h4{margin:0;font-size:15.5px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
-.vbody .ch{color:var(--muted);font-size:13px}
-.vlinks{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.vlinks a,.vlinks button{font-size:12.5px;border:1px solid var(--line2);background:#0e1521;color:var(--ink);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:500}
-.vlinks a:hover,.vlinks button:hover{border-color:var(--accent);color:var(--accent)}
-.vlist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:50px}
-.vlist div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.vlist div:last-child{border-bottom:0}
-.vlist a{overflow-wrap:anywhere}
-.vlist .u{font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:35%}
+/* cabeçalho de página / filtros */
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:8px 14px;cursor:pointer;font-weight:500;color:var(--text-2);font-size:.9375rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button.on{background:var(--course-soft);color:var(--text);font-weight:600}
+.toolbar select.input{width:auto;min-width:200px;padding:8px 10px}
+.count-label{font-size:.875rem;color:var(--text-3);margin-left:auto}
+.q-video{margin:10px 0 0;font-size:.875rem;color:var(--text-3)}
 
-/* ---------- resumo ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;padding-bottom:30px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;overflow-wrap:anywhere}
-.card .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
-.card h3{margin:4px 0 8px;font-size:18px}
-.card p,.card li{font-size:14.5px;color:#cdd5e3}
-.card ul,.card ol{padding-left:18px;margin:6px 0}
-.card table{width:100%;border-collapse:collapse;font-size:13.5px}
-.card td,.card th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
-.card th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px}
-.card .f{font-family:"JetBrains Mono";font-size:13.5px;color:#efe9ff}
-.card.wide{grid-column:1/-1}
+/* simulado */
+.sim-bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 16px;position:sticky;top:calc(var(--topbar-h) + 10px);z-index:5;margin-bottom:24px}
+.timer{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums;margin-right:6px}
+.sim-score{margin-left:auto;font-size:.9375rem;color:var(--text-2)}
+.sim-score b{font-size:1.25rem;color:var(--text)}
+.bim-h{font-size:1.125rem;margin:28px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bim-h span{font-size:.875rem;font-weight:400;color:var(--text-3)}
+.self-grade .btn.on{background:var(--course);border-color:var(--course);color:#fff}
+body.print-exam details.answer{display:none!important}
 
-/* ---------- responsivo ---------- */
-img,svg,iframe{max-width:100%}
-@media(max-width:640px){
-  .wrap{padding:0 14px}
-  header.top{padding:14px 0}
-  .brand small{display:none}
-  .brand b{font-size:14px;line-height:1.2;display:block}
-  .back{padding:7px 10px;font-size:12.5px}
-  .menu-btn{padding:8px 12px 8px 10px;flex:none}
-  .menu-btn .lbl{display:none}
-  .hero{padding:10px 0 24px;gap:20px}
-  .hero p{font-size:15.5px}
-  .cta .btn{flex:1;justify-content:center}
-  .count b{font-size:60px}
-  .stats{gap:16px}.stats b{font-size:28px}
-  .tile{min-height:140px;padding:16px}.tile h3{font-size:26px}
-  .vhead{padding:8px 0 16px}
-  .tsec{padding:16px;border-radius:16px}
-  .ex{padding:14px}
-  .panel{padding:16px}
-  .card{padding:16px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .chips button{flex:none}
-  .vlist div{flex-wrap:wrap;gap:6px 10px}
-  .vlist .u{display:none}
-  .eq{font-size:12.8px;padding:9px 11px}
-  .simscore{margin-left:0;width:100%}
+/* ferramentas */
+.tool-card{margin-bottom:20px}
+.tool-card>p{margin:0 0 14px}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin:0 0 6px}
+.form-row .wide{grid-column:span 2}
+.out{margin-top:16px;padding-top:4px;border-top:1px solid var(--border);line-height:1.7;overflow-wrap:anywhere}
+.out:empty{display:none}
+.sub-h{font-size:1rem;margin:22px 0 8px}
+
+/* vídeos */
+.v-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.watch-list{list-style:none;padding:0!important;margin:10px 0}
+.watch-list li{margin:0;padding:8px 0;border-bottom:1px solid var(--border);font-size:.9375rem}
+.watch-list li:last-child{border-bottom:0}
+.watch-list .ch{color:var(--text-3);font-size:.8125rem}
+
+/* resumo */
+.sum-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.sum-grid .card{font-size:.9375rem;line-height:1.65}
+.sum-grid .card .eq{font-size:.9375rem}
+.sum-grid .card ol,.sum-grid .card ul{padding-left:1.2em;margin:.4em 0}
+.sum-grid .card table{font-size:.875rem}
+.sum-grid .wide{grid-column:1/-1}
+.badge.course{display:inline-flex;min-height:0;grid-template-columns:none} /* .course também é o layout da plataforma: neutraliza a colisão */
+.sum-grid .badge{margin-bottom:8px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:500;font-size:.9375rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.on{opacity:1}
+
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.topbar .logo .logo-mark{display:grid}} /* a plataforma esconde todos os span do logo, inclusive a marca */
+@media (max-width:700px){
+  .stats{grid-template-columns:1fr 1fr}
+  .bim-split{grid-template-columns:1fr}
+  .calc-row{grid-template-columns:1fr 1fr}.calc-res{grid-column:1/-1}
+  .form-row .wide{grid-column:auto}
+  .mod-row{grid-template-columns:40px minmax(0,1fr)}.mod-row .n{width:40px;height:40px}.mod-row .pct{grid-column:2;text-align:left}
+  .sim-bar{position:static}
+  .sim-score{margin-left:0;width:100%}
+  .count-label{margin-left:0;width:100%}
+  .toolbar select.input{width:100%}
+  .worked{padding:14px 16px}
+  .eq{padding:10px 12px}
 }
-footer{color:var(--dim);font-size:13px;padding:10px 0 40px;text-align:center}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--accent);color:var(--accent-ink);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
-@media print{body::before,body::after,header.top,.drawer,.scrim,.simbar,.toast,footer{display:none!important}.ex{break-inside:avoid;border-color:#999}body{background:#fff;color:#000}}
+@media print{
+  .sim-bar,.toast,.q-video{display:none!important}
+  .question{break-inside:avoid;border-color:#999}
+}
 </style>
 </head>
-<body>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="dh"><span>MENU</span><button class="x-btn" id="closeMenu" aria-label="Fechar">×</button></div>
-  <nav id="menuList"></nav>
-  <div class="foot">Álgebra para Computação · recuperação<br>Prova discursiva · 8 questões · 10 pontos<br><a href="../">← Voltar para as matérias</a></div>
-</aside>
-
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="#inicio">
-    <span class="chip-ic"><svg width="20" height="20" viewBox="0 0 32 32"><path d="M8 25V14a8 8 0 0 1 16 0v11" fill="none" stroke="#b69cff" stroke-width="3" stroke-linecap="round"/></svg></span>
-    <span><b>Álgebra para Computação</b><small>PROVA DISCURSIVA · ESTUDO</small></span>
-  </a>
-  <div class="topr"><a class="back" href="../">← Matérias</a><button class="menu-btn" id="openMenu" aria-label="Abrir menu"><span class="burger"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button></div>
+<body style="--course:#6d4fc2;--course-soft:#efebfa">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-action="menu" aria-label="Conteúdo do curso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="../"><span class="logo-mark">E</span><span>Estudos UVV</span></a>
+  <span class="course-name">Álgebra para Computação</span>
+  <span class="spacer"></span>
+  <span class="exam-chip" id="examChip">Prova <b>seg 07/12</b></span>
+  <button class="icon-btn" data-action="tema" aria-label="Alternar tema claro/escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
-
-<main>
-<!-- ================= INÍCIO ================= -->
-<section class="view" id="v-inicio">
-  <div class="hero">
-    <div>
-      <div class="kick">Recuperação · prova discursiva · 8 questões</div>
-      <h1>Mostre o <em>caminho</em>,<br>não só a resposta.</h1>
-      <p>Teoria dos 11 assuntos com pegadinhas, exercícios resolvidos do jeito que se escreve na prova, simulado com números novos a cada rodada, calculadoras que mostram a conta e vídeos selecionados por assunto.</p>
-      <div class="cta"><a class="btn pri" href="#simulado">Gerar simulado →</a><a class="btn" href="#teoria">Começar pela teoria</a></div>
+<div class="course">
+  <aside class="sidebar" aria-label="Conteúdo do curso">
+    <div class="sidebar-head">
+      <h2>Álgebra para Computação</h2>
+      <div class="progress" aria-hidden="true"><i id="progBar" style="width:0%"></i></div>
+      <div class="progress-label"><span id="progTxt">0 de 0 aulas</span><span id="progPct">0%</span></div>
     </div>
-    <div class="exam">
-      <div class="rh"><span>PROVA · SEGUNDA, 07/12/2026</span><span>10 PONTOS</span></div>
-      <div class="count"><b id="cdN">—</b><span id="cdT">dias para a prova</span></div>
-      <div class="bims">
-        <div><small>1º BIMESTRE · 4 QUESTÕES · 5 PTS</small>Conjuntos · Relações · Hasse · MDC/MMC · Congruência</div>
-        <div><small>2º BIMESTRE · 4 QUESTÕES · 5 PTS</small>Funções · Inversa · Composta · Contagem · Sequências · Indução</div>
+    <nav class="course-nav" id="courseNav"></nav>
+    <div id="moduleNav"></div>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+  <main class="main" id="conteudo">
+  <div class="main-inner">
+
+<!-- ================= VISÃO GERAL ================= -->
+<section class="page" id="p-inicio" hidden>
+  <div class="breadcrumb">Estudos UVV › Álgebra para Computação</div>
+  <h1 class="page-title">Álgebra para Computação</h1>
+  <p class="page-sub">Revisão para a recuperação: 11 módulos com aulas curtas, exercícios resolvidos do jeito que se escreve na prova discursiva, simulado com questões novas a cada rodada e calculadoras que mostram a conta.</p>
+
+  <div class="hero-grid">
+    <div class="card exam-card">
+      <span class="badge exam">Recuperação · prova discursiva</span>
+      <div class="row">
+        <div><div class="big" id="cdN">—</div><div class="muted small" id="cdT">dias para a prova</div></div>
+        <div class="muted small">Segunda, 07/12/2026<br>8 questões · 10 pontos (1,25 cada)</div>
       </div>
-      <p class="note">A divisão dos assuntos por bimestre é uma <b>suposição</b> (ordem usual da disciplina). Confirme com o professor.</p>
-      <div class="calc">
-        <div><label for="n1">Nota 1º bim.</label><input id="n1" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 4,5"></div>
-        <div><label for="n2">Nota 2º bim.</label><input id="n2" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 3"></div>
-        <div class="res"><small>MÍNIMO NA REC.</small><b id="nMin">—</b></div>
+      <div class="bim-split">
+        <div><b>1º bimestre · 4 questões</b>Conjuntos, Relações, Hasse, MDC/MMC e Congruência</div>
+        <div><b>2º bimestre · 4 questões</b>Funções, Inversa, Composta, Contagem, Sequências e Indução</div>
       </div>
-      <div id="calcMsg">Nota mínima na recuperação = 10 − (média dos dois bimestres).</div>
+      <p class="small muted" style="margin:12px 0 0">A divisão dos assuntos por bimestre é uma suposição (ordem usual da disciplina). Confirme com o professor.</p>
+    </div>
+    <div class="card continue-card">
+      <h3>Continuar de onde parei</h3>
+      <div class="muted small" id="contMod">—</div>
+      <div class="next" id="contTitle">—</div>
+      <div><div class="progress"><i id="contBar" style="width:0%"></i></div><div class="progress-label"><span id="contTxt">—</span></div></div>
+      <a class="btn btn-course" id="contBtn" href="#t/conjuntos/1">Continuar →</a>
     </div>
   </div>
+
+  <div class="card" style="margin-bottom:28px">
+    <h3>Quanto preciso tirar na recuperação?</h3>
+    <p class="muted small" style="margin:0">Nota mínima = 10 − (média dos dois bimestres).</p>
+    <div class="calc-row">
+      <div class="field"><label for="n1">Nota do 1º bimestre</label><input class="input" id="n1" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 4,5"></div>
+      <div class="field"><label for="n2">Nota do 2º bimestre</label><input class="input" id="n2" type="number" min="0" max="10" step="0.1" inputmode="decimal" placeholder="ex.: 3"></div>
+      <div class="calc-res"><small>Mínimo na recuperação</small><b id="nMin">—</b></div>
+    </div>
+    <p class="small" id="calcMsg" style="margin:12px 0 0"></p>
+  </div>
+
   <div class="stats" id="homeStats"></div>
-  <div class="tiles" id="tiles"></div>
+
+  <h2 class="section-h">Módulos do 1º bimestre</h2>
+  <p class="section-sub">4 questões da prova · 5,0 pontos</p>
+  <div class="mod-list" id="homeMods1"></div>
+  <h2 class="section-h">Módulos do 2º bimestre</h2>
+  <p class="section-sub">4 questões da prova · 5,0 pontos</p>
+  <div class="mod-list" id="homeMods2"></div>
 </section>
 
-<!-- ================= TEORIA ================= -->
-<section class="view" id="v-teoria">
-  <div class="vhead"><div class="kick">01 · Teoria</div><h2>Teoria por <em>assunto</em></h2><p>Definições, notação, um exemplo resolvido completo e as pegadinhas de cada conteúdo. Use os botões para pular de assunto. Cada seção tem vídeos indicados.</p></div>
-  <div class="stickybar"><div class="chips" id="tchips"></div></div>
+<!-- ================= PÁGINA DE MÓDULO (aulas / exercícios / vídeos) ================= -->
+<section class="page" id="p-topic" hidden>
+  <div class="breadcrumb" id="tpCrumb"></div>
+  <h1 class="page-title" id="tpTitle"></h1>
+  <p class="page-sub" id="tpSub"></p>
+  <nav class="tabs" id="tpTabs"></nav>
+  <div id="tpLessons">
 
-  <article class="tsec" id="t-conjuntos">
-    <header><h3>Teoria de <em>conjuntos</em></h3><span class="badge">1º bimestre</span></header>
-    <div class="def"><b>Pertinência × inclusão.</b> <code>x ∈ A</code> relaciona <i>elemento</i> com conjunto. <code>X ⊆ A</code> relaciona <i>conjunto</i> com conjunto: todo elemento de X está em A. <code>X ⊂ A</code> (subconjunto próprio): X ⊆ A e X ≠ A. O vazio ∅ não tem elementos e ∅ ⊆ A para todo A. |A| é a cardinalidade (nº de elementos).</div>
-    <h4>Operações</h4>
-    <div class="tscroll"><table class="tt">
-      <tr><th>Operação</th><th>Definição</th><th>A = {1,2,3}, B = {2,3,4}, U = {1,…,5}</th></tr>
-      <tr><td>União A ∪ B</td><td>{x | x ∈ A <b>ou</b> x ∈ B}</td><td>{1, 2, 3, 4}</td></tr>
-      <tr><td>Interseção A ∩ B</td><td>{x | x ∈ A <b>e</b> x ∈ B}</td><td>{2, 3}</td></tr>
-      <tr><td>Diferença A − B</td><td>{x | x ∈ A e x ∉ B}</td><td>{1} (e B − A = {4})</td></tr>
-      <tr><td>Complementar A′ (ou Aᶜ, Ā)</td><td>U − A = {x ∈ U | x ∉ A}</td><td>{4, 5}</td></tr>
-      <tr><td>Produto cartesiano A × B</td><td>{(a, b) | a ∈ A e b ∈ B} — pares <b>ordenados</b></td><td>9 pares: (1,2), (1,3), (1,4), (2,2), …</td></tr>
-      <tr><td>Conjunto das partes P(A)</td><td>{X | X ⊆ A} — os elementos são <b>conjuntos</b></td><td>8 subconjuntos (2³)</td></tr>
-    </table></div>
-    <h4>Propriedades que caem</h4>
-    <ul>
-      <li><b>De Morgan:</b> (A ∪ B)′ = A′ ∩ B′ e (A ∩ B)′ = A′ ∪ B′.</li>
-      <li><b>Distributivas:</b> A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) e A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).</li>
-      <li>A − B = A ∩ B′ (prova: x ∈ A − B ⇔ x ∈ A e x ∉ B ⇔ x ∈ A e x ∈ B′ ⇔ x ∈ A ∩ B′).</li>
-      <li><b>Contagem:</b> |A ∪ B| = |A| + |B| − |A ∩ B| · |A × B| = |A| · |B| · |P(A)| = 2<sup>|A|</sup>.</li>
-      <li>Para provar X = Y em discursiva: mostre X ⊆ Y <b>e</b> Y ⊆ X (dupla inclusão), tomando um elemento genérico.</li>
-    </ul>
-    <div class="worked"><b class="wt">Exemplo resolvido</b>
-      <p>Seja A = {a, b, c}. Escreva P(A) e decida V ou F: (i) ∅ ∈ P(A); (ii) {a} ∈ A; (iii) {a} ⊆ A; (iv) A ∈ P(A); (v) {{a}} ⊆ P(A).</p>
-      <div class="eq">P(A) = {∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}}  →  |P(A)| = 2³ = 8</div>
-      <p>(i) <span class="ok">V</span>: ∅ ⊆ A, logo ∅ é elemento de P(A). (ii) <span class="no">F</span>: os elementos de A são a, b, c — {a} não é um deles. (iii) <span class="ok">V</span>: o único elemento de {a} está em A. (iv) <span class="ok">V</span>: A ⊆ A. (v) <span class="ok">V</span>: o único elemento de {{a}} é {a}, que pertence a P(A).</p>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>|P(A)| = 2ⁿ inclui <b>∅ e o próprio A</b>. Sempre: ∅ ∈ P(A) e A ∈ P(A).</li>
-      <li>P(∅) = {∅} (tem 1 elemento!) e P({∅}) = {∅, {∅}}. ∅ ≠ {∅}.</li>
-      <li>A × B ≠ B × A (se A ≠ B e ambos não vazios): (1, x) ≠ (x, 1). Se A ou B = ∅, A × B = ∅.</li>
-      <li>∈ é para elemento, ⊆ é para conjunto: escrever "2 ⊆ A" está errado; o certo é "2 ∈ A" ou "{2} ⊆ A".</li>
-      <li>Complementar depende do universo U — sempre diga em relação a qual U.</li>
-    </ul></div>
-    <div class="watch" data-watch="conjuntos"></div>
-  </article>
+<!-- ===== CONJUNTOS ===== -->
+<article class="lesson" data-topic="conjuntos" data-n="1" data-title="Pertinência, inclusão e operações" data-short="Pertinência, inclusão e operações" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Pertinência × inclusão.</b> <span class="math">x ∈ A</span> relaciona <i>elemento</i> com conjunto. <span class="math">X ⊆ A</span> relaciona <i>conjunto</i> com conjunto: todo elemento de X está em A. <span class="math">X ⊂ A</span> (subconjunto próprio): X ⊆ A e X ≠ A. O vazio ∅ não tem elementos e ∅ ⊆ A para todo A. |A| é a cardinalidade (nº de elementos).</p></div>
+  <h2>Operações</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Operação</th><th>Definição</th><th>A = {1,2,3}, B = {2,3,4}, U = {1,…,5}</th></tr>
+    <tr><td>União A ∪ B</td><td>{x | x ∈ A <b>ou</b> x ∈ B}</td><td>{1, 2, 3, 4}</td></tr>
+    <tr><td>Interseção A ∩ B</td><td>{x | x ∈ A <b>e</b> x ∈ B}</td><td>{2, 3}</td></tr>
+    <tr><td>Diferença A − B</td><td>{x | x ∈ A e x ∉ B}</td><td>{1} (e B − A = {4})</td></tr>
+    <tr><td>Complementar A′ (ou Aᶜ, Ā)</td><td>U − A = {x ∈ U | x ∉ A}</td><td>{4, 5}</td></tr>
+    <tr><td>Produto cartesiano A × B</td><td>{(a, b) | a ∈ A e b ∈ B} — pares <b>ordenados</b></td><td>9 pares: (1,2), (1,3), (1,4), (2,2), …</td></tr>
+    <tr><td>Conjunto das partes P(A)</td><td>{X | X ⊆ A} — os elementos são <b>conjuntos</b></td><td>8 subconjuntos (2³)</td></tr>
+  </table></div>
+  <h2>Propriedades que caem</h2>
+  <ul>
+    <li><b>De Morgan:</b> <span class="math">(A ∪ B)′ = A′ ∩ B′</span> e <span class="math">(A ∩ B)′ = A′ ∪ B′</span>.</li>
+    <li><b>Distributivas:</b> <span class="math">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span> e <span class="math">A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</span>.</li>
+    <li><span class="math">A − B = A ∩ B′</span> (prova: x ∈ A − B ⇔ x ∈ A e x ∉ B ⇔ x ∈ A e x ∈ B′ ⇔ x ∈ A ∩ B′).</li>
+    <li><b>Contagem:</b> <span class="math">|A ∪ B| = |A| + |B| − |A ∩ B|</span> · <span class="math">|A × B| = |A| · |B|</span> · <span class="math">|P(A)| = 2<sup>|A|</sup></span>.</li>
+    <li>Para provar X = Y em discursiva: mostre X ⊆ Y <b>e</b> Y ⊆ X (dupla inclusão), tomando um elemento genérico.</li>
+  </ul>
+</article>
+<article class="lesson" data-topic="conjuntos" data-n="2" data-title="Exemplo resolvido: conjunto das partes" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido</p>
+    <p>Seja A = {a, b, c}. Escreva P(A) e decida V ou F: (i) ∅ ∈ P(A); (ii) {a} ∈ A; (iii) {a} ⊆ A; (iv) A ∈ P(A); (v) {{a}} ⊆ P(A).</p>
+    <div class="eq">P(A) = {∅, {a}, {b}, {c}, {a, b}, {a, c}, {b, c}, {a, b, c}}  →  |P(A)| = 2³ = 8</div>
+    <p>(i) <span class="ok">V</span>: ∅ ⊆ A, logo ∅ é elemento de P(A). (ii) <span class="no">F</span>: os elementos de A são a, b, c — {a} não é um deles. (iii) <span class="ok">V</span>: o único elemento de {a} está em A. (iv) <span class="ok">V</span>: A ⊆ A. (v) <span class="ok">V</span>: o único elemento de {{a}} é {a}, que pertence a P(A).</p>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Cada conjunto completo, entre chaves, e o universo U sempre que usar complementar. Em V ou F, justifique item por item pela definição (∈ para elemento, ⊆ para conjunto). Para provar uma igualdade de conjuntos, use a dupla inclusão com um elemento genérico x.</p></div>
+</article>
+<article class="lesson" data-topic="conjuntos" data-n="3" data-title="Pegadinhas de conjuntos" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>|P(A)| = 2ⁿ inclui <b>∅ e o próprio A</b>. Sempre: ∅ ∈ P(A) e A ∈ P(A).</li>
+    <li>P(∅) = {∅} (tem 1 elemento!) e P({∅}) = {∅, {∅}}. ∅ ≠ {∅}.</li>
+    <li>A × B ≠ B × A (se A ≠ B e ambos não vazios): (1, x) ≠ (x, 1). Se A ou B = ∅, A × B = ∅.</li>
+    <li>∈ é para elemento, ⊆ é para conjunto: escrever "2 ⊆ A" está errado; o certo é "2 ∈ A" ou "{2} ⊆ A".</li>
+    <li>Complementar depende do universo U — sempre diga em relação a qual U.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="conjuntos"></div>
+</article>
 
-  <article class="tsec" id="t-relacoes">
-    <header><h3><em>Relações</em> e fechos</h3><span class="badge">1º bimestre</span></header>
-    <div class="def"><b>Relação de A em B</b> é qualquer subconjunto R ⊆ A × B; escrevemos a R b quando (a, b) ∈ R. <b>Domínio</b> Dom(R) = {a | ∃ b, (a, b) ∈ R}; <b>imagem</b> Im(R) = {b | ∃ a, (a, b) ∈ R}; <b>inversa</b> R⁻¹ = {(b, a) | (a, b) ∈ R}. Uma <b>relação em A</b> (interna) é R ⊆ A × A.</div>
-    <p>Número de relações: de A em B existem 2<sup>|A|·|B|</sup>; em A (com |A| = n) existem 2<sup>n²</sup>.</p>
-    <h4>Três representações</h4>
-    <ul><li><b>Lista de pares</b> R = {(1, 2), …}.</li><li><b>Matriz</b> M<sub>R</sub>: linha a, coluna b vale 1 se (a, b) ∈ R.</li><li><b>Dígrafo</b> (só para relação em A): um vértice por elemento, uma seta a → b para cada par, e um <b>laço</b> para (a, a).</li></ul>
-    <h4>Propriedades (R em A)</h4>
-    <div class="tscroll"><table class="tt">
-      <tr><th>Propriedade</th><th>Definição</th><th>Na matriz / no dígrafo</th><th>Como negar</th></tr>
-      <tr><td>Reflexiva</td><td>∀ a ∈ A, (a, a) ∈ R</td><td>diagonal toda 1 / laço em todo vértice</td><td>exiba um a com (a, a) ∉ R</td></tr>
-      <tr><td>Simétrica</td><td>(a, b) ∈ R ⇒ (b, a) ∈ R</td><td>matriz simétrica / toda seta tem volta</td><td>(a, b) ∈ R e (b, a) ∉ R</td></tr>
-      <tr><td>Antissimétrica</td><td>(a, b) ∈ R e (b, a) ∈ R ⇒ a = b</td><td>nunca 1 nas posições (i, j) e (j, i) com i ≠ j</td><td>a ≠ b com (a, b), (b, a) ∈ R</td></tr>
-      <tr><td>Transitiva</td><td>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</td><td>todo caminho de 2 setas tem "atalho"</td><td>(a, b), (b, c) ∈ R e (a, c) ∉ R</td></tr>
-    </table></div>
-    <p><b>Equivalência</b> = reflexiva + simétrica + transitiva (gera classes de equivalência, que particionam A). <b>Ordem parcial</b> = reflexiva + antissimétrica + transitiva (veja Hasse).</p>
-    <h4>Fechos</h4>
-    <p>O fecho de R em relação a uma propriedade é a <b>menor</b> relação que contém R e tem a propriedade.</p>
-    <ul>
-      <li><b>Reflexivo:</b> r(R) = R ∪ Δ<sub>A</sub>, onde Δ<sub>A</sub> = {(a, a) | a ∈ A}. Só acrescente os laços que faltam.</li>
-      <li><b>Simétrico:</b> s(R) = R ∪ R⁻¹. Para cada (a, b) sem volta, acrescente (b, a).</li>
-      <li><b>Transitivo:</b> t(R) = R ∪ R² ∪ R³ ∪ … ∪ Rⁿ. Na prática: enquanto existir (a, b), (b, c) sem (a, c), acrescente (a, c), repetindo até nada mudar. <b>Warshall</b> faz isso na matriz: para k = 1, …, n, toda linha i que tem 1 na coluna k recebe "OU" da linha k.</li>
-    </ul>
-    <div class="worked"><b class="wt">Exemplo resolvido</b>
-      <p>A = {1, 2, 3, 4}, R = {(1, 2), (2, 2), (2, 3), (3, 4)}. Matriz, dígrafo, propriedades e os três fechos:</p>
-      <div data-relsol="1,2,3,4|(1,2),(2,2),(2,3),(3,4)"></div>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>Reflexiva exige (a, a) para <b>todo</b> a ∈ A. Ter alguns laços não basta.</li>
-      <li>A relação vazia (em A ≠ ∅) <b>não</b> é reflexiva, mas é simétrica, antissimétrica e transitiva (por vacuidade: não há par que viole).</li>
-      <li>Simétrica e antissimétrica não são opostas: R = {(1, 1), (2, 2)} é as duas; R = {(1, 2), (2, 1), (1, 3)} não é nenhuma.</li>
-      <li>Transitividade com volta: se (1, 2) e (2, 1) ∈ R, então (1, 1) <b>e</b> (2, 2) precisam estar em R.</li>
-      <li>No fecho transitivo, os pares novos podem gerar outros pares novos — repita até estabilizar.</li>
-    </ul></div>
-    <div class="watch" data-watch="relacoes"></div>
-  </article>
+<!-- ===== RELAÇÕES ===== -->
+<article class="lesson" data-topic="relacoes" data-n="1" data-title="Relações e suas propriedades" data-short="Relações e propriedades" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Relação de A em B</b> é qualquer subconjunto R ⊆ A × B; escrevemos a R b quando (a, b) ∈ R. <b>Domínio</b> Dom(R) = {a | ∃ b, (a, b) ∈ R}; <b>imagem</b> Im(R) = {b | ∃ a, (a, b) ∈ R}; <b>inversa</b> R⁻¹ = {(b, a) | (a, b) ∈ R}. Uma <b>relação em A</b> (interna) é R ⊆ A × A.</p></div>
+  <p>Número de relações: de A em B existem <span class="math">2<sup>|A|·|B|</sup></span>; em A (com |A| = n) existem <span class="math">2<sup>n²</sup></span>.</p>
+  <h2>Três representações</h2>
+  <ul><li><b>Lista de pares</b> R = {(1, 2), …}.</li><li><b>Matriz</b> M<sub>R</sub>: linha a, coluna b vale 1 se (a, b) ∈ R.</li><li><b>Dígrafo</b> (só para relação em A): um vértice por elemento, uma seta a → b para cada par, e um <b>laço</b> para (a, a).</li></ul>
+  <h2>Propriedades (R em A)</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Propriedade</th><th>Definição</th><th>Na matriz / no dígrafo</th><th>Como negar</th></tr>
+    <tr><td>Reflexiva</td><td>∀ a ∈ A, (a, a) ∈ R</td><td>diagonal toda 1 / laço em todo vértice</td><td>exiba um a com (a, a) ∉ R</td></tr>
+    <tr><td>Simétrica</td><td>(a, b) ∈ R ⇒ (b, a) ∈ R</td><td>matriz simétrica / toda seta tem volta</td><td>(a, b) ∈ R e (b, a) ∉ R</td></tr>
+    <tr><td>Antissimétrica</td><td>(a, b) ∈ R e (b, a) ∈ R ⇒ a = b</td><td>nunca 1 nas posições (i, j) e (j, i) com i ≠ j</td><td>a ≠ b com (a, b), (b, a) ∈ R</td></tr>
+    <tr><td>Transitiva</td><td>(a, b), (b, c) ∈ R ⇒ (a, c) ∈ R</td><td>todo caminho de 2 setas tem "atalho"</td><td>(a, b), (b, c) ∈ R e (a, c) ∉ R</td></tr>
+  </table></div>
+  <p><b>Equivalência</b> = reflexiva + simétrica + transitiva (gera classes de equivalência, que particionam A). <b>Ordem parcial</b> = reflexiva + antissimétrica + transitiva (veja o módulo de Hasse).</p>
+</article>
+<article class="lesson" data-topic="relacoes" data-n="2" data-title="Fechos reflexivo, simétrico e transitivo" data-short="Fechos" data-kind="Teoria">
+  <p>O fecho de R em relação a uma propriedade é a <b>menor</b> relação que contém R e tem a propriedade.</p>
+  <ul>
+    <li><b>Reflexivo:</b> <span class="math">r(R) = R ∪ Δ<sub>A</sub></span>, onde Δ<sub>A</sub> = {(a, a) | a ∈ A}. Só acrescente os laços que faltam.</li>
+    <li><b>Simétrico:</b> <span class="math">s(R) = R ∪ R⁻¹</span>. Para cada (a, b) sem volta, acrescente (b, a).</li>
+    <li><b>Transitivo:</b> <span class="math">t(R) = R ∪ R² ∪ R³ ∪ … ∪ Rⁿ</span>. Na prática: enquanto existir (a, b), (b, c) sem (a, c), acrescente (a, c), repetindo até nada mudar. <b>Warshall</b> faz isso na matriz: para k = 1, …, n, toda linha i que tem 1 na coluna k recebe "OU" da linha k.</li>
+  </ul>
+  <div class="callout tip"><p class="callout-title">Dica</p><p>No fecho transitivo, os pares novos podem gerar outros pares novos — repita até estabilizar. Use a ferramenta de Relações para conferir seus fechos com qualquer conjunto.</p></div>
+</article>
+<article class="lesson" data-topic="relacoes" data-n="3" data-title="Exemplo resolvido: matriz, dígrafo e fechos" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido</p>
+    <p>A = {1, 2, 3, 4}, R = {(1, 2), (2, 2), (2, 3), (3, 4)}. Matriz, dígrafo, propriedades e os três fechos:</p>
+    <div data-relsol="1,2,3,4|(1,2),(2,2),(2,3),(3,4)"></div>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Para cada propriedade: "Sim" com a definição verificada, ou "Não" com um contraexemplo concreto (o par exato que falta). Nos fechos, liste os pares acrescentados em cada etapa antes de escrever a relação final.</p></div>
+</article>
+<article class="lesson" data-topic="relacoes" data-n="4" data-title="Pegadinhas de relações" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>Reflexiva exige (a, a) para <b>todo</b> a ∈ A. Ter alguns laços não basta.</li>
+    <li>A relação vazia (em A ≠ ∅) <b>não</b> é reflexiva, mas é simétrica, antissimétrica e transitiva (por vacuidade: não há par que viole).</li>
+    <li>Simétrica e antissimétrica não são opostas: R = {(1, 1), (2, 2)} é as duas; R = {(1, 2), (2, 1), (1, 3)} não é nenhuma.</li>
+    <li>Transitividade com volta: se (1, 2) e (2, 1) ∈ R, então (1, 1) <b>e</b> (2, 2) precisam estar em R.</li>
+    <li>No fecho transitivo, os pares novos podem gerar outros pares novos — repita até estabilizar.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="relacoes"></div>
+</article>
 
-  <article class="tsec" id="t-hasse">
-    <header><h3>Ordem parcial e <em>Hasse</em></h3><span class="badge">1º bimestre</span></header>
-    <div class="def"><b>Ordem parcial</b> em A: relação reflexiva, antissimétrica e transitiva (notação ≼). (A, ≼) é um <b>poset</b>. a e b são <b>comparáveis</b> se a ≼ b ou b ≼ a; se todos forem comparáveis, a ordem é <b>total</b>. Exemplos: ≤ em ℝ (total), divisibilidade | em ℕ* (parcial), ⊆ em P(A) (parcial).</div>
-    <h4>Como desenhar o diagrama de Hasse</h4>
-    <ol><li>Desenhe o dígrafo da ordem.</li><li><b>Tire os laços</b> (a reflexividade está subentendida).</li><li><b>Tire as arestas transitivas</b>: se a ≼ b ≼ c, a aresta a → c sai. Ficam só as de <b>cobertura</b> (b cobre a se a ≺ b e não existe c com a ≺ c ≺ b).</li><li>Posicione cada elemento <b>acima</b> dos que ele cobre e <b>tire as setas</b> (todas apontam para cima).</li></ol>
-    <h4>Elementos notáveis</h4>
-    <ul><li><b>Minimal:</b> ninguém abaixo dele. <b>Maximal:</b> ninguém acima.</li><li><b>Mínimo (menor elemento):</b> está abaixo de <i>todos</i>. <b>Máximo:</b> acima de todos. Se existem, são únicos.</li><li>Pode haver vários minimais e nenhum mínimo (ex.: {2, 3, 4, 6} com divisibilidade: minimais 2 e 3).</li></ul>
-    <div class="worked"><b class="wt">Exemplo resolvido</b>
-      <p>Hasse de (D(12), |), onde D(12) = {1, 2, 3, 4, 6, 12}:</p>
-      <div data-poset="1,2,3,4,6,12"></div>
-      <p>Outro clássico: (P({a, b, c}), ⊆) vira um "cubo" — cada subconjunto fica ligado aos que têm um elemento a mais.</p>
-      <div data-hassesub="a,b,c"></div>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>No Hasse <b>não</b> se desenham laços, setas nem arestas transitivas (1 — 4 não aparece em D(12): 1 | 2 | 4).</li>
-      <li>"<" não é ordem parcial (não é reflexiva); divisibilidade em ℤ não é antissimétrica (2 | −2 e −2 | 2).</li>
-      <li>Minimal ≠ mínimo. Máximo só existe se for comparável com todos.</li>
-      <li>Elementos no mesmo nível não precisam ser incomparáveis só por estarem lado a lado — confira as arestas.</li>
-    </ul></div>
-    <div class="watch" data-watch="hasse"></div>
-  </article>
+<!-- ===== HASSE ===== -->
+<article class="lesson" data-topic="hasse" data-n="1" data-title="Ordem parcial e diagrama de Hasse" data-short="Ordem parcial e Hasse" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Ordem parcial</b> em A: relação reflexiva, antissimétrica e transitiva (notação ≼). (A, ≼) é um <b>poset</b>. a e b são <b>comparáveis</b> se a ≼ b ou b ≼ a; se todos forem comparáveis, a ordem é <b>total</b>. Exemplos: ≤ em ℝ (total), divisibilidade | em ℕ* (parcial), ⊆ em P(A) (parcial).</p></div>
+  <h2>Como desenhar o diagrama de Hasse</h2>
+  <ol><li>Desenhe o dígrafo da ordem.</li><li><b>Tire os laços</b> (a reflexividade está subentendida).</li><li><b>Tire as arestas transitivas</b>: se a ≼ b ≼ c, a aresta a → c sai. Ficam só as de <b>cobertura</b> (b cobre a se a ≺ b e não existe c com a ≺ c ≺ b).</li><li>Posicione cada elemento <b>acima</b> dos que ele cobre e <b>tire as setas</b> (todas apontam para cima).</li></ol>
+  <h2>Elementos notáveis</h2>
+  <ul><li><b>Minimal:</b> ninguém abaixo dele. <b>Maximal:</b> ninguém acima.</li><li><b>Mínimo (menor elemento):</b> está abaixo de <i>todos</i>. <b>Máximo:</b> acima de todos. Se existem, são únicos.</li><li>Pode haver vários minimais e nenhum mínimo (ex.: {2, 3, 4, 6} com divisibilidade: minimais 2 e 3).</li></ul>
+</article>
+<article class="lesson" data-topic="hasse" data-n="2" data-title="Exemplos resolvidos: D(12) e P({a, b, c})" data-short="Exemplos resolvidos" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido</p>
+    <p>Hasse de (D(12), |), onde D(12) = {1, 2, 3, 4, 6, 12}:</p>
+    <div data-poset="1,2,3,4,6,12"></div>
+  </div>
+  <div class="worked"><p class="worked-title">Outro clássico</p>
+    <p>(P({a, b, c}), ⊆) vira um "cubo" — cada subconjunto fica ligado aos que têm um elemento a mais.</p>
+    <div data-hassesub="a,b,c"></div>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Primeiro prove que é ordem parcial (reflexiva, antissimétrica, transitiva). Depois diga quais arestas saíram (laços e transitivas), desenhe com os menores embaixo e liste minimais, maximais, mínimo e máximo — dizendo "não existe" quando for o caso.</p></div>
+</article>
+<article class="lesson" data-topic="hasse" data-n="3" data-title="Pegadinhas de Hasse" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>No Hasse <b>não</b> se desenham laços, setas nem arestas transitivas (1 — 4 não aparece em D(12): 1 | 2 | 4).</li>
+    <li>"&lt;" não é ordem parcial (não é reflexiva); divisibilidade em ℤ não é antissimétrica (2 | −2 e −2 | 2).</li>
+    <li>Minimal ≠ mínimo. Máximo só existe se for comparável com todos.</li>
+    <li>Elementos no mesmo nível não precisam ser incomparáveis só por estarem lado a lado — confira as arestas.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="hasse"></div>
+</article>
 
-  <article class="tsec" id="t-mdc">
-    <header><h3><em>MDC</em> e MMC</h3><span class="badge">1º bimestre</span></header>
-    <div class="def"><b>Divisibilidade:</b> a | b ⇔ existe k ∈ ℤ com b = a·k. <b>mdc(a, b)</b> é o maior inteiro positivo que divide a e b; <b>mmc(a, b)</b> é o menor inteiro positivo múltiplo de a e de b. Se mdc(a, b) = 1, a e b são <b>primos entre si</b>.</div>
-    <h4>Algoritmo de Euclides</h4>
-    <p>Baseado em: se a = b·q + r, então mdc(a, b) = mdc(b, r). Divida, troque (divisor vira dividendo, resto vira divisor) e repita; o <b>último resto não nulo</b> é o mdc.</p>
-    <h4>Fatoração</h4>
-    <p>mdc = primos <b>comuns</b> com o <b>menor</b> expoente; mmc = <b>todos</b> os primos com o <b>maior</b> expoente. Relação fundamental (dois números positivos): <b>mdc(a, b) · mmc(a, b) = a · b</b>.</p>
-    <h4>Identidade de Bézout</h4>
-    <p>Existem inteiros x, y com a·x + b·y = mdc(a, b). Obtidos "voltando" o Euclides (ou pela tabela estendida). É a base para achar inverso modular.</p>
-    <div class="worked"><b class="wt">Exemplo resolvido · a = 252, b = 198</b><div data-mdc="252,198"></div></div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>mdc(a, 0) = a e mdc(a, 1) = 1. Se a | b, mdc(a, b) = a e mmc(a, b) = b.</li>
-      <li>mdc · mmc = a · b vale para <b>dois</b> números; para três não vale em geral.</li>
-      <li>Primos entre si ⇒ mmc = produto. Ex.: mmc(8, 15) = 120.</li>
-      <li>Problemas: "maior pedaço igual / maior grupo" → mdc; "quando coincidem de novo" → mmc.</li>
-    </ul></div>
-    <div class="watch" data-watch="mdc"></div>
-  </article>
+<!-- ===== MDC ===== -->
+<article class="lesson" data-topic="mdc" data-n="1" data-title="Divisibilidade, Euclides e Bézout" data-short="Euclides, fatoração e Bézout" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Divisibilidade:</b> a | b ⇔ existe k ∈ ℤ com b = a·k. <b>mdc(a, b)</b> é o maior inteiro positivo que divide a e b; <b>mmc(a, b)</b> é o menor inteiro positivo múltiplo de a e de b. Se mdc(a, b) = 1, a e b são <b>primos entre si</b>.</p></div>
+  <h2>Algoritmo de Euclides</h2>
+  <p>Baseado em: se <span class="math">a = b·q + r</span>, então <span class="math">mdc(a, b) = mdc(b, r)</span>. Divida, troque (divisor vira dividendo, resto vira divisor) e repita; o <b>último resto não nulo</b> é o mdc.</p>
+  <h2>Fatoração</h2>
+  <p>mdc = primos <b>comuns</b> com o <b>menor</b> expoente; mmc = <b>todos</b> os primos com o <b>maior</b> expoente. Relação fundamental (dois números positivos): <span class="math"><b>mdc(a, b) · mmc(a, b) = a · b</b></span>.</p>
+  <h2>Identidade de Bézout</h2>
+  <p>Existem inteiros x, y com <span class="math">a·x + b·y = mdc(a, b)</span>. Obtidos "voltando" o Euclides (ou pela tabela estendida). É a base para achar inverso modular.</p>
+</article>
+<article class="lesson" data-topic="mdc" data-n="2" data-title="Exemplo resolvido: mdc(252, 198)" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido · a = 252, b = 198</p><div data-mdc="252,198"></div></div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>A tabela do Euclides com todas as divisões (dividendo = divisor · quociente + resto), indique o último resto não nulo e confira o resultado com mdc · mmc = a · b. Em problemas, diga por que é mdc ("maior pedaço igual") ou mmc ("quando coincidem de novo").</p></div>
+</article>
+<article class="lesson" data-topic="mdc" data-n="3" data-title="Pegadinhas de MDC e MMC" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>mdc(a, 0) = a e mdc(a, 1) = 1. Se a | b, mdc(a, b) = a e mmc(a, b) = b.</li>
+    <li>mdc · mmc = a · b vale para <b>dois</b> números; para três não vale em geral.</li>
+    <li>Primos entre si ⇒ mmc = produto. Ex.: mmc(8, 15) = 120.</li>
+    <li>Problemas: "maior pedaço igual / maior grupo" → mdc; "quando coincidem de novo" → mmc.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="mdc"></div>
+</article>
 
-  <article class="tsec" id="t-congruencia">
-    <header><h3><em>Congruência</em> modular</h3><span class="badge">1º bimestre</span></header>
-    <div class="def"><b>a ≡ b (mod n)</b> ⇔ n | (a − b) ⇔ a e b deixam o <b>mesmo resto</b> na divisão por n (n ≥ 2). Ex.: 38 ≡ 14 (mod 6) pois 38 − 14 = 24 = 6·4.</div>
-    <h4>Propriedades</h4>
-    <ul>
-      <li>≡ (mod n) é uma <b>relação de equivalência</b> em ℤ: reflexiva (n | 0), simétrica (n | (a−b) ⇒ n | (b−a)), transitiva (somando as diferenças).</li>
-      <li>Se a ≡ b e c ≡ d (mod n): a + c ≡ b + d, a·c ≡ b·d e aᵏ ≡ bᵏ (mod n). Por isso podemos <b>reduzir</b> os números antes de operar.</li>
-      <li><b>Classes residuais</b> mod n: [0], [1], …, [n − 1], com [r] = {r + kn | k ∈ ℤ}. Elas particionam ℤ (ℤₙ).</li>
-      <li><b>Inverso</b>: a tem inverso mod n ⇔ mdc(a, n) = 1 (Bézout: a·x + n·y = 1 ⇒ a·x ≡ 1).</li>
-      <li><b>ax ≡ b (mod n)</b>: seja d = mdc(a, n). Se d ∤ b, não há solução; se d | b, há exatamente d soluções mod n (divida tudo por d e use o inverso).</li>
-      <li><b>Pequeno Teorema de Fermat:</b> p primo e p ∤ a ⇒ a<sup>p−1</sup> ≡ 1 (mod p).</li>
-    </ul>
-    <div class="worked"><b class="wt">Exemplo 1 · resto de 3¹⁰⁰ por 7</b><div data-pow="3,100,7"></div></div>
-    <div class="worked"><b class="wt">Exemplo 2 · resolver 6x ≡ 4 (mod 10)</b><div data-lincong="6,4,10"></div></div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>Resto é sempre 0 ≤ r &lt; n, mesmo para negativos: −17 = 5·(−4) + 3 ⇒ −17 ≡ 3 (mod 5), não −2.</li>
-      <li>Não se "divide" congruência à toa: 6x ≡ 4 (mod 10) <b>não</b> vira 3x ≡ 2 (mod 10); vira 3x ≡ 2 (mod 5) (divide o módulo também).</li>
-      <li>Para potências grandes, procure o ciclo (aᵈ ≡ 1) e reduza o expoente mod d.</li>
-      <li>Último algarismo = resto mod 10.</li>
-    </ul></div>
-    <div class="watch" data-watch="congruencia"></div>
-  </article>
+<!-- ===== CONGRUÊNCIA ===== -->
+<article class="lesson" data-topic="congruencia" data-n="1" data-title="Congruência modular e propriedades" data-short="Definição e propriedades" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>a ≡ b (mod n)</b> ⇔ n | (a − b) ⇔ a e b deixam o <b>mesmo resto</b> na divisão por n (n ≥ 2). Ex.: 38 ≡ 14 (mod 6) pois 38 − 14 = 24 = 6·4.</p></div>
+  <h2>Propriedades</h2>
+  <ul>
+    <li>≡ (mod n) é uma <b>relação de equivalência</b> em ℤ: reflexiva (n | 0), simétrica (n | (a−b) ⇒ n | (b−a)), transitiva (somando as diferenças).</li>
+    <li>Se a ≡ b e c ≡ d (mod n): <span class="math">a + c ≡ b + d</span>, <span class="math">a·c ≡ b·d</span> e <span class="math">aᵏ ≡ bᵏ (mod n)</span>. Por isso podemos <b>reduzir</b> os números antes de operar.</li>
+    <li><b>Classes residuais</b> mod n: [0], [1], …, [n − 1], com [r] = {r + kn | k ∈ ℤ}. Elas particionam ℤ (ℤₙ).</li>
+    <li><b>Inverso</b>: a tem inverso mod n ⇔ mdc(a, n) = 1 (Bézout: a·x + n·y = 1 ⇒ a·x ≡ 1).</li>
+    <li><b>ax ≡ b (mod n)</b>: seja d = mdc(a, n). Se d ∤ b, não há solução; se d | b, há exatamente d soluções mod n (divida tudo por d e use o inverso).</li>
+    <li><b>Pequeno Teorema de Fermat:</b> p primo e p ∤ a ⇒ <span class="math">a<sup>p−1</sup> ≡ 1 (mod p)</span>.</li>
+  </ul>
+</article>
+<article class="lesson" data-topic="congruencia" data-n="2" data-title="Exemplos resolvidos: potências e equações" data-short="Exemplos resolvidos" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo 1 · resto de 3¹⁰⁰ por 7</p><div data-pow="3,100,7"></div></div>
+  <div class="worked"><p class="worked-title">Exemplo 2 · resolver 6x ≡ 4 (mod 10)</p><div data-lincong="6,4,10"></div></div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>"mod n" em toda linha, as potências até encontrar o ciclo (aᵈ ≡ 1) e a redução do expoente. Na equação, calcule d = mdc(a, n), diga se d | b e quantas soluções existem, e confira cada solução substituindo na congruência.</p></div>
+</article>
+<article class="lesson" data-topic="congruencia" data-n="3" data-title="Pegadinhas de congruência" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>Resto é sempre 0 ≤ r &lt; n, mesmo para negativos: −17 = 5·(−4) + 3 ⇒ −17 ≡ 3 (mod 5), não −2.</li>
+    <li>Não se "divide" congruência à toa: 6x ≡ 4 (mod 10) <b>não</b> vira 3x ≡ 2 (mod 10); vira 3x ≡ 2 (mod 5) (divide o módulo também).</li>
+    <li>Para potências grandes, procure o ciclo (aᵈ ≡ 1) e reduza o expoente mod d.</li>
+    <li>Último algarismo = resto mod 10.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="congruencia"></div>
+</article>
 
-  <article class="tsec" id="t-funcoes">
-    <header><h3><em>Funções</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>Função f: A → B</b> é uma relação de A em B em que <b>todo</b> elemento de A tem <b>exatamente uma</b> imagem em B. A = <b>domínio</b> D(f), B = <b>contradomínio</b> CD(f), Im(f) = {f(a) | a ∈ A} ⊆ B.</div>
-    <div class="tscroll"><table class="tt">
-      <tr><th>Tipo</th><th>Definição</th><th>Como provar</th><th>Como refutar</th></tr>
-      <tr><td>Injetora</td><td>a₁ ≠ a₂ ⇒ f(a₁) ≠ f(a₂)</td><td>suponha f(x₁) = f(x₂) e conclua x₁ = x₂</td><td>x₁ ≠ x₂ com f(x₁) = f(x₂)</td></tr>
-      <tr><td>Sobrejetora</td><td>Im(f) = CD(f)</td><td>dado y ∈ B qualquer, encontre x com f(x) = y</td><td>um y ∈ B sem pré-imagem</td></tr>
-      <tr><td>Bijetora</td><td>injetora e sobrejetora</td><td>prove as duas</td><td>refute uma</td></tr>
-    </table></div>
-    <ul><li>Conjuntos finitos: injetora exige |A| ≤ |B|; sobrejetora exige |A| ≥ |B|; bijetora exige |A| = |B|.</li><li>Nº de funções de A em B: |B|<sup>|A|</sup>. Nº de bijeções de A em A: n!.</li><li>Domínio de função real: denominador ≠ 0; radicando de raiz de índice par ≥ 0.</li></ul>
-    <div class="worked"><b class="wt">Exemplo resolvido</b>
-      <p>(a) f: ℝ → ℝ, f(x) = 2x + 3 é bijetora. (b) g: ℝ → ℝ, g(x) = x² não é injetora nem sobrejetora.</p>
-      <div class="eq">(a) Injetora: f(x₁) = f(x₂) ⇒ 2x₁ + 3 = 2x₂ + 3 ⇒ 2x₁ = 2x₂ ⇒ x₁ = x₂ ✓<br>&nbsp;&nbsp;&nbsp;&nbsp;Sobrejetora: dado y ∈ ℝ, x = (y − 3)/2 ∈ ℝ e f(x) = 2·(y − 3)/2 + 3 = y ✓<br>(b) g(−2) = g(2) = 4 com −2 ≠ 2 ⇒ não injetora;<br>&nbsp;&nbsp;&nbsp;&nbsp;y = −1 não tem pré-imagem (x² ≥ 0) ⇒ não sobrejetora; Im(g) = [0, +∞).</div>
-      <p>Restringindo para g: [0, +∞) → [0, +∞), g passa a ser bijetora.</p>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>Imagem ≠ contradomínio. Sobrejetividade <b>depende do contradomínio</b> escolhido.</li>
-      <li>Elemento de A sem imagem, ou com duas imagens ⇒ <b>não é função</b>. Elementos de B "sobrando" ou repetidos não impedem de ser função.</li>
-      <li>Para refutar basta <b>um</b> contraexemplo numérico; para provar, use x₁, x₂ genéricos.</li>
-    </ul></div>
-    <div class="watch" data-watch="funcoes"></div>
-  </article>
+<!-- ===== FUNÇÕES ===== -->
+<article class="lesson" data-topic="funcoes" data-n="1" data-title="Domínio, imagem e classificação" data-short="Domínio, imagem e classificação" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Função f: A → B</b> é uma relação de A em B em que <b>todo</b> elemento de A tem <b>exatamente uma</b> imagem em B. A = <b>domínio</b> D(f), B = <b>contradomínio</b> CD(f), Im(f) = {f(a) | a ∈ A} ⊆ B.</p></div>
+  <div class="table-wrap"><table>
+    <tr><th>Tipo</th><th>Definição</th><th>Como provar</th><th>Como refutar</th></tr>
+    <tr><td>Injetora</td><td>a₁ ≠ a₂ ⇒ f(a₁) ≠ f(a₂)</td><td>suponha f(x₁) = f(x₂) e conclua x₁ = x₂</td><td>x₁ ≠ x₂ com f(x₁) = f(x₂)</td></tr>
+    <tr><td>Sobrejetora</td><td>Im(f) = CD(f)</td><td>dado y ∈ B qualquer, encontre x com f(x) = y</td><td>um y ∈ B sem pré-imagem</td></tr>
+    <tr><td>Bijetora</td><td>injetora e sobrejetora</td><td>prove as duas</td><td>refute uma</td></tr>
+  </table></div>
+  <ul><li>Conjuntos finitos: injetora exige |A| ≤ |B|; sobrejetora exige |A| ≥ |B|; bijetora exige |A| = |B|.</li><li>Nº de funções de A em B: <span class="math">|B|<sup>|A|</sup></span>. Nº de bijeções de A em A: <span class="math">n!</span>.</li><li>Domínio de função real: denominador ≠ 0; radicando de raiz de índice par ≥ 0.</li></ul>
+</article>
+<article class="lesson" data-topic="funcoes" data-n="2" data-title="Exemplo resolvido: provar e refutar" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido</p>
+    <p>(a) f: ℝ → ℝ, f(x) = 2x + 3 é bijetora. (b) g: ℝ → ℝ, g(x) = x² não é injetora nem sobrejetora.</p>
+    <div class="eq">(a) Injetora: f(x₁) = f(x₂) ⇒ 2x₁ + 3 = 2x₂ + 3 ⇒ 2x₁ = 2x₂ ⇒ x₁ = x₂ ✓<br>&nbsp;&nbsp;&nbsp;&nbsp;Sobrejetora: dado y ∈ ℝ, x = (y − 3)/2 ∈ ℝ e f(x) = 2·(y − 3)/2 + 3 = y ✓<br>(b) g(−2) = g(2) = 4 com −2 ≠ 2 ⇒ não injetora;<br>&nbsp;&nbsp;&nbsp;&nbsp;y = −1 não tem pré-imagem (x² ≥ 0) ⇒ não sobrejetora; Im(g) = [0, +∞).</div>
+    <p>Restringindo para g: [0, +∞) → [0, +∞), g passa a ser bijetora.</p>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Domínio e contradomínio sempre. Para provar injetora ou sobrejetora use elementos genéricos (x₁, x₂ ou y qualquer); para negar, basta um contraexemplo numérico explícito.</p></div>
+</article>
+<article class="lesson" data-topic="funcoes" data-n="3" data-title="Pegadinhas de funções" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>Imagem ≠ contradomínio. Sobrejetividade <b>depende do contradomínio</b> escolhido.</li>
+    <li>Elemento de A sem imagem, ou com duas imagens ⇒ <b>não é função</b>. Elementos de B "sobrando" ou repetidos não impedem de ser função.</li>
+    <li>Para refutar basta <b>um</b> contraexemplo numérico; para provar, use x₁, x₂ genéricos.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="funcoes"></div>
+</article>
 
-  <article class="tsec" id="t-inversa">
-    <header><h3>Função <em>inversa</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>f⁻¹: B → A</b> é a inversa de f: A → B se f⁻¹(y) = x ⇔ f(x) = y. Ela existe <b>se e somente se f é bijetora</b>. Vale f⁻¹ ∘ f = id<sub>A</sub> e f ∘ f⁻¹ = id<sub>B</sub>; D(f⁻¹) = Im(f) e Im(f⁻¹) = D(f).</div>
-    <h4>Roteiro</h4>
-    <ol><li>Justifique que f é bijetora (ou restrinja domínio/contradomínio).</li><li>Escreva y = f(x) e <b>isole x</b>.</li><li>Troque x ↔ y: obtenha f⁻¹(x).</li><li>Confira: f(f⁻¹(x)) = x. O gráfico de f⁻¹ é o simétrico do de f em relação à reta y = x.</li></ol>
-    <p>Em conjuntos finitos, f⁻¹ é obtida invertendo cada par: (a, b) ↦ (b, a).</p>
-    <div class="worked"><b class="wt">Exemplo resolvido · f(x) = (2x + 1)/(x − 3)</b>
-      <div class="eq">D(f) = ℝ − {3}<br>y = (2x + 1)/(x − 3) ⇒ y(x − 3) = 2x + 1 ⇒ xy − 3y = 2x + 1<br>xy − 2x = 3y + 1 ⇒ x(y − 2) = 3y + 1 ⇒ x = (3y + 1)/(y − 2)<br>f⁻¹(x) = (3x + 1)/(x − 2), &nbsp;D(f⁻¹) = ℝ − {2} = Im(f)<br>Conferência: f(0) = −1/3 e f⁻¹(−1/3) = (−1 + 1)/(−1/3 − 2) = 0 ✓</div>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>f⁻¹(x) <b>não</b> é 1/f(x). O "−1" é notação de inversa, não expoente.</li>
-      <li>x² em ℝ não tem inversa; com domínio [0, +∞) e contradomínio [0, +∞), a inversa é √x.</li>
-      <li>Não esqueça de dar o domínio de f⁻¹ (é a imagem de f).</li>
-    </ul></div>
-    <div class="watch" data-watch="inversa"></div>
-  </article>
+<!-- ===== INVERSA ===== -->
+<article class="lesson" data-topic="inversa" data-n="1" data-title="Quando existe e como calcular a inversa" data-short="Existência e roteiro" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>f⁻¹: B → A</b> é a inversa de f: A → B se f⁻¹(y) = x ⇔ f(x) = y. Ela existe <b>se e somente se f é bijetora</b>. Vale f⁻¹ ∘ f = id<sub>A</sub> e f ∘ f⁻¹ = id<sub>B</sub>; D(f⁻¹) = Im(f) e Im(f⁻¹) = D(f).</p></div>
+  <h2>Roteiro</h2>
+  <ol><li>Justifique que f é bijetora (ou restrinja domínio/contradomínio).</li><li>Escreva y = f(x) e <b>isole x</b>.</li><li>Troque x ↔ y: obtenha f⁻¹(x).</li><li>Confira: f(f⁻¹(x)) = x. O gráfico de f⁻¹ é o simétrico do de f em relação à reta y = x.</li></ol>
+  <p>Em conjuntos finitos, f⁻¹ é obtida invertendo cada par: (a, b) ↦ (b, a).</p>
+</article>
+<article class="lesson" data-topic="inversa" data-n="2" data-title="Exemplo resolvido: f(x) = (2x + 1)/(x − 3)" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido · f(x) = (2x + 1)/(x − 3)</p>
+    <div class="eq">D(f) = ℝ − {3}<br>y = (2x + 1)/(x − 3) ⇒ y(x − 3) = 2x + 1 ⇒ xy − 3y = 2x + 1<br>xy − 2x = 3y + 1 ⇒ x(y − 2) = 3y + 1 ⇒ x = (3y + 1)/(y − 2)<br>f⁻¹(x) = (3x + 1)/(x − 2), &nbsp;D(f⁻¹) = ℝ − {2} = Im(f)<br>Conferência: f(0) = −1/3 e f⁻¹(−1/3) = (−1 + 1)/(−1/3 − 2) = 0 ✓</div>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Por que f é bijetora, cada passo do isolamento de x, a troca x ↔ y, o domínio de f⁻¹ (que é a imagem de f) e a conferência f(f⁻¹(x)) = x ou um teste numérico.</p></div>
+</article>
+<article class="lesson" data-topic="inversa" data-n="3" data-title="Pegadinhas da função inversa" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>f⁻¹(x) <b>não</b> é 1/f(x). O "−1" é notação de inversa, não expoente.</li>
+    <li>x² em ℝ não tem inversa; com domínio [0, +∞) e contradomínio [0, +∞), a inversa é √x.</li>
+    <li>Não esqueça de dar o domínio de f⁻¹ (é a imagem de f).</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="inversa"></div>
+</article>
 
-  <article class="tsec" id="t-composta">
-    <header><h3>Função <em>composta</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>(g ∘ f)(x) = g(f(x))</b>: aplica-se <b>primeiro f</b>, depois g. Só faz sentido quando Im(f) ⊆ D(g); o domínio de g ∘ f é {x ∈ D(f) | f(x) ∈ D(g)}.</div>
-    <ul><li><b>Não é comutativa</b>: em geral g ∘ f ≠ f ∘ g. <b>É associativa</b>: h ∘ (g ∘ f) = (h ∘ g) ∘ f.</li><li>f ∘ id = id ∘ f = f. Se f e g são bijetoras: (g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹ (ordem trocada).</li><li>Composta de injetoras é injetora; de sobrejetoras é sobrejetora.</li></ul>
-    <div class="worked"><b class="wt">Exemplo resolvido · f(x) = 2x + 1, g(x) = x² − 3</b>
-      <div class="eq">(f ∘ g)(x) = f(x² − 3) = 2(x² − 3) + 1 = 2x² − 5<br>(g ∘ f)(x) = g(2x + 1) = (2x + 1)² − 3 = 4x² + 4x − 2<br>(f ∘ g)(2) = 3 e (g ∘ f)(2) = 22 ⇒ f ∘ g ≠ g ∘ f</div>
-      <p><b>Achar uma função "de dentro":</b> se f(x) = 3x − 2 e (f ∘ g)(x) = 6x + 7, então 3g(x) − 2 = 6x + 7 ⇒ g(x) = 2x + 3.</p>
-      <p><b>Achar a "de fora":</b> se f(x + 2) = x² + 4x, faça t = x + 2 (x = t − 2): f(t) = (t − 2)² + 4(t − 2) = t² − 4 ⇒ f(x) = x² − 4.</p>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>Leia g ∘ f da direita para a esquerda: f primeiro.</li>
-      <li>Domínio da composta: f(x) = √x, g(x) = x − 4 ⇒ (f ∘ g)(x) = √(x − 4) com domínio [4, +∞), mas (g ∘ f)(x) = √x − 4 com domínio [0, +∞).</li>
-      <li>Substitua com parênteses: g(2x + 1) = (2x + 1)² − 3, não 2x + 1² − 3.</li>
-    </ul></div>
-    <div class="watch" data-watch="composta"></div>
-  </article>
+<!-- ===== COMPOSTA ===== -->
+<article class="lesson" data-topic="composta" data-n="1" data-title="Definição e propriedades da composta" data-short="Definição e propriedades" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>(g ∘ f)(x) = g(f(x))</b>: aplica-se <b>primeiro f</b>, depois g. Só faz sentido quando Im(f) ⊆ D(g); o domínio de g ∘ f é {x ∈ D(f) | f(x) ∈ D(g)}.</p></div>
+  <ul><li><b>Não é comutativa</b>: em geral g ∘ f ≠ f ∘ g. <b>É associativa</b>: h ∘ (g ∘ f) = (h ∘ g) ∘ f.</li><li>f ∘ id = id ∘ f = f. Se f e g são bijetoras: <span class="math">(g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹</span> (ordem trocada).</li><li>Composta de injetoras é injetora; de sobrejetoras é sobrejetora.</li></ul>
+</article>
+<article class="lesson" data-topic="composta" data-n="2" data-title="Exemplo resolvido: f(x) = 2x + 1 e g(x) = x² − 3" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido · f(x) = 2x + 1, g(x) = x² − 3</p>
+    <div class="eq">(f ∘ g)(x) = f(x² − 3) = 2(x² − 3) + 1 = 2x² − 5<br>(g ∘ f)(x) = g(2x + 1) = (2x + 1)² − 3 = 4x² + 4x − 2<br>(f ∘ g)(2) = 3 e (g ∘ f)(2) = 22 ⇒ f ∘ g ≠ g ∘ f</div>
+    <p><b>Achar uma função "de dentro":</b> se f(x) = 3x − 2 e (f ∘ g)(x) = 6x + 7, então 3g(x) − 2 = 6x + 7 ⇒ g(x) = 2x + 3.</p>
+    <p><b>Achar a "de fora":</b> se f(x + 2) = x² + 4x, faça t = x + 2 (x = t − 2): f(t) = (t − 2)² + 4(t − 2) = t² − 4 ⇒ f(x) = x² − 4.</p>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>A substituição com parênteses antes de expandir — g(f(x)) = g(2x + 1) = (2x + 1)² − 3 — e o domínio da composta quando houver raiz ou denominador.</p></div>
+</article>
+<article class="lesson" data-topic="composta" data-n="3" data-title="Pegadinhas da função composta" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>Leia g ∘ f da direita para a esquerda: f primeiro.</li>
+    <li>Domínio da composta: f(x) = √x, g(x) = x − 4 ⇒ (f ∘ g)(x) = √(x − 4) com domínio [4, +∞), mas (g ∘ f)(x) = √x − 4 com domínio [0, +∞).</li>
+    <li>Substitua com parênteses: g(2x + 1) = (2x + 1)² − 3, não 2x + 1² − 3.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="composta"></div>
+</article>
 
-  <article class="tsec" id="t-contagem">
-    <header><h3>Problemas de <em>contagem</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>PFC:</b> se uma tarefa tem etapas independentes com n₁, n₂, …, nₖ possibilidades, o total é n₁ · n₂ · … · nₖ ("e" multiplica). Casos que se excluem somam ("ou" soma).</div>
-    <div class="tscroll"><table class="tt">
-      <tr><th>Ferramenta</th><th>Quando usar</th><th>Fórmula</th></tr>
-      <tr><td>Permutação simples</td><td>ordenar <b>todos</b> os n objetos distintos</td><td>P(n) = n!</td></tr>
-      <tr><td>Arranjo simples</td><td>escolher p de n e a <b>ordem importa</b></td><td>A(n, p) = n!/(n − p)!</td></tr>
-      <tr><td>Combinação simples</td><td>escolher p de n e a <b>ordem não importa</b></td><td>C(n, p) = n!/(p!(n − p)!)</td></tr>
-      <tr><td>Permutação c/ repetição</td><td>anagramas com letras repetidas</td><td>n!/(α! β! …)</td></tr>
-    </table></div>
-    <p><b>Teste da ordem:</b> troque dois escolhidos de lugar. Mudou o resultado (pódio, senha, cargos)? Arranjo. Não mudou (comissão, grupo, aperto de mão)? Combinação. Note que A(n, p) = C(n, p) · p!.</p>
-    <p><b>Restrições:</b> resolva primeiro a posição restrita. "Pelo menos um" → use o <b>complementar</b>: total − nenhum. "Juntos" → cole num bloco e multiplique pelas permutações internas.</p>
-    <div class="worked"><b class="wt">Exemplo resolvido · anagramas de LIVRO</b>
-      <div class="eq">Total: 5! = 120<br>Começam por vogal (I ou O): 2 · 4! = 48<br>Começam por L e terminam por O: 3! = 6<br>Vogais juntas: bloco [IO] + L, V, R = 4 objetos ⇒ 4! · 2! = 48</div>
-      <p>Comissão de 4 entre 6 homens e 4 mulheres com <b>pelo menos 1 mulher</b>: C(10, 4) − C(6, 4) = 210 − 15 = 195.</p>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>0! = 1, C(n, 0) = C(n, n) = 1 e C(n, p) = C(n, n − p).</li>
-      <li>Número não começa com 0: trate a 1ª posição separadamente.</li>
-      <li>"Pelo menos" contado caso a caso costuma contar repetido — prefira o complementar.</li>
-      <li>Diagonais de um polígono de n lados: C(n, 2) − n.</li>
-    </ul></div>
-    <div class="watch" data-watch="contagem"></div>
-  </article>
+<!-- ===== CONTAGEM ===== -->
+<article class="lesson" data-topic="contagem" data-n="1" data-title="PFC, arranjo, combinação e permutação" data-short="PFC, arranjo e combinação" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>PFC:</b> se uma tarefa tem etapas independentes com n₁, n₂, …, nₖ possibilidades, o total é n₁ · n₂ · … · nₖ ("e" multiplica). Casos que se excluem somam ("ou" soma).</p></div>
+  <div class="table-wrap"><table>
+    <tr><th>Ferramenta</th><th>Quando usar</th><th>Fórmula</th></tr>
+    <tr><td>Permutação simples</td><td>ordenar <b>todos</b> os n objetos distintos</td><td>P(n) = n!</td></tr>
+    <tr><td>Arranjo simples</td><td>escolher p de n e a <b>ordem importa</b></td><td>A(n, p) = n!/(n − p)!</td></tr>
+    <tr><td>Combinação simples</td><td>escolher p de n e a <b>ordem não importa</b></td><td>C(n, p) = n!/(p!(n − p)!)</td></tr>
+    <tr><td>Permutação c/ repetição</td><td>anagramas com letras repetidas</td><td>n!/(α! β! …)</td></tr>
+  </table></div>
+  <p><b>Teste da ordem:</b> troque dois escolhidos de lugar. Mudou o resultado (pódio, senha, cargos)? Arranjo. Não mudou (comissão, grupo, aperto de mão)? Combinação. Note que <span class="math">A(n, p) = C(n, p) · p!</span>.</p>
+  <p><b>Restrições:</b> resolva primeiro a posição restrita. "Pelo menos um" → use o <b>complementar</b>: total − nenhum. "Juntos" → cole num bloco e multiplique pelas permutações internas.</p>
+</article>
+<article class="lesson" data-topic="contagem" data-n="2" data-title="Exemplo resolvido: anagramas e comissões" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido · anagramas de LIVRO</p>
+    <div class="eq">Total: 5! = 120<br>Começam por vogal (I ou O): 2 · 4! = 48<br>Começam por L e terminam por O: 3! = 6<br>Vogais juntas: bloco [IO] + L, V, R = 4 objetos ⇒ 4! · 2! = 48</div>
+    <p>Comissão de 4 entre 6 homens e 4 mulheres com <b>pelo menos 1 mulher</b>: C(10, 4) − C(6, 4) = 210 − 15 = 195.</p>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Qual ferramenta usou e por quê ("a ordem importa, pois…"), a fórmula com os números substituídos e só então o resultado. Em restrições, descreva cada etapa do PFC.</p></div>
+</article>
+<article class="lesson" data-topic="contagem" data-n="3" data-title="Pegadinhas de contagem" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>0! = 1, C(n, 0) = C(n, n) = 1 e C(n, p) = C(n, n − p).</li>
+    <li>Número não começa com 0: trate a 1ª posição separadamente.</li>
+    <li>"Pelo menos" contado caso a caso costuma contar repetido — prefira o complementar.</li>
+    <li>Diagonais de um polígono de n lados: C(n, 2) − n.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="contagem"></div>
+</article>
 
-  <article class="tsec" id="t-sequencias">
-    <header><h3><em>Sequências</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>Sequência</b> é uma função a: ℕ* → ℝ, n ↦ aₙ. Pode ser dada pelo <b>termo geral</b> (aₙ em função de n) ou por <b>recorrência</b> (termo(s) inicial(is) + regra que usa os anteriores).</div>
-    <div class="tscroll"><table class="tt">
-      <tr><th></th><th>PA (razão r)</th><th>PG (razão q)</th></tr>
-      <tr><td>Recorrência</td><td>aₙ = aₙ₋₁ + r</td><td>aₙ = aₙ₋₁ · q</td></tr>
-      <tr><td>Termo geral</td><td>aₙ = a₁ + (n − 1)r</td><td>aₙ = a₁ · qⁿ⁻¹</td></tr>
-      <tr><td>Entre dois termos</td><td>aₙ = aₖ + (n − k)r</td><td>aₙ = aₖ · qⁿ⁻ᵏ</td></tr>
-      <tr><td>Soma dos n primeiros</td><td>Sₙ = (a₁ + aₙ) · n / 2</td><td>Sₙ = a₁(qⁿ − 1)/(q − 1), q ≠ 1</td></tr>
-    </table></div>
-    <p><b>Notação Σ:</b> Σ<sub>i=1</sub><sup>n</sup> aᵢ = a₁ + a₂ + … + aₙ. Propriedades: Σ(aᵢ + bᵢ) = Σaᵢ + Σbᵢ, Σ c·aᵢ = c·Σaᵢ, Σ<sub>i=1</sub><sup>n</sup> c = n·c. Fibonacci: F₁ = F₂ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂.</p>
-    <div class="worked"><b class="wt">Exemplo resolvido</b>
-      <p>Numa PA, a₃ = 10 e a₈ = 25. Ache r, a₁, a₁₅ e S₁₅.</p>
-      <div class="eq">a₈ − a₃ = 5r ⇒ 15 = 5r ⇒ r = 3<br>a₁ = a₃ − 2r = 10 − 6 = 4<br>a₁₅ = 4 + 14 · 3 = 46<br>S₁₅ = (4 + 46) · 15 / 2 = 375</div>
-      <p>Recorrência a₁ = 2, aₙ = 3aₙ₋₁ − 1: a₂ = 5, a₃ = 14, a₄ = 41, a₅ = 122.</p>
-    </div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>a₁₀ = a₁ + 9r (não 10r).</li>
-      <li>PG com q = 1: Sₙ = n · a₁ (a fórmula divide por zero).</li>
-      <li>Recorrência sem caso base não define a sequência.</li>
-      <li>Soma de múltiplos: conte os termos com aₙ = a₁ + (n − 1)r antes de somar (múltiplos de 3 até 100: 3, …, 99 ⇒ n = 33, S = 1683).</li>
-    </ul></div>
-    <div class="watch" data-watch="sequencias"></div>
-  </article>
+<!-- ===== SEQUÊNCIAS ===== -->
+<article class="lesson" data-topic="sequencias" data-n="1" data-title="PA, PG, recorrência e somatório" data-short="PA, PG e somatório" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Sequência</b> é uma função a: ℕ* → ℝ, n ↦ aₙ. Pode ser dada pelo <b>termo geral</b> (aₙ em função de n) ou por <b>recorrência</b> (termo(s) inicial(is) + regra que usa os anteriores).</p></div>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>PA (razão r)</th><th>PG (razão q)</th></tr>
+    <tr><td>Recorrência</td><td>aₙ = aₙ₋₁ + r</td><td>aₙ = aₙ₋₁ · q</td></tr>
+    <tr><td>Termo geral</td><td>aₙ = a₁ + (n − 1)r</td><td>aₙ = a₁ · qⁿ⁻¹</td></tr>
+    <tr><td>Entre dois termos</td><td>aₙ = aₖ + (n − k)r</td><td>aₙ = aₖ · qⁿ⁻ᵏ</td></tr>
+    <tr><td>Soma dos n primeiros</td><td>Sₙ = (a₁ + aₙ) · n / 2</td><td>Sₙ = a₁(qⁿ − 1)/(q − 1), q ≠ 1</td></tr>
+  </table></div>
+  <p><b>Notação Σ:</b> <span class="math">Σ<sub>i=1</sub><sup>n</sup> aᵢ = a₁ + a₂ + … + aₙ</span>. Propriedades: Σ(aᵢ + bᵢ) = Σaᵢ + Σbᵢ, Σ c·aᵢ = c·Σaᵢ, Σ<sub>i=1</sub><sup>n</sup> c = n·c. Fibonacci: F₁ = F₂ = 1, Fₙ = Fₙ₋₁ + Fₙ₋₂.</p>
+</article>
+<article class="lesson" data-topic="sequencias" data-n="2" data-title="Exemplo resolvido: PA e recorrência" data-short="Exemplo resolvido" data-kind="Exemplo">
+  <div class="worked"><p class="worked-title">Exemplo resolvido</p>
+    <p>Numa PA, a₃ = 10 e a₈ = 25. Ache r, a₁, a₁₅ e S₁₅.</p>
+    <div class="eq">a₈ − a₃ = 5r ⇒ 15 = 5r ⇒ r = 3<br>a₁ = a₃ − 2r = 10 − 6 = 4<br>a₁₅ = 4 + 14 · 3 = 46<br>S₁₅ = (4 + 46) · 15 / 2 = 375</div>
+    <p>Recorrência a₁ = 2, aₙ = 3aₙ₋₁ − 1: a₂ = 5, a₃ = 14, a₄ = 41, a₅ = 122.</p>
+  </div>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Se é PA ou PG e qual a razão (com a conta que mostra isso), a fórmula usada antes de substituir os valores e, nas somas, quantos termos existem.</p></div>
+</article>
+<article class="lesson" data-topic="sequencias" data-n="3" data-title="Pegadinhas de sequências" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>a₁₀ = a₁ + 9r (não 10r).</li>
+    <li>PG com q = 1: Sₙ = n · a₁ (a fórmula divide por zero).</li>
+    <li>Recorrência sem caso base não define a sequência.</li>
+    <li>Soma de múltiplos: conte os termos com aₙ = a₁ + (n − 1)r antes de somar (múltiplos de 3 até 100: 3, …, 99 ⇒ n = 33, S = 1683).</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="sequencias"></div>
+</article>
 
-  <article class="tsec" id="t-inducao">
-    <header><h3>Indução <em>matemática</em></h3><span class="badge">2º bimestre</span></header>
-    <div class="def"><b>Princípio da Indução:</b> seja P(n) uma afirmação sobre inteiros n ≥ n₀. Se (1) P(n₀) é verdadeira (<b>base</b>) e (2) para todo k ≥ n₀, P(k) ⇒ P(k + 1) (<b>passo</b>), então P(n) vale para todo n ≥ n₀.</div>
-    <h4>Modelo para a prova (copie a estrutura)</h4>
-    <ol><li><b>Afirmação:</b> escreva P(n) claramente.</li><li><b>Base:</b> calcule os <i>dois lados</i> para n = n₀ (o menor valor do enunciado) e mostre que são iguais/satisfazem.</li><li><b>Hipótese de indução:</b> "Suponha P(k) verdadeira para algum k ≥ n₀" e escreva P(k).</li><li><b>Passo:</b> escreva o que quer provar, P(k + 1). Parta de um lado, <b>use a HI</b> (indique onde!) e chegue no outro.</li><li><b>Conclusão:</b> "pelo princípio da indução, P(n) vale para todo n ≥ n₀".</li></ol>
-    <p>Somatórios: separe o último termo. Divisibilidade: escreva a HI como "= m·d" e faça aparecer a expressão de k. Desigualdades: use a HI e depois uma desigualdade simples (como 2k ≥ k + 1).</p>
-    <h4>Três demonstrações clássicas, completas</h4>
-    <div data-ind="0"></div><div data-ind="3"></div><div data-ind="4"></div><div data-ind="1"></div>
-    <div class="peg"><b>Pegadinhas</b><ul>
-      <li>Não "suponha P(k + 1)" — isso é o que se quer provar.</li>
-      <li>Base no n₀ do enunciado (ex.: n! > 2ⁿ começa em n = 4; 2n + 1 &lt; 2ⁿ começa em n = 3).</li>
-      <li>Se a HI não foi usada no passo, provavelmente o passo está errado.</li>
-      <li>Verificar alguns casos (n = 1, 2, 3) <b>não</b> é demonstração.</li>
-    </ul></div>
-    <div class="watch" data-watch="inducao"></div>
-  </article>
+<!-- ===== INDUÇÃO ===== -->
+<article class="lesson" data-topic="inducao" data-n="1" data-title="Princípio da indução e modelo de resposta" data-short="Princípio e modelo de resposta" data-kind="Teoria">
+  <div class="callout"><p class="callout-title">Definição</p><p><b>Princípio da Indução:</b> seja P(n) uma afirmação sobre inteiros n ≥ n₀. Se (1) P(n₀) é verdadeira (<b>base</b>) e (2) para todo k ≥ n₀, P(k) ⇒ P(k + 1) (<b>passo</b>), então P(n) vale para todo n ≥ n₀.</p></div>
+  <h2>Modelo para a prova (copie a estrutura)</h2>
+  <ol><li><b>Afirmação:</b> escreva P(n) claramente.</li><li><b>Base:</b> calcule os <i>dois lados</i> para n = n₀ (o menor valor do enunciado) e mostre que são iguais/satisfazem.</li><li><b>Hipótese de indução:</b> "Suponha P(k) verdadeira para algum k ≥ n₀" e escreva P(k).</li><li><b>Passo:</b> escreva o que quer provar, P(k + 1). Parta de um lado, <b>use a HI</b> (indique onde!) e chegue no outro.</li><li><b>Conclusão:</b> "pelo princípio da indução, P(n) vale para todo n ≥ n₀".</li></ol>
+  <p>Somatórios: separe o último termo. Divisibilidade: escreva a HI como "= m·d" e faça aparecer a expressão de k. Desigualdades: use a HI e depois uma desigualdade simples (como 2k ≥ k + 1).</p>
+  <div class="callout exam"><p class="callout-title">Na prova discursiva escreva…</p><p>Os cinco rótulos — Afirmação, Base, Hipótese de indução, Passo (marcando onde usou a HI) e Conclusão. A correção costuma pontuar cada um separadamente.</p></div>
+</article>
+<article class="lesson" data-topic="inducao" data-n="2" data-title="Quatro demonstrações completas" data-short="Demonstrações resolvidas" data-kind="Exemplo">
+  <p>Somatório, divisibilidade e desigualdade: as estruturas que mais caem, escritas por extenso.</p>
+  <div data-ind="0"></div><div data-ind="3"></div><div data-ind="4"></div><div data-ind="1"></div>
+</article>
+<article class="lesson" data-topic="inducao" data-n="3" data-title="Pegadinhas de indução" data-short="Pegadinhas" data-kind="Revisão">
+  <div class="callout danger"><p class="callout-title">Pegadinhas</p><ul>
+    <li>Não "suponha P(k + 1)" — isso é o que se quer provar.</li>
+    <li>Base no n₀ do enunciado (ex.: n! &gt; 2ⁿ começa em n = 4; 2n + 1 &lt; 2ⁿ começa em n = 3).</li>
+    <li>Se a HI não foi usada no passo, provavelmente o passo está errado.</li>
+    <li>Verificar alguns casos (n = 1, 2, 3) <b>não</b> é demonstração.</li>
+  </ul></div>
+  <h2>Para revisar em vídeo</h2>
+  <div data-watch="inducao"></div>
+</article>
+
+  </div>
+  <div id="tpExtra"></div>
+  <div class="lesson-footer" id="tpFooter"></div>
 </section>
 
-<!-- ================= EXERCÍCIOS ================= -->
-<section class="view" id="v-exercicios">
-  <div class="vhead"><div class="kick">02 · Discursivas</div><h2>Exercícios <em>resolvidos</em></h2><p>Enunciados no estilo da prova. Tente no papel antes de abrir a resolução: ela está escrita como se espera na discursiva (justificativa, conta e conclusão).</p></div>
-  <div class="tools"><div class="seg" id="bimSeg"><button data-b="0" class="on">Todos</button><button data-b="1">1º bimestre</button><button data-b="2">2º bimestre</button></div><button class="btn sm" id="openAll">Abrir todas as resoluções</button><span class="mono" id="exCount" style="font-size:12px;color:var(--muted)"></span></div>
-  <div class="chips" id="exChips"></div>
-  <div id="exList" style="padding-bottom:40px"></div>
+<!-- ================= EXERCÍCIOS RESOLVIDOS ================= -->
+<section class="page" id="p-exercicios" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Exercícios resolvidos</div>
+  <h1 class="page-title">Exercícios resolvidos</h1>
+  <p class="page-sub">Enunciados no estilo da prova. Tente no papel antes de abrir a resolução: ela está escrita como se espera na discursiva — justificativa, conta e conclusão.</p>
+  <div class="toolbar">
+    <div class="seg" id="bimSeg" role="group" aria-label="Bimestre"><button data-b="0" class="on">Todos</button><button data-b="1">1º bimestre</button><button data-b="2">2º bimestre</button></div>
+    <select class="input" id="exTopic" aria-label="Filtrar por módulo"></select>
+    <button class="btn btn-sm" id="openAll">Abrir todas as resoluções</button>
+    <span class="count-label" id="exCount"></span>
+  </div>
+  <div id="exList"></div>
 </section>
 
 <!-- ================= SIMULADO ================= -->
-<section class="view" id="v-simulado">
-  <div class="vhead"><div class="kick">03 · Prova</div><h2>Simulado <em>discursivo</em></h2><p>8 questões como na prova: 4 do 1º bimestre e 4 do 2º, cada uma de um assunto diferente, valendo 1,25 ponto. Os números mudam a cada "Gerar nova prova". Resolva no papel, depois abra o gabarito e marque como foi para ver a nota estimada.</p></div>
-  <div class="simbar">
-    <button class="btn pri sm" id="newExam">Gerar nova prova ↻</button>
-    <button class="btn sm" id="tStart">Iniciar cronômetro 1h40</button>
-    <span class="timer" id="timer">1:40:00</span>
-    <button class="btn sm" id="showAll">Mostrar gabaritos</button>
-    <button class="btn sm" id="printExam">Imprimir</button>
-    <span class="simscore">nota estimada <b id="simScore">0,00</b> / 10</span>
+<section class="page" id="p-simulado" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Simulado</div>
+  <h1 class="page-title">Simulado discursivo</h1>
+  <p class="page-sub">8 questões como na prova: 4 do 1º bimestre e 4 do 2º, cada uma de um assunto diferente, valendo 1,25 ponto. Os números mudam a cada "Gerar nova prova". Resolva no papel, abra o gabarito e marque como foi para ver a nota estimada.</p>
+  <div class="card sim-bar">
+    <button class="btn btn-course btn-sm" id="newExam">Gerar nova prova</button>
+    <button class="btn btn-sm" id="tStart">Cronômetro 1h40</button>
+    <span class="timer" id="timer" title="Duplo clique para zerar">1:40:00</span>
+    <button class="btn btn-sm" id="showAll">Mostrar gabaritos</button>
+    <button class="btn btn-sm" id="printExam">Imprimir</button>
+    <span class="sim-score">Nota estimada <b id="simScore">0,00</b> / 10</span>
   </div>
-  <div id="examList" style="padding-bottom:40px"></div>
+  <div id="examList"></div>
 </section>
 
 <!-- ================= FERRAMENTAS ================= -->
-<section class="view" id="v-ferramentas">
-  <div class="vhead"><div class="kick">04 · Calculadoras</div><h2>Ferramentas que <em>mostram a conta</em></h2><p>Digite seus próprios dados (ou de uma lista de exercícios) e confira o passo a passo. Separe elementos por vírgula; pares no formato (a,b).</p></div>
-  <div class="chips" id="toolChips"></div>
-  <div class="panel tool" id="tool-conj">
+<section class="page" id="p-ferramentas" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Ferramentas</div>
+  <h1 class="page-title">Ferramentas</h1>
+  <p class="page-sub">Calculadoras que mostram a conta. Digite seus próprios dados (ou os de uma lista de exercícios) e confira o passo a passo. Separe elementos por vírgula; pares no formato (a,b).</p>
+  <nav class="tabs" id="toolTabs"></nav>
+  <div class="card tool-card" id="tool-conj" data-name="Conjuntos">
     <h3>Conjuntos</h3><p class="muted">União, interseção, diferenças, complementares, P(A) e A × B.</p>
-    <div class="frow"><div><label>A</label><input class="inp" id="cA" value="1, 2, 3, 5"></div><div><label>B</label><input class="inp" id="cB" value="2, 4, 5"></div><div><label>U (universo)</label><input class="inp" id="cU" value="1, 2, 3, 4, 5, 6"></div></div>
+    <div class="form-row"><div class="field"><label for="cA">A</label><input class="input" id="cA" value="1, 2, 3, 5"></div><div class="field"><label for="cB">B</label><input class="input" id="cB" value="2, 4, 5"></div><div class="field"><label for="cU">U (universo)</label><input class="input" id="cU" value="1, 2, 3, 4, 5, 6"></div></div>
     <div class="out" id="cOut"></div>
   </div>
-  <div class="panel tool" id="tool-rel">
+  <div class="card tool-card" id="tool-rel" data-name="Relações">
     <h3>Relações</h3><p class="muted">Matriz, dígrafo, propriedades com justificativa, fechos, equivalência/ordem parcial e Hasse.</p>
-    <div class="frow"><div><label>Conjunto A</label><input class="inp" id="rA" value="1, 2, 3, 4"></div><div style="grid-column:span 2"><label>Pares de R</label><input class="inp" id="rR" value="(1,2), (2,3), (3,4), (2,2)"></div></div>
-    <div class="presets" id="relPresets"></div>
+    <div class="form-row"><div class="field"><label for="rA">Conjunto A</label><input class="input" id="rA" value="1, 2, 3, 4"></div><div class="field wide"><label for="rR">Pares de R</label><input class="input" id="rR" value="(1,2), (2,3), (3,4), (2,2)"></div></div>
+    <div class="toolbar" id="relPresets" style="margin:10px 0 0"></div>
     <div class="out" id="rOut"></div>
   </div>
-  <div class="panel tool" id="tool-mdc">
+  <div class="card tool-card" id="tool-mdc" data-name="MDC e MMC">
     <h3>MDC e MMC</h3><p class="muted">Euclides (tabela), fatoração, mdc · mmc e Bézout. Com 3 ou mais números, usa fatoração.</p>
-    <div class="frow"><div><label>Números</label><input class="inp" id="mN" value="252, 198"></div></div>
+    <div class="form-row"><div class="field"><label for="mN">Números</label><input class="input" id="mN" value="252, 198"></div></div>
     <div class="out" id="mOut"></div>
   </div>
-  <div class="panel tool" id="tool-cong">
+  <div class="card tool-card" id="tool-cong" data-name="Congruência">
     <h3>Congruência</h3><p class="muted">Resto de aᵏ mod n, equação ax ≡ b (mod n) e teste a ≡ b (mod n).</p>
-    <div class="frow"><div><label>a (base)</label><input class="inp" id="pA" value="7" inputmode="numeric"></div><div><label>k (expoente)</label><input class="inp" id="pK" value="2026" inputmode="numeric"></div><div><label>n (módulo)</label><input class="inp" id="pN" value="10" inputmode="numeric"></div></div>
+    <h4 class="sub-h">Resto de uma potência</h4>
+    <div class="form-row"><div class="field"><label for="pA">a (base)</label><input class="input" id="pA" value="7" inputmode="numeric"></div><div class="field"><label for="pK">k (expoente)</label><input class="input" id="pK" value="2026" inputmode="numeric"></div><div class="field"><label for="pN">n (módulo)</label><input class="input" id="pN" value="10" inputmode="numeric"></div></div>
     <div class="out" id="pOut"></div>
-    <div class="frow" style="margin-top:14px"><div><label>a em ax ≡ b</label><input class="inp" id="lA" value="6" inputmode="numeric"></div><div><label>b</label><input class="inp" id="lB" value="4" inputmode="numeric"></div><div><label>n</label><input class="inp" id="lN" value="10" inputmode="numeric"></div></div>
+    <h4 class="sub-h">Equação ax ≡ b (mod n)</h4>
+    <div class="form-row"><div class="field"><label for="lA">a</label><input class="input" id="lA" value="6" inputmode="numeric"></div><div class="field"><label for="lB">b</label><input class="input" id="lB" value="4" inputmode="numeric"></div><div class="field"><label for="lN">n</label><input class="input" id="lN" value="10" inputmode="numeric"></div></div>
     <div class="out" id="lOut"></div>
-    <div class="frow" style="margin-top:14px"><div><label>a</label><input class="inp" id="qA" value="-17" inputmode="numeric"></div><div><label>b</label><input class="inp" id="qB" value="3" inputmode="numeric"></div><div><label>n</label><input class="inp" id="qN" value="5" inputmode="numeric"></div></div>
+    <h4 class="sub-h">Teste a ≡ b (mod n)</h4>
+    <div class="form-row"><div class="field"><label for="qA">a</label><input class="input" id="qA" value="-17" inputmode="numeric"></div><div class="field"><label for="qB">b</label><input class="input" id="qB" value="3" inputmode="numeric"></div><div class="field"><label for="qN">n</label><input class="input" id="qN" value="5" inputmode="numeric"></div></div>
     <div class="out" id="qOut"></div>
   </div>
-  <div class="panel tool" id="tool-func">
+  <div class="card tool-card" id="tool-func" data-name="Funções finitas">
     <h3>Funções finitas</h3><p class="muted">Verifica se é função, domínio/imagem, injetora/sobrejetora/bijetora e a inversa.</p>
-    <div class="frow"><div><label>A (domínio)</label><input class="inp" id="fA" value="1, 2, 3"></div><div><label>B (contradomínio)</label><input class="inp" id="fB" value="a, b, c"></div><div><label>Pares de f</label><input class="inp" id="fF" value="(1,b), (2,c), (3,a)"></div></div>
+    <div class="form-row"><div class="field"><label for="fA">A (domínio)</label><input class="input" id="fA" value="1, 2, 3"></div><div class="field"><label for="fB">B (contradomínio)</label><input class="input" id="fB" value="a, b, c"></div><div class="field"><label for="fF">Pares de f</label><input class="input" id="fF" value="(1,b), (2,c), (3,a)"></div></div>
     <div class="out" id="fOut"></div>
   </div>
 </section>
 
 <!-- ================= VÍDEOS ================= -->
-<section class="view" id="v-videos">
-  <div class="vhead"><div class="kick">05 · Aulas</div><h2>Vídeos por <em>assunto</em></h2><p>Aulas em português no YouTube, conferidas uma a uma. Clique na capa para assistir aqui mesmo; "Abrir no YouTube" leva direto ao vídeo e "Copiar link" copia a URL.</p></div>
-  <div class="chips" id="vchips"></div>
-  <div class="vgrid" id="vgrid"></div>
-  <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 10px">Todos os links</h3>
-  <div class="vlist" id="vlist"></div>
+<section class="page" id="p-videos" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Vídeos</div>
+  <h1 class="page-title">Vídeos por módulo</h1>
+  <p class="page-sub">Aulas em português no YouTube, conferidas uma a uma. Clique na capa para assistir aqui mesmo.</p>
+  <div class="toolbar"><select class="input" id="vTopic" aria-label="Filtrar vídeos por módulo"></select><span class="count-label" id="vCount"></span></div>
+  <div class="grid" id="vgrid"></div>
+  <h2 class="section-h">Todos os links</h2>
+  <p class="section-sub">Lista completa para copiar ou abrir no YouTube.</p>
+  <div class="table-wrap"><table id="vlist"></table></div>
 </section>
 
 <!-- ================= RESUMO ================= -->
-<section class="view" id="v-resumo">
-  <div class="vhead"><div class="kick">06 · Última hora</div><h2>Resumo <em>essencial</em></h2><p>Fórmulas e definições que mais aparecem, mais um guia de como escrever a resposta na prova discursiva.</p></div>
-  <div class="cards">
-    <div class="card"><span class="tag">conjuntos</span><h3>Contagem com conjuntos</h3>
-      <p class="f">|A ∪ B| = |A| + |B| − |A ∩ B|<br>|A ∪ B ∪ C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>|A × B| = |A| · |B|<br>|P(A)| = 2<sup>|A|</sup> · P(∅) = {∅}</p>
-      <p>De Morgan: (A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′ · A − B = A ∩ B′</p></div>
-    <div class="card"><span class="tag">relações</span><h3>Propriedades e fechos</h3>
-      <table><tr><th>Nº de relações</th><td>A→B: 2<sup>m·n</sup> · em A: 2<sup>n²</sup></td></tr><tr><th>Reflexiva</th><td>todo (a, a)</td></tr><tr><th>Simétrica</th><td>(a,b) ⇒ (b,a)</td></tr><tr><th>Antissim.</th><td>(a,b),(b,a) ⇒ a = b</td></tr><tr><th>Transitiva</th><td>(a,b),(b,c) ⇒ (a,c)</td></tr><tr><th>Fechos</th><td>r = R ∪ Δ · s = R ∪ R⁻¹ · t = R ∪ R² ∪ … (Warshall)</td></tr></table>
-      <p>Equivalência = R + S + T (classes). Ordem parcial = R + AS + T (Hasse).</p></div>
-    <div class="card"><span class="tag">hasse</span><h3>Diagrama de Hasse</h3>
-      <ol><li>tire laços</li><li>tire arestas transitivas</li><li>menores embaixo, sem setas</li></ol>
-      <p>Minimal: ninguém abaixo. Mínimo: abaixo de todos (único, se existir).</p></div>
-    <div class="card"><span class="tag">mdc · mmc</span><h3>Divisibilidade</h3>
-      <p class="f">a = b·q + r ⇒ mdc(a, b) = mdc(b, r)<br>mdc(a, b) · mmc(a, b) = a · b<br>ax + by = mdc(a, b) (Bézout)</p>
-      <p>mdc: comuns, menor expoente · mmc: todos, maior expoente.</p></div>
-    <div class="card"><span class="tag">congruência</span><h3>Aritmética modular</h3>
-      <p class="f">a ≡ b (mod n) ⇔ n | (a − b)<br>a ≡ b, c ≡ d ⇒ a+c ≡ b+d, ac ≡ bd, aᵏ ≡ bᵏ<br>Fermat: aᵖ⁻¹ ≡ 1 (mod p), p primo, p ∤ a<br>ax ≡ b (mod n): solução ⇔ d = mdc(a,n) | b; d soluções</p></div>
-    <div class="card"><span class="tag">funções</span><h3>Funções, inversa, composta</h3>
-      <table><tr><th>Injetora</th><td>f(x₁) = f(x₂) ⇒ x₁ = x₂</td></tr><tr><th>Sobrejetora</th><td>Im = CD</td></tr><tr><th>Bijetora</th><td>as duas ⇔ existe f⁻¹</td></tr><tr><th>Nº de funções</th><td>|B|<sup>|A|</sup></td></tr><tr><th>Composta</th><td>(g∘f)(x) = g(f(x)) — f primeiro</td></tr><tr><th>Inversa</th><td>y = f(x), isola x, troca x ↔ y</td></tr></table>
-      <p class="f">f⁻¹∘f = id · (g∘f)⁻¹ = f⁻¹∘g⁻¹ · D(f⁻¹) = Im(f)</p></div>
-    <div class="card"><span class="tag">contagem</span><h3>Fórmulas</h3>
-      <p class="f">P(n) = n!<br>A(n, p) = n!/(n − p)!<br>C(n, p) = n!/(p!(n − p)!)<br>anagramas c/ repetição: n!/(α!β!…)<br>A(n, p) = C(n, p) · p!</p>
-      <p>Ordem importa → arranjo. Não importa → combinação. "Pelo menos 1" → total − nenhum.</p></div>
-    <div class="card"><span class="tag">sequências</span><h3>PA e PG</h3>
-      <p class="f">PA: aₙ = a₁ + (n − 1)r · Sₙ = (a₁ + aₙ)n/2<br>PG: aₙ = a₁qⁿ⁻¹ · Sₙ = a₁(qⁿ − 1)/(q − 1)</p>
-      <p>Σ<sub>i=1</sub><sup>n</sup> i = n(n+1)/2 · Σ (2i − 1) = n² · Σ i² = n(n+1)(2n+1)/6 · Σ 2<sup>i−1</sup> = 2ⁿ − 1</p></div>
-    <div class="card"><span class="tag">indução</span><h3>Esqueleto da prova</h3>
-      <ol><li><b>Base:</b> P(n₀), dois lados calculados.</li><li><b>HI:</b> suponha P(k), k ≥ n₀.</li><li><b>Passo:</b> prove P(k + 1) usando a HI (marque onde).</li><li><b>Conclusão:</b> pelo PIM, vale ∀ n ≥ n₀.</li></ol></div>
-    <div class="card wide"><span class="tag">prova discursiva</span><h3>Como escrever a resposta</h3>
+<section class="page" id="p-resumo" hidden>
+  <div class="breadcrumb"><a href="#inicio">Álgebra para Computação</a> › Resumo</div>
+  <h1 class="page-title">Resumo essencial</h1>
+  <p class="page-sub">Fórmulas e definições que mais aparecem, mais um guia de como escrever a resposta na prova discursiva.</p>
+  <div class="sum-grid">
+    <div class="card wide"><span class="badge exam">Prova discursiva</span><h3>Como escrever a resposta</h3>
       <ul>
         <li><b>Escreva o que está fazendo</b> antes da conta: "Pelo algoritmo de Euclides…", "Pela definição, a ≡ b (mod n) ⇔ n | (a − b)…". A correção dá ponto pelo raciocínio.</li>
         <li><b>Justifique o "não" com um contraexemplo concreto</b>: "não é transitiva, pois (1,2) ∈ R e (2,3) ∈ R, mas (1,3) ∉ R".</li>
@@ -717,13 +677,38 @@ footer{color:var(--dim);font-size:13px;padding:10px 0 40px;text-align:center}
         <li><b>Destaque a resposta final</b> (caixa ou "Resposta: …") e responda exatamente o que foi perguntado.</li>
         <li><b>Gestão do tempo</b>: 8 questões em ~100 min ⇒ ~12 min cada. Comece pelos assuntos que você domina; não deixe item em branco — escreva a definição e o início do raciocínio.</li>
       </ul></div>
+    <div class="card"><span class="badge course">Conjuntos</span><h3>Contagem com conjuntos</h3>
+      <div class="eq">|A ∪ B| = |A| + |B| − |A ∩ B|<br>|A ∪ B ∪ C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>|A × B| = |A| · |B|<br>|P(A)| = 2<sup>|A|</sup> · P(∅) = {∅}</div>
+      <p>De Morgan: (A ∪ B)′ = A′ ∩ B′ · (A ∩ B)′ = A′ ∪ B′ · A − B = A ∩ B′</p></div>
+    <div class="card"><span class="badge course">Relações</span><h3>Propriedades e fechos</h3>
+      <div class="table-wrap"><table><tr><th>Nº de relações</th><td>A→B: 2<sup>m·n</sup> · em A: 2<sup>n²</sup></td></tr><tr><th>Reflexiva</th><td>todo (a, a)</td></tr><tr><th>Simétrica</th><td>(a,b) ⇒ (b,a)</td></tr><tr><th>Antissim.</th><td>(a,b),(b,a) ⇒ a = b</td></tr><tr><th>Transitiva</th><td>(a,b),(b,c) ⇒ (a,c)</td></tr><tr><th>Fechos</th><td>r = R ∪ Δ · s = R ∪ R⁻¹ · t = R ∪ R² ∪ … (Warshall)</td></tr></table></div>
+      <p>Equivalência = R + S + T (classes). Ordem parcial = R + AS + T (Hasse).</p></div>
+    <div class="card"><span class="badge course">Hasse</span><h3>Diagrama de Hasse</h3>
+      <ol><li>tire laços</li><li>tire arestas transitivas</li><li>menores embaixo, sem setas</li></ol>
+      <p>Minimal: ninguém abaixo. Mínimo: abaixo de todos (único, se existir).</p></div>
+    <div class="card"><span class="badge course">MDC · MMC</span><h3>Divisibilidade</h3>
+      <div class="eq">a = b·q + r ⇒ mdc(a, b) = mdc(b, r)<br>mdc(a, b) · mmc(a, b) = a · b<br>ax + by = mdc(a, b) (Bézout)</div>
+      <p>mdc: comuns, menor expoente · mmc: todos, maior expoente.</p></div>
+    <div class="card"><span class="badge course">Congruência</span><h3>Aritmética modular</h3>
+      <div class="eq">a ≡ b (mod n) ⇔ n | (a − b)<br>a ≡ b, c ≡ d ⇒ a+c ≡ b+d, ac ≡ bd, aᵏ ≡ bᵏ<br>Fermat: aᵖ⁻¹ ≡ 1 (mod p), p primo, p ∤ a<br>ax ≡ b (mod n): solução ⇔ d = mdc(a,n) | b; d soluções</div></div>
+    <div class="card"><span class="badge course">Funções</span><h3>Funções, inversa, composta</h3>
+      <div class="table-wrap"><table><tr><th>Injetora</th><td>f(x₁) = f(x₂) ⇒ x₁ = x₂</td></tr><tr><th>Sobrejetora</th><td>Im = CD</td></tr><tr><th>Bijetora</th><td>as duas ⇔ existe f⁻¹</td></tr><tr><th>Nº de funções</th><td>|B|<sup>|A|</sup></td></tr><tr><th>Composta</th><td>(g∘f)(x) = g(f(x)) — f primeiro</td></tr><tr><th>Inversa</th><td>y = f(x), isola x, troca x ↔ y</td></tr></table></div>
+      <div class="eq">f⁻¹∘f = id · (g∘f)⁻¹ = f⁻¹∘g⁻¹ · D(f⁻¹) = Im(f)</div></div>
+    <div class="card"><span class="badge course">Contagem</span><h3>Fórmulas</h3>
+      <div class="eq">P(n) = n!<br>A(n, p) = n!/(n − p)!<br>C(n, p) = n!/(p!(n − p)!)<br>anagramas c/ repetição: n!/(α!β!…)<br>A(n, p) = C(n, p) · p!</div>
+      <p>Ordem importa → arranjo. Não importa → combinação. "Pelo menos 1" → total − nenhum.</p></div>
+    <div class="card"><span class="badge course">Sequências</span><h3>PA e PG</h3>
+      <div class="eq">PA: aₙ = a₁ + (n − 1)r · Sₙ = (a₁ + aₙ)n/2<br>PG: aₙ = a₁qⁿ⁻¹ · Sₙ = a₁(qⁿ − 1)/(q − 1)</div>
+      <p>Σ<sub>i=1</sub><sup>n</sup> i = n(n+1)/2 · Σ (2i − 1) = n² · Σ i² = n(n+1)(2n+1)/6 · Σ 2<sup>i−1</sup> = 2ⁿ − 1</p></div>
+    <div class="card"><span class="badge course">Indução</span><h3>Esqueleto da prova</h3>
+      <ol><li><b>Base:</b> P(n₀), dois lados calculados.</li><li><b>HI:</b> suponha P(k), k ≥ n₀.</li><li><b>Passo:</b> prove P(k + 1) usando a HI (marque onde).</li><li><b>Conclusão:</b> pelo PIM, vale ∀ n ≥ n₀.</li></ol></div>
   </div>
 </section>
-</main>
-<footer>Material de estudo · Álgebra para Computação · <a href="../">outras matérias</a></footer>
-</div>
-<div class="toast" id="toast"></div>
 
+  </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /*LIB-START*/
 /* ================= BIBLIOTECA MATEMÁTICA (sem DOM) ================= */
@@ -1524,102 +1509,165 @@ const EX = [
 ];
 
 const VIDEOS = [{"t":"conjuntos","id":"Wxm3ugnq9Sw","title":"Conjuntos: Subconjuntos e Conjunto das Partes (Aula 2 de 4)","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"conjuntos","id":"nmfjES8HmC4","title":"Operações com Conjuntos: União, Interseção, Diferença e Complementar | MEM #4","ch":"Matemática Rio com Prof. Rafael Procopio"},{"t":"conjuntos","id":"7E-rh5heeP8","title":"Operações com Conjuntos | União, Interseção, Diferença e Complementar.","ch":"Dicasdemat Sandro Curió"},{"t":"conjuntos","id":"vcsb_tbquio","title":"Produto Cartesiano","ch":"Matemática no Papel"},{"t":"relacoes","id":"1euSYThSFfo","title":"Propriedades de relações binárias: reflexividade, simetria, antissimetria e transitividade","ch":"Professor Ruan Carvalho"},{"t":"relacoes","id":"tKHpu7-4K-o","title":"Aula 13 - Relações Binárias - Fundamentos Matemáticos para Computação","ch":"Professor Douglas Maioli"},{"t":"relacoes","id":"mX-XMQGDcno","title":"Fecho Transitivo | passo-a-passo rápido - Matemática Discreta","ch":"Artur Carvalho dos Santos"},{"t":"relacoes","id":"jYnmcBh8uuw","title":"Matemática Discreta - UFC - Fecho de Relação (aula 01)","ch":"Prof. Rudini Sampaio"},{"t":"hasse","id":"sT90BnYkZRY","title":"Pinguim Resolve! - Matemática Discreta - Relações de ordem: Teoria, exemplo e diagrama de Hasse!","ch":"Professor Pinguim"},{"t":"hasse","id":"3L3NZWOaMrI","title":"Relações: Aula 18 - Parte III: Diagramas de Hasse","ch":"Canal da Álgebra Abstrata"},{"t":"hasse","id":"TZ6wy28mzmg","title":"Relação de Ordem parcial e total","ch":"André Costa"},{"t":"mdc","id":"HrElnvVZGCw","title":"CÁLCULO DO MDC (USANDO O ALGORITMO DE EUCLIDES)","ch":"PROF. ARISTÓTELES - SOMMA"},{"t":"mdc","id":"wl0PVDtTYfc","title":"MDC - Algoritmo de Euclides (Método das divisões sucessivas)","ch":"Professor Francisco Farias"},{"t":"mdc","id":"yqKOhCuo3hA","title":"MÚLTIPLO COMUM e MÁXIMO DIVISOR COMUM | MMC e MDC - RESUMÃO -","ch":"Gis com Giz"},{"t":"congruencia","id":"9Ke9AkicMB0","title":"▶ CONGRUÊNCIA MODULAR  - INTRODUÇÃO, DEFINIÇÃO E EXEMPLOS (AULA 1)","ch":"MATEMÁTICA com Prof. Cláudio Teodista"},{"t":"congruencia","id":"6WdFuJn4ENY","title":"Aula 13 Ache o resto da divisão de 2^100 + 3^100 por 7 [Congruência Modular]","ch":"Bruno Glasses Matemática"},{"t":"congruencia","id":"YIGjj_Fpc7w","title":"Como resolver uma congruência linear","ch":"André Costa"},{"t":"funcoes","id":"G3zjNRYbDv8","title":"Funções: Domínio, Contradomínio e Conjunto Imagem (Aula 2 de 15)","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"funcoes","id":"OUybGR-Z1OI","title":"FUNÇÃO 08: SOBREJETORA, INJETORA E BIJETORA","ch":"Equaciona Com Paulo Pereira"},{"t":"funcoes","id":"8V47faeYjQk","title":"FUNÇÃO INJETORA, SOBREJETORA E BIJETORA","ch":"Gis com Giz"},{"t":"inversa","id":"k-BPycvaZLA","title":"Funções: Função Inversa (Aula 15 de 15)","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"inversa","id":"D4jnxW3iypQ","title":"FUNÇÃO 11: INVERSA","ch":"Equaciona Com Paulo Pereira"},{"t":"inversa","id":"aSXWoSvmvNA","title":"FUNÇÃO INVERSA | DEFINIÇÃO, LEI DE FORMAÇÃO, DIAGRAMA E EXERCÍCIOS  | Ensino médio - Gis com Giz","ch":"Gis com Giz"},{"t":"composta","id":"V9yhPL87lGs","title":"Funções: Função Composta (Composição de Funções) (Aula 14 de 15)","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"composta","id":"EBRXQpXbXio","title":"FUNÇÃO 10: COMPOSTA","ch":"Equaciona Com Paulo Pereira"},{"t":"composta","id":"swZRlLUMuwU","title":"FUNÇÃO COMPOSTA EM 7 MINUTOS","ch":"Dicasdemat Sandro Curió"},{"t":"contagem","id":"7znzVE_iL8s","title":"PFC: Princípio fundamental da Contagem | Análise Combinatória","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"contagem","id":"EHxu9xWctJc","title":"ARRANJO E COMBINAÇÃO SIMPLES - QUAL UTILIZAR? APRENDA RÁPIDO - ANÁLISE COMBINATÓRIA","ch":"Gis com Giz"},{"t":"contagem","id":"lHiMcxLYyds","title":"PERMUTAÇÃO SIMPLES","ch":"Equaciona Com Paulo Pereira"},{"t":"sequencias","id":"TMbTqx8lM4c","title":"PROGRESSÃO ARITMÉTICA E GEOMÉTRICA | PA e PG - RESUMÃO","ch":"Gis com Giz"},{"t":"sequencias","id":"TC2HcZV3mGo","title":"Progressão Aritmética PA: Introdução (aula 1 de 6)","ch":"Professor Ferretto | ENEM e Vestibulares"},{"t":"sequencias","id":"mE6_YVkTDr0","title":"SEQUÊNCIAS NUMÉRICAS - SEQUÊNCIA RECURSIVA E NÃO RECURSIVA | MATEMÁTICA BÁSICA","ch":"Gis com Giz"},{"t":"inducao","id":"cMFVVhncvtc","title":"Exercício Resolvido 03 - Indução Matemática - Turma UNIVESP","ch":"Professor Douglas Maioli"},{"t":"inducao","id":"PzHYlqL4Hpw","title":"PIF - PRINCÍPIO DA INDUÇÃO FINITA - Indução Matemática | Matemática Rio","ch":"Matemática Rio com Prof. Rafael Procopio"},{"t":"inducao","id":"xA9DUC2dzTg","title":"INDUÇÃO FINITA - AULA 1 DE EXERCÍCIOS","ch":"MATEMÁTICA com Prof. Cláudio Teodista"}];
-
-/* ================= INTERFACE ================= */
+/* ================= INTERFACE (plataforma de cursos) ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
 const store = { get(k, d) { try { const v = localStorage.getItem('alg.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('alg.' + k, JSON.stringify(v)); } catch (e) { /* sem storage */ } } };
 const TNAME = Object.fromEntries(TOPICS.map(t => [t[0], t[1]]));
 const TBIM = Object.fromEntries(TOPICS.map(t => [t[0], t[2]]));
+const TIDX = Object.fromEntries(TOPICS.map((t, i) => [t[0], i]));
 const ytUrl = id => 'https://www.youtube.com/watch?v=' + id;
 const vidsOf = t => VIDEOS.filter(v => v.t === t);
+const exOf = t => EX.map((e, i) => ({ ...e, i })).filter(e => e.t === t);
+const fmt2 = x => x.toFixed(2).replace('.', ',');
 
-/* ---------- menu / rotas ---------- */
-const VIEWS = [
-  ['inicio', 'Início', 'Contagem regressiva e nota mínima'],
-  ['teoria', 'Teoria por assunto', '11 assuntos, exemplos e pegadinhas'],
-  ['exercicios', 'Exercícios resolvidos', `${EX.length} discursivas passo a passo`],
-  ['simulado', 'Simulado discursivo', '8 questões geradas · 1h40'],
-  ['ferramentas', 'Ferramentas', 'Calculadoras que mostram a conta'],
-  ['videos', 'Vídeos', `${VIDEOS.length} aulas em português`],
-  ['resumo', 'Resumo', 'Fórmulas e como escrever a prova'],
-];
-$('#menuList').innerHTML = VIEWS.map(([id, t, d], i) => `<a href="#${id}" data-v="${id}"><span class="n">0${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('');
-const openMenu = () => document.body.classList.add('menu-open'), closeMenu = () => document.body.classList.remove('menu-open');
-$('#openMenu').onclick = openMenu; $('#closeMenu').onclick = closeMenu; $('#scrim').onclick = closeMenu;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-function route() {
-  const id = (location.hash || '#inicio').slice(1);
-  const v = VIEWS.some(x => x[0] === id) ? id : 'inicio';
-  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $$('#menuList a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-  closeMenu(); window.scrollTo({ top: 0 });
-  if (v === 'simulado' && !exam) newExam();
+/* ---------- aulas (lidas do HTML) ---------- */
+const LESSONS = $$('#tpLessons article.lesson').map(el => ({ el, t: el.dataset.topic, n: +el.dataset.n, title: el.dataset.title, short: el.dataset.short, kind: el.dataset.kind, key: el.dataset.topic + '/' + el.dataset.n }));
+const lessonsOf = t => LESSONS.filter(l => l.t === t);
+const lessonByKey = k => LESSONS.find(l => l.key === k);
+let done = new Set(store.get('done', []).filter(k => lessonByKey(k)));
+const saveDone = () => {
+  store.set('done', [...done]);
+  try { localStorage.setItem('progresso:algebra', JSON.stringify({ feitos: done.size, total: LESSONS.length })); } catch (e) { /* sem storage */ }
+};
+const nextUndone = () => LESSONS.find(l => !done.has(l.key)) || LESSONS[0];
+
+/* ---------- ícones ---------- */
+const IC = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  ex: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  sim: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  tools: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+  sum: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  vid: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+};
+const icon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* ---------- barra lateral ---------- */
+const NAV = [['inicio', 'Visão geral', 'home', ''], ['exercicios', 'Exercícios resolvidos', 'ex', EX.length], ['simulado', 'Simulado', 'sim', '8 questões'], ['ferramentas', 'Ferramentas', 'tools', 5], ['resumo', 'Resumo', 'sum', ''], ['videos', 'Vídeos', 'vid', VIDEOS.length]];
+$('#courseNav').innerHTML = NAV.map(([id, n, ic, c]) => `<a href="#${id}" data-nav="${id}">${icon(ic)}<span>${n}</span>${c !== '' ? `<span class="count">${c}</span>` : ''}</a>`).join('');
+function renderModuleNav() {
+  let h = '';
+  [1, 2].forEach(b => {
+    h += `<div class="side-group">${b}º bimestre <span>· 4 questões</span></div>`;
+    TOPICS.filter(t => t[2] === b).forEach(([id, name]) => {
+      const ls = lessonsOf(id), nd = ls.filter(l => done.has(l.key)).length, ne = exOf(id).length;
+      h += `<div class="module" data-mod="${id}"><button type="button" aria-expanded="false"><span class="m-num">${String(TIDX[id] + 1).padStart(2, '0')}</span><span class="m-title">${name}<span class="m-meta">${nd}/${ls.length} aulas · ${ne} exercícios</span></span>${CHEV}</button><ul>` +
+        ls.map(l => `<li><a href="#t/${l.key}" data-key="${l.key}"><span class="check${done.has(l.key) ? ' done' : ''}"></span><span>${l.short}</span><span class="li-type">${l.kind}</span></a></li>`).join('') +
+        `<li><a href="#t/${id}/exercicios" data-key="${id}/exercicios"><span class="check" style="border-style:dashed"></span><span>Exercícios resolvidos</span><span class="li-type">${ne}</span></a></li></ul></div>`;
+    });
+  });
+  $('#moduleNav').innerHTML = h;
+  $$('#moduleNav .module>button').forEach(b => b.onclick = () => { const m = b.parentElement; m.classList.toggle('open'); b.setAttribute('aria-expanded', m.classList.contains('open')); });
+  const pct = Math.round(100 * done.size / LESSONS.length);
+  $('#progBar').style.width = pct + '%'; $('#progTxt').textContent = `${done.size} de ${LESSONS.length} aulas`; $('#progPct').textContent = pct + '%';
 }
-window.addEventListener('hashchange', route);
 
-/* ---------- início ---------- */
-(function countdown() {
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const d = Math.round((new Date(2026, 11, 7) - today) / 864e5);
-  $('#cdN').textContent = d > 0 ? d : d === 0 ? 'Hoje' : '✓';
-  $('#cdT').textContent = d > 1 ? 'dias para a prova (seg., 07/12)' : d === 1 ? 'dia: a prova é amanhã!' : d === 0 ? 'é o dia da prova. Boa prova!' : 'a prova já passou (07/12/2026)';
-})();
+/* ---------- topo: contagem regressiva ---------- */
+const daysLeft = (() => { const today = new Date(); today.setHours(0, 0, 0, 0); return Math.round((new Date(2026, 11, 7) - today) / 864e5); })();
+$('#examChip').innerHTML = 'Prova <b>seg 07/12</b> · ' + (daysLeft > 1 ? `faltam ${daysLeft} dias` : daysLeft === 1 ? 'é amanhã' : daysLeft === 0 ? 'é hoje' : 'já realizada');
+$('#cdN').textContent = daysLeft > 0 ? daysLeft : daysLeft === 0 ? 'Hoje' : '—';
+$('#cdT').textContent = daysLeft > 1 ? 'dias para a prova' : daysLeft === 1 ? 'dia: a prova é amanhã' : daysLeft === 0 ? 'é o dia da prova. Boa prova!' : 'a prova já passou (07/12/2026)';
+
+/* ---------- visão geral ---------- */
 function calcNota() {
   const p = id => { const v = $(id).value.replace(',', '.'); return v === '' ? NaN : Number(v); };
   const a = p('#n1'), b = p('#n2');
   store.set('notas', [$('#n1').value, $('#n2').value]);
-  if (isNaN(a) || isNaN(b)) { $('#nMin').textContent = '—'; $('#calcMsg').textContent = 'Nota mínima na recuperação = 10 − (média dos dois bimestres).'; return; }
+  if (isNaN(a) || isNaN(b)) { $('#nMin').textContent = '—'; $('#calcMsg').textContent = 'Preencha as duas notas para ver o cálculo.'; return; }
   if (a < 0 || a > 10 || b < 0 || b > 10) { $('#nMin').textContent = '—'; $('#calcMsg').innerHTML = '<span class="err">As notas devem estar entre 0 e 10.</span>'; return; }
-  const med = (a + b) / 2, min = 10 - med, f = x => x.toFixed(2).replace('.', ',');
-  $('#nMin').textContent = f(Math.max(0, min));
-  $('#calcMsg').innerHTML = `Média = (${f(a)} + ${f(b)}) / 2 = ${f(med)} ⇒ mínimo = 10 − ${f(med)} = <b style="color:var(--accent)">${f(min)}</b>. ` + (min <= 0 ? 'Pela regra informada você já atingiu a nota.' : `Equivale a acertar ${Math.min(100, Math.ceil(min * 10))}% da prova (≈ ${Math.min(8, Math.ceil(min / 1.25 - 1e-9))} das 8 questões completas).`);
+  const med = (a + b) / 2, min = 10 - med;
+  $('#nMin').textContent = fmt2(Math.max(0, min));
+  $('#calcMsg').innerHTML = `Média = (${fmt2(a)} + ${fmt2(b)}) / 2 = ${fmt2(med)} ⇒ mínimo = 10 − ${fmt2(med)} = <b>${fmt2(min)}</b>. ` + (min <= 0 ? 'Pela regra informada você já atingiu a nota.' : `Equivale a acertar ${Math.min(100, Math.ceil(min * 10))}% da prova (≈ ${Math.min(8, Math.ceil(min / 1.25 - 1e-9))} das 8 questões completas).`);
 }
 { const n = store.get('notas', ['', '']); $('#n1').value = n[0]; $('#n2').value = n[1]; }
 $('#n1').addEventListener('input', calcNota); $('#n2').addEventListener('input', calcNota); calcNota();
-$('#homeStats').innerHTML = `<span><b>11</b>assuntos</span><span><b>${EX.length}</b>exercícios resolvidos</span><span><b>${new Set(Object.values(GEN).flat()).size}</b>geradores de questão</span><span><b>${VIDEOS.length}</b>vídeos</span>`;
-const TILES = [['teoria', 'Teoria', 'Definições, exemplo resolvido e pegadinhas de cada assunto.', 'Σ'], ['exercicios', 'Exercícios', `${EX.length} discursivas com a resolução que se escreve na prova.`, '✎'], ['simulado', 'Simulado', 'Prova nova a cada clique, com gabarito passo a passo e cronômetro.', '1h40', 'big'], ['ferramentas', 'Ferramentas', 'Relações, conjuntos, MDC, congruência e funções com o passo a passo.', 'calc'], ['videos', 'Vídeos', 'Aulas em português por assunto, com player.', '▶'], ['resumo', 'Resumo', 'Fórmulas de última hora e como escrever a resposta.', '!']];
-$('#tiles').innerHTML = TILES.map(([id, t, d, g, c], i) => `<a class="tile ${c || ''}" href="#${id}"><span class="n">0${i + 1}</span><span class="glyph">${g}</span><h3>${t}</h3><p>${d}</p></a>`).join('');
+$('#homeStats').innerHTML = [[TOPICS.length, 'módulos'], [EX.length, 'exercícios resolvidos'], [new Set(Object.values(GEN).flat()).size, 'geradores de questão'], [VIDEOS.length, 'vídeos']].map(([n, l]) => `<div class="card stat"><b>${n}</b><span>${l}</span></div>`).join('');
+function renderHome() {
+  const last = lessonByKey(store.get('last', '')), nx = last && !done.has(last.key) ? last : nextUndone(), allDone = done.size === LESSONS.length;
+  $('#contMod').textContent = `Módulo ${TIDX[nx.t] + 1} · ${TNAME[nx.t]} · ${TBIM[nx.t]}º bimestre`;
+  $('#contTitle').textContent = allDone ? 'Todas as aulas concluídas — hora do simulado!' : nx.title;
+  $('#contBtn').href = allDone ? '#simulado' : '#t/' + nx.key;
+  $('#contBtn').textContent = allDone ? 'Fazer o simulado →' : done.size ? 'Continuar →' : 'Começar o curso →';
+  const pct = Math.round(100 * done.size / LESSONS.length);
+  $('#contBar').style.width = pct + '%'; $('#contTxt').textContent = `${done.size} de ${LESSONS.length} aulas concluídas (${pct}%)`;
+  [1, 2].forEach(b => { $('#homeMods' + b).innerHTML = TOPICS.filter(t => t[2] === b).map(([id, name]) => {
+    const ls = lessonsOf(id), nd = ls.filter(l => done.has(l.key)).length, first = ls.find(l => !done.has(l.key)) || ls[0];
+    return `<a class="mod-row" href="#t/${first.key}"><span class="n">${TIDX[id] + 1}</span><span><h3>${name}</h3><p>${ls.length} aulas · ${exOf(id).length} exercícios resolvidos · ${vidsOf(id).length} vídeos</p></span><span class="pct">${nd === ls.length ? 'Concluído ✓' : `${nd}/${ls.length} aulas`}<div class="progress"><i style="width:${Math.round(100 * nd / ls.length)}%"></i></div></span></a>`;
+  }).join(''); });
+}
 
-/* ---------- vídeos: links "assista" ---------- */
-const watchLinks = (t, max = 3) => { const v = vidsOf(t).slice(0, max); return v.length ? `<span>▶ assista:</span>` + v.map(x => `<a href="${ytUrl(x.id)}" target="_blank" rel="noopener" title="${esc(x.ch)}">${esc(x.title)}</a>`).join('') + `<a href="#videos" data-vt="${t}">todos os vídeos de ${TNAME[t]} →</a>` : ''; };
-
-/* ---------- teoria ---------- */
-$('#tchips').innerHTML = TOPICS.map(([id, n]) => `<button data-t="${id}">${n}</button>`).join('');
-$$('#tchips button').forEach(b => b.onclick = () => { $('#t-' + b.dataset.t).scrollIntoView({ behavior: 'smooth', block: 'start' }); $$('#tchips button').forEach(x => x.classList.toggle('on', x === b)); });
-$$('[data-watch]').forEach(el => { el.innerHTML = watchLinks(el.dataset.watch); });
+/* ---------- conteúdo estático das aulas ---------- */
 $$('[data-relsol]').forEach(el => { const [a, r] = el.dataset.relsol.split('|'); el.innerHTML = relSolution(parseSet(a), parsePairs(r)); });
 $$('[data-poset]').forEach(el => { const S = parseSet(el.dataset.poset); el.innerHTML = posetSolution(S, divRel(S), { div: true }); });
 $$('[data-hassesub]').forEach(el => { const S = powerSet(parseSet(el.dataset.hassesub)), L = S.map(fset), R = []; S.forEach((x, i) => S.forEach((y, j) => { if (subsetOf(x, y)) R.push([L[i], L[j]]); })); el.innerHTML = hasseSVG(L, hasseCovers(L, R), '(P({a, b, c}), ⊆)'); });
 $$('[data-mdc]').forEach(el => { el.innerHTML = mdcSolution(el.dataset.mdc.split(',').map(Number), { bezout: true }); });
 $$('[data-pow]').forEach(el => { const [a, k, n] = el.dataset.pow.split(',').map(Number); el.innerHTML = powSolution(a, k, n); });
 $$('[data-lincong]').forEach(el => { const [a, b, n] = el.dataset.lincong.split(',').map(Number); el.innerHTML = linCongSolution(a, b, n).h; });
-$$('[data-ind]').forEach(el => { const i = +el.dataset.ind; el.innerHTML = `<p style="margin:14px 0 0"><b>Teorema.</b> ${IND[i].st}.</p>` + indProof(i); });
-document.addEventListener('click', e => { const a = e.target.closest('[data-vt]'); if (a) { vf = a.dataset.vt; setTimeout(renderVideos, 0); } });
+$$('[data-ind]').forEach(el => { const i = +el.dataset.ind; el.innerHTML = `<div class="worked"><p class="worked-title">Teorema</p><p>${IND[i].st}.</p>${indProof(i)}</div>`; });
+$$('[data-watch]').forEach(el => { const t = el.dataset.watch, v = vidsOf(t); el.innerHTML = `<ul class="watch-list">${v.map(x => `<li><a href="${ytUrl(x.id)}" target="_blank" rel="noopener">${esc(x.title)}</a><br><span class="ch">${esc(x.ch)}</span></li>`).join('')}</ul><p><a href="#t/${t}/videos">Assistir aqui na plataforma →</a></p>`; });
 
-/* ---------- exercícios ---------- */
+/* ---------- cartões de questão ---------- */
+const SOLS = {};
+const qCard = (num, t, q, solKey, { extra = '', label = 'Ver resolução', after = '' } = {}) => `<article class="question"><div class="q-head"><span class="q-num">${num}</span><span class="badge course">${TNAME[t]}</span><span>${TBIM[t]}º bimestre</span>${extra}</div><div class="q-text">${q}</div><details class="answer" data-sol="${solKey}"><summary>${label}</summary><div class="answer-body"></div></details>${after}</article>`;
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.dataset.sol || !d.open) return;
+  const box = d.querySelector('.answer-body'); if (box.dataset.done) return;
+  const k = d.dataset.sol; let h;
+  try { h = k.startsWith('ex') ? EX[+k.slice(2)].s() : SOLS[k]; } catch (err) { h = '<p class="err">Erro ao montar a resolução.</p>'; console.error(err); }
+  box.innerHTML = h; box.dataset.done = 1;
+}, true);
+const toggleAll = (sel, btn, openTxt, closeTxt) => { const ds = $$(sel), open = !ds.every(d => d.open); ds.forEach(d => { d.open = open; }); btn.textContent = open ? closeTxt : openTxt; };
+
+/* ---------- página do módulo ---------- */
+function renderTopic(t, sub) {
+  const ls = lessonsOf(t), name = TNAME[t], bim = TBIM[t], mnum = TIDX[t] + 1;
+  const L = /^\d+$/.test(sub) ? ls.find(l => l.n === +sub) || ls[0] : null;
+  const tab = L ? 'aula' : sub;
+  const exs = exOf(t), vs = vidsOf(t);
+  $('#tpCrumb').innerHTML = `<a href="#inicio">Álgebra para Computação</a> › ${bim}º bimestre › Módulo ${mnum}: ${name}`;
+  $('#tpTitle').textContent = L ? L.title : tab === 'exercicios' ? `Exercícios resolvidos: ${name}` : `Vídeos: ${name}`;
+  $('#tpSub').textContent = L ? `Aula ${L.n} de ${ls.length} · ${L.kind}${done.has(L.key) ? ' · concluída ✓' : ''}` : tab === 'exercicios' ? `${exs.length} questões no estilo da prova discursiva. Tente no papel antes de abrir a resolução.` : `${vs.length} aulas em português selecionadas para este módulo.`;
+  const aulaHref = '#t/' + (L || ls.find(l => !done.has(l.key)) || ls[0]).key;
+  $('#tpTabs').innerHTML = `<a href="${aulaHref}" class="${tab === 'aula' ? 'active' : ''}">Aula</a><a href="#t/${t}/exercicios" class="${tab === 'exercicios' ? 'active' : ''}">Exercícios resolvidos do tópico (${exs.length})</a><a href="#t/${t}/videos" class="${tab === 'videos' ? 'active' : ''}">Vídeos (${vs.length})</a>`;
+  LESSONS.forEach(l => { l.el.hidden = l !== L; });
+  const ex = $('#tpExtra'), ft = $('#tpFooter');
+  if (L) {
+    ex.innerHTML = '';
+    store.set('last', L.key);
+    const i = LESSONS.indexOf(L), prev = LESSONS[i - 1], next = LESSONS[i + 1];
+    const nextHref = next ? (next.t === t ? '#t/' + next.key : `#t/${t}/exercicios`) : '#simulado';
+    const nextTxt = next ? (next.t === t ? 'Marcar como concluída e avançar →' : 'Concluir e praticar exercícios →') : 'Concluir e fazer o simulado →';
+    ft.innerHTML = (prev ? `<a class="btn" href="#t/${prev.key}">← ${prev.t === t ? 'Aula anterior' : 'Módulo anterior'}</a>` : '<span></span>') + `<a class="btn btn-course" href="${nextHref}" data-complete="${L.key}">${nextTxt}</a>`;
+    ft.hidden = false;
+  } else if (tab === 'exercicios') {
+    ex.innerHTML = `<div class="toolbar"><button class="btn btn-sm" id="tpOpenAll">Abrir todas as resoluções</button></div>` + exs.map(e => qCard('Exercício ' + (e.i + 1), t, e.q, 'ex' + e.i)).join('');
+    $('#tpOpenAll').onclick = () => toggleAll('#tpExtra details.answer', $('#tpOpenAll'), 'Abrir todas as resoluções', 'Fechar todas as resoluções');
+    const nt = TOPICS[TIDX[t] + 1];
+    ft.innerHTML = `<a class="btn" href="#t/${t}/videos">Vídeos do módulo</a>` + (nt ? `<a class="btn btn-course" href="#t/${nt[0]}/1">Próximo módulo: ${nt[1]} →</a>` : `<a class="btn btn-course" href="#simulado">Fazer o simulado →</a>`);
+    ft.hidden = false;
+  } else {
+    ex.innerHTML = `<div class="grid">${vs.map(videoCard).join('')}</div>`;
+    ft.innerHTML = `<a class="btn" href="${aulaHref}">← Voltar à aula</a><a class="btn btn-course" href="#t/${t}/exercicios">Praticar exercícios →</a>`;
+    ft.hidden = false;
+  }
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-complete]'); if (a) { done.add(a.dataset.complete); saveDone(); renderModuleNav(); } });
+
+/* ---------- exercícios (todos) ---------- */
 let exT = '', exB = 0;
-$('#exChips').innerHTML = [['', 'Todos'], ...TOPICS.map(t => [t[0], t[1]])].map(([id, n]) => `<button data-t="${id}" class="${id === '' ? 'on' : ''}">${n}</button>`).join('');
-$$('#exChips button').forEach(b => b.onclick = () => { exT = b.dataset.t; $$('#exChips button').forEach(x => x.classList.toggle('on', x === b)); renderEx(); });
+$('#exTopic').innerHTML = '<option value="">Todos os módulos</option>' + TOPICS.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('');
+$('#exTopic').onchange = () => { exT = $('#exTopic').value; renderEx(); };
 $$('#bimSeg button').forEach(b => b.onclick = () => { exB = +b.dataset.b; $$('#bimSeg button').forEach(x => x.classList.toggle('on', x === b)); renderEx(); });
-const exCard = (num, t, q, solFn, extra = '') => `<article class="ex" data-t="${t}"><div class="meta"><span class="num">${num}</span><span class="tp">${TNAME[t]}</span><span>${TBIM[t]}º bimestre</span>${extra}</div><div class="q">${q}</div><details data-sol="${solFn}"><summary>Ver resolução</summary><div class="sol"></div></details></article>`;
 function renderEx() {
   const list = EX.map((e, i) => ({ ...e, i })).filter(e => (!exT || e.t === exT) && (!exB || TBIM[e.t] === exB));
   const seen = {};
-  $('#exList').innerHTML = list.map(e => { seen[e.t] = (seen[e.t] || 0); const vs = vidsOf(e.t), v = vs[seen[e.t]++ % Math.max(1, vs.length)]; return exCard('Exercício ' + (e.i + 1), e.t, e.q, 'ex' + e.i).replace('</details></article>', `</details>${v ? `<div class="watch"><span>▶ assista:</span><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></div>` : ''}</article>`); }).join('') || '<p style="color:var(--muted)">Nenhum exercício com esse filtro.</p>';
-  $('#exCount').textContent = `${list.length} de ${EX.length}`;
-  bindSol();
+  $('#exList').innerHTML = list.map(e => { seen[e.t] = seen[e.t] || 0; const vs = vidsOf(e.t), v = vs[seen[e.t]++ % Math.max(1, vs.length)]; return qCard('Exercício ' + (e.i + 1), e.t, e.q, 'ex' + e.i, { after: v ? `<p class="q-video">Vídeo relacionado: <a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a></p>` : '' }); }).join('') || '<p class="muted">Nenhum exercício com esse filtro.</p>';
+  $('#exCount').textContent = `${list.length} de ${EX.length} exercícios`;
+  $('#openAll').textContent = 'Abrir todas as resoluções';
 }
-const SOLS = {};
-function bindSol() {
-  $$('details[data-sol]').forEach(d => d.addEventListener('toggle', () => {
-    const box = d.querySelector('.sol'); if (!d.open || box.dataset.done) return;
-    const k = d.dataset.sol; let h;
-    try { h = k.startsWith('ex') ? EX[+k.slice(2)].s() : SOLS[k]; } catch (err) { h = '<p class="err">Erro ao montar a resolução.</p>'; console.error(err); }
-    box.innerHTML = h; box.dataset.done = 1;
-  }));
-}
-$('#openAll').onclick = () => { const ds = $$('#exList details'), open = !ds.every(d => d.open); ds.forEach(d => { d.open = open; }); $('#openAll').textContent = open ? 'Fechar todas as resoluções' : 'Abrir todas as resoluções'; };
+$('#openAll').onclick = () => toggleAll('#exList details.answer', $('#openAll'), 'Abrir todas as resoluções', 'Fechar todas as resoluções');
 renderEx();
 
 /* ---------- simulado ---------- */
@@ -1629,31 +1677,31 @@ function newExam() {
   Object.keys(SOLS).filter(k => k.startsWith('sim')).forEach(k => delete SOLS[k]);
   let h = '', last = 0;
   exam.forEach((q, i) => {
-    if (q.bim !== last) { last = q.bim; h += `<h3 class="bimh">${q.bim}º bimestre<small>4 questões · 5,0 pontos</small></h3>`; }
+    if (q.bim !== last) { last = q.bim; h += `<h2 class="bim-h">${q.bim}º bimestre <span>4 questões · 5,0 pontos</span></h2>`; }
     SOLS['sim' + i] = q.s;
-    h += exCard('Questão ' + (i + 1), q.t, q.q, 'sim' + i, '<span class="pts">1,25 pt</span>').replace('<summary>Ver resolução</summary>', '<summary>Ver gabarito</summary>').replace('</details></article>', `</details><div class="selfg" data-i="${i}">Minha resposta: <button data-g="0">errei</button><button data-g="0.5">metade</button><button data-g="0.75">quase</button><button data-g="1">certa</button></div></article>`);
+    h += qCard('Questão ' + (i + 1), q.t, q.q, 'sim' + i, { extra: '<span class="badge">1,25 pt</span>', label: 'Ver gabarito', after: `<div class="self-grade" data-i="${i}">Minha resposta: <button class="btn btn-sm" data-g="0">Errei</button><button class="btn btn-sm" data-g="0.5">Metade</button><button class="btn btn-sm" data-g="0.75">Quase</button><button class="btn btn-sm" data-g="1">Certa</button></div>` });
   });
-  $('#examList').innerHTML = h; bindSol(); scoreUpdate();
-  $$('.selfg button').forEach(b => b.onclick = () => { const p = b.parentElement, i = p.dataset.i; grades[i] = +b.dataset.g; p.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); scoreUpdate(); });
+  $('#examList').innerHTML = h; scoreUpdate();
+  $$('.self-grade button').forEach(b => b.onclick = () => { const p = b.parentElement, i = p.dataset.i; grades[i] = +b.dataset.g; p.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); scoreUpdate(); });
   $('#showAll').textContent = 'Mostrar gabaritos';
 }
-function scoreUpdate() { const s = Object.values(grades).reduce((a, g) => a + g * 1.25, 0); $('#simScore').textContent = s.toFixed(2).replace('.', ','); }
+function scoreUpdate() { const s = Object.values(grades).reduce((a, g) => a + g * 1.25, 0); $('#simScore').textContent = fmt2(s); }
 $('#newExam').onclick = () => { newExam(); toast('Nova prova gerada'); };
-$('#showAll').onclick = () => { const ds = $$('#examList details'), open = !ds.every(d => d.open); ds.forEach(d => { d.open = open; }); $('#showAll').textContent = open ? 'Esconder gabaritos' : 'Mostrar gabaritos'; };
-$('#printExam').onclick = () => window.print();
+$('#showAll').onclick = () => toggleAll('#examList details.answer', $('#showAll'), 'Mostrar gabaritos', 'Esconder gabaritos');
+$('#printExam').onclick = () => { document.body.classList.add('print-exam'); window.print(); };
+window.addEventListener('afterprint', () => document.body.classList.remove('print-exam'));
 let tEnd = 0, tLeft = 100 * 60, tInt = null;
 const fmtT = s => `${Math.floor(s / 3600)}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-function tick() { tLeft = Math.max(0, Math.round((tEnd - Date.now()) / 1000)); $('#timer').textContent = fmtT(tLeft); if (!tLeft) { clearInterval(tInt); tInt = null; $('#tStart').textContent = 'Reiniciar 1h40'; tLeft = 100 * 60; toast('Tempo esgotado!'); } }
+function tick() { tLeft = Math.max(0, Math.round((tEnd - Date.now()) / 1000)); $('#timer').textContent = fmtT(tLeft); if (!tLeft) { clearInterval(tInt); tInt = null; $('#tStart').textContent = 'Reiniciar (1h40)'; tLeft = 100 * 60; toast('Tempo esgotado!'); } }
 $('#tStart').onclick = () => {
   if (tInt) { clearInterval(tInt); tInt = null; $('#tStart').textContent = 'Continuar'; return; }
   tEnd = Date.now() + tLeft * 1000; tInt = setInterval(tick, 1000); tick(); $('#tStart').textContent = 'Pausar';
 };
-$('#timer').ondblclick = () => { clearInterval(tInt); tInt = null; tLeft = 100 * 60; $('#timer').textContent = fmtT(tLeft); $('#tStart').textContent = 'Iniciar cronômetro 1h40'; };
+$('#timer').ondblclick = () => { clearInterval(tInt); tInt = null; tLeft = 100 * 60; $('#timer').textContent = fmtT(tLeft); $('#tStart').textContent = 'Cronômetro 1h40'; };
 
 /* ---------- ferramentas ---------- */
-const TOOLS = [['tool-conj', 'Conjuntos'], ['tool-rel', 'Relações'], ['tool-mdc', 'MDC / MMC'], ['tool-cong', 'Congruência'], ['tool-func', 'Funções finitas']];
-$('#toolChips').innerHTML = TOOLS.map(([id, n]) => `<button data-id="${id}">${n}</button>`).join('');
-$$('#toolChips button').forEach(b => b.onclick = () => $('#' + b.dataset.id).scrollIntoView({ behavior: 'smooth', block: 'start' }));
+const TOOLS = $$('.tool-card').map(c => [c.id.replace('tool-', ''), c.dataset.name]);
+$('#toolTabs').innerHTML = TOOLS.map(([id, n]) => `<a href="#ferramentas/${id}" data-tool="${id}">${n}</a>`).join('');
 const safe = (fn, out) => () => { try { $(out).innerHTML = fn(); } catch (e) { $(out).innerHTML = `<p class="err">${esc(e.message || 'Entrada inválida.')}</p>`; } };
 const bindIn = (ids, fn) => { let t; ids.forEach(id => $(id).addEventListener('input', () => { clearTimeout(t); t = setTimeout(fn, 250); })); fn(); };
 const fail = m => { throw new Error(m); };
@@ -1668,9 +1716,9 @@ bindIn(['#cA', '#cB', '#cU'], safe(() => {
   h += A.length * B.length <= 36 ? EQ(`A × B = ${fpairs(cart(A, B))}`, `|A × B| = ${A.length * B.length}; nº de relações de A em B = 2${sup(A.length * B.length)}`) : P(`|A × B| = ${A.length * B.length}`);
   return h;
 }, '#cOut'));
-const REL_PRESETS = [['exemplo', '1, 2, 3, 4', '(1,2), (2,3), (3,4), (2,2)'], ['equivalência', '1, 2, 3, 4', '(1,1),(2,2),(3,3),(4,4),(1,3),(3,1),(2,4),(4,2)'], ['ordem: divisibilidade', '1, 2, 3, 6, 12', divRel([1, 2, 3, 6, 12]).map(p => `(${p[0]},${p[1]})`).join(',')], ['vazia', '1, 2, 3', ''], ['letras', 'a, b, c', '(a,b),(b,a),(b,c)'], ['aleatória', '', '']];
-$('#relPresets').innerHTML = REL_PRESETS.map((p, i) => `<button data-i="${i}">${p[0]}</button>`).join('');
-$$('#relPresets button').forEach(b => b.onclick = () => { const p = REL_PRESETS[+b.dataset.i]; if (p[0] === 'aleatória') { const r = randomRelation(); $('#rA').value = r.A.join(', '); $('#rR').value = r.R.map(x => `(${x[0]},${x[1]})`).join(', '); } else { $('#rA').value = p[1]; $('#rR').value = p[2]; } $('#rA').dispatchEvent(new Event('input')); });
+const REL_PRESETS = [['Exemplo', '1, 2, 3, 4', '(1,2), (2,3), (3,4), (2,2)'], ['Equivalência', '1, 2, 3, 4', '(1,1),(2,2),(3,3),(4,4),(1,3),(3,1),(2,4),(4,2)'], ['Ordem: divisibilidade', '1, 2, 3, 6, 12', divRel([1, 2, 3, 6, 12]).map(p => `(${p[0]},${p[1]})`).join(',')], ['Vazia', '1, 2, 3', ''], ['Letras', 'a, b, c', '(a,b),(b,a),(b,c)'], ['Aleatória', '', '']];
+$('#relPresets').innerHTML = '<span class="small muted">Exemplos prontos:</span>' + REL_PRESETS.map((p, i) => `<button class="btn btn-sm" data-i="${i}">${p[0]}</button>`).join('');
+$$('#relPresets button').forEach(b => b.onclick = () => { const p = REL_PRESETS[+b.dataset.i]; if (p[0] === 'Aleatória') { const r = randomRelation(); $('#rA').value = r.A.join(', '); $('#rR').value = r.R.map(x => `(${x[0]},${x[1]})`).join(', '); } else { $('#rA').value = p[1]; $('#rR').value = p[2]; } $('#rA').dispatchEvent(new Event('input')); });
 bindIn(['#rA', '#rR'], safe(() => {
   const A = parseSet($('#rA').value), R = parsePairs($('#rR').value);
   if (!A.length) fail('Informe o conjunto A.'); if (A.length > 8) fail('Use no máximo 8 elementos em A.');
@@ -1700,26 +1748,58 @@ bindIn(['#fA', '#fB', '#fF'], safe(() => {
   if (!A.length || !B.length) fail('Informe A e B.'); if (A.length > 10 || B.length > 10) fail('Use no máximo 10 elementos.');
   return P(`f = ${fpairs(F)}`) + funcSolution(A, B, F);
 }, '#fOut'));
+function showTool(id) { if (!TOOLS.some(t => t[0] === id)) id = TOOLS[0][0]; $$('.tool-card').forEach(c => { c.hidden = c.id !== 'tool-' + id; }); $$('#toolTabs a').forEach(a => a.classList.toggle('active', a.dataset.tool === id)); }
 
 /* ---------- vídeos ---------- */
-let vf = '';
-$('#vchips').innerHTML = [['', 'Todos'], ...TOPICS.map(t => [t[0], t[1]])].map(([id, n]) => `<button data-t="${id}">${n}</button>`).join('');
-$$('#vchips button').forEach(b => b.onclick = () => { vf = b.dataset.t; renderVideos(); });
-function renderVideos() {
-  $$('#vchips button').forEach(x => x.classList.toggle('on', x.dataset.t === vf));
-  $('#vgrid').innerHTML = VIDEOS.filter(v => !vf || v.t === vf).map(v => `
-    <article class="vcard"><div class="player" data-id="${v.id}" role="button" tabindex="0" aria-label="Assistir ${esc(v.title)}">
-      <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="">
-      <div class="play"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#170f2e"/></svg></span></div></div>
-      <div class="vbody"><span class="tp">${String(VIDEOS.indexOf(v) + 1).padStart(2, '0')} · ${TNAME[v.t]}</span><h4>${esc(v.title)}</h4><span class="ch">${esc(v.ch)}</span>
-      <div class="vlinks"><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a><button data-copy="${ytUrl(v.id)}">Copiar link</button></div></div></article>`).join('');
-  $$('.player').forEach(p => { const play = () => { if (p.querySelector('iframe')) return; p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="vídeo"></iframe>`; }; p.onclick = play; p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } }; });
-  bindCopy();
+function videoCard(v) {
+  return `<article class="video"><button class="thumb" type="button" data-play="${v.id}" aria-label="Assistir: ${esc(v.title)}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""></button>
+    <div class="v-body"><p class="v-title">${esc(v.title)}</p><div class="v-meta"><span>${esc(v.ch)}</span><span>${TNAME[v.t]}</span></div>
+    <div class="v-actions"><a class="btn btn-sm" href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a><button class="btn btn-sm btn-ghost" data-copy="${ytUrl(v.id)}">Copiar link</button></div></div></article>`;
 }
-$('#vlist').innerHTML = VIDEOS.map(v => `<div><span class="mono" style="color:var(--accent);font-size:11px;min-width:150px">${String(VIDEOS.indexOf(v) + 1).padStart(2, '0')} · ${TNAME[v.t]}</span><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a><span class="u">${ytUrl(v.id)}</span><button class="btn sm" data-copy="${ytUrl(v.id)}">Copiar</button></div>`).join('');
-function bindCopy() { $$('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Link copiado'); } catch (e) { prompt('Copie o link:', b.dataset.copy); } }); }
-renderVideos();
+document.addEventListener('click', async e => {
+  const p = e.target.closest('[data-play]');
+  if (p) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${p.dataset.play}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'vídeo'; p.replaceWith(f); return; }
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Link copiado'); } catch (err) { prompt('Copie o link:', c.dataset.copy); } }
+});
+let vf = '';
+$('#vTopic').innerHTML = '<option value="">Todos os módulos</option>' + TOPICS.map(t => `<option value="${t[0]}">${t[1]} (${vidsOf(t[0]).length})</option>`).join('');
+$('#vTopic').onchange = () => { location.hash = $('#vTopic').value ? '#videos/' + $('#vTopic').value : '#videos'; };
+function renderVideos() {
+  $('#vTopic').value = vf;
+  const list = VIDEOS.filter(v => !vf || v.t === vf);
+  $('#vgrid').innerHTML = list.map(videoCard).join('');
+  $('#vCount').textContent = `${list.length} vídeos`;
+}
+$('#vlist').innerHTML = '<tr><th>#</th><th>Módulo</th><th>Vídeo</th><th></th></tr>' + VIDEOS.map((v, i) => `<tr><td>${i + 1}</td><td>${TNAME[v.t]}</td><td><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${esc(v.title)}</a><br><span class="small muted">${esc(v.ch)}</span></td><td><button class="btn btn-sm btn-ghost" data-copy="${ytUrl(v.id)}">Copiar</button></td></tr>`).join('');
 
+/* ---------- rotas ---------- */
+const PAGES = ['inicio', 'topic', 'exercicios', 'simulado', 'ferramentas', 'videos', 'resumo'];
+function route() {
+  let parts = (location.hash || '#inicio').slice(1).split('/');
+  if (parts[0] === 'teoria') parts = ['t', 'conjuntos', '1'];
+  let page = parts[0];
+  if (page === 't' && !TNAME[parts[1]]) page = 'inicio';
+  if (page === 't') page = 'topic';
+  if (!PAGES.includes(page)) page = 'inicio';
+  $$('.page').forEach(s => { s.hidden = s.id !== 'p-' + page; });
+  if (page === 'topic') renderTopic(parts[1], parts[2] && /^(\d+|exercicios|videos)$/.test(parts[2]) ? parts[2] : '1');
+  if (page === 'inicio') renderHome();
+  if (page === 'simulado' && !exam) newExam();
+  if (page === 'ferramentas') showTool(parts[1]);
+  if (page === 'videos') { vf = TNAME[parts[1]] ? parts[1] : ''; renderVideos(); }
+  // destaque na barra lateral
+  const navId = page === 'topic' ? '' : page;
+  $$('#courseNav a').forEach(a => a.classList.toggle('active', a.dataset.nav === navId));
+  const key = page === 'topic' ? parts[1] + '/' + (parts[2] || '1') : '';
+  $$('#moduleNav li a').forEach(a => a.classList.toggle('active', a.dataset.key === key));
+  if (page === 'topic') { const m = $(`#moduleNav .module[data-mod="${parts[1]}"]`); if (m && !m.classList.contains('open')) { m.classList.add('open'); m.querySelector('button').setAttribute('aria-expanded', 'true'); } }
+  document.title = (page === 'topic' ? $('#tpTitle').textContent : page === 'inicio' ? 'Visão geral' : $('#p-' + page + ' .page-title').textContent) + ' · Álgebra para Computação';
+  window.scrollTo({ top: 0 });
+}
+window.addEventListener('hashchange', route);
+renderModuleNav();
+saveDone();
 route();
 </script>
 </body>

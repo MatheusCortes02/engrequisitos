@@ -3,547 +3,416 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arquitetura de Computadores · Final</title>
-<meta name="description" content="Simulado com banco de questões das revisões e do Diário 1, vídeos, decodificador de 32 bits e resumo para a AV2 de Arquitetura de Computadores.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Crect x='7' y='7' width='18' height='18' rx='3' fill='none' stroke='%23c6f36b' stroke-width='2.5'/%3E%3Cpath d='M11 3v4M16 3v4M21 3v4M11 25v4M16 25v4M21 25v4M3 11h4M3 16h4M3 21h4M25 11h4M25 16h4M25 21h4' stroke='%23c6f36b' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Arquitetura de Computadores · Estudos UVV</title>
+<meta name="description" content="Curso de Arquitetura de Computadores para a prova final: ponteiros, segmentos de memória, alocação dinâmica, GCC e assembly, com prova discursiva, treino objetivo, resumo e vídeos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b45309'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='17' fill='white'%3EE%3C/text%3E%3C/svg%3E">
+<script src="../assets/plataforma.js"></script>
+<link rel="stylesheet" href="../assets/plataforma.css">
 <style>
-:root{
-  --bg:#0b0f17; --bg2:#0f1520; --card:#121a27; --card2:#172133; --line:#223049; --line2:#2d3e5c;
-  --ink:#e9edf5; --muted:#8b97ad; --dim:#5d6a82;
-  --lime:#c6f36b; --amber:#ffb347; --cyan:#6be4f3; --pink:#ff7aa8;
-  --ok:#5ee6a0; --ok-bg:#0f2e22; --bad:#ff6b7d; --bad-bg:#341620;
-  --r:16px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(900px 500px at 85% -10%,#c6f36b14,transparent 60%),radial-gradient(700px 500px at -10% 110%,#6be4f312,transparent 60%),
-  linear-gradient(var(--bg),var(--bg));}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
-  background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:44px 44px}
-main,header,.drawer,.fab{position:relative;z-index:1}
-code,.mono{font-family:"JetBrains Mono",Consolas,monospace}
-code{background:#0b111c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:.86em;color:#dfe7f3}
-pre{background:#0a0f19;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.55;margin:10px 0}
-pre code{border:0;padding:0;background:none}
-a{color:var(--lime)}
-button{font:inherit;cursor:pointer}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* ---- específico deste curso (só tokens de plataforma.css) ---- */
+html[data-theme=dark] body{--course-soft:#33271b!important} /* vence o style inline do body */
+/* plataforma.css só define o fundo do menu no celular; no desktop ele ocupava uma célula da grade */
+.sidebar-backdrop{display:none}
+/* .badge.course herdaria o layout .course (grid, altura de tela) de plataforma.css */
+.badge.course{display:inline-flex;min-height:0;grid-template-columns:none}
+@media (max-width:560px){.topbar .logo .logo-mark{display:grid}}
+.view{display:none}.view.on{display:block}
+.lesson h4{font-size:1.0625rem}
+.lesson figure{margin:1.4em 0}
+.lesson .anchor{display:block;height:0}
+.sec-title{font-size:1.25rem;margin:40px 0 14px;line-height:1.3}
+.sec-title small{font-weight:500;color:var(--text-3);font-size:.875rem;margin-left:6px}
+.page-sub b{color:var(--text)}
+.field-label{display:block;font-size:.875rem;font-weight:600;margin:0 0 6px}
+.toolbar .input{width:auto;max-width:100%;padding:8px 10px;font-size:.9375rem}
+.group-label{padding:14px 20px 6px;font-size:.8125rem;font-weight:600;color:var(--text-3)}
 
-/* ---------- topo (não fixo) ---------- */
-header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
-.chip-ic{width:34px;height:34px;border-radius:9px;background:#0b0f17;border:1px solid var(--line2);display:grid;place-items:center}
-.brand b{font-weight:600;letter-spacing:-.01em}
-.brand small{display:block;color:var(--muted);font-size:12px;font-family:"JetBrains Mono";letter-spacing:.06em}
-.menu-btn{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-weight:600;font-size:14px;transition:.2s}
-.menu-btn:hover{border-color:var(--lime);color:var(--lime)}
-.burger{width:18px;height:12px;position:relative}
-.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;border-radius:2px}
-.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:5px}.burger i:nth-child(3){top:10px}
+/* controle segmentado e filtros */
+.segmented{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden;background:var(--surface)}
+.segmented button{border:0;background:none;padding:8px 14px;font-weight:600;font-size:.875rem;color:var(--text-2);cursor:pointer}
+.segmented button+button{border-left:1px solid var(--border-strong)}
+.segmented button.active{background:var(--course-soft);color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chip{border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:5px 12px;font-size:.8125rem;font-weight:500;cursor:pointer}
+.chip:hover{background:var(--surface-2);color:var(--text)}
+.chip.active{background:var(--course-soft);border-color:var(--course);color:var(--text)}
+.chip b{margin-left:4px;color:var(--text-3);font-weight:600}
+.link-btn{background:none;border:0;padding:0;color:var(--brand);cursor:pointer;font-size:inherit;font-weight:500}
+.link-btn:hover{color:var(--brand-hover);text-decoration:underline}
 
-/* ---------- drawer menu ---------- */
-.scrim{position:fixed;inset:0;background:#03060bcc;backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.25s;z-index:40}
-.drawer{position:fixed;top:0;left:0;bottom:0;width:min(360px,88vw);background:#0d131e;border-right:1px solid var(--line2);z-index:50;transform:translateX(-102%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:22px 16px}
-body.menu-open .drawer{transform:none}
-body.menu-open .scrim{opacity:1;pointer-events:auto}
-.drawer .dh{display:flex;justify-content:space-between;align-items:center;margin:0 6px 18px}
-.drawer .dh span{font-family:"JetBrains Mono";font-size:12px;color:var(--muted);letter-spacing:.12em}
-.x-btn{background:none;border:1px solid var(--line2);color:var(--ink);width:34px;height:34px;border-radius:9px;font-size:18px;line-height:1}
-.drawer nav{display:flex;flex-direction:column;gap:4px}
-.drawer nav a{display:flex;gap:14px;align-items:center;padding:12px 12px;border-radius:12px;color:var(--ink);text-decoration:none;transition:.15s}
-.drawer nav a .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim);width:22px}
-.drawer nav a b{font-weight:600;display:block;font-size:15.5px}
-.drawer nav a small{color:var(--muted);font-size:12.5px}
-.drawer nav a:hover{background:var(--card)}
-.drawer nav a.on{background:var(--card2);box-shadow:inset 3px 0 0 var(--lime)}
-.drawer nav a.on .n{color:var(--lime)}
-.drawer .foot{margin-top:auto;font-size:12.5px;color:var(--dim);padding:0 8px}
+/* início do curso */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin:8px 0 20px}
+.resume h3,.exam-card h3{margin:0 0 4px;font-size:1.0625rem}
+.resume .progress{margin:14px 0 6px;height:8px}
+.resume .next{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next-label{font-size:.875rem;color:var(--text-2)}
+.next-label b{color:var(--text)}
+.exam-card .days{font-size:2rem;font-weight:700;line-height:1.1;margin:6px 0 2px}
+.exam-card ul{margin:10px 0 14px;padding-left:1.2em;color:var(--text-2);font-size:.9375rem}
+.stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.stats-row .card{padding:14px 16px}
+.curriculum{display:flex;flex-direction:column;gap:12px}
+.cmod{padding:0;overflow:hidden}
+.cmod-head{display:flex;gap:14px;align-items:flex-start;padding:16px 20px}
+.cmod-num{flex:none;width:32px;height:32px;border-radius:8px;background:var(--course-soft);display:grid;place-items:center;font-weight:700;font-size:.875rem}
+.cmod-head h3{margin:0;font-size:1.0625rem}
+.cmod-head p{margin:2px 0 0;font-size:.875rem;color:var(--text-2)}
+.cmod-head .badge{margin-left:auto;flex:none}
+.cmod ol{list-style:none;margin:0;padding:4px 0 10px;border-top:1px solid var(--border);columns:2;column-gap:0}
+.cmod li{break-inside:avoid}
+.cmod li a{display:flex;gap:10px;align-items:flex-start;padding:7px 20px;color:var(--text);text-decoration:none;font-size:.9375rem;line-height:1.4}
+.cmod li a:hover{background:var(--surface-2)}
 
-/* ---------- views ---------- */
-.view{display:none;animation:fade .35s ease}
-.view.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.vhead{padding:18px 0 22px}
-.kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
-.vhead h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.02;margin:6px 0 8px;letter-spacing:-.01em}
-.vhead h2 em{color:var(--lime)}
-.vhead p{color:var(--muted);margin:0;max-width:680px}
+/* exercícios objetivos */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:24px;align-items:start}
+.quiz-nav{display:flex;justify-content:space-between;gap:12px}
+.quiz-side{position:sticky;top:calc(var(--topbar-h) + 16px)}
+.quiz-side .stat{margin-bottom:12px}
+.quiz-side .progress{margin-bottom:10px}
+.qtimer{font-weight:600;font-size:.9375rem;margin:0 0 10px}
+.qtimer.low{color:var(--bad)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;max-height:320px;overflow-y:auto;padding:2px}
+.qgrid button{height:32px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font-size:.75rem;font-weight:600;color:var(--text-2);cursor:pointer;padding:0}
+.qgrid button.ans{background:var(--info-soft);border-color:var(--info);color:var(--text)}
+.qgrid button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.qgrid button.no{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.qgrid button.cur{outline:2px solid var(--course);outline-offset:1px}
+.qgrid button.hide{opacity:.3}
+.qlegend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:.75rem;color:var(--text-3)}
+.qlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid}
+.result{display:none;margin:0 0 20px}
+.result h3{font-size:1.25rem;margin:0 0 4px}
+.bar{display:inline-block;height:8px;border-radius:999px;background:var(--ok);vertical-align:middle;margin-right:8px}
+.option>span:last-child{min-width:0}
+.option pre,.q-text pre{font-size:13px}
+.more{display:flex;justify-content:center;margin:8px 0 0}
 
-/* ---------- home ---------- */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:26px 0 34px}
-@media(max-width:880px){.hero{grid-template-columns:1fr}}
-.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(48px,8vw,92px);line-height:.95;margin:10px 0 16px;letter-spacing:-.02em}
-.hero h1 em{color:var(--lime);font-style:italic}
-.hero p{color:var(--muted);font-size:17px;max-width:520px;margin:0 0 22px}
-.cta{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font-weight:600;font-size:14.5px;border:1px solid var(--line2);background:var(--card);color:var(--ink);text-decoration:none;transition:.2s}
-.btn:hover{border-color:var(--lime)}
-.btn.pri{background:var(--lime);color:#10170a;border-color:var(--lime)}
-.btn.pri:hover{filter:brightness(1.06)}
-.btn.sm{padding:7px 14px;font-size:13px}
-.reg{background:linear-gradient(180deg,#121a27,#0e1520);border:1px solid var(--line2);border-radius:20px;padding:18px;box-shadow:0 30px 80px -30px #000}
-.reg .rh{display:flex;justify-content:space-between;font-family:"JetBrains Mono";font-size:11.5px;color:var(--muted);margin-bottom:10px}
-.bitrow{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
-.bitrow+.bitrow{margin-top:3px}
-.bit{font-family:"JetBrains Mono";font-size:12px;text-align:center;border-radius:4px;padding:5px 0;background:#0a0f19;border:1px solid #1b2638;color:var(--dim);transition:.25s}
-.bit.one{color:#10170a;background:var(--lime);border-color:var(--lime)}
-.bit.s.one{background:var(--pink);border-color:var(--pink)}
-.bit.e.one{background:var(--cyan);border-color:var(--cyan)}
-.reg .vals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.reg .vals div{background:#0a0f19;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
-.reg .vals small{display:block;font-size:10.5px;color:var(--dim);font-family:"JetBrains Mono";letter-spacing:.08em}
-.reg .vals span{font-family:"JetBrains Mono";font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:40px}
-.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;color:var(--ink);text-decoration:none;overflow:hidden;transition:.25s;min-height:168px;display:flex;flex-direction:column}
-.tile:hover{border-color:var(--lime);transform:translateY(-3px);background:var(--card2)}
-.tile .n{font-family:"JetBrains Mono";font-size:12px;color:var(--dim)}
-.tile h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:auto 0 4px;line-height:1}
-.tile p{margin:0;color:var(--muted);font-size:14px}
-.tile .glyph{position:absolute;right:16px;top:14px;font-family:"JetBrains Mono";font-size:12px;color:var(--lime);border:1px solid #c6f36b40;border-radius:999px;padding:2px 9px}
-.tile.big{grid-column:span 2;background:linear-gradient(135deg,#1a2a12,#121a27 60%);border-color:#c6f36b55}
-@media(max-width:560px){.tile.big{grid-column:auto}}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 26px;font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted)}
-.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;color:var(--ink);line-height:1}
+/* prova discursiva */
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.pills .badge{font-size:.8125rem;padding:4px 10px;font-weight:500}
+.focus-box{margin:0 0 24px}
+.focus-box h3{font-size:1rem;margin:0 0 6px}
+.focus-box p{margin:0 0 12px;color:var(--text-2);font-size:.9375rem}
+.fclock{position:sticky;top:calc(var(--topbar-h) + 8px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--course);border-radius:var(--r);padding:10px 16px;margin:0 0 16px;box-shadow:var(--shadow)}
+.fclock b{font-size:1.125rem}
+.fclock.low{border-left-color:var(--bad)}
+.fclock.low b{color:var(--bad)}
+.disc textarea{margin-bottom:4px}
+.answer-body>:first-child{margin-top:12px}
+.criteria{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.criteria ul{margin:6px 0 0;padding-left:1.2em}
 
-/* ---------- quiz ---------- */
-.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:4px}
-.seg button{border:0;background:none;color:var(--muted);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px}
-.seg button.on{background:var(--lime);color:#10170a}
-select.sel{background:var(--card);color:var(--ink);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px}
-.qlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;padding-bottom:50px}
-@media(max-width:900px){.qlayout{grid-template-columns:1fr}.side{order:-1}}
-.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
-.qcard .meta{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono";font-size:12px;color:var(--muted)}
-.qcard .meta .tp{color:var(--lime)}
-.qcard .tx{font-size:18px;line-height:1.55;margin:14px 0 18px}
-.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line2);border-radius:14px;padding:13px 15px;margin:9px 0;background:#0e1521;cursor:pointer;transition:.15s}
-.opt:hover{border-color:var(--muted)}
-.opt .box{flex:none;width:24px;height:24px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;font-weight:700;color:var(--amber);font-family:"JetBrains Mono";font-size:14px}
-.opt .l{font-family:"JetBrains Mono";color:var(--dim);flex:none;font-size:14px;padding-top:1px}
-.opt.pick .box{border-color:var(--amber)}
-.opt.pick .box::after{content:"X"}
-.opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.locked .opt{cursor:default}
-.fb{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--lime);font-size:15px}
-.show .fb{display:block}
-.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-.side{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:16px}
-.side h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:500;font-family:"JetBrains Mono";letter-spacing:.06em}
-.big-num{font-family:"Instrument Serif",serif;font-size:44px;line-height:1}
-.grid60{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:12px 0}
-.grid60 button{aspect-ratio:1;border-radius:6px;border:1px solid var(--line2);background:#0c121c;color:var(--muted);font-family:"JetBrains Mono";font-size:10.5px;padding:0}
-.grid60 button.ans{background:#2a3550;color:var(--ink)}
-.grid60 button.ok{background:#1d5a3c;color:#c9ffe1;border-color:#2f8a5c}
-.grid60 button.no{background:#5a1d2a;color:#ffd0d7;border-color:#8a2f42}
-.grid60 button.cur{outline:2px solid var(--lime);outline-offset:1px}
-.grid60 button.hide{opacity:.15;pointer-events:none}
-.timer{font-family:"JetBrains Mono";color:var(--amber);font-size:20px}
-.pbar{height:6px;background:#0a0f19;border-radius:9px;overflow:hidden;margin:10px 0}
-.pbar i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
-.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.result{background:linear-gradient(135deg,#1a2a12,#121a27 70%);border:1px solid #c6f36b66;border-radius:20px;padding:22px;margin-bottom:16px;display:none}
-.result h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:40px;margin:0}
-table.tb{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-table.tb td,table.tb th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
-table.tb th{color:var(--muted);font-weight:500;font-size:12px;font-family:"JetBrains Mono"}
-.bars i{display:inline-block;height:7px;border-radius:4px;background:var(--lime);vertical-align:middle}
+/* diagramas e blocos vindos de foco.js (claro e escuro) */
+.fx-fig{margin:1.2em 0 1.4em;padding:16px 14px 10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow-x:auto}
+.fx-svg{width:100%;height:auto;display:block;font-family:var(--font);font-variant-numeric:tabular-nums}
+.fx-fig figcaption{color:var(--text-2);font-size:.9375rem;margin-top:8px;line-height:1.55}
+.fx-box{fill:var(--surface-2);stroke-width:1.6}
+.fx-name{font-size:13px;font-weight:700}
+.fx-addr{fill:var(--text-3);font-size:11px}
+.fx-val{fill:var(--text);font-size:15px;font-weight:500}
+.fx-dots{fill:var(--text-3);font-size:18px}
+.fx-arrow{fill:none;stroke:var(--course);stroke-width:1.8}
+.fx-head{fill:var(--course)}
+.fx-c-cyan{--c:var(--info)}.fx-c-lime{--c:var(--course)}.fx-c-amber{--c:var(--warn)}.fx-c-pink{--c:var(--bad)}.fx-c-muted{--c:var(--text-3)}
+.fx-box{stroke:var(--c)}.fx-name{fill:var(--c)}
+.fx-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:1em 0}
+.fx-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-size:.9375rem}
+.fx-card h4{margin:0 0 6px;font-size:1rem}
+.fx-card p{margin:6px 0}
+.fx-lay{margin:1.2em 0}
+.fx-stack{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.fx-cap{padding:6px 14px;color:var(--text-3);font-size:.8125rem;text-align:center;background:var(--surface-2)}
+.fx-seg{padding:10px 14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:.9375rem;border-left:5px solid var(--c,var(--border-strong))}
+.fx-seg b{flex:none;font-weight:700}
+.fx-seg span{color:var(--text-2);font-size:.875rem;text-align:right}
+.fx-k{--c:var(--text-3);background:var(--surface-2)}
+.fx-st{--c:var(--info);background:var(--info-soft)}
+.fx-free{--c:var(--border);min-height:60px;background:var(--bg)}
+.fx-hp{--c:var(--warn);background:var(--warn-soft)}
+.fx-bss{--c:var(--bad);background:var(--bad-soft)}
+.fx-dat{--c:var(--brand);background:var(--brand-soft)}
+.fx-ro{--c:var(--ok);background:var(--ok-soft)}
+.fx-tx{--c:var(--course);background:var(--course-soft)}
+.fx-nul{--c:var(--text-3)}
+.fx-flow{margin:1em 0;display:flex;flex-direction:column;gap:8px}
+.fx-q{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:.9875rem}
+.fx-q small{color:var(--text-2);display:block;margin-top:2px}
+.fx-yes{color:var(--ok);font-weight:600}.fx-no{color:var(--bad);font-weight:600}
+.fx-res{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.8125rem;font-weight:700;background:var(--course-soft);color:var(--text)}
+td.fx-bad{color:var(--bad);font-weight:600}
 
-/* ---------- vídeos ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chips button{border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500}
-.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;padding-bottom:50px}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.player{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
-.player img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.3s}
-.player:hover img{opacity:1;transform:scale(1.03)}
-.player .play{position:absolute;inset:0;display:grid;place-items:center}
-.player .play span{width:64px;height:64px;border-radius:50%;background:#c6f36be6;display:grid;place-items:center;box-shadow:0 10px 30px #0008;transition:.2s}
-.player:hover .play span{transform:scale(1.08)}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.vbody .tp{font-family:"JetBrains Mono";font-size:11px;color:var(--lime);letter-spacing:.08em;text-transform:uppercase}
-.vbody h4{margin:0;font-size:15.5px;line-height:1.35;font-weight:600}
-.vbody .ch{color:var(--muted);font-size:13px}
-.vlinks{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
-.vlinks a,.vlinks button{font-size:12.5px;border:1px solid var(--line2);background:#0e1521;color:var(--ink);border-radius:999px;padding:6px 12px;text-decoration:none;font-weight:500}
-.vlinks a:hover,.vlinks button:hover{border-color:var(--lime);color:var(--lime)}
-.vlist{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px;margin-bottom:50px}
-.vlist div{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
-.vlist div:last-child{border-bottom:0}
-.vlist .u{font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%}
-
-/* ---------- ferramentas ---------- */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:18px}
-.panel h3{margin:0 0 4px;font-size:19px}
-.panel .muted{color:var(--muted);font-size:14px;margin:0 0 12px}
-.inp{width:100%;font-family:"JetBrains Mono";font-size:15px;background:#0a0f19;color:var(--ink);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
-.inp:focus{outline:none;border-color:var(--lime)}
-.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.presets button{font-family:"JetBrains Mono";font-size:12px;border:1px solid var(--line2);background:#0e1521;color:var(--muted);border-radius:8px;padding:5px 9px}
-.presets button:hover{color:var(--lime);border-color:var(--lime)}
-.bits32{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:14px 0 4px}
-@media(max-width:700px){.bits32{grid-template-columns:repeat(16,1fr)}}
-.bits32 span{font-family:"JetBrains Mono";font-size:12px;text-align:center;padding:6px 0;border-radius:4px}
-.blabel{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;font-family:"JetBrains Mono";font-size:9.5px;color:var(--dim);text-align:center}
-@media(max-width:700px){.blabel{display:none}}
-.f-s{background:#5b2338}.f-e{background:#1d4a5a}.f-m{background:#24331d}
-.f-op{background:#4a3a14}.f-rd{background:#1d4a5a}.f-f3{background:#43255a}.f-rs1{background:#1f4d36}.f-rs2{background:#5a3220}.f-f7{background:#2f3648}
-.outg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px;margin-top:12px}
-.outg div{background:#0a0f19;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-.outg small{display:block;color:var(--dim);font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
-.outg span{font-family:"JetBrains Mono";font-size:14px;word-break:break-word}
-.outg .hl span{color:var(--lime)}
-.memlay{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px}
-@media(max-width:820px){.memlay{grid-template-columns:1fr}}
-.stack{display:flex;flex-direction:column;gap:6px}
-.segm{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;cursor:pointer;background:#0e1521;transition:.15s;display:flex;justify-content:space-between;align-items:center}
-.segm:hover{border-color:var(--muted)}
-.segm.on{border-color:var(--lime);background:#16220f}
-.segm b{font-size:14.5px}
-.segm small{font-family:"JetBrains Mono";font-size:11px;color:var(--muted)}
-.gap{text-align:center;font-family:"JetBrains Mono";font-size:11px;color:var(--dim);padding:4px 0}
-.seginfo{background:#0a0f19;border:1px solid var(--line);border-radius:14px;padding:18px}
-.seginfo h4{margin:0 0 6px;font-family:"Instrument Serif",serif;font-weight:400;font-size:30px}
-
-/* ---------- resumo ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px;padding-bottom:50px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.card .tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;color:var(--amber);text-transform:uppercase}
-.card h3{margin:4px 0 8px;font-size:18px}
-.card p,.card li{font-size:14.5px;color:#cdd5e3}
-.card ul{padding-left:18px;margin:6px 0}
-.card table{width:100%;border-collapse:collapse;font-size:13px}
-.card td,.card th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
-.card th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px}
-.ditem{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
-.ditem .dn{flex:none;width:46px;height:46px;border-radius:12px;background:#0a0f19;border:1px solid var(--line2);display:grid;place-items:center;font-family:"JetBrains Mono";color:var(--lime);font-weight:700}
-.ditem .db{flex:1;min-width:0}
-.ditem .tp{font-family:"JetBrains Mono";font-size:11px;color:var(--amber);letter-spacing:.08em;text-transform:uppercase}
-.ditem .dq{margin:4px 0 6px;color:#cdd5e3}
-.ditem .dr{background:#16220f;border:1px solid #c6f36b40;border-radius:10px;padding:8px 12px;font-size:15px}
-.ditem details{margin-top:8px}
-.ditem summary{cursor:pointer;color:var(--lime);font-size:13.5px;font-weight:600}
-.ditem pre{white-space:pre-wrap}
-
-/* ---------- responsivo ---------- */
-img,svg,iframe{max-width:100%}
-.qcard .tx,.opt span,.vbody h4,.card,.ditem{overflow-wrap:anywhere}
-@media(max-width:900px){
-  .side{order:0;position:static}
-  .qlayout{gap:14px}
-}
-@media(max-width:640px){
-  .wrap{padding:0 14px}
-  header.top{padding:14px 0;gap:10px}
-  .brand small{display:none}
-  .brand b{font-size:14px;line-height:1.2;display:block}
-  .menu-btn{padding:8px 13px 8px 10px;flex:none}
-  .hero{padding:10px 0 24px;gap:20px}
-  .hero p{font-size:15.5px}
-  .cta .btn{flex:1;justify-content:center}
-  .stats{gap:16px}
-  .stats b{font-size:28px}
-  .tile{min-height:140px;padding:16px}
-  .tile h3{font-size:26px}
-  .vhead{padding:8px 0 16px}
-  .qtools{gap:8px}
-  .qtools select,.qtools .seg{width:100%}
-  .seg button{flex:1}
-  .qcard{padding:16px;border-radius:16px}
-  .qcard .tx{font-size:16px}
-  .qcard .meta{flex-direction:column;gap:2px}
-  .opt{padding:11px 12px;gap:10px}
-  .qnav .btn{flex:1;justify-content:center}
-  .side{padding:14px}
-  .grid60{gap:4px}
-  .vlist div{flex-wrap:wrap;gap:6px 10px}
-  .vlist .u{display:none}
-  .vlist .btn{margin-left:auto}
-  .panel{padding:16px}
-  .reg{padding:14px}
-  .bit{font-size:10.5px;padding:4px 0}
-  .card{padding:16px}
-  .ditem{flex-direction:column;gap:8px;padding:14px}
-  .ditem .dn{width:auto;height:auto;padding:4px 10px;justify-self:start;align-self:flex-start}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .chips button{flex:none}
-  .result h3{font-size:32px}
-  table.tb{font-size:13px}
-}
-@media(max-width:380px){
-  .reg .vals{grid-template-columns:1fr}
-  .reg .vals div[style]{grid-column:auto!important}
-  .bitrow{gap:2px}
-  .bit{font-size:9.5px}
-}
-
-/* ---------- prova final discursiva / gcc ---------- */
-.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
-.pill b{color:var(--lime)}
-.dq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
-.dqh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.dqh .n{font-family:"JetBrains Mono";color:var(--lime);font-size:13px;margin-right:4px}
-.tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;color:var(--amber);text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:2px 9px}
-.card .tag{border:0;padding:0}
-.tag.hot{color:var(--pink);border-color:#ff7aa855}
-.dqq{color:#dfe6f2;font-size:15.5px}
-.dqq pre,.dqr pre{max-width:100%}
-.dqa{font-family:"Inter Tight",system-ui,sans-serif;font-size:15px;margin:12px 0 10px;resize:vertical;min-height:110px}
-.dqbtn{margin-top:10px}
-.dqr{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;color:#cdd5e3;font-size:15px}
-.dqr table,.panel table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;display:block;overflow-x:auto}
-.dqr td,.dqr th,.panel td,.panel th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-.dqr th,.panel th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px}
-.crit{background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:14px}
-.crit ul{margin:6px 0 0;padding-left:18px}
-.self{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px;color:var(--muted)}
-.asmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;align-items:start;margin-top:10px}
+/* GCC: listagens lado a lado */
+.asmgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px 16px;margin:1em 0}
 .asmgrid>div{min-width:0}
-.asmgrid .tag{display:inline-block;margin-bottom:2px}
-footer{color:var(--dim);font-size:13px;padding:10px 0 40px;text-align:center}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--lime);color:#10170a;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
+.asmgrid pre{margin:6px 0}
+.tag{display:block;font-size:.8125rem;font-weight:600;color:var(--text-2)}
 
-/* ---------- topo: voltar para as matérias ---------- */
-header.top .back{flex:none;white-space:nowrap;gap:6px}
-header.top .brand{margin:0 auto 0 14px;min-width:0}
-header.top .menu-btn{flex:none}
-@media(max-width:640px){header.top .back{padding:8px 12px}header.top .brand{margin-left:10px}}
-@media(max-width:420px){header.top .chip-ic{display:none}header.top .back{padding:8px 11px;font-size:13.5px}header.top .menu-btn{padding:8px 12px 8px 10px}}
-@media(max-width:350px){header.top .back .lbl{display:none}}
-@media(max-width:640px){.hero .cta .btn{flex:1 1 auto}.hero .cta .btn.pri{flex-basis:100%}}
-/* ---------- menu: grupo ---------- */
-.drawer nav{overflow-y:auto;min-height:0;gap:2px}
-.drawer nav a{padding:9px 12px}
-.drawer .mgrp{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:16px 12px 6px;border-top:1px solid var(--line);margin-top:8px}
-.grp-h{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:6px 0 12px}
-.grp-h em{color:var(--muted)}
-/* ---------- hero: mapa de memória animado ---------- */
-.memhero .mhgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:stretch}
-.mhcode{margin:0;font-size:12.5px;line-height:1.75;padding:10px 12px;white-space:pre;overflow-x:auto}
-.mhcode span{display:inline-block;min-width:100%;border-radius:4px;padding:0 4px;margin:0 -4px;transition:.25s;color:#9fb0c8}
-.mhcode span.on{background:#c6f36b22;color:var(--lime)}
-.mhmap{display:flex;flex-direction:column;gap:4px}
-.mhs{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;border:1px solid var(--line);background:#0a0f19;border-radius:8px;padding:5px 8px;transition:.25s;min-height:34px}
-.mhs b{font-family:"JetBrains Mono";font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
-.mhs.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime) inset}
-.mhs.on b{color:var(--lime)}
-.mhv{display:flex;flex-wrap:wrap;gap:3px}
-.mhv:empty{display:none}
-.mhv i{font-style:normal;font-family:"JetBrains Mono";font-size:10.5px;background:#172133;border:1px solid var(--line2);border-radius:5px;padding:0 5px;color:var(--ink);animation:mhin .35s ease}
-@keyframes mhin{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
-.mhgap{font-family:"JetBrains Mono";font-size:10px;color:var(--dim);text-align:center;letter-spacing:.08em}
-.mhwhy{margin-top:10px;font-size:13.5px;color:#cdd5e3;min-height:2.6em}
-@media(max-width:480px){.memhero .mhgrid{grid-template-columns:1fr}.mhcode{font-size:12px}}
-/* ---------- aulas ---------- */
-.licao{max-width:860px;padding-bottom:30px;overflow-wrap:anywhere}
-.licao h2,.licao h3{font-family:"Instrument Serif",serif;font-weight:400;line-height:1.1}
-.licao h2{font-size:36px;margin:30px 0 10px}
-.licao h3{font-size:26px;margin:24px 0 8px}
-.licao h4{margin:18px 0 6px}
-.licao p,.licao li{color:#cdd5e3}
-.licao table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px;margin:10px 0;max-width:100%}
-.licao td,.licao th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-.licao th{background:var(--card);color:var(--muted);font-weight:600}
-.licao pre code{background:none;border:0;padding:0;font-size:inherit}
-.licao img,.licao svg{max-width:100%;height:auto}
-#licv-ponteiros,#licv-segmentos{padding-bottom:50px}
-/* ---------- prova final: foco, cronômetro ---------- */
-.focus{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px}
-.focus .fhead p{margin:6px 0 10px;color:#cdd5e3;font-size:15px;max-width:none}
-.focus .dimk{color:var(--muted)}
-.ftopics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.ftp{border:1px solid var(--line2);background:#0a0f19;color:var(--muted);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;font-family:inherit}
-.ftp b{color:var(--ink);margin-left:4px;font-family:"JetBrains Mono";font-size:12px}
-.ftp.hot{color:var(--ink);border-color:#c6f36b55}
-.ftp.hot b{color:var(--lime)}
-.ftp:hover{border-color:var(--lime)}
-.ftimer{position:sticky;top:8px;z-index:5;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:#0d131ef2;border:1px solid var(--lime);border-radius:14px;padding:10px 16px;margin:0 0 14px;backdrop-filter:blur(6px)}
-.ftimer b{font-family:"JetBrains Mono";color:var(--lime);font-size:18px}
-.ftimer small{color:var(--muted);font-size:12px}
-.ftimer[hidden]{display:none}
-.ftimer.low{border-color:var(--bad)}.ftimer.low b{color:var(--bad)}
-/* ---------- impressão da prova final ---------- */
-@media print{
-  body.print-final{background:#fff!important;color:#111!important;font-size:12pt}
-  body.print-final::before,body.print-final::after{display:none}
-  body.print-final header.top,body.print-final .drawer,body.print-final .scrim,body.print-final .fab,body.print-final footer,body.print-final .toast,
-  body.print-final .view:not(#v-final),body.print-final #v-final .qtools,body.print-final #v-final .cta,body.print-final .ftimer,
-  body.print-final .focus .ftopics,body.print-final .dqbtn,body.print-final .self,body.print-final .dqa{display:none!important}
-  body.print-final .wrap{max-width:none;padding:0}
-  body.print-final #v-final .vhead{padding:0 0 8px}
-  body.print-final #v-final .vhead h2,body.print-final #v-final .vhead p,body.print-final .kick{color:#111!important}
-  body.print-final .focus{border:1px solid #999;background:#fff;color:#111}
-  body.print-final .focus p{color:#111}
-  body.print-final .dq{background:#fff!important;border:1px solid #999!important;color:#111;break-inside:auto;page-break-inside:auto;margin:0 0 10px}
-  body.print-final .dqq,body.print-final .dqr,body.print-final .dqr p,body.print-final .crit,body.print-final li,body.print-final td,body.print-final th{color:#111!important}
-  body.print-final .dqr[hidden]{display:block!important}
-  body.print-final .dqr{border-top:1px dashed #999;margin-top:8px;padding-top:8px;background:#fff!important}
-  body.print-final .tag{color:#333!important;border-color:#999!important;background:#fff!important}
-  body.print-final pre,body.print-final code{background:#f4f4f4!important;color:#111!important;border-color:#bbb!important;white-space:pre-wrap;overflow:visible}
-  body.print-final pre{break-inside:avoid}
-  body.print-final table{border-color:#999}
-  body.print-final b{color:#000!important}
-  body.print-final .crit,body.print-final .crit *{background:#fff!important;color:#111!important;border-color:#999!important}
-}
+/* resumo */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));margin:0 0 8px}
+.cards .card{font-size:.9375rem}
+.cards .card h3{margin:8px 0 8px}
+.cards .card p{margin:.6em 0}
+.cards .card ul{padding-left:1.2em;margin:.4em 0}
+
+/* vídeos */
+.video .v-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.875rem}
+.video .v-links a{text-decoration:none;font-weight:500}
+.vlist td a{text-decoration:none;color:var(--text);font-weight:500}
+.vlist td a:hover{color:var(--brand)}
+
+/* ferramentas interativas */
+.widget{margin:1.2em 0}
+.widget h3{margin:0 0 4px;font-size:1.0625rem}
+.widget>p{margin:0 0 14px;color:var(--text-2);font-size:.9375rem}
+.bits{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
+.byte{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+.bit{display:flex;flex-direction:column;align-items:center;justify-content:center;width:30px;height:40px;border-radius:5px;background:var(--surface-2);font-weight:600;font-variant-numeric:tabular-nums}
+.bit small{font-size:.625rem;color:var(--text-3);font-weight:500;line-height:1}
+.bit{border-bottom:3px solid var(--bc,transparent)}
+.f-op{--bc:var(--ok);background:var(--ok-soft)}.f-rd{--bc:var(--info);background:var(--info-soft)}.f-f3{--bc:var(--warn);background:var(--warn-soft)}.f-rs1{--bc:var(--brand);background:var(--brand-soft)}.f-rs2{--bc:var(--bad);background:var(--bad-soft)}.f-f7{--bc:var(--text-3);background:var(--surface-2)}
+.f-s{--bc:var(--bad);background:var(--bad-soft)}.f-e{--bc:var(--warn);background:var(--warn-soft)}.f-m{--bc:var(--info);background:var(--info-soft)}
+.fleg i{background:var(--bc)!important}
+.fleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.75rem;color:var(--text-3);margin-bottom:14px}
+.fleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dec-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
+.kv{border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.kv .k{display:block;font-size:.75rem;font-weight:600;color:var(--text-3);margin-bottom:2px}
+.kv.hl{border-color:var(--course);background:var(--course-soft)}
+.memmap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;margin:1.2em 0;align-items:start}
+.memstack{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.memseg{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:0;border-top:1px solid var(--border);border-left:5px solid var(--c,var(--border-strong));background:var(--surface);cursor:pointer;text-align:left}
+.memseg:first-child{border-top:0}
+.memseg small{color:var(--text-3);font-size:.75rem}
+.memseg:hover{background:var(--surface-2)}
+.memseg.active{background:var(--course-soft)}
+.memgap{padding:6px;text-align:center;font-size:.75rem;color:var(--text-3);background:var(--bg);border-top:1px solid var(--border)}
+.seginfo h3{margin:6px 0 6px;font-size:1.125rem}
+.seginfo p{margin:0 0 10px}
+.ditem .d-ans{margin:0 0 4px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:.875rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:960px){.quiz{grid-template-columns:1fr}.quiz-side{position:static}.stats-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.home-grid{grid-template-columns:1fr}.cmod ol{columns:1}.memmap{grid-template-columns:1fr}.fx-seg{flex-direction:column;align-items:flex-start;gap:2px}.fx-seg span{text-align:left}}
+@media (max-width:560px){.bits{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bit{width:auto;height:36px;font-size:.875rem}.byte{gap:1px}.lesson-footer .btn{flex:1 1 100%}}
+@media print{.fclock,.toolbar,.pills,.focus-box,.chips,.quiz-side,.quiz-nav,.toast,.skip{display:none!important}.question{break-inside:avoid;border-color:#ccc}}
 </style>
 </head>
-<body>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Menu">
-  <div class="dh"><span>MENU</span><button class="x-btn" id="closeMenu" aria-label="Fechar">×</button></div>
-  <nav id="menuList"></nav>
-  <div class="foot">Arquitetura de Computadores · Final<br>10 questões discursivas · <a href="../">outras matérias</a></div>
-</aside>
-
-<div class="wrap">
-<header class="top">
-  <a class="btn sm back" href="../" aria-label="Voltar para as matérias"><span aria-hidden="true">←</span><span class="lbl">Matérias</span></a><a class="brand" href="#inicio">
-    <span class="chip-ic"><svg width="20" height="20" viewBox="0 0 32 32"><rect x="7" y="7" width="18" height="18" rx="3" fill="none" stroke="#c6f36b" stroke-width="2.5"/><path d="M11 2v5M16 2v5M21 2v5M11 25v5M16 25v5M21 25v5M2 11h5M2 16h5M2 21h5M25 11h5M25 16h5M25 21h5" stroke="#c6f36b" stroke-width="2"/></svg></span>
-    <span><b>Arquitetura de Computadores</b><small>FINAL · ESTUDO</small></span>
-  </a>
-  <button class="menu-btn" id="openMenu"><span class="burger"><i></i><i></i><i></i></span>Menu</button>
+<body style="--course:#b45309;--course-soft:#fdf1e4">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-action="menu" aria-label="Conteúdo do curso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="../"><span class="logo-mark">E</span><span>Estudos UVV</span></a>
+  <span class="course-name">Arquitetura de Computadores</span>
+  <span class="spacer"></span>
+  <span class="exam-chip">Prova final <b>08 ou 09/12</b> · 10 discursivas</span>
+  <button class="icon-btn" data-action="tema" aria-label="Alternar tema claro/escuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </header>
+<div class="course">
+  <aside class="sidebar" aria-label="Conteúdo do curso">
+    <div class="sidebar-head">
+      <h2>Arquitetura de Computadores</h2>
+      <div class="progress" aria-hidden="true"><i id="sbBar" style="width:0"></i></div>
+      <div class="progress-label"><span id="sbDone">0 de 0 aulas</span><span id="sbPct">0%</span></div>
+    </div>
+    <nav class="course-nav" aria-label="Seções do curso">
+      <a href="#inicio" data-v="inicio">Visão geral</a>
+      <a href="#final" data-v="final">Prova final discursiva <span class="count" id="cFinal"></span></a>
+      <a href="#treino" data-v="treino">Treino objetivo <span class="count" id="cTreino"></span></a>
+      <a href="#resumo" data-v="resumo">Resumo</a>
+      <a href="#videos" data-v="videos">Vídeos <span class="count" id="cVideos"></span></a>
+    </nav>
+    <div id="sbModules"></div>
+  </aside>
+  <div class="sidebar-backdrop"></div>
+  <main class="main" id="conteudo" tabindex="-1">
+  <div class="main-inner">
 
-<main>
-<!-- ================= INÍCIO ================= -->
+<!-- ================= VISÃO GERAL ================= -->
 <section class="view" id="v-inicio">
-  <div class="hero">
-    <div>
-      <div class="kick">Prova final · 10 discursivas · terça 08 ou quarta 09/12</div>
-      <h1>Ponteiros e <em>segmentos</em>.<br>O que mais cai.</h1>
-      <p>A prova anterior cobrou principalmente <b>ponteiros</b> e <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK). Comece pela <b>prova final discursiva</b> (7 questões do foco + 3 do restante), estude as aulas de ponteiros e de segmentos e veja o GCC gerando assembly de verdade. O resto da matéria continua aqui, em "Também cai (menos)".</p>
-      <div class="cta"><a class="btn pri" href="#final">Treinar a prova final →</a><a class="btn" href="#ponteiros">Aula de ponteiros</a><a class="btn" href="#segmentos">Aula de segmentos</a></div>
-    </div>
-    <div class="reg memhero" id="memHero" aria-label="Animação: onde cada variável do trecho de C fica na memória">
-      <div class="rh"><span>onde cada variável mora</span><span id="mhSeg">—</span></div>
-      <div class="mhgrid"><pre class="mhcode" id="mhCode"></pre><div class="mhmap" id="mhMap"></div></div>
-      <div class="mhwhy" id="mhWhy">&nbsp;</div>
-    </div>
+  <div class="breadcrumb"><a href="../">Meus cursos</a> / Arquitetura de Computadores</div>
+  <h1 class="page-title">Arquitetura de Computadores</h1>
+  <p class="page-sub">Preparação para a prova final. A prova anterior cobrou principalmente <b>ponteiros em C</b> e <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK), então o curso começa por eles. Depois vêm alocação dinâmica, GCC e assembly, e o restante da matéria em "Também cai (menos)".</p>
+  <div class="home-grid">
+    <div class="card resume" id="homeResume"></div>
+    <div class="card exam-card" id="homeExam"></div>
   </div>
-  <div class="stats" id="homeStats"></div>
-  <div class="tiles" id="tiles"></div>
-  <h3 class="grp-h">Também cai <em>(menos)</em></h3>
-  <div class="tiles" id="tiles2"></div>
+  <div class="callout exam"><p class="callout-title">O que mais caiu na prova anterior</p><p><b>Ponteiros</b> (&amp;, *, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência) e <b>segmentos de memória</b> (onde cada variável mora e por quê). Na prova de 10 discursivas, 7 questões saem do foco (ponteiros, segmentos, alocação, strings, GCC) e 3 dos outros assuntos.</p></div>
+  <h2 class="sec-title">Conteúdo do curso</h2>
+  <div class="curriculum" id="homeModules"></div>
+  <h2 class="sec-title">Material de treino</h2>
+  <div class="stats-row" id="homeStats"></div>
 </section>
 
-<!-- ================= SIMULADO ================= -->
-<section class="view" id="v-simulado">
-  <div class="vhead"><div class="kick">06 · Treino objetivo</div><h2>Treino <em>objetivo</em></h2><p>Banco com as questões das revisões, das notas de aula e do <b>Diário 1</b>, mais <b>variações geradas</b>: o mesmo tipo de questão com números novos a cada rodada (botão "Novas variações"), do jeito que a prova repete os modelos. Modo <b>estudo</b> mostra todas e corrige na hora; modo <b>prova</b> sorteia 60 como na AV2, agora com pelo menos 26 de ponteiros, memória, C e compilação, com 100 minutos no relógio, esconde as respostas e dá a nota por assunto no final. Seu progresso fica salvo neste navegador.</p></div>
-  <div class="qtools">
-    <div class="seg"><button id="mEst" class="on">Estudo</button><button id="mSim">Prova</button></div>
-    <select class="sel" id="fType"><option value="">Com e sem conta</option><option value="c">Só com conta</option><option value="n">Só sem conta (conceituais)</option></select><select class="sel" id="fSrc"></select><select class="sel" id="fTopic"></select><span class="stat" id="modeInfo" style="font-family:'JetBrains Mono';font-size:12px;color:var(--muted)"></span>
-    <button class="btn sm" id="bGen" title="Gera novas questões do mesmo tipo com outros números">Novas variações ↻</button><button class="btn sm" id="bReset">Recomeçar</button>
-  </div>
-  <div class="result" id="result"></div>
-  <div class="qlayout">
-    <div>
-      <div class="qcard" id="qcard"></div>
-      <div class="qnav"><button class="btn" id="prev">← Anterior</button><button class="btn pri" id="next">Próxima →</button></div>
-    </div>
-    <aside class="side">
-      <h4>ACERTOS</h4>
-      <div class="big-num"><span id="sOk">0</span><span style="color:var(--dim)">/<span id="sDone">0</span></span></div>
-      <div class="pbar"><i id="pBar"></i></div>
-      <div class="timer" id="timer"></div>
-      <div class="grid60" id="grid60"></div>
-      <div class="legend"><span><i style="background:#2a3550"></i>respondida</span><span><i style="background:#1d5a3c"></i>certa</span><span><i style="background:#5a1d2a"></i>errada</span></div>
-      <button class="btn pri" id="bFinish" style="width:100%;justify-content:center;margin-top:14px;display:none">Entregar prova</button>
-    </aside>
-  </div>
-</section>
-
-<!-- ================= DIÁRIO 1 ================= -->
-<section class="view" id="v-diario">
-  <div class="vhead"><div class="kick">09 · Também cai (menos) · Diário de Aprendizagem</div><h2>Diário 1 <em>resolvido</em></h2><p>Os exercícios numéricos e objetivos do Diário 1, com resposta e passo a passo conferidos. Busque pelo número da questão (ex.: <code>116</code>) ou por palavra (ex.: <code>IEEE</code>, <code>Newton</code>).</p></div>
-  <input class="inp" id="dSearch" placeholder="Buscar: número ou palavra" style="max-width:440px;margin-bottom:14px">
-  <div class="chips" id="dchips"></div>
-  <div id="dlist" style="padding-bottom:50px"></div>
-</section>
-
-<!-- ================= VÍDEOS ================= -->
-<section class="view" id="v-videos">
-  <div class="vhead"><div class="kick">08 · Aulas em vídeo</div><h2>Vídeos por <em>assunto</em></h2><p>Clique na capa para assistir aqui mesmo. "Abrir no YouTube" leva direto ao vídeo e "Copiar link" copia a URL. Todos os links também estão na lista no fim da página.</p></div>
-  <div class="chips" id="vchips"></div>
-  <div class="vgrid" id="vgrid"></div>
-  <h3 style="font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;margin:0 0 10px">Todos os links</h3>
-  <div class="vlist" id="vlist"></div>
-</section>
-
-<!-- ================= DECODIFICADOR ================= -->
-<section class="view" id="v-decodificador">
-  <div class="vhead"><div class="kick">10 · Também cai (menos) · Ferramenta</div><h2>Decodificador de <em>32 bits</em></h2><p>Cole uma sequência de 32 bits (binário ou hexa com 0x) e veja ao mesmo tempo como inteiro sem sinal, complemento de 2, IEEE-754 e instrução RISC-V, como na revisão 1.</p></div>
-  <div class="panel">
-    <input class="inp" id="dIn" value="10111111110001010010001010000011" spellcheck="false" aria-label="32 bits">
-    <div class="presets" id="presets"></div>
-    <div class="bits32" id="dBits"></div><div class="blabel" id="dLab"></div>
-    <div class="outg" id="dOut"></div>
-  </div>
-  <div class="panel">
-    <h3>Simulador do programa da revisão 1</h3>
-    <p class="muted">Executa A → B → C → D com x10 = 0x20001000 e a memória do item (e).</p>
-    <button class="btn pri sm" id="runSim">Executar passo a passo</button>
-    <pre id="simOut" style="min-height:60px"></pre>
-  </div>
-</section>
-
-<!-- ================= MEMÓRIA ================= -->
-<section class="view" id="v-memoria">
-  <div class="vhead"><div class="kick">04 · Revisão 2</div><h2>Mapa da <em>memória</em></h2><p>Clique em cada região para ver o que fica nela, com exemplos do programa de temperaturas da revisão 2.</p></div>
-  <div class="memlay" style="padding-bottom:50px">
-    <div class="stack" id="segs"></div>
-    <div class="seginfo" id="segInfo"></div>
-  </div>
-</section>
-
-<!-- ================= AULA: PONTEIROS ================= -->
-<section class="view" id="v-ponteiros">
-  <div class="vhead"><div class="kick">02 · Aula · foco da prova</div><h2>Ponteiros <em>em C</em></h2><p>Endereço, desreferência, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência e alocação dinâmica: o que a prova cobrou, com exemplos.</p></div>
-  <article class="licao" id="lic-ponteiros"></article>
-  <h3 class="grp-h">Vídeos sobre <em>ponteiros</em></h3>
-  <div class="vgrid" id="licv-ponteiros"></div>
-</section>
-
-<!-- ================= AULA: SEGMENTOS ================= -->
-<section class="view" id="v-segmentos">
-  <div class="vhead"><div class="kick">03 · Aula · foco da prova</div><h2>Segmentos de <em>memória</em></h2><p>TEXT, RODATA, DATA, BSS, HEAP e STACK: como decidir onde cada variável mora, por que, e como conferir com <code>nm</code>, <code>size</code> e <code>objdump</code>.</p></div>
-  <article class="licao" id="lic-segmentos"></article>
-  <h3 class="grp-h">Vídeos sobre <em>memória</em></h3>
-  <div class="vgrid" id="licv-segmentos"></div>
+<!-- ================= AULA (renderizada a partir do roteiro) ================= -->
+<section class="view" id="v-lesson">
+  <div class="breadcrumb" id="lBread"></div>
+  <h1 class="page-title" id="lTitle"></h1>
+  <nav class="tabs" id="lTabs" aria-label="Abas da aula"></nav>
+  <div id="lBody"></div>
+  <div class="lesson-footer" id="lFoot"></div>
 </section>
 
 <!-- ================= PROVA FINAL DISCURSIVA ================= -->
 <section class="view" id="v-final">
-  <div class="vhead"><div class="kick">01 · Prova final · 10 questões discursivas</div><h2>Final <em>discursiva</em></h2><p>A prova cobrou muito <b>ponteiros</b> e <b>segmentos</b> (TEXT, DATA, BSS, RODATA, HEAP, STACK), então o banco é concentrado nisso, com GCC/assembly e o resto da matéria. Cada questão traz a <b>resposta-modelo</b> como deveria ir na folha e os <b>critérios</b> que o professor costuma olhar. "Gerar prova final" monta 10 questões (<b>7 do foco + 3 dos outros assuntos</b>): escreva sua resposta, abra o gabarito e dê a sua nota em cada uma.</p>
-  <div class="cta" style="margin-top:14px" id="finalCount"></div></div>
-  <div class="focus" id="fdFocus"></div>
-  <div class="qtools">
-    <div class="seg"><button id="fmBank" class="on">Banco completo</button><button id="fmExam">Prova de 10</button></div>
-    <select class="sel" id="fdTopic"></select>
-    <button class="btn sm pri" id="fdGen">Gerar prova final ↻</button>
-    <button class="btn sm" id="fdTimer" title="Cronômetro opcional de 100 minutos">⏱ Cronômetro 100 min</button>
-    <button class="btn sm" id="fdPrint" title="Imprime as questões da tela com as respostas-modelo">Imprimir com respostas</button>
-    <span class="mono" id="fdScore" style="font-size:12px;color:var(--muted)"></span>
+  <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Prova final</div>
+  <h1 class="page-title">Prova final discursiva</h1>
+  <p class="page-sub">O banco é concentrado em <b>ponteiros</b> e <b>segmentos</b>, com alocação dinâmica, strings, GCC/assembly e o resto da matéria. Cada questão traz a <b>resposta-modelo</b> como deveria ir na folha e os <b>critérios</b> que o professor costuma olhar. "Gerar prova final" monta 10 questões (<b>7 do foco + 3 dos outros assuntos</b>): escreva sua resposta, abra o gabarito e dê a sua nota em cada uma.</p>
+  <div class="pills" id="finalCount"></div>
+  <div class="card focus-box" id="fdFocus"></div>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Modo"><button id="fmBank" class="active">Banco completo</button><button id="fmExam">Prova de 10</button></div>
+    <label class="sr-only" for="fdTopic">Assunto</label><select class="input" id="fdTopic"></select>
+    <button class="btn btn-sm btn-primary" id="fdGen">Gerar prova final ↻</button>
+    <button class="btn btn-sm" id="fdTimer">Cronômetro 100 min</button>
+    <button class="btn btn-sm" id="fdPrint">Imprimir com respostas</button>
+    <span class="small muted" id="fdScore"></span>
   </div>
-  <div class="ftimer" id="fdClock" hidden></div>
-  <div id="fdList" style="padding-bottom:50px"></div>
+  <div class="fclock" id="fdClock" hidden></div>
+  <div id="fdList"></div>
 </section>
 
-<!-- ================= GCC E ASSEMBLY ================= -->
-<section class="view" id="v-gcc">
-  <div class="vhead"><div class="kick">05 · Compilação</div><h2>GCC → <em>assembly</em></h2><p>Como o GCC transforma C em assembly e em código de máquina, com saídas <b>reais</b> do <code>riscv64-linux-gnu-gcc</code> (RV32I, <code>-march=rv32i -mabi=ilp32</code>) e as ferramentas para ver as seções (<code>nm</code>, <code>size</code>, <code>objdump</code>).</p></div>
+<!-- ================= TREINO OBJETIVO ================= -->
+<section class="view" id="v-simulado">
+  <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Treino objetivo</div>
+  <h1 class="page-title">Treino objetivo</h1>
+  <p class="page-sub">Questões das revisões, das notas de aula e do <b>Diário 1</b>, mais <b>variações geradas</b>: o mesmo tipo de questão com números novos a cada rodada. O modo <b>Estudo</b> corrige na hora; o modo <b>Prova</b> sorteia 60 (pelo menos 26 de ponteiros, memória, C e compilação), dá 100 minutos, esconde as respostas e mostra a nota por assunto no final. Atalhos: A–D para responder, ← → para navegar.</p>
+  <div class="toolbar">
+    <div class="segmented" role="group" aria-label="Modo"><button id="mEst" class="active">Estudo</button><button id="mSim">Prova</button></div>
+    <label class="sr-only" for="fType">Tipo</label><select class="input" id="fType"><option value="">Com e sem conta</option><option value="c">Só com conta</option><option value="n">Só sem conta (conceituais)</option></select>
+    <label class="sr-only" for="fSrc">Fonte</label><select class="input" id="fSrc"></select>
+    <label class="sr-only" for="fTopic">Assunto</label><select class="input" id="fTopic"></select>
+    <button class="btn btn-sm" id="bGen" title="Gera novas questões do mesmo tipo com outros números">Novas variações ↻</button>
+    <button class="btn btn-sm btn-ghost" id="bReset">Recomeçar</button>
+  </div>
+  <p class="small muted" id="modeInfo" style="margin:-6px 0 16px"></p>
+  <div class="card result" id="result"></div>
+  <div class="quiz">
+    <div>
+      <div id="qcard"></div>
+      <div class="quiz-nav"><button class="btn" id="prev">← Anterior</button><button class="btn btn-primary" id="next">Próxima →</button></div>
+    </div>
+    <aside class="card quiz-side" aria-label="Progresso">
+      <div class="stat"><b><span id="sOk">0</span> / <span id="sDone">0</span></b><span>acertos / respondidas</span></div>
+      <div class="progress"><i id="pBar" style="width:0"></i></div>
+      <p class="qtimer" id="timer"></p>
+      <div class="qgrid" id="grid60"></div>
+      <div class="qlegend"><span><i style="background:var(--info-soft);border-color:var(--info)"></i>respondida</span><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>certa</span><span><i style="background:var(--bad-soft);border-color:var(--bad)"></i>errada</span></div>
+      <button class="btn btn-primary" id="bFinish" style="width:100%;margin-top:14px;display:none">Entregar prova</button>
+    </aside>
+  </div>
+</section>
 
-  <div class="panel">
-    <h3>1. As quatro etapas, uma de cada vez</h3>
+<!-- ================= RESUMO ================= -->
+<section class="view" id="v-resumo">
+  <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Resumo</div>
+  <h1 class="page-title">Resumo para a última hora</h1>
+  <p class="page-sub">Fórmulas, tabelas e pegadinhas que mais aparecem nas questões: o foco primeiro, depois o resto. O PDF traz o gabarito comentado das 60 questões.</p>
+  <div class="toolbar"><a class="btn btn-sm" href="Gabarito%20comentado%20-%2060%20quest%C3%B5es.pdf" target="_blank" rel="noopener">Abrir gabarito em PDF ↗</a></div>
+  <h2 class="sec-title">Foco da prova</h2>
+  <div class="cards">
+    <div class="card"><span class="badge course">Memória</span><h3>Onde cada variável mora</h3>
+      <table><tr><td><b>TEXT</b></td><td>código das funções</td></tr><tr><td><b>RODATA</b></td><td><code>const</code> global/static, literais de string</td></tr><tr><td><b>DATA</b></td><td>global/static com valor inicial ≠ 0</td></tr><tr><td><b>BSS</b></td><td>global/static sem valor inicial ou = 0</td></tr><tr><td><b>HEAP</b></td><td><code>malloc</code> até <code>free</code></td></tr><tr><td><b>STACK</b></td><td>locais automáticas, parâmetros, ponteiros locais</td></tr></table>
+      <p><code>const</code> sozinho não define a região: const local fica na pilha.</p></div>
+    <div class="card"><span class="badge course">Ponteiros</span><h3>Ponteiros em 1 minuto</h3>
+      <table><tr><td><code>&amp;x</code></td><td>endereço de x</td></tr><tr><td><code>*p</code></td><td>o objeto apontado (lê/escreve nele)</td></tr><tr><td><code>p + k</code></td><td>anda k × sizeof(*p) bytes</td></tr><tr><td><code>p[i]</code></td><td>≡ <code>*(p + i)</code></td></tr><tr><td><code>q - p</code></td><td>distância em <b>elementos</b></td></tr><tr><td><code>*p++</code></td><td>lê *p e avança p · <code>(*p)++</code> incrementa o valor</td></tr><tr><td><code>p-&gt;c</code></td><td>≡ <code>(*p).c</code></td></tr><tr><td><code>int **pp</code></td><td>para alterar um ponteiro do chamador</td></tr></table>
+      <p>Em 64 bits todo ponteiro tem 8 bytes. Vetor passado a função decai para ponteiro (sizeof = 8). <code>char s[]="ab"</code> = cópia gravável; <code>char *s="ab"</code> aponta para a RODATA (escrever = segfault). Depois de <code>free(p)</code>, p fica pendente: faça <code>p = NULL</code>.</p></div>
+    <div class="card"><span class="badge course">GCC</span><h3>Compilação passo a passo</h3>
+<pre><code>gcc -E prog.c -o prog.i   # pré-processamento
+gcc -S prog.i -o prog.s   # compilação → assembly
+gcc -c prog.s -o prog.o   # montagem → objeto
+gcc prog.o -o prog        # ligação (linker)</code></pre>
+      <p>"undefined reference" = erro do <b>linker</b>. <code>#define</code> é resolvido no pré-processamento.</p></div>
+    <div class="card"><span class="badge course">GCC / assembly</span><h3>Ver as seções</h3>
+<pre><code>gcc -S -O1 prog.c     # gera prog.s
+gcc -save-temps prog.c
+nm prog.o     # T text · D data · B bss · R rodata
+size prog     # text (inclui rodata) | data | bss
+objdump -d prog.o     # hex + assembly</code></pre>
+      <p>No .s: <code>.text</code>, <code>.data</code> (<code>.word 50</code>), <code>.bss</code> (<code>.zero 4</code>), <code>.section .rodata</code>. Parâmetros chegam em a0, a1…; retorno em a0; <code>ret</code> = <code>jalr x0,0(ra)</code>.</p></div>
+    <div class="card"><span class="badge bad">Pegadinhas</span><h3>O que derruba na prova</h3>
+      <ul><li><code>lb</code> estende o sinal, <code>lbu</code> estende com zeros.</li><li>«sw rs2, imm(rs1)»: o registrador fonte é o rs2.</li><li><code>static int x = 0;</code> local → BSS, inicializa uma única vez.</li><li><code>strlen("Ação")</code> em UTF-8 = 6 bytes.</li><li>0,1 não tem representação binária exata.</li><li>Retornar endereço de vetor local = ponteiro pendente.</li></ul></div>
+  </div>
+  <h2 class="sec-title">Também cai (menos)</h2>
+  <div class="cards">
+    <div class="card"><span class="badge">Bases</span><h3>Conversões rápidas</h3>
+      <table><tr><th>Base</th><th>Agrupar bits</th><th>Ex.: 357</th></tr><tr><td>Hexa</td><td>de 4 em 4</td><td>0x165</td></tr><tr><td>Octal</td><td>de 3 em 3</td><td>545₈</td></tr><tr><td>Binário</td><td>—</td><td>1 0110 0101</td></tr></table>
+      <p>Fração → binário: multiplique por 2 e pegue a parte inteira (0,375 → .011).</p></div>
+    <div class="card"><span class="badge">Inteiros</span><h3>Faixas com n bits</h3>
+      <table><tr><th>Representação</th><th>Faixa</th></tr><tr><td>Sem sinal</td><td>0 … 2ⁿ − 1</td></tr><tr><td>Complemento de 2</td><td>−2ⁿ⁻¹ … 2ⁿ⁻¹ − 1</td></tr><tr><td>Sinal-magnitude / C1</td><td>−(2ⁿ⁻¹ − 1) … 2ⁿ⁻¹ − 1 (dois zeros)</td></tr><tr><td>Enviesada (viés 2ⁿ⁻¹−1)</td><td>valor = armazenado − viés</td></tr></table>
+      <p>Overflow com sinal: somar dois de mesmo sinal e o resultado trocar de sinal. Unsigned: carry-out do MSB.</p></div>
+    <div class="card"><span class="badge">IEEE-754</span><h3>Precisão simples (32 bits)</h3>
+      <p><code>1 bit sinal | 8 bits expoente (viés 127) | 23 bits fração</code></p>
+      <p>Valor = (−1)ˢ × 1,fração × 2<sup>exp − 127</sup></p>
+      <table><tr><th>Expoente</th><th>Fração</th><th>Significa</th></tr><tr><td>0</td><td>0</td><td>±0</td></tr><tr><td>0</td><td>≠0</td><td>subnormal</td></tr><tr><td>255</td><td>0</td><td>±∞</td></tr><tr><td>255</td><td>≠0</td><td>NaN</td></tr></table>
+      <p>Dupla: 11 bits de expoente (viés 1023) e 52 de fração.</p></div>
+    <div class="card"><span class="badge">RISC-V</span><h3>Formatos RV32I</h3>
+<pre><code>R  funct7 | rs2 | rs1 | f3 | rd       | opcode
+I  imm[11:0]    | rs1 | f3 | rd       | opcode
+S  imm[11:5]| rs2 | rs1 | f3 | imm[4:0] | opcode</code></pre>
+      <table><tr><th>Instr.</th><th>Opcode</th><th>f3</th><th>f7</th></tr><tr><td>add</td><td>0110011</td><td>000</td><td>0000000</td></tr><tr><td>sub</td><td>0110011</td><td>000</td><td>0100000</td></tr><tr><td>addi</td><td>0010011</td><td>000</td><td>—</td></tr><tr><td>lw</td><td>0000011</td><td>010</td><td>—</td></tr><tr><td>sw</td><td>0100011</td><td>010</td><td>—</td></tr></table>
+      <p>Imediato de 12 bits em C2: −2048 … 2047. Toda instrução tem 4 bytes: PC ← PC + 4.</p></div>
+    <div class="card"><span class="badge">Registradores</span><h3>Quem é quem</h3>
+      <table><tr><td><code>x0</code></td><td>zero: sempre 0, escritas ignoradas</td></tr><tr><td><code>x1</code></td><td>ra: endereço de retorno</td></tr><tr><td><code>x2</code></td><td>sp: ponteiro de pilha</td></tr><tr><td><code>x10–x11</code></td><td>a0–a1: argumentos e retorno</td></tr><tr><td>PC</td><td>endereço da instrução atual (fora de x0–x31)</td></tr><tr><td>IR</td><td>guarda a instrução buscada</td></tr></table>
+      <p>RISC-V é <b>little-endian</b>: o byte menos significativo fica no menor endereço.</p></div>
+    <div class="card"><span class="badge">Desempenho</span><h3>Fórmulas</h3>
+      <p><b>Tempo de CPU</b> = nº instruções × CPI ÷ frequência</p>
+      <p><b>Amdahl</b>: speedup = 1 ÷ ((1 − f) + f ÷ s)</p>
+      <p>Ex.: 80% acelerado 4× → 1 ÷ (0,2 + 0,2) = 2,5×</p>
+      <p><b>Imagem</b>: largura × altura × bytes/pixel · <b>Áudio</b>: taxa × bytes × canais × segundos</p></div>
+  </div>
+</section>
+
+<!-- ================= VÍDEOS ================= -->
+<section class="view" id="v-videos">
+  <div class="breadcrumb"><a href="#inicio">Arquitetura de Computadores</a> / Vídeos</div>
+  <h1 class="page-title">Vídeos por assunto</h1>
+  <p class="page-sub">Clique na capa para assistir aqui mesmo. "Abrir no YouTube" leva direto ao vídeo e "Copiar link" copia a URL. Todos os links também estão na tabela no fim da página.</p>
+  <div class="chips" id="vchips"></div>
+  <div class="grid" id="vgrid"></div>
+  <h2 class="sec-title">Todos os links</h2>
+  <div class="table-wrap vlist"><table><thead><tr><th>#</th><th>Vídeo</th><th>Assunto</th><th></th></tr></thead><tbody id="vlist"></tbody></table></div>
+</section>
+
+  </div>
+  </main>
+</div>
+
+<!-- ferramentas interativas: ficam aqui e são movidas para dentro da aula que as usa -->
+<div id="widgets" hidden>
+  <div id="w-memoria" data-widget>
+    <div class="memmap"><div class="memstack" id="segs" role="list"></div><div class="card seginfo" id="segInfo" aria-live="polite"></div></div>
+  </div>
+  <div id="w-decoder" data-widget>
+    <div class="card widget">
+      <h3>Decodificador de 32 bits</h3>
+      <p>Cole uma sequência de 32 bits (binário ou hexa com 0x) e veja ao mesmo tempo como inteiro sem sinal, complemento de 2, IEEE-754 e instrução RISC-V, como na revisão 1.</p>
+      <label class="field-label" for="dIn">Bits ou hexadecimal</label>
+      <input class="input" id="dIn" value="10111111110001010010001010000011" spellcheck="false" autocomplete="off" style="font-variant-numeric:tabular-nums">
+      <div class="toolbar" id="presets" style="margin:10px 0 0"></div>
+      <div class="bits" id="dBits"></div>
+      <div class="fleg" id="dLeg"></div>
+      <div class="dec-out" id="dOut"></div>
+    </div>
+    <div class="card widget">
+      <h3>Simulador do programa da revisão 1</h3>
+      <p>Executa A → B → C → D com x10 = 0x20001000 e a memória do item (e).</p>
+      <button class="btn btn-sm btn-primary" id="runSim">Executar passo a passo</button>
+      <pre id="simOut" style="min-height:60px">Clique em "Executar passo a passo".</pre>
+    </div>
+  </div>
+  <div id="w-diario" data-widget>
+    <div class="toolbar"><label class="sr-only" for="dSearch">Buscar</label><input class="input" id="dSearch" placeholder="Buscar: número ou palavra (ex.: 116, IEEE, Newton)" style="max-width:440px;width:100%"></div>
+    <div class="chips" id="dchips"></div>
+    <div id="dlist"></div>
+  </div>
+</div>
+
+<!-- ================= TEXTOS DAS AULAS ESCRITAS AQUI (GCC e "também cai") ================= -->
+<template id="tpl-g-etapas">
+<p>O GCC transforma C em assembly e em código de máquina. As saídas deste módulo são <b>reais</b>, do <code>riscv64-linux-gnu-gcc</code> (RV32I, <code>-march=rv32i -mabi=ilp32</code>), junto com as ferramentas para ver as seções (<code>nm</code>, <code>size</code>, <code>objdump</code>).</p>
+<h2>As quatro etapas, uma de cada vez</h2>
 <pre><code>gcc -E prog.c -o prog.i    # pré-processador: expande #include/#define → C puro
 gcc -S prog.i -o prog.s    # compilador: C → assembly (texto)
 gcc -c prog.s -o prog.o    # montador (as): assembly → código de máquina (objeto ELF)
@@ -553,12 +422,13 @@ gcc -S prog.c              # atalho: direto do .c até o .s
 gcc -save-temps prog.c     # compila tudo e GUARDA prog.i, prog.s e prog.o
 gcc -O1 -S prog.c          # assembly otimizado (mais curto e legível)
 gcc -S -masm=intel prog.c  # x86: sintaxe Intel em vez de AT&amp;T</code></pre>
-    <p class="muted">Para gerar <b>assembly RISC-V</b> num PC x86 é preciso um <b>compilador cruzado</b>: no Linux/WSL, <code>sudo apt install gcc-riscv64-linux-gnu</code> e depois <code>riscv64-linux-gnu-gcc -march=rv32i -mabi=ilp32 -S prog.c</code>. Sem instalar nada: <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer (godbolt.org)</a>, escolhendo o compilador "RISC-V rv32gc gcc".</p>
-  </div>
+<p>Para gerar <b>assembly RISC-V</b> num PC x86 é preciso um <b>compilador cruzado</b>: no Linux/WSL, <code>sudo apt install gcc-riscv64-linux-gnu</code> e depois <code>riscv64-linux-gnu-gcc -march=rv32i -mabi=ilp32 -S prog.c</code>. Sem instalar nada: <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer (godbolt.org)</a>, escolhendo o compilador "RISC-V rv32gc gcc".</p>
+<div class="callout danger"><p class="callout-title">Pegadinha</p><p>"undefined reference" é sempre erro do <b>linker</b> (ligação), não do compilador. <code>#define</code> é resolvido no pré-processamento.</p></div>
+</template>
 
-  <div class="panel">
-    <h3>2. O mesmo C com <code>-O0</code> e com <code>-O1</code></h3>
-    <div class="asmgrid">
+<template id="tpl-g-otimizacao">
+<h2>O mesmo C com <code>-O0</code> e com <code>-O1</code></h2>
+<div class="asmgrid">
 <div><span class="tag">soma.c</span><pre><code>int soma(int a, int b) {
     return a + b;
 }</code></pre></div>
@@ -577,19 +447,18 @@ gcc -S -masm=intel prog.c  # x86: sintaxe Intel em vez de AT&amp;T</code></pre>
     jr    ra            # volta (PC ← ra)</code></pre></div>
 <div><span class="tag">gcc -O1 -S</span><pre><code>soma:
     add  a0,a0,a1
-    ret</code></pre>
-<p class="muted">Com <code>-O0</code> toda variável vive na <b>pilha</b> (é isso que a prova costuma mostrar). Com <code>-O1</code> elas ficam em registradores.</p></div>
-    </div>
-    <h4 style="margin:16px 0 6px">Do assembly ao código de máquina: <code>gcc -c</code> + <code>objdump -d</code></h4>
+    ret</code></pre></div>
+</div>
+<div class="callout exam"><p class="callout-title">Na prova</p><p>Com <code>-O0</code> toda variável vive na <b>pilha</b> (é isso que a prova costuma mostrar). Com <code>-O1</code> elas ficam em registradores.</p></div>
+<h2>Do assembly ao código de máquina: <code>gcc -c</code> + <code>objdump -d</code></h2>
 <pre><code>00000000 &lt;soma&gt;:
    0:  00b50533    add   x10,x10,x11     # a0 = a0 + a1
    4:  00008067    jalr  x0,0(x1)        # ret = jalr x0, 0(ra)</code></pre>
-    <p class="muted">Cole <code>00b50533</code> no <a href="#decodificador">Decodificador</a> para ver os campos (tipo R: opcode 0110011, rd = 10, rs1 = 10, rs2 = 11). O <code>ret</code> é uma <b>pseudoinstrução</b>: o montador gera <code>jalr x0, 0(x1)</code>. Outras: <code>mv rd,rs</code> = <code>addi rd,rs,0</code>; <code>li rd,k</code> = <code>addi rd,x0,k</code>; <code>j rótulo</code> = <code>jal x0,rótulo</code>; <code>ble a,b,L</code> = <code>bge b,a,L</code>.</p>
-  </div>
+<p>Cole <code>00b50533</code> no <a href="#aula/r-riscv">Decodificador</a> para ver os campos (tipo R: opcode 0110011, rd = 10, rs1 = 10, rs2 = 11). O <code>ret</code> é uma <b>pseudoinstrução</b>: o montador gera <code>jalr x0, 0(x1)</code>. Outras: <code>mv rd,rs</code> = <code>addi rd,rs,0</code>; <code>li rd,k</code> = <code>addi rd,x0,k</code>; <code>j rótulo</code> = <code>jal x0,rótulo</code>; <code>ble a,b,L</code> = <code>bge b,a,L</code>.</p>
+</template>
 
-  <div class="panel">
-    <h3>3. Ponteiros em assembly</h3>
-    <div class="asmgrid">
+<template id="tpl-g-ponteiros">
+<div class="asmgrid">
 <div><span class="tag">ptr.c</span><pre><code>void troca(int *a, int *b) {
     int t = *a;
     *a = *b;
@@ -624,13 +493,12 @@ soma_vetor:            # a0 = v, a1 = n
 .L5:
     li   a0,0
     ret</code></pre></div>
-    </div>
-    <p>Três coisas que a prova adora: <b>(1)</b> desreferenciar (<code>*p</code>) vira <code>lw</code>/<code>sw</code> com o ponteiro como base; <b>(2)</b> <code>v[i]</code> vira endereço <code>v + i*4</code> (o <code>slli …,2</code> é a multiplicação por sizeof(int)); <b>(3)</b> o otimizador transformou o índice em <b>aritmética de ponteiros</b>: <code>p++</code> soma 4 ao endereço.</p>
-  </div>
+</div>
+<div class="callout exam"><p class="callout-title">Três coisas que a prova adora</p><p><b>(1)</b> desreferenciar (<code>*p</code>) vira <code>lw</code>/<code>sw</code> com o ponteiro como base; <b>(2)</b> <code>v[i]</code> vira endereço <code>v + i*4</code> (o <code>slli …,2</code> é a multiplicação por sizeof(int)); <b>(3)</b> o otimizador transformou o índice em <b>aritmética de ponteiros</b>: <code>p++</code> soma 4 ao endereço.</p></div>
+</template>
 
-  <div class="panel">
-    <h3>4. Seções no assembly e no objeto</h3>
-    <div class="asmgrid">
+<template id="tpl-g-secoes">
+<div class="asmgrid">
 <div><span class="tag">segs.c</span><pre><code>int contador;
 int limite = 50;
 const int MAX = 100;
@@ -663,122 +531,80 @@ contador:   .zero 4        # sem inicializador → BSS</code></pre></div>
 00000004 D msg
 
  text  data  bss  filename
-   51     8    8  segs.o</code></pre>
-<p class="muted"><b>T</b> text · <b>D</b> data · <b>B</b> bss · <b>R</b> rodata. Maiúscula = global, minúscula = local ao arquivo. O <code>size</code> soma .rodata na coluna <b>text</b>: 51 = 44 de código + 4 (MAX) + 3 ("oi\0"). data 8 = limite + msg; bss 8 = chamadas + contador.</p></div>
-    </div>
+   51     8    8  segs.o</code></pre></div>
+</div>
+<p><b>T</b> text · <b>D</b> data · <b>B</b> bss · <b>R</b> rodata. Maiúscula = global, minúscula = local ao arquivo. O <code>size</code> soma .rodata na coluna <b>text</b>: 51 = 44 de código + 4 (MAX) + 3 ("oi\0"). data 8 = limite + msg; bss 8 = chamadas + contador.</p>
 <pre><code>objdump -h prog.o     # lista as seções e tamanhos
 objdump -d prog.o     # desmonta o código (hex + assembly)
 objdump -s -j .rodata prog.o   # mostra o conteúdo de uma seção
 readelf -S prog       # seções do executável</code></pre>
-  </div>
+</template>
 
-  <div class="panel">
-    <h3>5. Convenção de chamada RISC-V (o que lembrar para ler assembly)</h3>
-    <table><tr><th>Registrador</th><th>Nome ABI</th><th>Uso</th><th>Quem preserva</th></tr>
-    <tr><td>x0</td><td>zero</td><td>sempre 0</td><td>—</td></tr><tr><td>x1</td><td>ra</td><td>endereço de retorno (jal grava aqui)</td><td>chamador</td></tr>
-    <tr><td>x2</td><td>sp</td><td>topo da pilha (cresce para baixo, alinhada em 16)</td><td>chamado</td></tr>
-    <tr><td>x8</td><td>s0/fp</td><td>frame pointer no -O0</td><td>chamado</td></tr>
-    <tr><td>x10–x11</td><td>a0–a1</td><td>argumentos 1–2 e valor de retorno</td><td>chamador</td></tr><tr><td>x12–x17</td><td>a2–a7</td><td>argumentos 3–8</td><td>chamador</td></tr>
-    <tr><td>x5–x7, x28–x31</td><td>t0–t6</td><td>temporários</td><td>chamador</td></tr><tr><td>x9, x18–x27</td><td>s1–s11</td><td>salvos</td><td>chamado</td></tr></table>
-    <p class="muted">Chamada: <code>jal ra, f</code> (ou <code>call f</code>) salva PC+4 em ra e salta. Prólogo: <code>addi sp,sp,-N</code> + <code>sw ra,…(sp)</code> se a função chamar outra. Epílogo: restaura e <code>ret</code>. Por isso o código não é copiado a cada chamada: só se cria um frame na pilha.</p>
-  </div>
-</section>
+<template id="tpl-g-convencao">
+<p>O que lembrar para ler assembly RISC-V:</p>
+<table><tr><th>Registrador</th><th>Nome ABI</th><th>Uso</th><th>Quem preserva</th></tr>
+<tr><td>x0</td><td>zero</td><td>sempre 0</td><td>—</td></tr><tr><td>x1</td><td>ra</td><td>endereço de retorno (jal grava aqui)</td><td>chamador</td></tr>
+<tr><td>x2</td><td>sp</td><td>topo da pilha (cresce para baixo, alinhada em 16)</td><td>chamado</td></tr>
+<tr><td>x8</td><td>s0/fp</td><td>frame pointer no -O0</td><td>chamado</td></tr>
+<tr><td>x10–x11</td><td>a0–a1</td><td>argumentos 1–2 e valor de retorno</td><td>chamador</td></tr><tr><td>x12–x17</td><td>a2–a7</td><td>argumentos 3–8</td><td>chamador</td></tr>
+<tr><td>x5–x7, x28–x31</td><td>t0–t6</td><td>temporários</td><td>chamador</td></tr><tr><td>x9, x18–x27</td><td>s1–s11</td><td>salvos</td><td>chamado</td></tr></table>
+<p>Chamada: <code>jal ra, f</code> (ou <code>call f</code>) salva PC+4 em ra e salta. Prólogo: <code>addi sp,sp,-N</code> + <code>sw ra,…(sp)</code> se a função chamar outra. Epílogo: restaura e <code>ret</code>. Por isso o código não é copiado a cada chamada: só se cria um frame na pilha.</p>
+</template>
 
-<!-- ================= RESUMO ================= -->
-<section class="view" id="v-resumo">
-  <div class="vhead"><div class="kick">07 · Última hora</div><h2>Resumo <em>essencial</em></h2><p>Fórmulas, tabelas e pegadinhas que mais aparecem nas questões. Na versão em PDF tem o gabarito comentado das 60 questões.</p>
-  <div class="cta" style="margin-top:14px"><a class="btn sm" href="Gabarito%20comentado%20-%2060%20quest%C3%B5es.pdf" target="_blank" rel="noopener">Abrir gabarito em PDF ↗</a></div></div>
-  <div class="cards">
-    <div class="card"><span class="tag">memória</span><h3>Onde cada variável mora</h3>
-      <table><tr><td><b>TEXT</b></td><td>código das funções</td></tr><tr><td><b>RODATA</b></td><td><code>const</code> global/static, literais de string</td></tr><tr><td><b>DATA</b></td><td>global/static com valor inicial ≠ 0</td></tr><tr><td><b>BSS</b></td><td>global/static sem valor inicial ou = 0</td></tr><tr><td><b>HEAP</b></td><td><code>malloc</code> até <code>free</code></td></tr><tr><td><b>STACK</b></td><td>locais automáticas, parâmetros, ponteiros locais</td></tr></table>
-      <p><code>const</code> sozinho não define a região: const local fica na pilha.</p></div>
-    <div class="card"><span class="tag">ponteiros</span><h3>Ponteiros em 1 minuto</h3>
-      <table><tr><td><code>&amp;x</code></td><td>endereço de x</td></tr><tr><td><code>*p</code></td><td>o objeto apontado (lê/escreve nele)</td></tr><tr><td><code>p + k</code></td><td>anda k × sizeof(*p) bytes</td></tr><tr><td><code>p[i]</code></td><td>≡ <code>*(p + i)</code></td></tr><tr><td><code>q - p</code></td><td>distância em <b>elementos</b></td></tr><tr><td><code>*p++</code></td><td>lê *p e avança p · <code>(*p)++</code> incrementa o valor</td></tr><tr><td><code>p-&gt;c</code></td><td>≡ <code>(*p).c</code></td></tr><tr><td><code>int **pp</code></td><td>para alterar um ponteiro do chamador</td></tr></table>
-      <p>Em 64 bits todo ponteiro tem 8 bytes. Vetor passado a função decai para ponteiro (sizeof = 8). <code>char s[]="ab"</code> = cópia gravável; <code>char *s="ab"</code> aponta para a RODATA (escrever = segfault). Depois de <code>free(p)</code>, p fica pendente: faça <code>p = NULL</code>.</p></div>
-    <div class="card"><span class="tag">gcc</span><h3>Compilação passo a passo</h3>
-<pre><code>gcc -E prog.c -o prog.i   # pré-processamento
-gcc -S prog.i -o prog.s   # compilação → assembly
-gcc -c prog.s -o prog.o   # montagem → objeto
-gcc prog.o -o prog        # ligação (linker)</code></pre>
-      <p>"undefined reference" = erro do <b>linker</b>. <code>#define</code> é resolvido no pré-processamento.</p></div>
-    <div class="card"><span class="tag">gcc / assembly</span><h3>Ver as seções</h3>
-<pre><code>gcc -S -O1 prog.c     # gera prog.s
-gcc -save-temps prog.c
-nm prog.o     # T text · D data · B bss · R rodata
-size prog     # text (inclui rodata) | data | bss
-objdump -d prog.o     # hex + assembly</code></pre>
-      <p>No .s: <code>.text</code>, <code>.data</code> (<code>.word 50</code>), <code>.bss</code> (<code>.zero 4</code>), <code>.section .rodata</code>. Parâmetros chegam em a0, a1…; retorno em a0; <code>ret</code> = <code>jalr x0,0(ra)</code>.</p></div>
-    <div class="card"><span class="tag">pegadinhas</span><h3>O que derruba na prova</h3>
-      <ul><li><code>lb</code> estende o sinal, <code>lbu</code> estende com zeros.</li><li>«sw rs2, imm(rs1)»: o registrador fonte é o rs2.</li><li><code>static int x = 0;</code> local → BSS, inicializa uma única vez.</li><li><code>strlen("Ação")</code> em UTF-8 = 6 bytes.</li><li>0,1 não tem representação binária exata.</li><li>Retornar endereço de vetor local = ponteiro pendente.</li></ul></div>
-  </div>
-  <h3 class="grp-h">Também cai <em>(menos)</em></h3>
-  <div class="cards">
-    <div class="card"><span class="tag">bases</span><h3>Conversões rápidas</h3>
-      <table><tr><th>Base</th><th>Agrupar bits</th><th>Ex.: 357</th></tr><tr><td>Hexa</td><td>de 4 em 4</td><td>0x165</td></tr><tr><td>Octal</td><td>de 3 em 3</td><td>545₈</td></tr><tr><td>Binário</td><td>—</td><td>1 0110 0101</td></tr></table>
-      <p>Fração → binário: multiplique por 2 e pegue a parte inteira (0,375 → .011).</p></div>
-    <div class="card"><span class="tag">inteiros</span><h3>Faixas com n bits</h3>
-      <table><tr><th>Representação</th><th>Faixa</th></tr><tr><td>Sem sinal</td><td>0 … 2ⁿ − 1</td></tr><tr><td>Complemento de 2</td><td>−2ⁿ⁻¹ … 2ⁿ⁻¹ − 1</td></tr><tr><td>Sinal-magnitude / C1</td><td>−(2ⁿ⁻¹ − 1) … 2ⁿ⁻¹ − 1 (dois zeros)</td></tr><tr><td>Enviesada (viés 2ⁿ⁻¹−1)</td><td>valor = armazenado − viés</td></tr></table>
-      <p>Overflow com sinal: somar dois de mesmo sinal e o resultado trocar de sinal. Unsigned: carry-out do MSB.</p></div>
-    <div class="card"><span class="tag">ieee-754</span><h3>Precisão simples (32 bits)</h3>
-      <p><code>1 bit sinal | 8 bits expoente (viés 127) | 23 bits fração</code></p>
-      <p>Valor = (−1)ˢ × 1,fração × 2<sup>exp − 127</sup></p>
-      <table><tr><th>Expoente</th><th>Fração</th><th>Significa</th></tr><tr><td>0</td><td>0</td><td>±0</td></tr><tr><td>0</td><td>≠0</td><td>subnormal</td></tr><tr><td>255</td><td>0</td><td>±∞</td></tr><tr><td>255</td><td>≠0</td><td>NaN</td></tr></table>
-      <p>Dupla: 11 bits de expoente (viés 1023) e 52 de fração.</p></div>
-    <div class="card"><span class="tag">risc-v</span><h3>Formatos RV32I</h3>
+<template id="tpl-r-bases">
+<h2>Conversões entre bases</h2>
+<p>Hexa e octal são atalhos para o binário: cada dígito hexa corresponde a 4 bits e cada dígito octal a 3 bits. Para converter, agrupe os bits a partir da direita.</p>
+<table><tr><th>Base</th><th>Agrupar bits</th><th>Ex.: 357</th></tr><tr><td>Hexa</td><td>de 4 em 4</td><td>0x165</td></tr><tr><td>Octal</td><td>de 3 em 3</td><td>545₈</td></tr><tr><td>Binário</td><td>—</td><td>1 0110 0101</td></tr></table>
+<p>Fração → binário: multiplique por 2 e pegue a parte inteira (0,375 → .011).</p>
+<h2>Tamanho de mídia sem compressão</h2>
+<p><b>Imagem</b>: largura × altura × bytes/pixel · <b>Áudio</b>: taxa × bytes × canais × segundos.</p>
+<div class="callout danger"><p class="callout-title">Pegadinhas</p><ul><li><code>strlen("Ação")</code> em UTF-8 = 6 bytes (ç e ã ocupam 2 bytes cada).</li><li>Confira se a resposta pede bytes ou bits: o mesmo cálculo de áudio dá 8× mais em bits.</li></ul></div>
+<h2>Fórmulas de desempenho</h2>
+<p><b>Tempo de CPU</b> = nº instruções × CPI ÷ frequência</p>
+<p><b>Amdahl</b>: speedup = 1 ÷ ((1 − f) + f ÷ s). Ex.: 80% acelerado 4× → 1 ÷ (0,2 + 0,2) = 2,5×</p>
+</template>
+
+<template id="tpl-r-c2">
+<h2>Faixas com n bits</h2>
+<table><tr><th>Representação</th><th>Faixa</th></tr><tr><td>Sem sinal</td><td>0 … 2ⁿ − 1</td></tr><tr><td>Complemento de 2</td><td>−2ⁿ⁻¹ … 2ⁿ⁻¹ − 1</td></tr><tr><td>Sinal-magnitude / C1</td><td>−(2ⁿ⁻¹ − 1) … 2ⁿ⁻¹ − 1 (dois zeros)</td></tr><tr><td>Enviesada (viés 2ⁿ⁻¹−1)</td><td>valor = armazenado − viés</td></tr></table>
+<p>Para obter o negativo em complemento de 2: inverta os bits e some 1. Ex.: −5 em 8 bits = 11111011.</p>
+<h2>Overflow</h2>
+<p>Overflow com sinal: somar dois de mesmo sinal e o resultado trocar de sinal. Unsigned: carry-out do MSB. Ex.: em 8 bits, 0x7F + 0x01 = 0x80 = −128: há overflow com sinal, mas não há carry-out.</p>
+<div class="callout danger"><p class="callout-title">Pegadinha</p><p><code>lb</code> estende o sinal, <code>lbu</code> estende com zeros: o byte 0xA5 vira 0xFFFFFFA5 (−91) com <code>lb</code> e 0x000000A5 (165) com <code>lbu</code>.</p></div>
+</template>
+
+<template id="tpl-r-ieee">
+<h2>Precisão simples (32 bits)</h2>
+<p><code>1 bit sinal | 8 bits expoente (viés 127) | 23 bits fração</code></p>
+<p>Valor = (−1)ˢ × 1,fração × 2<sup>exp − 127</sup></p>
+<table><tr><th>Expoente</th><th>Fração</th><th>Significa</th></tr><tr><td>0</td><td>0</td><td>±0</td></tr><tr><td>0</td><td>≠0</td><td>subnormal</td></tr><tr><td>255</td><td>0</td><td>±∞</td></tr><tr><td>255</td><td>≠0</td><td>NaN</td></tr></table>
+<p>Dupla: 11 bits de expoente (viés 1023) e 52 de fração.</p>
+<h2>Exemplo: −6,75</h2>
+<p>6,75 = 110,11₂ = 1,1011 × 2². Sinal 1; expoente 2 + 127 = 129 = 1000 0001; fração 1011 000…. Bits: 1 10000001 10110000… = <b>0xC0D80000</b>. Confira no decodificador da aula de RISC-V (botão "−6,75").</p>
+<div class="callout danger"><p class="callout-title">Pegadinha</p><p>0,1 não tem representação binária exata (é uma dízima em base 2). Por isso <code>0.1 + 0.2 == 0.3</code> é falso com <code>double</code>.</p></div>
+</template>
+
+<template id="tpl-r-riscv">
+<h2>Formatos RV32I</h2>
 <pre><code>R  funct7 | rs2 | rs1 | f3 | rd       | opcode
 I  imm[11:0]    | rs1 | f3 | rd       | opcode
 S  imm[11:5]| rs2 | rs1 | f3 | imm[4:0] | opcode</code></pre>
-      <table><tr><th>Instr.</th><th>Opcode</th><th>f3</th><th>f7</th></tr><tr><td>add</td><td>0110011</td><td>000</td><td>0000000</td></tr><tr><td>sub</td><td>0110011</td><td>000</td><td>0100000</td></tr><tr><td>addi</td><td>0010011</td><td>000</td><td>—</td></tr><tr><td>lw</td><td>0000011</td><td>010</td><td>—</td></tr><tr><td>sw</td><td>0100011</td><td>010</td><td>—</td></tr></table>
-      <p>Imediato de 12 bits em C2: −2048 … 2047. Toda instrução tem 4 bytes: PC ← PC + 4.</p></div>
-    <div class="card"><span class="tag">registradores</span><h3>Quem é quem</h3>
-      <table><tr><td><code>x0</code></td><td>zero: sempre 0, escritas ignoradas</td></tr><tr><td><code>x1</code></td><td>ra: endereço de retorno</td></tr><tr><td><code>x2</code></td><td>sp: ponteiro de pilha</td></tr><tr><td><code>x10–x11</code></td><td>a0–a1: argumentos e retorno</td></tr><tr><td>PC</td><td>endereço da instrução atual (fora de x0–x31)</td></tr><tr><td>IR</td><td>guarda a instrução buscada</td></tr></table>
-      <p>RISC-V é <b>little-endian</b>: o byte menos significativo fica no menor endereço.</p></div>
-    <div class="card"><span class="tag">desempenho</span><h3>Fórmulas</h3>
-      <p><b>Tempo de CPU</b> = nº instruções × CPI ÷ frequência</p>
-      <p><b>Amdahl</b>: speedup = 1 ÷ ((1 − f) + f ÷ s)</p>
-      <p>Ex.: 80% acelerado 4× → 1 ÷ (0,2 + 0,2) = 2,5×</p>
-      <p><b>Imagem</b>: largura × altura × bytes/pixel · <b>Áudio</b>: taxa × bytes × canais × segundos</p></div>
-  </div>
-</section>
-</main>
-<footer>Material de estudo · Arquitetura de Computadores · <a href="../">todas as matérias</a></footer>
-</div>
-<div class="toast" id="toast"></div>
+<table><tr><th>Instr.</th><th>Opcode</th><th>f3</th><th>f7</th></tr><tr><td>add</td><td>0110011</td><td>000</td><td>0000000</td></tr><tr><td>sub</td><td>0110011</td><td>000</td><td>0100000</td></tr><tr><td>addi</td><td>0010011</td><td>000</td><td>—</td></tr><tr><td>lw</td><td>0000011</td><td>010</td><td>—</td></tr><tr><td>sw</td><td>0100011</td><td>010</td><td>—</td></tr></table>
+<p>Imediato de 12 bits em C2: −2048 … 2047. Toda instrução tem 4 bytes: PC ← PC + 4.</p>
+<h2>Registradores</h2>
+<table><tr><td><code>x0</code></td><td>zero: sempre 0, escritas ignoradas</td></tr><tr><td><code>x1</code></td><td>ra: endereço de retorno</td></tr><tr><td><code>x2</code></td><td>sp: ponteiro de pilha</td></tr><tr><td><code>x10–x11</code></td><td>a0–a1: argumentos e retorno</td></tr><tr><td>PC</td><td>endereço da instrução atual (fora de x0–x31)</td></tr><tr><td>IR</td><td>guarda a instrução buscada</td></tr></table>
+<p>RISC-V é <b>little-endian</b>: o byte menos significativo fica no menor endereço.</p>
+<div class="callout danger"><p class="callout-title">Pegadinha</p><p>Em «sw rs2, imm(rs1)» o registrador fonte é o <b>rs2</b>; o imediato do tipo S fica dividido em imm[11:5] e imm[4:0].</p></div>
+<h2>Ferramentas</h2>
+</template>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="foco.js"></script>
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const REG = ['zero','ra','sp','gp','tp','t0','t1','t2','s0/fp','s1','a0','a1','a2','a3','a4','a5','a6','a7','s2','s3','s4','s5','s6','s7','s8','s9','s10','s11','t3','t4','t5','t6'];
 const sx = (v, b) => (v & (1 << (b - 1))) ? v - (1 << b) : v;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); };
-
-/* ================= MENU / ROTAS ================= */
-const VIEWS = [
-  ['inicio', 'Início', 'Visão geral e atalhos'],
-  ['final', 'Prova final discursiva', '10 questões: 7 do foco + 3 dos outros assuntos'],
-  ['ponteiros', 'Ponteiros (aula)', 'Endereços, aritmética, vetores, strings, malloc'],
-  ['segmentos', 'Segmentos de memória (aula)', 'TEXT, RODATA, DATA, BSS, HEAP, STACK'],
-  ['memoria', 'Mapa da memória', 'Clique em cada região'],
-  ['gcc', 'GCC → assembly', 'gcc -S, objdump, nm, size'],
-  ['simulado', 'Treino objetivo', '60 questões em 100 min, peso no foco'],
-  ['resumo', 'Resumo', 'Foco primeiro, depois o resto'],
-  ['videos', 'Vídeos', 'Aulas no YouTube por assunto'],
-  ['diario', 'Diário 1 resolvido', 'Exercícios numéricos passo a passo', 'menos'],
-  ['decodificador', 'Decodificador', 'Bits → inteiro, float, RISC-V', 'menos'],
-];
-$('#menuList').innerHTML = VIEWS.map(([id, t, d, g], i) => (g && !VIEWS[i - 1][3] ? '<div class="mgrp">Também cai (menos)</div>' : '') + `<a href="#${id}" data-v="${id}"><span class="n">${String(i).padStart(2, '0')}</span><span><b>${t}</b><small>${d}</small></span></a>`).join('');
-const openMenu = () => document.body.classList.add('menu-open'), closeMenu = () => document.body.classList.remove('menu-open');
-$('#openMenu').onclick = openMenu; $('#closeMenu').onclick = closeMenu; $('#scrim').onclick = closeMenu;
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-function route() {
-  const id = (location.hash || '#inicio').slice(1);
-  const v = VIEWS.some(x => x[0] === id) ? id : 'inicio';
-  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
-  $$('#menuList a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
-  closeMenu(); window.scrollTo({top: 0});
-  if (v === 'simulado') showQ();
-}
-window.addEventListener('hashchange', route);
 
 /* ================= QUESTÕES ================= */
 const Q = [
@@ -1454,62 +1280,305 @@ k:['Fórmula do tempo de CPU','Amdahl aplicado','Limite 1/(1−f)']},
 // questões extras escritas em foco.js (mesmo formato), se o arquivo existir
 if (Array.isArray(window.ARQ_DISC_EXTRA)) DISC.push(...window.ARQ_DISC_EXTRA.filter(d => d && d.q && d.r).map(d => ({...d, f: d.f !== false, t: d.t || 'Foco', k: Array.isArray(d.k) ? d.k : []})));
 
-/* ================= HOME ================= */
-const TILES = [
-  ['final', 'Prova final', `${DISC.length} questões discursivas com resposta-modelo e critérios. Sorteia 10: 7 do foco (ponteiros, segmentos, alocação, strings, GCC) + 3 dos outros assuntos.`, 'discursiva', true],
-  ['ponteiros', 'Ponteiros', 'Aula completa: &, *, aritmética, vetores, strings, ponteiro para ponteiro, malloc/free.', 'aula · foco'],
-  ['segmentos', 'Segmentos', 'Aula completa: onde cada variável mora e por quê, com nm, size e objdump.', 'aula · foco'],
-  ['memoria', 'Mapa da memória', 'Mapa interativo dos segmentos com exemplos da revisão 2.', 'foco'],
-  ['gcc', 'GCC → assembly', 'C, assembly RISC-V e código de máquina reais; seções no nm, size e objdump.', 'foco'],
-  ['simulado', 'Treino objetivo', `${Q.length} questões comentadas. O modo prova sorteia 60 (pelo menos 26 de ponteiros, memória, C e compilação) com 100 minutos.`, 'objetiva'],
-  ['resumo', 'Resumo', 'Tabelas e fórmulas para a última hora: foco primeiro, depois o resto.', 'cola'],
-  ['videos', 'Vídeos', `${VIDEOS.length} aulas selecionadas em português, com player e link direto.`, 'youtube'],
-];
-const TILES2 = [
-  ['diario', 'Diário 1', `${DIARIO.length} exercícios do Diário 1 resolvidos passo a passo.`, 'resolvido'],
-  ['decodificador', 'Decodificador', 'Binário → C2, IEEE-754 e instrução RISC-V. E o simulador da revisão 1.', 'ferramenta'],
-];
-const tileHTML = ([id, t, d, g, big]) => `<a class="tile ${big ? 'big' : ''}" href="#${id}"><span class="n">${String(VIEWS.findIndex(v => v[0] === id)).padStart(2, '0')}</span><span class="glyph">${g}</span><h3>${t}</h3><p>${d}</p></a>`;
-$('#tiles').innerHTML = TILES.map(tileHTML).join('');
-$('#tiles2').innerHTML = TILES2.map(tileHTML).join('');
-function homeStats() {
-  const done = ans.filter(x => x !== null).length, ok = ans.filter((x, k) => x === Q[k].a).length;
-  $('#homeStats').innerHTML = `<span><b>${Q.length}</b>questões</span><span><b>${TOPICS.length}</b>assuntos</span><span><b>${VIDEOS.length}</b>vídeos</span><span><b>${done ? Math.round(ok / done * 100) + '%' : '—'}</b>seu aproveitamento</span>`;
+/* ================= UTILITÁRIOS DA PLATAFORMA ================= */
+const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+function wrapTables(root) {
+  root.querySelectorAll('table').forEach(t => {
+    if (t.parentElement.classList.contains('table-wrap')) return;
+    const w = document.createElement('div'); w.className = 'table-wrap'; t.replaceWith(w); w.appendChild(t);
+  });
 }
-// mini mapa de memória animado: onde cada variável do trecho vai parar
-(function memHero() {
-  const L = ['int total;', 'int limite = 50;', 'const int MAX = 100;', 'char *msg = "oi";', 'int main(void) {', '  static int vezes = 0;', '  int n = 10;', '  int *v = malloc(n * 4);', '  ...', '}'];
-  const SG = ['STACK', 'HEAP', 'BSS', 'DATA', 'RODATA', 'TEXT'];
-  const ST = [
-    [0, 'BSS', 'total', 'global sem valor inicial → BSS (zerada pelo SO)'],
-    [1, 'DATA', 'limite', 'global com valor ≠ 0 → DATA (valor gravado no executável)'],
-    [2, 'RODATA', 'MAX', 'const de duração estática → RODATA (só leitura)'],
-    [3, 'DATA', 'msg', 'o ponteiro msg é global inicializado com um endereço → DATA'],
-    [3, 'RODATA', '"oi"', 'o literal de string fica em RODATA'],
-    [4, 'TEXT', 'main()', 'o código da função fica em TEXT'],
-    [5, 'BSS', 'vezes', 'static local inicializada com 0 → BSS'],
-    [6, 'STACK', 'n', 'local automática → STACK (stack frame de main)'],
-    [7, 'STACK', 'v', 'o ponteiro v é local automático → STACK'],
-    [7, 'HEAP', '*v', 'o bloco devolvido por malloc → HEAP'],
-  ];
-  const esc = x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  $('#mhCode').innerHTML = L.map((l, i) => `<span data-l="${i}">${esc(l)}</span>`).join('\n');
-  $('#mhMap').innerHTML = SG.map(g => `<div class="mhs" data-s="${g}"><b>${g}</b><span class="mhv"></span></div>` + (g === 'STACK' ? '<div class="mhgap">↓ livre ↑</div>' : '')).join('');
-  let k = 0;
-  function step() {
-    if (k === ST.length) { k = 0; $$('#mhMap .mhv').forEach(e => e.innerHTML = ''); }
-    const [l, g, name, why] = ST[k++];
-    $$('#mhCode span').forEach(e => e.classList.toggle('on', +e.dataset.l === l));
-    $$('#mhMap .mhs').forEach(e => e.classList.toggle('on', e.dataset.s === g));
-    $(`#mhMap .mhs[data-s="${g}"] .mhv`).insertAdjacentHTML('beforeend', `<i>${esc(name)}</i>`);
-    $('#mhSeg').textContent = g; $('#mhWhy').textContent = why;
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+const DIAS_PROVA = Math.ceil((new Date(2026, 11, 8) - new Date(new Date().toDateString())) / 864e5);
+
+/* ================= AULAS: seções de foco.js + textos desta página ================= */
+const SECS = {};
+(function () {
+  const L = window.ARQ_LICOES || {};
+  for (const key of ['ponteiros', 'segmentos']) {
+    let h = L[key] || '';
+    h = h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<nav class="fx-toc">[\s\S]*?<\/nav>/g, '');
+    const parts = h.split(/(?=<h3 id="[^"]+" class="fx-h">)/);
+    SECS['_lead_' + key] = (parts.shift() || '').trim();
+    parts.forEach(p => {
+      const m = p.match(/^<h3 id="([^"]+)" class="fx-h">([\s\S]*?)<\/h3>/);
+      if (m) SECS[m[1]] = {title: m[2].replace(/^\d+\.\s*/, ''), html: p.slice(m[0].length)};
+    });
   }
-  step();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(step, 2200);
-  else { while (k < ST.length) step(); }
 })();
 
-/* ================= SIMULADO ================= */
+const MODS = [
+  {id: 'm1', n: 1, title: 'Ponteiros', meta: 'foco da prova', ex: 'ponteiros', lessons: [
+    {id: 'p-basico', title: 'Endereços e os operadores & e *', secs: ['p-end', 'p-ops', 'p-decl'], lead: 'ponteiros',
+      exam: 'Ponteiros foi um dos dois assuntos que mais caíram na prova anterior. A definição (variável que guarda um endereço, ocupa 8 bytes em 64 bits, também tem endereço próprio) aparece em quase toda resposta discursiva.'},
+    {id: 'p-diagramas', title: 'Diagramas de memória', secs: ['p-diag'],
+      exam: 'A prova pede para desenhar a memória: caixas com nome, endereço e valor, e setas só onde o valor é um endereço.'},
+    {id: 'p-aritmetica', title: 'Aritmética de ponteiros e vetores', secs: ['p-arit', 'p-vet', 'p-dif']},
+    {id: 'p-precedencia', title: '*p++, (*p)++ e precedência', secs: ['p-prec']},
+    {id: 'p-funcoes', title: 'Ponteiros e funções', secs: ['p-fun']},
+    {id: 'p-const-struct', title: 'const, struct e o operador ->', secs: ['p-const', 'p-struct']},
+    {id: 'p-vetores', title: 'Vetor de ponteiros, argv e matrizes', secs: ['p-arr', 'p-mat']},
+    {id: 'p-funcao-void', title: 'Ponteiro para função e void *', secs: ['p-fp', 'p-void']},
+    {id: 'p-bugs-endian', title: 'Bugs clássicos e little-endian', secs: ['p-bugs', 'p-endian']},
+    {id: 'p-checklist', title: 'Checklist de ponteiros para a prova', secs: ['p-check']},
+  ]},
+  {id: 'm2', n: 2, title: 'Segmentos de memória', meta: 'foco da prova', ex: 'segmentos', lessons: [
+    {id: 's-processo-mapa', title: 'O mapa de memória de um processo', secs: ['s-mapa'], lead: 'segmentos',
+      exam: 'Segmentos de memória (TEXT, RODATA, DATA, BSS, HEAP, STACK) foi, junto com ponteiros, o que mais caiu na prova anterior. O formato típico: classificar cada identificador de um programa e justificar.'},
+    {id: 's-cada-segmento', title: 'O que vai em cada segmento', secs: ['s-cada']},
+    {id: 's-mapa-interativo', title: 'Mapa da memória interativo', widget: 'w-memoria', type: 'Interativo',
+      intro: '<p>Clique em cada região para ver o que fica nela, com exemplos do programa de temperaturas da revisão 2.</p>'},
+    {id: 's-fluxograma', title: 'Fluxograma: em que segmento está?', secs: ['s-fluxo']},
+    {id: 's-duracao', title: 'Duração, escopo e ligação (static)', secs: ['s-dur']},
+    {id: 's-ferramentas', title: 'BSS, size, nm e objdump', secs: ['s-bss', 's-tools']},
+    {id: 's-carga', title: 'Do .c ao processo e memória virtual', secs: ['s-gcc', 's-virt']},
+    {id: 's-pilha-frames', title: 'Pilha e frames de ativação', secs: ['s-pilha']},
+    {id: 's-segfault', title: 'Segmentation fault: causas', secs: ['s-segv']},
+    {id: 's-exemplo', title: 'Exemplo resolvido e tabela-resumo', secs: ['s-ex', 's-tab'],
+      exam: 'É exatamente o formato da questão que mais aparece: um programa completo para classificar identificador por identificador, separando ponteiro e apontado.'},
+  ]},
+  {id: 'm3', n: 3, title: 'Alocação dinâmica e strings', meta: 'foco da prova', ex: 'alocacao', lessons: [
+    {id: 'a-strings', title: 'Strings: char s[] × char *s', secs: ['p-str']},
+    {id: 'a-heap', title: 'Heap: malloc, calloc, realloc e free', secs: ['s-heap']},
+    {id: 'a-matrizes', title: 'Matrizes dinâmicas', secs: ['p-din']},
+  ]},
+  {id: 'm4', n: 4, title: 'GCC → assembly', meta: 'foco da prova', ex: 'gcc', lessons: [
+    {id: 'g-etapas', title: 'As quatro etapas do GCC', tpl: 'g-etapas'},
+    {id: 'g-otimizacao', title: '-O0 × -O1 e código de máquina', tpl: 'g-otimizacao'},
+    {id: 'g-ponteiros', title: 'Ponteiros em assembly', tpl: 'g-ponteiros'},
+    {id: 'g-secoes', title: 'Seções no assembly e no objeto', tpl: 'g-secoes'},
+    {id: 'g-convencao', title: 'Convenção de chamada RISC-V', tpl: 'g-convencao'},
+  ]},
+  {id: 'm5', n: 5, title: 'Também cai (menos)', meta: '3 das 10 questões', less: true, lessons: [
+    {id: 'r-bases', title: 'Representação de dados e bases', tpl: 'r-bases', ex: 'bases'},
+    {id: 'r-c2', title: 'Complemento de 2 e overflow', tpl: 'r-c2', ex: 'c2'},
+    {id: 'r-ieee', title: 'IEEE-754', tpl: 'r-ieee', ex: 'ieee'},
+    {id: 'r-riscv', title: 'RISC-V: formatos, decodificador e simulador', tpl: 'r-riscv', widget: 'w-decoder', ex: 'riscv', type: 'Interativo'},
+    {id: 'r-diario', title: 'Diário 1 resolvido', widget: 'w-diario', ex: 'diario', type: 'Resolvido',
+      intro: '<p>Os exercícios numéricos e objetivos do Diário 1, com resposta e passo a passo conferidos. Busque pelo número da questão (ex.: <code>116</code>) ou por palavra (ex.: <code>IEEE</code>, <code>Newton</code>).</p>'},
+  ]},
+];
+const LESSONS = [];
+MODS.forEach(m => m.lessons.forEach(l => { l.mod = m; l.ex = l.ex || m.ex; LESSONS.push(l); }));
+const LID = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+
+/* conjuntos de exercícios e vídeos de cada módulo */
+const inT = list => x => list.includes(x.t);
+const EX = {
+  ponteiros: {disc: inT(['Ponteiros']), obj: inT(['Ponteiros', 'Linguagem C']), vid: ['Ponteiros em C', 'Ponteiro para ponteiro']},
+  segmentos: {disc: inT(['Segmentos']), obj: inT(['Memória']), vid: ['Memória', 'static, global e local']},
+  alocacao: {disc: inT(['Alocação dinâmica', 'Strings']), obj: q => (q.t === 'Memória' || q.t === 'Ponteiros') && /malloc|calloc|realloc|free\(|strlen|strcpy|char \*|char s|heap/i.test(q.q), vid: ['Alocação dinâmica', 'Strings e ponteiros']},
+  gcc: {disc: inT(['Compilação', 'GCC e assembly']), obj: inT(['Compilação']), vid: ['Compilação GCC']},
+  bases: {disc: inT(['Arquitetura', 'Desempenho']), obj: inT(['Computação', 'Representação de dados', 'Algoritmos', 'Bases numéricas', 'Texto e Unicode', 'Imagem, áudio e vídeo', 'Pensamento computacional', 'Hardware e software', 'Arquitetura', 'Desempenho']), vid: ['Representação de dados', 'Conversão de bases', 'Arquiteturas']},
+  c2: {disc: inT(['Inteiros']), obj: inT(['Inteiros e overflow', 'Números negativos', 'BCD e extensão de sinal']), vid: ['Complemento de 2']},
+  ieee: {disc: inT(['IEEE-754']), obj: inT(['Ponto flutuante', 'Ponto fixo e flutuante']), vid: ['IEEE 754']},
+  riscv: {disc: inT(['RISC-V']), obj: inT(['RISC-V']), vid: ['RISC-V']},
+  diario: {disc: () => false, obj: q => q.src === 'Diário 1', vid: []},
+};
+const exDisc = id => DISC.map((_, k) => k).filter(k => EX[id].disc(DISC[k]));
+const exObj = id => Q.map((_, k) => k).filter(k => EX[id].obj(Q[k]));
+const exVid = id => VIDEOS.filter(v => EX[id].vid.includes(v.topic));
+
+/* ================= PROGRESSO ================= */
+let DONE = new Set(store.get('arq-curso-feitas', []).filter(id => LID[id]));
+function saveProgress() {
+  store.set('arq-curso-feitas', [...DONE]);
+  store.set('progresso:arquitetura', {feitos: DONE.size, total: LESSONS.length});
+}
+function nextLesson() { return LESSONS.find(l => !DONE.has(l.id)) || null; }
+function updateProgress() {
+  const n = DONE.size, t = LESSONS.length, p = Math.round(n / t * 100);
+  $('#sbBar').style.width = p + '%';
+  $('#sbDone').textContent = `${n} de ${t} aulas`;
+  $('#sbPct').textContent = p + '%';
+  $$('[data-check]').forEach(c => c.classList.toggle('done', DONE.has(c.dataset.check)));
+  saveProgress();
+}
+
+/* ================= BARRA LATERAL ================= */
+const CHEV = '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const openMods = new Set();
+function renderSidebar() {
+  $('#cFinal').textContent = DISC.length;
+  $('#cTreino').textContent = Q.length;
+  $('#cVideos').textContent = VIDEOS.length;
+  $('#sbModules').innerHTML = MODS.map(m => `
+    <div class="module" data-m="${m.id}">
+      <button type="button" aria-expanded="false"><span class="m-num">${m.n}</span><span class="m-title">${m.title}<span class="m-meta">${plural(m.lessons.length, 'aula', 'aulas')} · ${m.meta}</span></span>${CHEV}</button>
+      <ul>${m.lessons.map(l => `<li><a href="#aula/${l.id}" data-l="${l.id}"><span class="check" data-check="${l.id}"></span><span>${escH(l.title)}</span>${l.type ? `<span class="li-type">${l.type}</span>` : ''}</a></li>`).join('')}</ul>
+    </div>`).join('');
+  $$('#sbModules .module>button').forEach(b => b.onclick = () => {
+    const m = b.parentElement, open = !m.classList.contains('open');
+    m.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+    open ? openMods.add(m.dataset.m) : openMods.delete(m.dataset.m);
+  });
+}
+function openModule(id) {
+  openMods.add(id);
+  $$('#sbModules .module').forEach(m => { const o = openMods.has(m.dataset.m); m.classList.toggle('open', o); m.querySelector('button').setAttribute('aria-expanded', o); });
+}
+function setActiveNav(view, lessonId) {
+  $$('.course-nav a').forEach(a => a.classList.toggle('active', a.dataset.v === view));
+  $$('#sbModules li a').forEach(a => { const on = a.dataset.l === lessonId; a.classList.toggle('active', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
+}
+
+/* ================= VISÃO GERAL ================= */
+function renderHome() {
+  const n = DONE.size, t = LESSONS.length, p = Math.round(n / t * 100), nx = nextLesson();
+  $('#homeResume').innerHTML = `<h3>Seu progresso</h3><p class="muted small" style="margin:0">${n} de ${t} aulas concluídas · ${p}%</p>
+    <div class="progress"><i style="width:${p}%"></i></div>
+    <div class="next">${nx ? `<a class="btn btn-primary" href="#aula/${nx.id}">${n ? 'Continuar' : 'Começar o curso'} →</a><span class="next-label">Próxima: <b>${escH(nx.title)}</b> · Módulo ${nx.mod.n}</span>`
+      : `<a class="btn btn-primary" href="#final">Fazer a prova final →</a><span class="next-label">Você concluiu todas as aulas.</span>`}</div>`;
+  $('#homeExam').innerHTML = `<h3>Prova final</h3><p class="days">${DIAS_PROVA > 0 ? plural(DIAS_PROVA, 'dia', 'dias') : DIAS_PROVA === 0 ? 'É hoje' : 'Realizada'}</p>
+    <p class="muted small" style="margin:0">terça 08/12 ou quarta 09/12/2026</p>
+    <ul><li>10 questões discursivas, 100 minutos</li><li>7 do foco + 3 dos outros assuntos</li></ul>
+    <a class="btn" href="#final">Treinar a prova final</a>`;
+  $('#homeModules').innerHTML = MODS.map(m => {
+    const d = m.lessons.filter(l => DONE.has(l.id)).length;
+    return `<div class="card cmod"><div class="cmod-head"><span class="cmod-num">${m.n}</span><div><h3>${m.title}</h3><p>${plural(m.lessons.length, 'aula', 'aulas')} · ${d} concluída${d === 1 ? '' : 's'}</p></div><span class="badge ${m.less ? '' : 'exam'}">${m.less ? 'Cai menos' : 'Foco da prova'}</span></div>
+      <ol>${m.lessons.map(l => `<li><a href="#aula/${l.id}"><span class="check" data-check="${l.id}"></span><span>${escH(l.title)}</span></a></li>`).join('')}</ol></div>`;
+  }).join('');
+  homeStats(); updateProgress();
+}
+function homeStats() {
+  if (!$('#homeStats')) return;
+  const done = ans.filter(x => x !== null).length, ok = ans.filter((x, k) => x === Q[k].a).length;
+  $('#homeStats').innerHTML = [
+    [Q.length, 'questões objetivas', '#treino'], [DISC.length, 'questões discursivas', '#final'],
+    [VIDEOS.length, 'vídeos', '#videos'], [done ? Math.round(ok / done * 100) + '%' : '—', 'aproveitamento no treino', '#treino'],
+  ].map(([v, l, h]) => `<a class="card stat" href="${h}" style="text-decoration:none;color:inherit"><b>${v}</b><span>${l}</span></a>`).join('');
+}
+
+/* ================= PÁGINA DE AULA ================= */
+const widgetHolder = $('#widgets');
+function parkWidgets() { $$('#lBody [data-widget]').forEach(w => widgetHolder.appendChild(w)); }
+function lessonHTML(L) {
+  let h = '';
+  if (L.exam) h += `<div class="callout exam"><p class="callout-title">Caiu na prova</p><p>${L.exam}</p></div>`;
+  if (L.mod.less && L === L.mod.lessons[0]) h += `<div class="callout"><p class="callout-title">Cai menos</p><p>Na prova de 10 discursivas, 3 questões vêm destes assuntos. Estude depois de ponteiros e segmentos.</p></div>`;
+  if (L.lead) h += SECS['_lead_' + L.lead] || '';
+  if (L.intro) h += L.intro;
+  if (L.secs) {
+    if (!SECS[L.secs[0]]) h += `<div class="callout warn"><p>O conteúdo desta aula fica no arquivo <code>foco.js</code>, na mesma pasta desta página, e não foi carregado. Enquanto isso, use o <a href="#resumo">resumo</a> e as questões da <a href="#final">prova final</a>.</p></div>`;
+    const one = L.secs.length === 1;
+    L.secs.forEach(id => { const s = SECS[id]; if (!s) return; h += (one ? `<span class="anchor" id="${id}"></span>` : `<h2 id="${id}">${s.title}</h2>`) + s.html; });
+  }
+  if (L.tpl) { const t = $('#tpl-' + L.tpl); if (t) h += t.innerHTML; }
+  return h;
+}
+function showLesson(L, tab, anchor) {
+  parkWidgets();
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-lesson'));
+  const i = LESSONS.indexOf(L), m = L.mod, pos = m.lessons.indexOf(L) + 1;
+  $('#lBread').innerHTML = `<a href="#inicio">Arquitetura de Computadores</a> / Módulo ${m.n} · ${m.title} / Aula ${pos} de ${m.lessons.length}`;
+  $('#lTitle').textContent = L.title;
+  document.title = L.title + ' · Arquitetura de Computadores';
+  const nD = exDisc(L.ex).length + exObj(L.ex).length, nV = exVid(L.ex).length;
+  const exLabel = m.less ? 'Exercícios da aula' : 'Exercícios do módulo';
+  $('#lTabs').innerHTML = [['aula', 'Aula', ''], ['exercicios', exLabel, nD], ['videos', 'Vídeos', nV]]
+    .map(([k, t, c]) => `<a href="#aula/${L.id}${k === 'aula' ? '' : '/' + k}" class="${tab === k ? 'active' : ''}" ${tab === k ? 'aria-current="page"' : ''}>${t}${c !== '' ? ` <span class="muted">(${c})</span>` : ''}</a>`).join('');
+  const body = $('#lBody');
+  if (tab === 'exercicios') { body.className = ''; renderExercises(body, L); }
+  else if (tab === 'videos') {
+    body.className = '';
+    const vs = exVid(L.ex);
+    body.innerHTML = vs.length ? `<div class="grid">${vs.map(vcard).join('')}</div>` : `<p class="muted">Não há vídeos específicos para esta aula. Veja todos em <a href="#videos">Vídeos</a>.</p>`;
+  } else {
+    body.className = 'lesson';
+    body.innerHTML = lessonHTML(L);
+    if (L.widget) body.appendChild($('#' + L.widget));
+    wrapTables(body);
+  }
+  const prev = LESSONS[i - 1], next = LESSONS[i + 1], done = DONE.has(L.id);
+  $('#lFoot').innerHTML = (prev ? `<a class="btn" href="#aula/${prev.id}">← ${escH(prev.title)}</a>` : `<a class="btn" href="#inicio">← Visão geral</a>`) +
+    `<button class="btn btn-primary" id="lDone">${done ? (next ? 'Concluída · próxima aula →' : 'Concluída · ir para a prova final →') : (next ? 'Marcar como concluída e avançar →' : 'Marcar como concluída e ir para a prova final →')}</button>`;
+  $('#lDone').onclick = () => { DONE.add(L.id); updateProgress(); location.hash = next ? '#aula/' + next.id : '#final'; };
+  openModule(m.id); setActiveNav(null, L.id);
+  store.set('arq-ultima-aula', L.id);
+  const target = anchor && document.getElementById(anchor);
+  if (target) setTimeout(() => target.scrollIntoView({block: 'start'}), 0); else window.scrollTo({top: 0});
+}
+
+/* exercícios do módulo: discursivas (resposta-modelo) + objetivas (corrigidas na hora) */
+let MODANS = store.get('arq-mod-respostas', {});
+if (MODANS.gseed !== GSEED) MODANS = {gseed: GSEED, a: {}};
+const MOD_PAGE = 8;
+const modShown = {};
+function optionsHTML(q, a, rv) {
+  return `<div class="options">${q.o.map((o, j) => {
+    const cls = rv ? (j === q.a ? 'correct' : a === j ? 'wrong' : '') : a === j ? 'selected' : '';
+    return `<button type="button" class="option ${cls}" data-j="${j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${'ABCD'[j]}</span><span>${o}</span></button>`;
+  }).join('')}</div>`;
+}
+function feedbackHTML(q, a) {
+  return `<div class="feedback ${a === null ? '' : a === q.a ? 'ok' : 'bad'}">${a === null ? '<b>Não respondida.</b> ' : a === q.a ? '<b>Correto.</b> ' : `<b>Errado.</b> Resposta: <b>${'ABCD'[q.a]}</b>. `}${q.e}</div>`;
+}
+function objCard(k, num) {
+  const q = Q[k], a = MODANS.a[k] ?? null, rv = a !== null;
+  return `<article class="question" data-q="${k}"><div class="q-head"><span class="q-num">Questão ${num}</span><span class="badge course">${q.t}</span><span class="badge">${q.src}</span></div>
+    <div class="q-text">${q.q}</div>${optionsHTML(q, a, rv)}${rv ? feedbackHTML(q, a) : ''}</article>`;
+}
+function discCard(k, num, key, opts = {}) {
+  const d = DISC[k];
+  const crit = d.k && d.k.length ? `<div class="criteria"><b>O que precisa aparecer na resposta</b><ul>${d.k.map(c => `<li>${c}</li>`).join('')}</ul></div>` : '';
+  return `<article class="question disc" data-k="${key}"><div class="q-head"><span class="q-num">Questão ${num}</span><span class="badge course">${d.t}</span>${d.f ? '<span class="badge exam">Foco da prova</span>' : '<span class="badge">Cai menos</span>'}${opts.exam ? '<span class="badge">1,0 ponto</span>' : ''}</div>
+    <div class="q-text">${d.q}</div>
+    ${opts.exam ? `<label class="sr-only" for="ta-${key}">Sua resposta</label><textarea class="input dqa" id="ta-${key}" placeholder="Escreva sua resposta como na folha da prova…" rows="6">${escH(opts.answer || '')}</textarea>` : ''}
+    <details class="answer"${opts.open ? ' open' : ''}><summary>Ver resposta-modelo</summary><div class="answer-body">${d.r}${crit}${opts.self || ''}</div></details></article>`;
+}
+function renderExercises(body, L) {
+  const id = L.ex, ds = exDisc(id), os = exObj(id);
+  const shown = modShown[id] || MOD_PAGE;
+  let h = '';
+  if (ds.length) h += `<h2 class="sec-title" style="margin-top:0">Discursivas <small>${ds.length} · estilo prova final</small></h2>` + ds.map((k, i) => discCard(k, i + 1, 'm' + k)).join('');
+  if (os.length) {
+    const ok = os.filter(k => MODANS.a[k] === Q[k].a).length, done = os.filter(k => MODANS.a[k] != null).length;
+    h += `<h2 class="sec-title"${ds.length ? '' : ' style="margin-top:0"'}>Objetivas <small>${os.length} · ${ok} certas de ${done} respondidas</small></h2>` +
+      os.slice(0, shown).map((k, i) => objCard(k, i + 1)).join('') +
+      (shown < os.length ? `<div class="more"><button class="btn" id="modMore">Mostrar mais ${Math.min(MOD_PAGE, os.length - shown)} de ${os.length - shown} restantes</button></div>` : '') +
+      `<p class="small muted">As objetivas daqui são corrigidas na hora e não contam no <a href="#treino">Treino objetivo</a>.</p>`;
+  }
+  if (!h) h = '<p class="muted">Sem exercícios para esta aula.</p>';
+  body.innerHTML = h; wrapTables(body);
+  const more = $('#modMore');
+  if (more) more.onclick = () => { modShown[id] = shown + MOD_PAGE; renderExercises(body, L); };
+}
+$('#lBody').addEventListener('click', e => {
+  const opt = e.target.closest('.option'); if (!opt) return;
+  const art = opt.closest('[data-q]'); if (!art) return;
+  const k = +art.dataset.q; if (MODANS.a[k] != null) return;
+  MODANS.a[k] = +opt.dataset.j; store.set('arq-mod-respostas', MODANS);
+  const tmp = document.createElement('div'); tmp.innerHTML = objCard(k, art.querySelector('.q-num').textContent.replace(/\D/g, ''));
+  art.replaceWith(tmp.firstElementChild);
+});
+
+/* ================= ROTAS ================= */
+const ALIAS = {ponteiros: 'aula/p-basico', segmentos: 'aula/s-processo-mapa', memoria: 'aula/s-mapa-interativo', gcc: 'aula/g-etapas', decodificador: 'aula/r-riscv', diario: 'aula/r-diario', simulado: 'treino'};
+const VIEWS = {inicio: 'Visão geral', final: 'Prova final discursiva', treino: 'Treino objetivo', resumo: 'Resumo', videos: 'Vídeos'};
+function route() {
+  let h = decodeURIComponent(location.hash.slice(1)) || 'inicio';
+  if (ALIAS[h]) h = ALIAS[h];
+  const sec = LESSONS.find(l => (l.secs || []).includes(h));
+  if (sec) return showLesson(sec, 'aula', h);
+  const m = h.match(/^aula\/([^/]+)(?:\/(exercicios|videos))?$/);
+  if (m && LID[m[1]]) return showLesson(LID[m[1]], m[2] || 'aula');
+  if (!VIEWS[h]) { if (document.getElementById(h)) return; h = 'inicio'; }
+  parkWidgets();
+  const vid = h === 'treino' ? 'v-simulado' : 'v-' + h;
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === vid));
+  document.title = (h === 'inicio' ? '' : VIEWS[h] + ' · ') + 'Arquitetura de Computadores';
+  setActiveNav(h, null);
+  if (h === 'inicio') { renderHome(); const last = store.get('arq-ultima-aula', null); if (last && LID[last]) openModule(LID[last].mod.id); }
+  if (h === 'treino') showQ();
+  window.scrollTo({top: 0});
+}
+window.addEventListener('hashchange', route);
+
+/* ================= TREINO OBJETIVO (SIMULADO) ================= */
 let mode = 'est', ans = Q.map(() => null), finished = false, t0 = null, tick = null, cur = 0, exam = null;
 const KEY = 'arq-av2-site-v4';
 try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.ans) { const same = s.gseed === GSEED && s.ans.length === Q.length; ans = Q.map((_, k) => k < N_STATIC ? (s.ans[k] ?? null) : (same ? s.ans[k] ?? null : null)); if (same) { mode = s.mode || 'est'; finished = !!s.finished; cur = s.cur || 0; exam = s.exam || null; } } } catch (e) {}
@@ -1535,14 +1604,13 @@ const label = k => mode === 'sim' ? exam.indexOf(k) + 1 : k + 1;
 const visible = () => { const f = $('#fTopic').value, sr = $('#fSrc').value, ty = $('#fType').value; return base().filter(k => (!sr || Q[k].src === sr) && (!ty || (ty === 'c') === Q[k].c) && (!f || (f === '__wrong' ? ans[k] !== null && ans[k] !== Q[k].a : Q[k].t === f))); };
 const reveal = k => (mode === 'est' && ans[k] !== null) || (mode === 'sim' && finished);
 function showQ() {
-  const vis = visible(); if (!vis.length) { $('#qcard').innerHTML = '<p>Nenhuma questão neste filtro.</p>'; renderGrid(); return; }
+  const vis = visible(); if (!vis.length) { $('#qcard').innerHTML = '<div class="question"><p style="margin:0">Nenhuma questão neste filtro.</p></div>'; renderGrid(); return; }
   if (!vis.includes(cur)) cur = vis[0];
   const q = Q[cur], a = ans[cur], rv = reveal(cur), pos = vis.indexOf(cur);
-  const c = $('#qcard'); c.className = 'qcard' + (rv ? ' show locked' : '');
-  c.innerHTML = `<div class="meta"><span>QUESTÃO ${label(cur)} · ${pos + 1} de ${vis.length}</span><span class="tp">${q.t}<span style="color:var(--dim)"> · ${q.src}</span></span></div><div class="tx">${q.q}</div>` +
-    q.o.map((o, j) => `<div class="opt ${a === j ? 'pick' : ''} ${rv && j === q.a ? 'right' : ''} ${rv && a === j && j !== q.a ? 'wrong' : ''}" data-j="${j}"><span class="box"></span><span class="l">${'ABCD'[j]})</span><span>${o}</span></div>`).join('') +
-    `<div class="fb">${rv ? (a === null ? '<b>Não respondida.</b> ' : a === q.a ? '<b style="color:var(--ok)">Correto.</b> ' : `<b style="color:var(--bad)">Errado.</b> Resposta: <b>${'ABCD'[q.a]}</b>. `) + q.e : ''}</div>`;
-  c.querySelectorAll('.opt').forEach(o => o.onclick = () => choose(+o.dataset.j));
+  const c = $('#qcard');
+  c.innerHTML = `<article class="question"><div class="q-head"><span class="q-num">Questão ${label(cur)}</span><span>${pos + 1} de ${vis.length}</span><span class="badge course">${q.t}</span><span class="badge">${q.src}</span></div><div class="q-text">${q.q}</div>` +
+    optionsHTML(q, a, rv) + (rv ? feedbackHTML(q, a) : '') + '</article>';
+  c.querySelectorAll('.option').forEach(o => o.onclick = () => choose(+o.dataset.j));
   $('#prev').disabled = pos === 0; $('#next').textContent = pos === vis.length - 1 ? 'Fim ✓' : 'Próxima →';
   renderGrid(); save();
 }
@@ -1556,7 +1624,7 @@ function choose(j) {
 function step(d) { const vis = visible(), p = vis.indexOf(cur) + d; if (p >= 0 && p < vis.length) { cur = vis[p]; showQ(); $('#qcard').scrollIntoView({block: 'nearest', behavior: 'smooth'}); } }
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 document.addEventListener('keydown', e => {
-  if (!$('#v-simulado').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (!$('#v-simulado').classList.contains('on') || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
   const m = {a: 0, b: 1, c: 2, d: 3, 1: 0, 2: 1, 3: 2, 4: 3}[e.key.toLowerCase()]; if (m !== undefined) choose(m);
 });
@@ -1564,7 +1632,7 @@ function renderGrid() {
   const vis = new Set(visible());
   $('#grid60').innerHTML = base().map(k => { const q = Q[k], a = ans[k], rv = reveal(k);
     const cls = a === null ? '' : rv ? (a === q.a ? 'ok' : 'no') : 'ans';
-    return `<button class="${cls} ${k === cur ? 'cur' : ''} ${vis.has(k) ? '' : 'hide'}" data-k="${k}">${label(k)}</button>`; }).join('');
+    return `<button class="${cls} ${k === cur ? 'cur' : ''} ${vis.has(k) ? '' : 'hide'}" data-k="${k}" aria-label="Questão ${label(k)}">${label(k)}</button>`; }).join('');
   $$('#grid60 button').forEach(b => b.onclick = () => { cur = +b.dataset.k; showQ(); });
 }
 function stats() {
@@ -1576,7 +1644,7 @@ const mmss = x => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x %
 let used = 0;
 function startTimer() { t0 = Date.now(); clearInterval(tick); tick = setInterval(() => {
   used = Math.floor((Date.now() - t0) / 1000); const left = Math.max(0, LIMIT - used);
-  $('#timer').textContent = '⏱ ' + mmss(left) + ' restantes'; $('#timer').style.color = left < 600 ? 'var(--bad)' : '';
+  $('#timer').textContent = mmss(left) + ' restantes'; $('#timer').classList.toggle('low', left < 600);
   if (left === 0) { finished = true; clearInterval(tick); applyMode(); showResult(); showQ(); stats(); alert('Tempo esgotado: a prova foi entregue.'); }
 }, 1000); }
 function resetAll() { ans = Q.map(() => null); finished = false; t0 = null; clearInterval(tick); $('#timer').textContent = ''; exam = mode === 'sim' ? newExam() : null; cur = base()[0]; $('#fTopic').value = ''; $('#fSrc').value = ''; $('#fType').value = ''; applyMode(); showQ(); stats(); }
@@ -1586,10 +1654,10 @@ function setMode(m) {
   mode = m; resetAll();
 }
 function applyMode() {
-  $('#mEst').classList.toggle('on', mode === 'est'); $('#mSim').classList.toggle('on', mode === 'sim');
+  $('#mEst').classList.toggle('active', mode === 'est'); $('#mSim').classList.toggle('active', mode === 'sim');
   $('#bFinish').style.display = mode === 'sim' && !finished ? '' : 'none';
   $('#fType').style.display = $('#fSrc').style.display = $('#fTopic').style.display = mode === 'sim' && !finished ? 'none' : '';
-  $('#modeInfo').textContent = mode === 'sim' ? '60 sorteadas: 20 com conta + 40 conceituais · 100 min' : `${Q.length} questões no banco · ${Q.filter(q => q.c).length} com conta`;
+  $('#modeInfo').textContent = mode === 'sim' ? '60 sorteadas: 20 com conta + 40 conceituais · 100 minutos' : `${Q.length} questões no banco · ${Q.filter(q => q.c).length} com conta`;
   if (!finished) $('#result').style.display = 'none';
 }
 $('#mEst').onclick = () => setMode('est'); $('#mSim').onclick = () => setMode('sim');
@@ -1609,62 +1677,43 @@ $('#bFinish').onclick = () => {
 function showResult() {
   const ok = exam.filter(k => ans[k] === Q[k].a).length;
   const rows = TOPICS.map(t => { const ks = exam.filter(k => Q[k].t === t); if (!ks.length) return ''; const c = ks.filter(k => ans[k] === Q[k].a).length, p = Math.round(c / ks.length * 100);
-    return `<tr><td>${t}</td><td>${c}/${ks.length}</td><td class="bars"><i style="width:${Math.max(4, p)}px"></i> ${p}%</td></tr>`; }).join('');
+    return `<tr><td>${t}</td><td>${c}/${ks.length}</td><td><span class="bar" style="width:${Math.max(4, p)}px"></span>${p}%</td></tr>`; }).join('');
   $('#result').style.display = 'block';
-  $('#result').innerHTML = `<div class="kick">Resultado</div><h3>${ok}/60 · nota ${(ok / 6).toFixed(1)}</h3><p style="color:var(--muted);margin:4px 0 0">Tempo usado: ${used ? mmss(used) : '—'} de 100:00 · As respostas e explicações estão liberadas. Use "Recomeçar" para sortear outra prova.</p><table class="tb"><tr><th>ASSUNTO</th><th>ACERTOS</th><th>%</th></tr>${rows}</table>`;
+  $('#result').innerHTML = `<span class="badge ok">Resultado</span><h3 style="margin-top:8px">${ok}/60 · nota ${(ok / 6).toFixed(1).replace('.', ',')}</h3><p class="muted small" style="margin:0">Tempo usado: ${used ? mmss(used) : '—'} de 100:00 · As respostas e explicações estão liberadas. Use "Recomeçar" para sortear outra prova.</p><div class="table-wrap"><table><tr><th>Assunto</th><th>Acertos</th><th>%</th></tr>${rows}</table></div>`;
 }
 applyMode(); if (finished && exam) showResult(); stats();
 
 /* ================= DIÁRIO 1 ================= */
 const dsecs = [...new Set(DIARIO.map(d => d.sec))]; let dsec = '';
-$('#dchips').innerHTML = ['', ...dsecs].map(t => `<button data-t="${t}" class="${t === '' ? 'on' : ''}">${t || 'Todos'}</button>`).join('');
-$$('#dchips button').forEach(b => b.onclick = () => { dsec = b.dataset.t; $$('#dchips button').forEach(x => x.classList.toggle('on', x === b)); renderDiario(); });
-const strip = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+$('#dchips').innerHTML = ['', ...dsecs].map(t => `<button type="button" data-t="${t}" class="chip ${t === '' ? 'active' : ''}">${t || 'Todos'}</button>`).join('');
+$$('#dchips button').forEach(b => b.onclick = () => { dsec = b.dataset.t; $$('#dchips button').forEach(x => x.classList.toggle('active', x === b)); renderDiario(); });
+const strip = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 function renderDiario() {
   const term = strip($('#dSearch').value.trim());
   const list = DIARIO.filter(d => (!dsec || d.sec === dsec) && (!term || String(d.n) === term || strip(d.q + ' ' + d.r + ' ' + d.passos).includes(term)));
-  $('#dlist').innerHTML = list.length ? list.map(d => `<article class="ditem"><div class="dn">${d.n}</div><div class="db"><span class="tp">${d.sec}</span><p class="dq">${d.q}</p><div class="dr">${d.r}</div>
-    <details><summary>Ver passo a passo</summary><pre>${String(d.passos).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</pre></details></div></article>`).join('') : '<p style="color:var(--muted)">Nada encontrado.</p>';
+  $('#dlist').innerHTML = list.length ? list.map(d => `<article class="question ditem"><div class="q-head"><span class="q-num">Questão ${d.n}</span><span class="badge course">${d.sec}</span></div><p class="q-text">${d.q}</p><div class="feedback ok d-ans"><b>Resposta:</b> ${d.r}</div>
+    <details class="answer"><summary>Ver passo a passo</summary><div class="answer-body"><pre>${escH(d.passos)}</pre></div></details></article>`).join('') : '<p class="muted">Nada encontrado.</p>';
 }
 $('#dSearch').addEventListener('input', renderDiario); renderDiario();
 
-/* ================= VÍDEOS (render) ================= */
+/* ================= VÍDEOS ================= */
 const vtopics = [...new Set(VIDEOS.map(v => v.topic))];
 let vf = '';
-$('#vchips').innerHTML = ['', ...vtopics].map(t => `<button data-t="${t}" class="${t === '' ? 'on' : ''}">${t || 'Todos'}</button>`).join('');
-$$('#vchips button').forEach(b => b.onclick = () => { vf = b.dataset.t; $$('#vchips button').forEach(x => x.classList.toggle('on', x === b)); renderVideos(); });
+$('#vchips').innerHTML = ['', ...vtopics].map(t => `<button type="button" data-t="${t}" class="chip ${t === '' ? 'active' : ''}">${t || 'Todos'}<b>${t ? VIDEOS.filter(v => v.topic === t).length : VIDEOS.length}</b></button>`).join('');
+$$('#vchips button').forEach(b => b.onclick = () => { vf = b.dataset.t; $$('#vchips button').forEach(x => x.classList.toggle('active', x === b)); renderVideos(); });
 const ytUrl = id => 'https://www.youtube.com/watch?v=' + id;
-const vcard = v => `
-    <article class="vcard"><div class="player" data-id="${v.id}" role="button" aria-label="Assistir ${v.title.replace(/"/g, '')}">
-      <img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="">
-      <div class="play"><span><svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#10170a"/></svg></span></div></div>
-      <div class="vbody"><span class="tp">${String(VIDEOS.indexOf(v) + 1).padStart(2, '0')} · ${v.topic}</span><h4>${v.title}</h4><span class="ch">${v.channel}</span>
-      <div class="vlinks"><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a><button data-copy="${ytUrl(v.id)}">Copiar link</button></div></div></article>`;
-function bindPlayers() {
-  $$('.player').forEach(p => p.onclick = () => { if (p.querySelector('iframe')) return; p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${p.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="vídeo"></iframe>`; });
-  bindCopy();
-}
-function renderVideos() {
-  $('#vgrid').innerHTML = VIDEOS.filter(v => !vf || v.topic === vf).map(vcard).join('');
-  bindPlayers();
-}
-$('#vlist').innerHTML = VIDEOS.map(v => `<div><span class="mono" style="color:var(--lime);font-size:11px;min-width:150px">${String(VIDEOS.indexOf(v) + 1).padStart(2, '0')} · ${v.topic}</span><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${v.title}</a><span class="u">${ytUrl(v.id)}</span><button class="btn sm" data-copy="${ytUrl(v.id)}">Copiar</button></div>`).join('');
-function bindCopy() { $$('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Link copiado'); } catch (e) { prompt('Copie o link:', b.dataset.copy); } }); }
+const vcard = v => `<article class="video"><button type="button" class="thumb" data-id="${v.id}" aria-label="Assistir: ${v.title.replace(/"/g, '')}"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""></button>
+  <div class="v-body"><p class="v-title">${v.title}</p><div class="v-meta"><span>${v.channel}</span><span>${v.topic}</span></div>
+  <div class="v-links"><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">Abrir no YouTube ↗</a><button type="button" class="link-btn" data-copy="${ytUrl(v.id)}">Copiar link</button></div></div></article>`;
+function renderVideos() { $('#vgrid').innerHTML = VIDEOS.filter(v => !vf || v.topic === vf).map(vcard).join(''); }
+$('#vlist').innerHTML = VIDEOS.map((v, i) => `<tr><td class="muted">${i + 1}</td><td><a href="${ytUrl(v.id)}" target="_blank" rel="noopener">${v.title}</a><div class="small muted">${v.channel}</div></td><td class="small">${v.topic}</td><td><button type="button" class="btn btn-sm" data-copy="${ytUrl(v.id)}">Copiar</button></td></tr>`).join('');
+document.addEventListener('click', async e => {
+  const th = e.target.closest('.video .thumb');
+  if (th) { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${th.dataset.id}?autoplay=1&rel=0`; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = 'vídeo'; th.replaceWith(f); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { try { await navigator.clipboard.writeText(cp.dataset.copy); toast('Link copiado'); } catch (err) { prompt('Copie o link:', cp.dataset.copy); } }
+});
 renderVideos();
-
-/* ================= AULAS (conteúdo em foco.js) ================= */
-(function () {
-  const LIC = window.ARQ_LICOES || {};
-  const AULAS = {
-    ponteiros: ['Ponteiros em C', 'Ponteiro para ponteiro', 'Strings e ponteiros', 'Alocação dinâmica'],
-    segmentos: ['Memória', 'static, global e local', 'Compilação GCC'],
-  };
-  for (const [key, topics] of Object.entries(AULAS)) {
-    $('#lic-' + key).innerHTML = LIC[key] || `<div class="panel"><p><b>A aula ainda não foi carregada.</b> O conteúdo fica no arquivo <code>foco.js</code>, na mesma pasta desta página. Enquanto isso, use o <a href="#memoria">mapa da memória</a>, o <a href="#resumo">resumo</a> e as questões da <a href="#final">prova final</a>.</p></div>`;
-    $('#licv-' + key).innerHTML = VIDEOS.filter(v => topics.includes(v.topic)).map(vcard).join('');
-  }
-  bindPlayers();
-})();
 
 /* ================= DECODIFICADOR ================= */
 function decodeWord(v) {
@@ -1683,28 +1732,29 @@ function decodeWord(v) {
   return {op, rd, f3, rs1, rs2, f7, ins, fmt, signed: v | 0, unsigned: v, e, frac, s, fdesc, floatShort: fshort};
 }
 const PRESETS = [['A (rev. 1)', '10111111110001010010001010000011'], ['B (rev. 1)', '11000000000001010010001100000011'], ['C (rev. 1)', '00000000011000101000001110110011'], ['D (rev. 1)', '11000000011101010010001000100011'], ['sub x7,x5,x6', '0x406283B3'], ['addi x5,x0,-1', '0xFFF00293'], ['−6,75', '0xC0D80000'], ['+∞', '0x7F800000']];
-$('#presets').innerHTML = PRESETS.map(([l, v]) => `<button data-v="${v}">${l}</button>`).join('');
+$('#presets').innerHTML = PRESETS.map(([l, v]) => `<button type="button" class="btn btn-sm" data-v="${v}">${l}</button>`).join('');
 $$('#presets button').forEach(b => b.onclick = () => { $('#dIn').value = b.dataset.v; decode(); });
-$('#dLab').innerHTML = Array.from({length: 32}, (_, i) => `<span>${31 - i}</span>`).join('');
+const FLEG = {R: [['f-f7', 'funct7'], ['f-rs2', 'rs2'], ['f-rs1', 'rs1'], ['f-f3', 'funct3'], ['f-rd', 'rd'], ['f-op', 'opcode']], I: [['f-f7', 'imediato'], ['f-rs1', 'rs1'], ['f-f3', 'funct3'], ['f-rd', 'rd'], ['f-op', 'opcode']], S: [['f-f7', 'imediato'], ['f-rs2', 'rs2'], ['f-rs1', 'rs1'], ['f-f3', 'funct3'], ['f-op', 'opcode']], '': [['f-s', 'sinal'], ['f-e', 'expoente'], ['f-m', 'fração']]};
 function decode() {
   const s = $('#dIn').value.trim().replace(/[\s_]/g, ''); let v;
   if (/^0x[0-9a-f]{1,8}$/i.test(s)) v = parseInt(s, 16) >>> 0;
   else if (/^[01]{1,32}$/.test(s)) v = parseInt(s.padStart(32, '0'), 2) >>> 0;
-  else { $('#dOut').innerHTML = '<div><small>erro</small><span>Digite até 32 bits em binário ou um hexa como 0xBFC52283.</span></div>'; $('#dBits').innerHTML = ''; return; }
+  else { $('#dOut').innerHTML = '<div class="kv"><span class="k">Erro</span>Digite até 32 bits em binário ou um hexa como 0xBFC52283.</div>'; $('#dBits').innerHTML = ''; $('#dLeg').innerHTML = ''; return; }
   const d = decodeWord(v), b = v.toString(2).padStart(32, '0');
   const cls = i => { const f = d.fmt;
     if (f === 'R') return i >= 25 ? 'f-f7' : i >= 20 ? 'f-rs2' : i >= 15 ? 'f-rs1' : i >= 12 ? 'f-f3' : i >= 7 ? 'f-rd' : 'f-op';
     if (f === 'I') return i >= 20 ? 'f-f7' : i >= 15 ? 'f-rs1' : i >= 12 ? 'f-f3' : i >= 7 ? 'f-rd' : 'f-op';
     if (f === 'S') return i >= 25 ? 'f-f7' : i >= 20 ? 'f-rs2' : i >= 15 ? 'f-rs1' : i >= 12 ? 'f-f3' : i >= 7 ? 'f-f7' : 'f-op';
     return i === 31 ? 'f-s' : i >= 23 ? 'f-e' : 'f-m'; };
-  $('#dBits').innerHTML = [...b].map((c, k) => `<span class="${cls(31 - k)}" title="bit ${31 - k}">${c}</span>`).join('');
+  $('#dBits').innerHTML = [0, 1, 2, 3].map(g => `<div class="byte">${[...b.slice(g * 8, g * 8 + 8)].map((c, k) => { const i = 31 - (g * 8 + k); return `<span class="bit ${cls(i)}" title="bit ${i}"><small>${i}</small>${c}</span>`; }).join('')}</div>`).join('');
+  $('#dLeg').innerHTML = (d.fmt ? `Formato ${d.fmt}: ` : 'IEEE-754: ') + FLEG[d.fmt].map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('');
   $('#dOut').innerHTML = `
-    <div><small>Hexadecimal</small><span>0x${v.toString(16).toUpperCase().padStart(8, '0')}</span></div>
-    <div><small>Inteiro sem sinal</small><span>${d.unsigned.toLocaleString('pt-BR')}</span></div>
-    <div class="hl"><small>Complemento de 2</small><span>${d.signed.toLocaleString('pt-BR')}</span></div>
-    <div class="hl"><small>IEEE-754 simples</small><span>s=${d.s} · exp=${d.e} (real ${d.e - 127}) · fração=0x${d.frac.toString(16).toUpperCase()}<br>${d.fdesc}</span></div>
-    <div class="hl"><small>RISC-V · formato ${d.fmt || '?'}</small><span>${d.ins}</span></div>
-    <div><small>Campos</small><span>opcode=${d.op.toString(2).padStart(7, '0')} rd=x${d.rd}(${REG[d.rd]}) f3=${d.f3.toString(2).padStart(3, '0')} rs1=x${d.rs1} rs2=x${d.rs2} f7=${d.f7.toString(2).padStart(7, '0')}</span></div>`;
+    <div class="kv"><span class="k">Hexadecimal</span>0x${v.toString(16).toUpperCase().padStart(8, '0')}</div>
+    <div class="kv"><span class="k">Inteiro sem sinal</span>${d.unsigned.toLocaleString('pt-BR')}</div>
+    <div class="kv hl"><span class="k">Complemento de 2</span>${d.signed.toLocaleString('pt-BR')}</div>
+    <div class="kv hl"><span class="k">IEEE-754 simples</span>s=${d.s} · exp=${d.e} (real ${d.e - 127}) · fração=0x${d.frac.toString(16).toUpperCase()}<br>${d.fdesc}</div>
+    <div class="kv hl"><span class="k">RISC-V · formato ${d.fmt || '?'}</span>${d.ins}</div>
+    <div class="kv"><span class="k">Campos</span>opcode=${d.op.toString(2).padStart(7, '0')} rd=x${d.rd}(${REG[d.rd]}) f3=${d.f3.toString(2).padStart(3, '0')} rs1=x${d.rs1} rs2=x${d.rs2} f7=${d.f7.toString(2).padStart(7, '0')}</div>`;
 }
 $('#dIn').addEventListener('input', decode); decode();
 $('#runSim').onclick = () => {
@@ -1721,7 +1771,6 @@ $('#runSim').onclick = () => {
   $('#simOut').textContent = out;
 };
 
-
 /* ================= PROVA FINAL DISCURSIVA ================= */
 (function () {
   const FK = 'arq-final-v1', N_F = 7, N_O = 3, LIM = 100 * 60;
@@ -1730,56 +1779,43 @@ $('#runSim').onclick = () => {
   // prova salva com índices que não existem mais (banco mudou): descarta
   if (st.exam && (!Array.isArray(st.exam) || st.exam.some(k => !DISC[k]))) { st.exam = null; st.ans = {}; st.nota = {}; st.t0 = null; }
   const fsave = () => { try { localStorage.setItem(FK, JSON.stringify(st)); } catch (e) {} };
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const FOC = DISC.map((_, k) => k).filter(k => DISC[k].f), OUT = DISC.map((_, k) => k).filter(k => !DISC[k].f);
-  const dias = Math.ceil((new Date(2026, 11, 8) - new Date(new Date().toDateString())) / 864e5);
-  $('#finalCount').innerHTML = `<span class="pill">${dias > 0 ? `faltam <b>${dias}</b> dia${dias > 1 ? 's' : ''}` : dias === 0 ? '<b>é hoje</b>' : 'prova realizada'} · terça 08/12 ou quarta 09/12</span><span class="pill">${DISC.length} questões no banco · <b>${FOC.length}</b> do foco · ${OUT.length} dos outros assuntos</span><span class="pill">sorteio: <b>${N_F}</b> do foco + <b>${N_O}</b> dos outros</span>`;
-  // resumo do que mais cai (contagem por assunto no banco)
+  $('#finalCount').innerHTML = `<span class="badge exam">${DIAS_PROVA > 0 ? `faltam ${plural(DIAS_PROVA, 'dia', 'dias')}` : DIAS_PROVA === 0 ? 'é hoje' : 'prova realizada'} · terça 08/12 ou quarta 09/12</span><span class="badge">${DISC.length} questões no banco · ${FOC.length} do foco · ${OUT.length} dos outros assuntos</span><span class="badge">sorteio: ${N_F} do foco + ${N_O} dos outros</span>`;
   const cnt = ks => { const m = {}; ks.forEach(k => m[DISC[k].t] = (m[DISC[k].t] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
-  $('#fdFocus').innerHTML = `<div class="fhead"><span class="kick">O que mais cai</span><p><b>Ponteiros</b> (&amp;, *, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência), <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK: onde cada variável mora e por quê), <b>alocação dinâmica</b> (malloc/free, vazamento, ponteiro pendente) e <b>GCC/assembly</b> (etapas, <code>-S</code>, <code>nm</code>, <code>size</code>). Na prova de 10, ${N_F} saem daqui.</p></div>
-    <div class="ftopics">${cnt(FOC).map(([t, n]) => `<button class="ftp hot" data-t="${t}">${t} <b>${n}</b></button>`).join('')}</div>
-    <div class="fhead"><span class="kick dimk">Também cai (menos) · ${N_O} na prova</span></div>
-    <div class="ftopics">${cnt(OUT).map(([t, n]) => `<button class="ftp" data-t="${t}">${t} <b>${n}</b></button>`).join('')}</div>`;
-  $('#fdFocus').addEventListener('click', e => { const b = e.target.closest('.ftp'); if (!b) return; st.mode = 'bank'; fsave(); $('#fdTopic').value = b.dataset.t; render(); $('#fdList').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  $('#fdFocus').innerHTML = `<h3>O que mais cai</h3><p><b>Ponteiros</b> (&amp;, *, aritmética, vetores, strings, ponteiro para ponteiro, passagem por referência), <b>segmentos de memória</b> (TEXT, RODATA, DATA, BSS, HEAP, STACK: onde cada variável mora e por quê), <b>alocação dinâmica</b> (malloc/free, vazamento, ponteiro pendente) e <b>GCC/assembly</b> (etapas, <code>-S</code>, <code>nm</code>, <code>size</code>). Na prova de 10, ${N_F} saem daqui.</p>
+    <div class="chips" style="margin-bottom:14px">${cnt(FOC).map(([t, n]) => `<button type="button" class="chip" data-t="${t}">${t}<b>${n}</b></button>`).join('')}</div>
+    <h3>Também cai (menos) · ${N_O} na prova</h3>
+    <div class="chips" style="margin:8px 0 0">${cnt(OUT).map(([t, n]) => `<button type="button" class="chip" data-t="${t}">${t}<b>${n}</b></button>`).join('')}</div>`;
+  $('#fdFocus').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; st.mode = 'bank'; fsave(); $('#fdTopic').value = b.dataset.t; render(); $('#fdList').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   const topics = [...new Set(DISC.map(d => d.t))];
   $('#fdTopic').innerHTML = '<option value="">Todos os assuntos</option><option value="__f">Só o foco (ponteiros, segmentos, GCC)</option><option value="__o">Só os outros assuntos (caem menos)</option>' + topics.map(t => `<option>${t}</option>`).join('');
   const sh = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  function gen() {
-    st.exam = [...sh(FOC).slice(0, N_F), ...sh(OUT).slice(0, N_O)]; st.ans = {}; st.nota = {}; st.open = {}; st.t0 = null; fsave();
-  }
+  function gen() { st.exam = [...sh(FOC).slice(0, N_F), ...sh(OUT).slice(0, N_O)]; st.ans = {}; st.nota = {}; st.open = {}; st.t0 = null; fsave(); }
   function render() {
-    $('#fmBank').classList.toggle('on', st.mode === 'bank'); $('#fmExam').classList.toggle('on', st.mode === 'exam');
+    $('#fmBank').classList.toggle('active', st.mode === 'bank'); $('#fmExam').classList.toggle('active', st.mode === 'exam');
     $('#fdTopic').style.display = st.mode === 'bank' ? '' : 'none';
     $('#fdTimer').style.display = st.mode === 'exam' ? '' : 'none';
     if (st.mode === 'exam' && !st.exam) gen();
-    const tf = $('#fdTopic').value;
-    const ids = st.mode === 'exam' ? st.exam : DISC.map((_, k) => k).filter(k => !tf || (tf === '__f' ? DISC[k].f : tf === '__o' ? !DISC[k].f : DISC[k].t === tf));
-    $('#fdList').innerHTML = ids.map((k, i) => { const d = DISC[k], key = (st.mode === 'exam' ? 'e' : 'b') + k, open = st.open[key];
-      return `<article class="dq" data-k="${key}">
-        <div class="dqh"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="tag">${d.t}</span>${d.f ? '<span class="tag hot">foco da prova</span>' : '<span class="tag">cai menos</span>'}${st.mode === 'exam' ? '<span class="tag">1,0 ponto</span>' : ''}</div>
-        <div class="dqq">${d.q}</div>
-        ${st.mode === 'exam' ? `<textarea class="inp dqa" placeholder="Escreva sua resposta como na folha da prova…" rows="5">${esc(st.ans[key] || '')}</textarea>` : ''}
-        <button class="btn sm ${open ? '' : 'pri'} dqbtn">${open ? 'Esconder resposta-modelo' : 'Ver resposta-modelo'}</button>
-        <div class="dqr" ${open ? '' : 'hidden'}><div class="kick" style="margin-bottom:6px">Resposta-modelo</div>${d.r}
-          ${d.k.length ? `<div class="crit"><b>O que precisa aparecer na resposta</b><ul>${d.k.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}
-          ${st.mode === 'exam' ? `<div class="self">Minha nota nesta: ${[0, .25, .5, .75, 1].map(v => `<button class="btn sm ${st.nota[key] === v ? 'pri' : ''}" data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>` : ''}
-        </div></article>`; }).join('') || '<p class="muted">Nenhuma questão neste filtro.</p>';
+    const tf = $('#fdTopic').value, ex = st.mode === 'exam';
+    const ids = ex ? st.exam : DISC.map((_, k) => k).filter(k => !tf || (tf === '__f' ? DISC[k].f : tf === '__o' ? !DISC[k].f : DISC[k].t === tf));
+    $('#fdList').innerHTML = ids.map((k, i) => { const key = (ex ? 'e' : 'b') + k;
+      const self = ex ? `<div class="self-grade">Minha nota nesta: ${[0, .25, .5, .75, 1].map(v => `<button type="button" class="btn btn-sm ${st.nota[key] === v ? 'btn-primary' : ''}" data-v="${v}">${String(v).replace('.', ',')}</button>`).join('')}</div>` : '';
+      return discCard(k, i + 1, key, {exam: ex, answer: st.ans[key], open: st.open[key], self}); }).join('') || '<p class="muted">Nenhuma questão neste filtro.</p>';
+    wrapTables($('#fdList'));
     score(); clock();
   }
   function score() {
-    if (st.mode !== 'exam') { $('#fdScore').textContent = `${$$('#fdList .dq').length} de ${DISC.length} questões`; return; }
+    if (st.mode !== 'exam') { $('#fdScore').textContent = `${$$('#fdList .disc').length} de ${DISC.length} questões`; return; }
     const v = Object.values(st.nota), tot = v.reduce((a, b) => a + b, 0);
     $('#fdScore').textContent = `corrigidas ${v.length}/10 · nota ${tot.toFixed(2).replace('.', ',')} / 10`;
   }
-  // cronômetro opcional de 100 minutos (só no modo prova; sobrevive a recarregar a página)
-  const mmss = x => String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
   let warned = false;
   function clock() {
     const on = st.mode === 'exam' && st.t0, c = $('#fdClock');
-    c.hidden = !on; $('#fdTimer').textContent = st.t0 ? '■ Parar cronômetro' : '⏱ Cronômetro 100 min';
+    c.hidden = !on; $('#fdTimer').textContent = st.t0 ? 'Parar cronômetro' : 'Cronômetro 100 min';
     if (!on) return;
     const left = Math.max(0, LIM - Math.floor((Date.now() - st.t0) / 1000));
-    c.innerHTML = left ? `<span>⏱ <b>${mmss(left)}</b> restantes</span><small>prova de 10 questões · 100 min · ~10 min por questão</small>` : '<span><b>Tempo esgotado.</b> Abra as respostas-modelo e corrija.</span>';
+    c.innerHTML = left ? `<span><b>${mmss(left)}</b> restantes</span><span class="small muted">prova de 10 questões · 100 min · ~10 min por questão</span>` : '<span><b>Tempo esgotado.</b> Abra as respostas-modelo e corrija.</span>';
     c.classList.toggle('low', left < 600);
     if (!left && !warned) { warned = true; toast('Tempo esgotado'); }
   }
@@ -1789,14 +1825,20 @@ $('#runSim').onclick = () => {
     else { st.t0 = Date.now(); warned = false; }
     fsave(); clock();
   };
+  // impressão: abre todas as respostas-modelo e depois restaura
+  let closed = [];
+  window.addEventListener('beforeprint', () => { closed = $$('.view.on details.answer:not([open])'); closed.forEach(d => d.open = true); });
+  window.addEventListener('afterprint', () => { closed.forEach(d => d.open = false); closed = []; document.body.classList.remove('print-final'); });
   $('#fdPrint').onclick = () => { document.body.classList.add('print-final'); window.print(); };
-  window.addEventListener('afterprint', () => document.body.classList.remove('print-final'));
+  $('#fdList').addEventListener('toggle', e => {
+    const art = e.target.closest && e.target.closest('.disc'); if (!art || closed.length) return;
+    st.open[art.dataset.k] = e.target.open; fsave();
+  }, true);
   $('#fdList').addEventListener('click', e => {
-    const art = e.target.closest('.dq'); if (!art) return; const key = art.dataset.k;
-    if (e.target.classList.contains('dqbtn')) { st.open[key] = !st.open[key]; fsave(); const r = art.querySelector('.dqr'); r.hidden = !st.open[key]; e.target.textContent = st.open[key] ? 'Esconder resposta-modelo' : 'Ver resposta-modelo'; e.target.classList.toggle('pri', !st.open[key]); }
-    if (e.target.dataset.v !== undefined) { st.nota[key] = +e.target.dataset.v; fsave(); art.querySelectorAll('.self button').forEach(b => b.classList.toggle('pri', b === e.target)); score(); }
+    const art = e.target.closest('.disc'); if (!art) return; const key = art.dataset.k;
+    if (e.target.dataset.v !== undefined) { st.nota[key] = +e.target.dataset.v; fsave(); art.querySelectorAll('.self-grade button').forEach(b => b.classList.toggle('btn-primary', b === e.target)); score(); }
   });
-  $('#fdList').addEventListener('input', e => { if (e.target.classList.contains('dqa')) { st.ans[e.target.closest('.dq').dataset.k] = e.target.value; fsave(); } });
+  $('#fdList').addEventListener('input', e => { if (e.target.classList.contains('dqa')) { st.ans[e.target.closest('.disc').dataset.k] = e.target.value; fsave(); } });
   $('#fmBank').onclick = () => { st.mode = 'bank'; fsave(); render(); };
   $('#fmExam').onclick = () => { st.mode = 'exam'; fsave(); render(); window.scrollTo({top: 0}); };
   $('#fdGen').onclick = () => { if (st.mode === 'exam' && Object.keys(st.ans).length && !confirm('Gerar outra prova apaga suas respostas atuais. Continuar?')) return; gen(); st.mode = 'exam'; render(); toast('Nova prova final gerada: 7 do foco + 3 dos outros'); };
@@ -1804,21 +1846,24 @@ $('#runSim').onclick = () => {
   render();
 })();
 
-/* ================= MEMÓRIA ================= */
+/* ================= MAPA DA MEMÓRIA (interativo) ================= */
 const SEGS = [
- ['Kernel', 'endereços altos', 'Espaço do kernel', 'Reservado ao sistema operacional. Um programa em modo usuário que tenta acessar essa área leva <b>Segmentation fault</b>.', ''],
- ['STACK', 'cresce ↓', 'Pilha', 'Variáveis locais automáticas, parâmetros, endereço de retorno e registradores salvos: um <b>stack frame</b> por chamada, descartado no retorno. Sem inicializador, o valor é indeterminado (lixo).', 'int qtd_medicoes;   char stop;\ndouble *medicoes;   // o PONTEIRO\nresultado_t resultado = {0};\nint i;  double temp;'],
- ['HEAP', 'cresce ↑', 'Heap', 'Memória pedida em tempo de execução com <code>malloc</code>, <code>calloc</code> e <code>realloc</code>. Dura até o <code>free</code>; se não liberar, há vazamento. Ideal quando o tamanho só é conhecido durante a execução.', 'malloc(sizeof(*medicoes) * n);  // os n doubles\nfree(medicoes); medicoes = NULL;'],
- ['BSS', 'zerada pelo SO', 'BSS', 'Duração estática <b>sem</b> inicializador ou inicializada com <b>0</b>. O executável guarda só o tamanho, e o SO entrega páginas zeradas. Por isso <code>int v[1000000] = {0};</code> não aumenta o arquivo.', 'int total_alertas;\ndouble soma_temperaturas;\nstatic int total_analises = 0;  // local, mas BSS'],
- ['DATA', 'leitura e escrita', 'DATA (RW)', 'Duração estática com inicializador <b>diferente de zero</b>. O valor inicial vem gravado no executável e pode ser alterado durante a execução.', 'double correcao_sensor = 0.5;\nstatic int x = 5;   // local static ≠ 0'],
- ['RODATA', 'só leitura', 'DATA RO (.rodata)', 'Constantes de duração estática e literais de string. Mudar direto no código dá erro de compilação. Mudar via cast compila, mas a página é só leitura e o SO gera <b>segfault</b>.', 'double const limites_temperatura[2] = {2.0, 8.0};\n"=== RELATÓRIO ===\\n"'],
- ['TEXT', 'leitura + execução', 'TEXT (código)', 'Instruções de máquina de todas as funções. O PC aponta para cá. Uma chamada não copia o código: só salva o retorno em <code>ra</code> e muda o PC.', 'main()  registrar_temperaturas()\nanalisar_temperaturas()  exibir_relatorio()'],
+ ['Kernel', 'endereços altos', 'Espaço do kernel', 'Reservado ao sistema operacional. Um programa em modo usuário que tenta acessar essa área leva <b>Segmentation fault</b>.', '', 'fx-k'],
+ ['STACK', 'cresce ↓', 'Pilha', 'Variáveis locais automáticas, parâmetros, endereço de retorno e registradores salvos: um <b>stack frame</b> por chamada, descartado no retorno. Sem inicializador, o valor é indeterminado (lixo).', 'int qtd_medicoes;   char stop;\ndouble *medicoes;   // o PONTEIRO\nresultado_t resultado = {0};\nint i;  double temp;', 'fx-st'],
+ ['HEAP', 'cresce ↑', 'Heap', 'Memória pedida em tempo de execução com <code>malloc</code>, <code>calloc</code> e <code>realloc</code>. Dura até o <code>free</code>; se não liberar, há vazamento. Ideal quando o tamanho só é conhecido durante a execução.', 'malloc(sizeof(*medicoes) * n);  // os n doubles\nfree(medicoes); medicoes = NULL;', 'fx-hp'],
+ ['BSS', 'zerada pelo SO', 'BSS', 'Duração estática <b>sem</b> inicializador ou inicializada com <b>0</b>. O executável guarda só o tamanho, e o SO entrega páginas zeradas. Por isso <code>int v[1000000] = {0};</code> não aumenta o arquivo.', 'int total_alertas;\ndouble soma_temperaturas;\nstatic int total_analises = 0;  // local, mas BSS', 'fx-bss'],
+ ['DATA', 'leitura e escrita', 'DATA (RW)', 'Duração estática com inicializador <b>diferente de zero</b>. O valor inicial vem gravado no executável e pode ser alterado durante a execução.', 'double correcao_sensor = 0.5;\nstatic int x = 5;   // local static ≠ 0', 'fx-dat'],
+ ['RODATA', 'só leitura', 'DATA RO (.rodata)', 'Constantes de duração estática e literais de string. Mudar direto no código dá erro de compilação. Mudar via cast compila, mas a página é só leitura e o SO gera <b>segfault</b>.', 'double const limites_temperatura[2] = {2.0, 8.0};\n"=== RELATÓRIO ===\\n"', 'fx-ro'],
+ ['TEXT', 'leitura + execução', 'TEXT (código)', 'Instruções de máquina de todas as funções. O PC aponta para cá. Uma chamada não copia o código: só salva o retorno em <code>ra</code> e muda o PC.', 'main()  registrar_temperaturas()\nanalisar_temperaturas()  exibir_relatorio()', 'fx-tx'],
 ];
-$('#segs').innerHTML = SEGS.map((s, k) => `<div class="segm" data-k="${k}"><b>${s[0]}</b><small>${s[1]}</small></div>` + (k === 1 ? '<div class="gap">↓ espaço livre ↑</div>' : '')).join('') + '<div class="gap">endereços baixos</div>';
-$$('.segm').forEach(el => el.onclick = () => { $$('.segm').forEach(x => x.classList.remove('on')); el.classList.add('on'); const s = SEGS[el.dataset.k];
-  $('#segInfo').innerHTML = `<div class="kick">${s[1]}</div><h4>${s[2]}</h4><p style="color:#cdd5e3">${s[3]}</p>${s[4] ? `<pre><code>${s[4].replace(/</g, '&lt;')}</code></pre>` : ''}`; });
-$$('.segm')[1].click();
+$('#segs').innerHTML = SEGS.map((s, k) => `<button type="button" class="memseg ${s[5]}" data-k="${k}" role="listitem"><b>${s[0]}</b><small>${s[1]}</small></button>` + (k === 1 ? '<div class="memgap">↓ espaço livre ↑</div>' : '')).join('') + '<div class="memgap">endereços baixos</div>';
+$$('.memseg').forEach(el => el.onclick = () => { $$('.memseg').forEach(x => x.classList.toggle('active', x === el)); const s = SEGS[el.dataset.k];
+  $('#segInfo').innerHTML = `<span class="badge course">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p>${s[4] ? `<pre><code>${s[4].replace(/</g, '&lt;')}</code></pre>` : ''}`; });
+$$('.memseg')[1].click();
 
+/* ================= INÍCIO ================= */
+renderSidebar(); updateProgress();
+{ const last = store.get('arq-ultima-aula', null); if (last && LID[last]) openModule(LID[last].mod.id); else openModule('m1'); }
 route();
 </script>
 </body>

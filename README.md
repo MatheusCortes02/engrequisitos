@@ -1,8 +1,8 @@
 # Central de estudos
 
 Plataforma de estudo da reta final do semestre, publicada no GitHub Pages a partir da raiz do repositório.
-A página inicial (`index.html`) reúne as matérias, mostra o calendário dos próximos 10 dias com as provas marcadas,
-a contagem regressiva até a próxima prova e a ordem recomendada de estudo.
+A página inicial (`index.html`) é o catálogo "Meus cursos": lista das próximas provas (com os dias que faltam,
+calculados pela data do navegador) e um cartão por curso, em ordem de prova, com o progresso salvo no navegador.
 
 ## Matérias
 
@@ -25,7 +25,8 @@ Requisitos, casos de uso, UML, classes e estados.
 ## Estrutura
 
 ```
-index.html                 página inicial (calendário, contagem regressiva, ordem de estudo)
+index.html                 página inicial: catálogo "Meus cursos" e próximas provas
+assets/                    plataforma.css e plataforma.js (visual e tema compartilhados)
 sistemas-operacionais/     Sistemas Operacionais
 algebra/                   Álgebra para Computação
 arquitetura/               Arquitetura de Computadores
