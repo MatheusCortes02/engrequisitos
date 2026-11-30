@@ -7,6 +7,8 @@
 <meta name="description" content="Curso de Engenharia de Requisitos e UML: 16 módulos em aulas curtas, laboratório UML com correção automática, 139 questões objetivas, 36 discursivas com resposta-modelo, simulado com tempo, 48 vídeos e resumo.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M11 9h10M11 16h8M11 23h10M11 9v14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <script src="../assets/plataforma.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../assets/plataforma.css">
 <style>
 /* Engenharia de Requisitos: só o que é específico deste curso (o resto vem de plataforma.css) */
@@ -153,7 +155,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
 #cv{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
 .hint{padding:8px 12px;border-top:1px solid var(--border);font-size:.8125rem;color:var(--text-2);background:var(--surface)}
 .props{position:sticky;top:calc(var(--topbar-h) + 16px);padding:16px;font-size:.9375rem}
-.props h4{margin:0 0 8px;font-size:1rem}
+.props h4,.props h2{margin:0 0 8px;font-size:1rem}
 .props label{display:block;font-size:.8125rem;font-weight:600;color:var(--text-2);margin:12px 0 4px}
 .props input:not([type=checkbox]),.props textarea,.props select{width:100%;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)}
 .props textarea{min-height:84px;resize:vertical;font-family:var(--mono);font-size:.8125rem;line-height:1.5}
@@ -166,7 +168,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
 .gallery{margin-top:24px;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface)}
 .gallery>summary{cursor:pointer;padding:14px 18px;font-weight:600}
 .sol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:16px;padding:0 18px 18px}
-.solbox h3{font-size:1rem}.solbox p{font-size:.875rem;color:var(--text-2);margin:0}
+.solbox h3,.solbox h2{font-size:1rem;margin:0 0 6px}.solbox p{font-size:.875rem;color:var(--text-2);margin:0}
 .solbox .diagram{margin:12px 0 0;padding:8px}
 
 /* resumo */
@@ -178,6 +180,11 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
 .resumo-grid .card{font-size:.9375rem;line-height:1.6}
 .resumo-grid .r-label{font-size:.8125rem;font-weight:600;color:var(--accent);margin:0 0 2px}
 .resumo-grid .card p{margin:.5em 0}
+.card h2.h3{margin:0 0 6px;font-size:1.0625rem;line-height:1.35}
+.page-title[tabindex="-1"]:focus{outline:none}
+@media (max-width:480px){.topbar .exam-chip{max-width:none;flex:none}.topbar .course-name{min-width:0;overflow:hidden;text-overflow:ellipsis}}
+.home-stats{margin:14px 0 0;font-size:.9375rem;color:var(--text-2)}
+.home-stats b{color:var(--text)}
 
 /* vídeos */
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
@@ -221,6 +228,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
   <a class="logo" href="../"><span class="logo-mark">E</span><span>Estudos UVV</span></a>
   <span class="course-name">Engenharia de Requisitos</span>
   <span class="spacer"></span>
+  <span class="exam-chip">Prova <b>a definir</b></span>
   <button class="icon-btn" data-action="tema" aria-label="Alternar tema claro/escuro"><svg class="i-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a6.8 6.8 0 1 0 8.7 8.7z"/></svg><svg class="i-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M4.2 15.8l1.4-1.4M14.4 5.6l1.4-1.4"/></svg></button>
 </header>
 
@@ -356,7 +364,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
   <p class="page-sub">O que mais cai, em tabelas curtas, para a última leitura antes da prova.</p>
   <div class="card pdf-card">
     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5h7l3.5 3.5v11.5H5z"/><path d="M12 2.5V6h3.5M7.5 10h5M7.5 13h5"/></svg>
-    <div><h3>Resumo, diagramas e questões (PDF)</h3><p class="muted">Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito. Bom para imprimir ou ler offline.</p><p class="muted" style="margin-top:6px"><b>Atenção:</b> o PDF é anterior à revisão do conteúdo. As soluções de <b>Classes 2</b> (Departamento 0..1 — * Funcionario) e dos exercícios de <b>Estados</b> (Conta de usuário sem <code>entry</code> zerando o contador, Porta e Chamado com eventos e guardas corrigidos) que valem são as do site, no Laboratório UML.</p></div>
+    <div><h2 class="h3">Resumo, diagramas e questões (PDF)</h2><p class="muted">Teoria de tipos de requisitos, casos de uso, classes e estados, soluções dos diagramas e as 44 questões originais com gabarito. Bom para imprimir ou ler offline.</p><p class="muted" style="margin-top:6px"><b>Atenção:</b> o PDF é anterior à revisão do conteúdo. As soluções de <b>Classes 2</b> (Departamento 0..1 — * Funcionario) e dos exercícios de <b>Estados</b> (Conta de usuário sem <code>entry</code> zerando o contador, Porta e Chamado com eventos e guardas corrigidos) que valem são as do site, no Laboratório UML.</p></div>
     <a class="btn btn-primary" href="Resumo%2C%20diagramas%20e%20quest%C3%B5es%20-%20Engenharia%20de%20Requisitos.pdf" target="_blank" rel="noopener">Abrir PDF</a>
   </div>
   <div class="resumo-grid" id="resumoCards"></div>
@@ -375,6 +383,7 @@ svg [stroke="#ff7a45"]{stroke:var(--brand)}
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srLive" role="status" aria-live="polite"></div>
 <script>
 /* ================= utilidades ================= */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -962,7 +971,7 @@ Cenário: livro reservado
 <tr><td>Base sozinho</td><td>Incompleto sem o incluído</td><td>Completo sem a extensão</td></tr>
 <tr><td>Uso</td><td>Reaproveitar comportamento comum</td><td>Comportamento extra em um <b>ponto de extensão</b></td></tr>
 <tr><td>Exemplo</td><td>Sacar dinheiro → Validar senha</td><td>Calcular multa → Devolver livro</td></tr></table></div>
-<div class="paper"><svg class="mini" viewBox="0 0 520 150" id="miniIncExt"></svg></div></div>
+<div class="paper"><svg class="mini" viewBox="0 0 520 150" id="miniIncExt" role="img" aria-label="Exemplo de casos de uso: Sacar dinheiro inclui Validar senha (seta «include» tracejada do caso base para o incluído); Calcular multa estende Devolver livro (seta «extend» tracejada da extensão para o caso base)."></svg></div></div>
 <div class="card"><span class="tag">herança</span><h3>Generalização</h3>
 <p>Linha contínua com <b>triângulo vazio</b> apontando para o <b>mais geral</b>.</p>
 <ul><li><b>Entre atores:</b> Gerente → Vendedor: o Gerente faz tudo que o Vendedor faz e mais (herda as associações).</li>
@@ -1002,11 +1011,11 @@ Cenário: livro reservado
 <p class="lead">Visão <b>estrutural</b> (estática): classes, atributos, operações e os relacionamentos entre elas. É o diagrama UML mais usado.</p>
 <div class="cards">
 <div class="card"><span class="tag">a caixa</span><h3>Classe, atributos e métodos</h3>
-<div class="paper"><svg class="mini" viewBox="0 0 300 150" id="miniClass"></svg></div>
+<div class="paper"><svg class="mini" viewBox="0 0 300 150" id="miniClass" role="img" aria-label="Classe ContaBancaria com três compartimentos: nome; atributos privados numero: String, saldo: double e o derivado /saldoComLimite: double; métodos públicos depositar(valor: double): void e sacar(valor: double): boolean."></svg></div>
 <p>Visibilidade: <code>+</code> público · <code>-</code> privado · <code>#</code> protegido · <code>~</code> pacote.</p>
 <p>Atributo: <code>- nome: String</code> · método: <code>+ calcularTotal(): double</code><br><u>sublinhado</u> = estático · <code>/idade</code> = derivado · <i>itálico</i> ou <code>{abstract}</code> = abstrata.</p></div>
 <div class="card"><span class="tag">relacionamentos</span><h3>Setas e losangos</h3>
-<div class="paper"><svg class="mini" viewBox="0 0 330 250" id="miniRels"></svg></div>
+<div class="paper"><svg class="mini" viewBox="0 0 330 250" id="miniRels" role="img" aria-label="Três relacionamentos de classes: Cachorro herda de Animal (linha contínua com triângulo vazio em Animal); Time agrega Jogador, 1 para muitos (losango vazio em Time); Pedido é composto de Item, 1 para 1..* (losango cheio em Pedido)."></svg></div>
 <div class="tscroll"><table class="t">
 <tr><td>Associação</td><td>linha contínua (seta = navegabilidade)</td></tr>
 <tr><td>Generalização</td><td>contínua + triângulo vazio na superclasse</td></tr>
@@ -1053,7 +1062,7 @@ Cenário: livro reservado
 <p class="lead">Diagrama de máquina de estados: o <b>ciclo de vida de um objeto</b> — em que situações ele pode estar e quais eventos o fazem mudar.</p>
 <div class="cards">
 <div class="card"><span class="tag">notação</span><h3>Elementos</h3>
-<div class="paper"><svg class="mini" viewBox="0 0 470 140" id="miniState"></svg></div>
+<div class="paper"><svg class="mini" viewBox="0 0 470 140" id="miniState" role="img" aria-label="Máquina de estados: estado inicial leva a Aberto; Aberto vai para Pago pela transição pagar [saldo ok] / baixar; Pago tem entry / emitirNF e termina no estado final."></svg></div>
 <ul><li><b>Estado inicial:</b> círculo preenchido (pseudoestado, só uma saída)</li>
 <li><b>Estado final:</b> círculo com anel</li>
 <li><b>Estado:</b> retângulo arredondado</li>
@@ -1091,7 +1100,7 @@ Cenário: livro reservado
 <p class="lead">Dois diagramas comportamentais que complementam os casos de uso: o de <b>atividades</b> mostra o <b>fluxo de trabalho</b> (como um fluxograma com paralelismo) e o de <b>sequência</b> mostra a <b>troca de mensagens entre objetos no tempo</b>.</p>
 <div class="cards">
 <div class="card"><span class="tag">diagrama de atividades</span><h3>Notação</h3>
-<div class="paper"><svg class="mini" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#14213d">
+<div class="paper"><svg class="mini" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#14213d" role="img" aria-label="Diagrama de atividades: início, Receber pedido, decisão; se [estoque ok], Separar itens e depois Emitir NF; se [sem estoque], Avisar cliente e depois Cancelar; os dois caminhos se juntam num merge e seguem para o final da atividade.">
 <defs><marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213d" stroke-width="1.5"/></marker></defs>
 <g stroke="#14213d" stroke-width="1.5" fill="none" marker-end="url(#aA)">
 <path d="M210,24 V42"/><path d="M210,74 V94"/><path d="M190,120 L110,150"/><path d="M230,120 L310,150"/><path d="M110,178 V196"/><path d="M310,178 V196"/><path d="M110,224 L194,246"/><path d="M310,224 L226,246"/><path d="M210,262 V266"/></g>
@@ -1114,7 +1123,7 @@ Cenário: livro reservado
 <li><b>Raias (swimlanes / partições)</b>: colunas que mostram <b>quem</b> faz cada ação.</li>
 <li><b>Nó de objeto</b>: retângulo com o objeto que flui entre ações.</li></ul></div>
 <div class="card"><span class="tag">diagrama de sequência</span><h3>Notação</h3>
-<div class="paper"><svg class="mini" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#14213d">
+<div class="paper"><svg class="mini" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter,system-ui,sans-serif" font-size="12" fill="#14213d" role="img" aria-label="Diagrama de sequência com as linhas de vida Cliente, :Pedido e :Estoque: Cliente chama fecharPedido() em :Pedido (síncrona); :Pedido chama reservar(itens) em :Estoque, que retorna ok (tracejada); num fragmento opt [cupom válido], :Pedido envia notificar() a :Estoque (assíncrona); :Pedido retorna total ao Cliente.">
 <defs><marker id="sF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L9,5 L1,9 z" fill="#14213d"/></marker><marker id="sO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#14213d" stroke-width="1.4"/></marker></defs>
 <g stroke="#14213d" stroke-width="1.3" fill="none">
 <circle cx="50" cy="18" r="7"/><path d="M50,25 v14 M40,31 h20 M50,39 l-8,10 M50,39 l8,10"/>
@@ -1810,6 +1819,12 @@ function buildLessons(m) {
   const dup = ls.filter(l => ls.filter(x => x.title === l.title).length > 1);
   dup.forEach(l => { if (l.tag) l.title = l.tag[0].toUpperCase() + l.tag.slice(1) + ': ' + l.title.toLowerCase(); });
   if (ls.length) ls[0].html = lead + ls[0].html;
+  ls.forEach((l, i) => {
+    if (i === 0 && lead) return;
+    const h = l.html.trim();
+    if (/^<p>/.test(h)) l.html = h.replace(/^<p>/, '<p class="lead">');
+    else l.html = `<p class="lead">${l.traps ? '' : `Aula ${i + 1} do módulo <b>${m.t}</b>: ${l.title}. `}${m.s}.</p>` + l.html;
+  });
   return ls;
 }
 const LES = MODS.map((m, mi) => buildLessons(m).map((l, li) => Object.assign(l, {mod: m.id, mi, li, key: m.id + '/' + (li + 1)})));
@@ -1845,11 +1860,15 @@ function qHTML(k, o) {
   return `<article class="question" data-k="${k}"><div class="q-head"><span class="q-num">${o.label}</span><span class="badge">${q.t}</span><span>${q.src}</span></div>
     <div class="q-text">${q.q}</div><div class="options">${q.o.map((t, j) => {
       let c = 'option'; if (a === j) c += rv ? (j === q.a ? ' correct' : ' wrong') : ' selected'; else if (rv && j === q.a) c += ' correct';
-      return `<button type="button" class="${c}" data-j="${j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${L4[j]}</span><span>${t}</span></button>`; }).join('')}</div>${fb}</article>`;
+      const sr = [rv && j === q.a ? 'correta' : '', a === j ? 'sua resposta' : ''].filter(Boolean).map(x => `(${x})`).join(' ');
+      return `<button type="button" class="${c}" data-j="${j}" aria-pressed="${a === j}"${rv ? ' aria-disabled="true"' : ''}><span class="letter">${L4[j]}</span><span>${t}</span>${sr ? `<span class="sr-only"> ${sr}</span>` : ''}</button>`; }).join('')}</div><div class="q-status" role="status" aria-live="polite">${fb}</div></article>`;
 }
+function announce(t) { const r = $('#srLive'); if (!r) return; r.textContent = ''; setTimeout(() => { r.textContent = t; }, 60); }
 function answerStudy(k, j, el) {
   if (S.ans[k] !== null) return;
   S.ans[k] = j; saveS();
+  const q = Q[k], tmp = document.createElement('div'); tmp.innerHTML = q.e;
+  announce(j === q.a ? 'Correto. ' + tmp.textContent : `Resposta errada. A correta é a ${L4[q.a]}. ` + tmp.textContent);
   if (curView === 'exercicios') exShow();
   else el.outerHTML = qHTML(k, {label: el.querySelector('.q-num').textContent, ans: j, reveal: true});
   homeStats();
@@ -1911,13 +1930,11 @@ function renderHome() {
     <div class="progress" aria-hidden="true"><i style="width:${p}%"></i></div><div class="progress-label" style="max-width:360px"><span>${p}% do curso concluído</span><span>${d}/${FLAT.length} aulas</span></div></div>
     <a class="btn btn-primary" href="#aula/${nx.l.key}">${nx.label === 'Comece por aqui' ? 'Começar o curso →' : 'Continuar →'}</a></div>`
     : `<div class="card continue"><div class="c-info"><p class="c-label">Curso concluído</p><h2>Você terminou todas as ${FLAT.length} aulas</h2><p class="muted small" style="margin:0">Agora é revisar e treinar: simulado, discursivas e o resumo.</p></div><a class="btn btn-primary" href="#simulado">Fazer um simulado →</a></div>`}
-  <div class="stats-row">
-    <div class="card stat"><b>${d}/${FLAT.length}</b><span>aulas concluídas</span></div>
-    <div class="card stat"><b>${done}/${Q.length}</b><span>questões respondidas</span></div>
-    <div class="card stat"><b>${done ? Math.round(ok / done * 100) + '%' : '—'}</b><span>de acerto nas questões</span></div>
-    <div class="card stat"><b>${uml}/${nEx}</b><span>diagramas perfeitos</span></div>
-    <div class="card stat"><b>${vids}/${VIDEOS.length}</b><span>vídeos assistidos</span></div>
-  </div>
+  <p class="home-stats"><b>${d}/${FLAT.length}</b> aulas concluídas · <b>${done}/${Q.length}</b> questões respondidas${done ? ` (<b>${Math.round(ok / done * 100)}%</b> de acerto)` : ''} · <b>${uml}/${nEx}</b> diagramas perfeitos · <b>${vids}/${VIDEOS.length}</b> vídeos assistidos</p>
+  <h2 class="section-title">Conteúdo do curso</h2>
+  <ol class="mod-list">${MODS.map((m, mi) => { const ls = LES[mi], dd = ls.filter(isDone).length, all = dd === ls.length;
+    return `<li><a class="mod-row" href="#aula/${(ls.find(l => !isDone(l)) || ls[0]).key}"><span class="mod-num${all ? ' done' : ''}">${all ? '✓' : mi + 1}</span><span class="mod-info"><b>${m.t}</b><span>${m.s}</span></span>
+      <span class="mod-prog"><span>${dd}/${ls.length} aulas</span><span class="progress" aria-hidden="true"><i style="width:${dd / ls.length * 100}%"></i></span></span></a></li>`; }).join('')}</ol>
   <h2 class="section-title">Pratique</h2>
   <div class="grid">
     <a class="card link-card" href="#exercicios"><h3>Exercícios</h3><p>${Q.length} questões objetivas comentadas, filtráveis por assunto e pelas que você errou.</p><span class="lc-foot">Resolver questões →</span></a>
@@ -1931,10 +1948,7 @@ function renderHome() {
   <p class="page-sub">Pense em como deixar o requisito verificável antes de olhar a versão boa.</p>
   <div class="card"><div class="rewrite"><div class="rw bad"><b>Mal escrito</b>${hb}</div><div class="rw good"><b>Reescrito</b>${hg}</div></div>
     <div class="rewrite-foot"><span class="muted small">${hw} · exemplo ${heroK % HERO.length + 1} de ${HERO.length}</span><button class="btn btn-sm" id="heroNext">Outro exemplo</button></div></div>
-  <h2 class="section-title">Conteúdo do curso</h2>
-  <ol class="mod-list">${MODS.map((m, mi) => { const ls = LES[mi], dd = ls.filter(isDone).length, all = dd === ls.length;
-    return `<li><a class="mod-row" href="#aula/${(ls.find(l => !isDone(l)) || ls[0]).key}"><span class="mod-num${all ? ' done' : ''}">${all ? '✓' : mi + 1}</span><span class="mod-info"><b>${m.t}</b><span>${m.s}</span></span>
-      <span class="mod-prog"><span>${dd}/${ls.length} aulas</span><span class="progress" aria-hidden="true"><i style="width:${dd / ls.length * 100}%"></i></span></span></a></li>`; }).join('')}</ol>`;
+`;
   $('#heroNext').onclick = () => { heroK++; renderHome(); };
 }
 
@@ -2032,6 +2046,7 @@ function simShow() {
   $('#simBar').style.width = done / N_EXAM * 100 + '%'; $('#simDone').textContent = `${done} de ${N_EXAM} respondidas`;
   $('#simGrid').innerHTML = s.exam.map((x, i) => `<button type="button" class="${s.ans[x] === null ? '' : s.finished ? (s.ans[x] === Q[x].a ? 'ok' : 'no') : 'ans'}${i === s.cur ? ' cur' : ''}" data-i="${i}" aria-label="Questão ${i + 1}">${i + 1}</button>`).join('');
   $('#simFinish').hidden = s.finished;
+  const last = s.cur === N_EXAM - 1 || done === N_EXAM; $('#simFinish').classList.toggle('btn-primary', last);
   if (s.finished) {
     const ok = s.exam.filter(x => s.ans[x] === Q[x].a).length;
     const rows = TOPICS.map(t => { const ks = s.exam.filter(x => Q[x].t === t); if (!ks.length) return ''; const c = ks.filter(x => s.ans[x] === Q[x].a).length, p = Math.round(c / ks.length * 100);
@@ -2046,7 +2061,7 @@ function simFinish() { const s = S.sim; s.finished = true; s.used = s.t0 ? Math.
 $('#simCard').addEventListener('click', e => {
   const o = e.target.closest('.option'); if (!o) return; const s = S.sim; if (s.finished) return;
   if (!s.t0) { s.t0 = Date.now(); simTimer(); }
-  s.ans[s.exam[s.cur]] = +o.dataset.j; simShow();
+  s.ans[s.exam[s.cur]] = +o.dataset.j; simShow(); announce(`Resposta ${L4[+o.dataset.j]} marcada.`);
   const at = s.cur; setTimeout(() => { if (curView === 'simulado' && S.sim === s && s.cur === at && s.cur < N_EXAM - 1 && !s.finished) { s.cur++; simShow(); } }, 350);
 });
 $('#simPrev').onclick = () => { if (S.sim.cur > 0) { S.sim.cur--; simShow(); } };
@@ -2135,7 +2150,7 @@ $('#clsList').addEventListener('click', e => { const b = e.target.closest('[data
 $('#clsReset').onclick = () => { clsAns = {}; lsSet('req-cls', clsAns); renderCls(); };
 
 /* ---------- resumo ---------- */
-$('#resumoCards').innerHTML = RESUMO.map(([tag, h, body]) => `<div class="card"><p class="r-label">${tag}</p><h3>${h}</h3>${body.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}</div>`).join('');
+$('#resumoCards').innerHTML = RESUMO.map(([tag, h, body]) => `<div class="card"><p class="r-label">${tag}</p><h2 class="h3">${h}</h2>${body.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>')}</div>`).join('');
 
 /* ---------- vídeos ---------- */
 function renderVideos() {
@@ -2187,7 +2202,7 @@ function draw() {
 function props() {
   const P = $('#props'); const n = D.nodes.find(x => x.id === selId), e = D.edges.find(x => x.id === selId);
   if (n) {
-    let h = `<h4>${NODE_TYPES[n.type].label}</h4>`;
+    let h = `<h2>${NODE_TYPES[n.type].label}</h2>`;
     if (!['initial', 'final', 'choice'].includes(n.type)) h += `<label>Nome</label><input id="pName" value="${esc(n.name)}">`;
     if (n.type === 'class') h += `<label>Atributos (um por linha)</label><textarea id="pAttrs">${esc(n.attrs)}</textarea><label>Métodos (um por linha)</label><textarea id="pMeth">${esc(n.methods)}</textarea><label><input type="checkbox" id="pAbs" ${n.abstract ? 'checked' : ''} style="width:auto"> classe abstrata (nome em itálico)</label><label>Estereótipo (ex.: interface)</label><input id="pSt" value="${esc(n.stereo || '')}">`;
     if (n.type === 'state') h += `<label>Atividades internas (entry / do / exit)</label><textarea id="pAttrs">${esc(n.attrs || '')}</textarea>`;
@@ -2199,7 +2214,7 @@ function props() {
     const ab = $('#pAbs'); if (ab) ab.onchange = () => { n.abstract = ab.checked; persist(); draw2(); };
   } else if (e) {
     const k = cur.kind, opts = Object.entries(EDGE_TYPES).filter(([, v]) => k === 'all' || v.kinds.includes(k));
-    let h = `<h4>Ligação</h4><label>Tipo</label><select id="pType">${opts.map(([t, v]) => `<option value="${t}" ${t === e.type ? 'selected' : ''}>${v.label}</option>`).join('')}</select>`;
+    let h = `<h2>Ligação</h2><label>Tipo</label><select id="pType">${opts.map(([t, v]) => `<option value="${t}" ${t === e.type ? 'selected' : ''}>${v.label}</option>`).join('')}</select>`;
     if (!['include', 'extend', 'gen', 'real'].includes(e.type)) h += `<label>${e.type === 'trans' ? 'Rótulo: evento [guarda] / ação' : 'Nome da associação'}</label><input id="pLab" value="${esc(e.label || '')}">`;
     if (['assoc', 'agg', 'comp'].includes(e.type)) h += `<label>Multiplicidade na origem</label><input id="pM1" value="${esc(e.m1 || '')}" placeholder="ex.: 1"><label>Multiplicidade no destino</label><input id="pM2" value="${esc(e.m2 || '')}" placeholder="ex.: 0..*">`;
     h += `<button type="button" class="btn btn-sm" id="pRev">Inverter direção</button>`;
@@ -2209,7 +2224,7 @@ function props() {
     const m1 = $('#pM1'); if (m1) m1.oninput = () => { e.m1 = m1.value; persist(); draw2(); };
     const m2 = $('#pM2'); if (m2) m2.oninput = () => { e.m2 = m2.value; persist(); draw2(); };
     $('#pRev').onclick = () => { [e.from, e.to] = [e.to, e.from]; [e.m1, e.m2] = [e.m2, e.m1]; persist(); draw(); };
-  } else P.innerHTML = '<h4>Propriedades</h4><p style="color:var(--muted);font-size:13.5px">Selecione um elemento ou uma ligação para editar. Dica: comece pelos botões acima do quadro.</p>';
+  } else P.innerHTML = '<h2>Propriedades</h2><p style="color:var(--muted);font-size:13.5px">Selecione um elemento ou uma ligação para editar. Dica: comece pelos botões acima do quadro.</p>';
 }
 function draw2() { const s = $('#cv'); s.innerHTML = `<g ${svgFont}>` + renderDiagram(D, selId) + '</g>'; }
 $('#cv').addEventListener('pointerdown', ev => {
@@ -2329,8 +2344,24 @@ loadEx('uc1');
 
 
 /* soluções estáticas (PDF) + mini diagramas da teoria */
-function staticSVG(d, vb = '0 0 900 560') { return `<svg class="mini" viewBox="${vb}" xmlns="${NS}"><g ${svgFont}>${renderDiagram(d, null)}</g></svg>`; }
-$('#solList').innerHTML = EX.filter(e => e.req).map(e => `<div class="card solbox"><h3>${e.title}</h3><p>${e.task}</p><div class="diagram">${staticSVG(e.sol())}</div></div>`).join('');
+function describeDiagram(d) {
+  const nm = n => n.type === 'initial' ? 'estado inicial' : n.type === 'final' ? 'estado final' : n.type === 'choice' ? 'ponto de escolha' : n.name;
+  const by = t => d.nodes.filter(n => n.type === t).map(n => n.name + (n.abstract ? ' (abstrata)' : '') + (n.stereo ? ` «${n.stereo}»` : '') + (n.attrs && n.type === 'state' ? ` (${n.attrs})` : '')).join(', ');
+  const parts = [];
+  const b = d.nodes.find(n => n.type === 'boundary'); if (b) parts.push(`fronteira ${b.name}`);
+  if (by('actor')) parts.push('atores ' + by('actor'));
+  if (by('usecase')) parts.push('casos de uso ' + by('usecase'));
+  if (by('class')) parts.push('classes ' + by('class'));
+  if (by('state')) parts.push('estados ' + by('state'));
+  const verb = {assoc: 'associado a', include: '«include»', extend: '«extend»', gen: 'herda de', agg: 'agrega', comp: 'é composto de', dep: 'depende de', real: 'realiza', trans: 'vai para'};
+  const rel = d.edges.map(e => { const a = d.nodes.find(n => n.id === e.from), c = d.nodes.find(n => n.id === e.to);
+    const m = e.m1 || e.m2 ? ` (${e.m1 || '?'} para ${e.m2 || '?'})` : '';
+    return `${nm(a)} ${verb[e.type] || e.type} ${nm(c)}${e.label ? ' [' + e.label + ']' : ''}${m}`; });
+  if (rel.length) parts.push('ligações: ' + rel.join('; '));
+  return parts.join('. ') + '.';
+}
+function staticSVG(d, vb = '0 0 900 560', label = '') { return `<svg class="mini" viewBox="${vb}" xmlns="${NS}" role="img" aria-label="${esc(label || describeDiagram(d)).replace(/"/g, '&quot;')}"><g ${svgFont}>${renderDiagram(d, null)}</g></svg>`; }
+$('#solList').innerHTML = EX.filter(e => e.req).map(e => `<div class="card solbox"><h2>${e.title}</h2><p>${e.task}</p><div class="diagram">${staticSVG(e.sol(), undefined, 'Solução de ' + e.title + ': ' + describeDiagram(e.sol()))}</div></div>`).join('');
 function fillMinis() {
   const a = sol([N('usecase', 'Sacar dinheiro', 10, 20), N('usecase', 'Validar senha', 330, 20), N('usecase', 'Devolver livro', 10, 90), N('usecase', 'Calcular multa', 330, 90)],
     [['include', 'Sacar dinheiro', 'Validar senha'], ['extend', 'Calcular multa', 'Devolver livro']]);
@@ -2362,7 +2393,7 @@ function route(keepScroll) {
   if (v === 'teoria') { v = 'aula'; c = undefined; b = '1'; if (!a) a = MODS[0].id; } // links antigos
   if (v === 'diagramas') v = 'lab';
   if (v === 'classificar') v = 'classificador';
-  if (!VIEW_IDS.includes(v) || (v === 'aula' && !MODS.some(m => m.id === a))) v = 'inicio';
+  if (!VIEW_IDS.includes(v) || (v === 'aula' && !MODS.some(m => m.id === a))) { if (location.hash && location.hash !== '#inicio') { location.replace('#inicio'); return; } v = 'inicio'; }
   curView = v;
   $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
   $('#mainInner').classList.toggle('wide', v === 'lab');
@@ -2377,7 +2408,9 @@ function route(keepScroll) {
   renderModNav(); sidebarProgress();
   document.title = (v === 'aula' ? FLAT.find(l => l.key === curLesson).title : VIEW_TITLE[v]) + ' · Engenharia de Requisitos';
   if (!keepScroll) window.scrollTo({top: 0});
-  scrollSidebarToActive();
+  if (v === 'aula') scrollSidebarToActive(); else $('#sidebar').scrollTop = 0;
+  const pt = $('#v-' + v + ' .page-title');
+  if (pt) { pt.setAttribute('tabindex', '-1'); if (!keepScroll) pt.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => route());
 // abre o módulo da última aula vista
