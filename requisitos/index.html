@@ -115,6 +115,7 @@ body.menu-open .scrim{opacity:1;pointer-events:auto}
 
 /* ---------- teoria ---------- */
 .tlayout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:50px}
+.tlayout>div{min-width:0}
 .mnav{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;max-height:calc(100vh - 28px);overflow-y:auto}
 .mnav a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;line-height:1.3}
 .mnav a .n{font-family:"JetBrains Mono";font-size:11px;color:var(--dim);flex:none;width:20px}
@@ -138,6 +139,7 @@ body.menu-open .scrim{opacity:1;pointer-events:auto}
 .tscroll{overflow-x:auto;margin:6px 0}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t td,table.t th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top;color:#cdd5e3}
+table.t td,table.t th{overflow-wrap:break-word}
 table.t th{color:var(--muted);font-weight:500;font-family:"JetBrains Mono";font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 .ex{background:#0a0f19;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:0 10px 10px 0;padding:9px 13px;font-size:14.3px;margin:8px 0;color:#dfe7f3}
 .warn{background:#2a1f0e;border:1px solid #ffb34740;border-left:3px solid var(--acc);border-radius:0 10px 10px 0;padding:9px 13px;font-size:14.3px;margin:8px 0;color:#f3e3cc}
@@ -302,7 +304,9 @@ footer{color:var(--dim);font-size:13px;padding:10px 0 40px;text-align:center}
   .brand small{display:none}
   .brand b{font-size:14px;line-height:1.2;display:block}
   .menu-btn{padding:8px 13px 8px 10px}
-  .backbtn{padding:7px 11px!important}
+  .backbtn{padding:7px 11px!important;white-space:nowrap;flex:none}
+  .chip-ic{display:none}
+  .brand b{font-size:13.5px}
   .hero{padding:6px 0 24px;gap:20px}
   .hero p{font-size:15.5px}
   .cta .btn{flex:1;justify-content:center}
@@ -1207,7 +1211,7 @@ Cenário: livro reservado
 <rect x="120" y="172" width="290" height="66" stroke-dasharray="0"/><path d="M120,172 h40 v12 l-6,6 h-34"/></g>
 <text x="50" y="66" text-anchor="middle" font-size="11">Cliente</text><text x="205" y="37" text-anchor="middle" text-decoration="underline">:Pedido</text><text x="358" y="37" text-anchor="middle" text-decoration="underline">:Estoque</text>
 <text x="120" y="78" text-anchor="middle" font-size="11">fecharPedido()</text><text x="280" y="110" text-anchor="middle" font-size="11">reservar(itens)</text><text x="282" y="145" text-anchor="middle" font-size="11">ok</text>
-<text x="126" y="183" font-size="10.5" font-weight="700">opt</text><text x="230" y="190" font-size="10.5">[cupom válido]</text><text x="282" y="196" text-anchor="middle" font-size="11">notificar()</text><text x="128" y="224" text-anchor="middle" font-size="11">total</text>
+<text x="126" y="183" font-size="10.5" font-weight="700">opt</text><text x="126" y="204" font-size="10.5">[cupom válido]</text><text x="282" y="196" text-anchor="middle" font-size="11">notificar()</text><text x="128" y="224" text-anchor="middle" font-size="11">total</text>
 </svg></div>
 <ul><li><b>Linha de vida</b> (lifeline): objeto/ator + linha tracejada vertical; o tempo corre <b>para baixo</b>.</li>
 <li><b>Ativação</b> (barra fina): período em que o objeto está executando.</li>
@@ -1514,6 +1518,7 @@ const EX = [
 /* ===================== EDITOR ===================== */
 let cur = EX[0], D = {nodes: [], edges: []}, selId = null, linkType = null, linkFrom = null, drag = null;
 const LS = 'er-uml-v1';
+const solUsed = {};
 let umlOk = {}; try { umlOk = JSON.parse(localStorage.getItem('req-uml-ok') || '{}'); } catch (e) {}
 let store = {}; try { store = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
 const persist = () => { try { store[cur.id] = D; localStorage.setItem(LS, JSON.stringify(store)); $('#saveInfo').textContent = 'salvo automaticamente'; } catch (e) {} };
@@ -1594,8 +1599,8 @@ $('#cv').addEventListener('pointerup', () => { if (drag) { drag = null; persist(
 function delSel() { if (!selId) return; D.nodes = D.nodes.filter(n => n.id !== selId); D.edges = D.edges.filter(e => e.id !== selId && e.from !== selId && e.to !== selId); selId = null; persist(); draw(); }
 $('#bDel').onclick = delSel;
 document.addEventListener('keydown', ev => { if (!$('#v-diagramas').classList.contains('on')) return; if ((ev.key === 'Delete') && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) delSel(); if (ev.key === 'Escape') { linkType = null; linkFrom = null; draw(); } });
-$('#bClear').onclick = () => { D = {nodes: [], edges: []}; selId = null; persist(); draw(); $('#report').style.display = 'none'; };
-$('#bSol').onclick = () => { D = JSON.parse(JSON.stringify(cur.sol())); selId = null; persist(); draw(); $('#report').style.display = 'none'; };
+$('#bClear').onclick = () => { delete solUsed[cur.id]; D = {nodes: [], edges: []}; selId = null; persist(); draw(); $('#report').style.display = 'none'; };
+$('#bSol').onclick = () => { solUsed[cur.id] = 1; D = JSON.parse(JSON.stringify(cur.sol())); selId = null; persist(); draw(); $('#report').style.display = 'none'; };
 
 /* ---------- correção ---------- */
 const TYPE_PT = {actor: 'ator', usecase: 'caso de uso', boundary: 'fronteira do sistema', class: 'classe', state: 'estado', initial: 'estado inicial', final: 'estado final', choice: 'ponto de escolha'};
@@ -1636,9 +1641,9 @@ function check() {
     if (kind === 'internal') items.push([!!n && norm(n.attrs).includes(v), `atividade interna "${v} / …" no estado ${k}`]);
   });
   const okN = items.filter(i => i[0]).length;
-  if (okN === items.length) { umlOk[cur.id] = 1; try { localStorage.setItem('req-uml-ok', JSON.stringify(umlOk)); } catch (e) {} if (typeof homeStats === 'function') homeStats(); }
+  if (okN === items.length && !solUsed[cur.id]) { umlOk[cur.id] = 1; try { localStorage.setItem('req-uml-ok', JSON.stringify(umlOk)); } catch (e) {} if (typeof homeStats === 'function') homeStats(); }
   $('#report').style.display = 'block';
-  $('#report').innerHTML = `<b>${okN}/${items.length} itens corretos</b> ${okN === items.length ? '<span class="ok">— diagrama perfeito! 🎯</span>' : '— ajuste os itens em vermelho ou clique em "Ver solução".'}<ul>` +
+  $('#report').innerHTML = `<b>${okN}/${items.length} itens corretos</b> ${okN === items.length ? (solUsed[cur.id] ? '<span class="ok">— igual à solução (monte do zero com "Limpar" para contar no seu progresso).</span>' : '<span class="ok">— diagrama perfeito! 🎯</span>') : '— ajuste os itens em vermelho ou clique em "Ver solução".'}<ul>` +
     items.map(([ok, m]) => `<li class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '✗'} ${m}</li>`).join('') + '</ul>';
 }
 $('#bCheck').onclick = check;
