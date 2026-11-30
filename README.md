@@ -1,10 +1,44 @@
-# AV2 · Arquitetura de Computadores
+# Central de estudos
 
-Site de estudo para a prova objetiva da AV2.
+Plataforma de estudo da reta final do semestre, publicada no GitHub Pages a partir da raiz do repositório.
+A página inicial (`index.html`) reúne as matérias, mostra o calendário dos próximos 10 dias com as provas marcadas,
+a contagem regressiva até a próxima prova e a ordem recomendada de estudo.
 
-- **Simulado** com banco de 120 questões comentadas (revisões + Diário 1); o modo prova sorteia 60, com cronômetro e nota por assunto
-- **Diário 1 resolvido**: exercícios numéricos e objetivos com passo a passo
-- **Vídeos** em português por assunto, na ordem da disciplina, com player e link direto
-- **Decodificador de 32 bits**: inteiro sem sinal, complemento de 2, IEEE-754 e instrução RISC-V, com o simulador do programa da revisão 1
-- **Mapa da memória** (TEXT, RODATA, DATA, BSS, HEAP, STACK)
-- **Resumo** de última hora e gabarito comentado em PDF
+## Matérias
+
+| Ordem | Matéria | Prova | Pasta |
+|---|---|---|---|
+| 1 | Sistemas Operacionais | quarta 02/12/2026 | [`sistemas-operacionais/`](sistemas-operacionais/) |
+| 2 | Álgebra para Computação | segunda 07/12/2026 (recuperação, discursiva) | [`algebra/`](algebra/) |
+| 3 | Arquitetura de Computadores | terça 08/12 ou quarta 09/12 (final, 10 discursivas) | [`arquitetura/`](arquitetura/) |
+| 4 | Engenharia de Requisitos | sem data | [`requisitos/`](requisitos/) |
+
+### Arquitetura de Computadores
+- Banco de questões discursivas com resposta-modelo para a prova final
+- Simulado objetivo com 120 questões comentadas (o modo prova sorteia 60, com cronômetro e nota por assunto)
+- GCC → assembly, decodificador de 32 bits (complemento de 2, IEEE-754, RISC-V) e mapa da memória
+- Vídeos em português por assunto, resumo de última hora e gabarito comentado em PDF
+
+### Engenharia de Requisitos
+Requisitos, casos de uso, UML, classes e estados.
+
+## Estrutura
+
+```
+index.html                 página inicial (calendário, contagem regressiva, ordem de estudo)
+sistemas-operacionais/     Sistemas Operacionais
+algebra/                   Álgebra para Computação
+arquitetura/               Arquitetura de Computadores
+requisitos/                Engenharia de Requisitos
+.nojekyll                  publica os arquivos como estão, sem Jekyll
+```
+
+Cada matéria é um site estático independente (HTML, CSS e JS num arquivo só), com um link "← Matérias" de volta para a página inicial.
+
+## Rodar localmente
+
+```
+python -m http.server 8000
+```
+
+E abrir http://localhost:8000/ (servir a partir da raiz para os links relativos funcionarem).
