@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Programação · Estudos UVV</title>
+<meta name="description" content="Laboratório de Programação: resumo do 1º e 2º bimestre (Python, listas, Pandas e NumPy), simulados de marcar X e provas resolvidas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230369a1'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ELP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="../assets/plataforma.js"></script>
+<link rel="stylesheet" href="../assets/plataforma.css">
+<style>
+/* Só o que é específico deste curso. Usa os tokens de ../assets/plataforma.css. */
+html[data-theme=dark] body{--course-soft:#132c3d !important}
+.ico-sun{display:none}
+html[data-theme=dark] .ico-sun{display:block}
+html[data-theme=dark] .ico-moon{display:none}
+.sb-group{padding:16px 20px 6px;font-size:.8125rem;font-weight:600;color:var(--text-3)}
+.sidebar-foot{padding:16px 20px 0;font-size:.8125rem;color:var(--text-3)}
+.sec-title{font-size:1.25rem;line-height:1.3;margin:40px 0 14px}
+.cards-2{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.go-card{display:block;padding:20px;color:inherit;text-decoration:none}
+.go-card:hover{text-decoration:none;border-color:var(--course)}
+.go-card h3{margin:0 0 6px;font-size:1.0625rem}
+.go-card p{margin:0;color:var(--text-2);font-size:.9375rem}
+.go-card .meta{margin-top:10px;font-size:.8125rem;color:var(--text-3)}
+.q-text pre,.answer-body pre{margin:10px 0}
+.option code{font-size:.875em;white-space:normal;overflow-wrap:anywhere}
+.option>span:last-child{min-width:0;overflow-wrap:anywhere}
+.feedback code{overflow-wrap:anywhere}
+.sim-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
+.sim-bar .stat-line{font-size:.9375rem;color:var(--text-2)}
+.sim-bar .stat-line b{color:var(--text)}
+.score{font-size:1.75rem;font-weight:700;line-height:1}
+.src{font-size:.75rem;font-weight:600;color:var(--course);background:var(--course-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.crit{width:100%}
+.crit td:last-child,.crit th:last-child{text-align:right;white-space:nowrap}
+.version-title{margin:36px 0 6px;font-size:1.125rem}
+.lesson h2{scroll-margin-top:80px}
+</style>
+</head>
+<body style="--course:#0369a1;--course-soft:#e0f2fe">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <button class="icon-btn menu-toggle" data-action="menu" aria-label="Conteúdo do curso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="logo" href="../"><span class="logo-mark">E</span><span>Estudos UVV</span></a>
+  <span class="course-name">Laboratório de Programação</span>
+  <span class="spacer"></span>
+  <span class="exam-chip">Prova <b>sem data</b></span>
+  <button class="icon-btn" data-action="tema" aria-label="Alternar tema claro/escuro"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</header>
+<div class="course">
+  <aside class="sidebar" id="sidebar" aria-label="Conteúdo do curso"></aside>
+  <div class="sidebar-backdrop" data-action="menu"></div>
+  <main class="main" id="conteudo"><div class="main-inner" id="view"></div></main>
+</div>
+
+<script>
+'use strict';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// `trecho` vira <code>; o resto é escapado
+const inl = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const pre = s => '<pre><code>' + esc(s.replace(/^\n/, '').replace(/\s+$/, '')) + '</code></pre>';
+const LS = {
+  get(k) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+
+/* ============================ RESUMOS ============================ */
+const RESUMO1 = `
+<h2 id="r1-formato">Como é a prova</h2>
+<ul>
+<li>Feita no Jupyter Notebook (.ipynb): uma célula por questão, com a <b>função</b> numa célula e a <b>leitura/menu</b> em outra.</li>
+<li>1º bimestre: Q1 objetiva (0,5) + três questões de código (2,0 · 2,0 · 2,5) = 7,0.</li>
+<li>Cada questão de código é corrigida <b>por partes</b>. Código que não roda ainda ganha ponto pelo que está certo, mas cada parte tem que existir:</li>
+</ul>
+<div class="table-wrap"><table class="crit"><tr><th>Parte avaliada</th><th>Peso típico</th></tr>
+<tr><td>Função: protótipo (<code>def nome(param):</code>) e variáveis</td><td>0,3</td></tr>
+<tr><td>Função: lógica (seleção, repetição, cálculo) e <code>return</code></td><td>0,7</td></tr>
+<tr><td>Leitura e tratamento modularizados (função que lê e valida)</td><td>0,5</td></tr>
+<tr><td>Programa: menu e leitura</td><td>0,3</td></tr>
+<tr><td>Programa: erro e exceção (<code>try/except</code>)</td><td>0,2</td></tr>
+<tr><td>Programa: uso da função e exibição do resultado</td><td>0,5</td></tr>
+</table></div>
+<div class="callout exam"><p class="callout-title">Onde se perde ponto</p><p>Sem <code>return</code>, sem chamar a função, <code>case</code> fora de <code>match</code>, nome com espaço (<code>ponto extra</code>), decimal com vírgula (<code>6,25</code>), comparar <code>input()</code> (texto) com número, e <code>try</code> sem <code>except</code>. Escreva sempre as seis partes, mesmo que a lógica fique incompleta.</p></div>
+
+<h2 id="r1-entrada">Entrada, tipos e saída</h2>
+<ul>
+<li><code>input()</code> <b>sempre devolve texto</b> (str). Converta: <code>int(input())</code>, <code>float(input())</code>.</li>
+<li>Decimal em Python usa <b>ponto</b>: <code>6.25</code>. <code>6,25</code> cria uma tupla <code>(6, 25)</code>.</li>
+<li>Nome de variável: letras, números e <code>_</code>, sem espaço, sem começar com número: <code>ponto_extra</code>, <code>pf</code>.</li>
+<li>Saída formatada: <code>print(f"TMB: {tmb:.2f}")</code> (2 casas).</li>
+<li>Texto: <code>.strip()</code> tira espaços das pontas, <code>.upper()</code> põe em maiúsculas.</li>
+</ul>
+${pre(`
+sexo = input("Sexo (M/F): ").strip().upper()
+massa = float(input("Massa (kg): "))
+print(f"Massa lida: {massa:.1f} kg")`)}
+
+<h2 id="r1-op">Operadores</h2>
+<ul>
+<li><code>/</code> divisão real · <code>//</code> divisão inteira · <code>%</code> resto · <code>**</code> potência.</li>
+<li>"d divide n" = <code>n % d == 0</code>. Par = <code>n % 2 == 0</code>.</li>
+<li>Comparação <code>==</code> (atribuição é <code>=</code>). Lógicos: <code>and</code>, <code>or</code>, <code>not</code>.</li>
+<li>Dividir por zero (<code>n // 0</code>, <code>n % 0</code>) gera <code>ZeroDivisionError</code>.</li>
+</ul>
+
+<h2 id="r1-sel">Seleção: if/elif/else e match/case</h2>
+${pre(`
+if sexo == "M":          # "M" entre aspas: é texto
+    tmb = tmb + 5
+elif sexo == "F":
+    tmb = tmb - 161
+else:
+    print("Sexo inválido")
+
+match opcao:             # case só existe dentro de match
+    case 1:
+        print("cadastrar")
+    case 0:
+        print("sair")
+    case _:              # qualquer outro valor
+        print("opção inválida")`)}
+
+<h2 id="r1-rep">Repetição</h2>
+<ul>
+<li><code>for i in range(100):</code> repete <b>100</b> vezes (i = 0 a 99). <code>range(a, b)</code> vai de a até b−1. <code>range(10, 51, 2)</code> = 10, 12, …, 50.</li>
+<li><code>while True:</code> repete até um <code>break</code>. É o padrão do menu.</li>
+<li><code>while i &lt; 100:</code> precisa de <code>i = i + 1</code> dentro, senão o laço não termina.</li>
+<li><code>sum(range(10, 51, 2))</code> soma os pares de 10 a 50 (= 630).</li>
+</ul>
+
+<h2 id="r1-func">Funções</h2>
+${pre(`
+def numero_primo(n):        # protótipo: só o nome do parâmetro
+    if n < 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:      # achou divisor: não é primo
+            return False
+    return True             # nenhum divisor
+
+print(numero_primo(7))      # chama com () e argumento -> True`)}
+<ul>
+<li>Validação vai <b>dentro</b> da função ou na leitura. <code>def f(n &gt;= 1):</code> é erro de sintaxe.</li>
+<li>Função sem <code>return</code> devolve <code>None</code>.</li>
+<li><code>print(numero_primo)</code> sem parênteses mostra o objeto da função e não o resultado.</li>
+</ul>
+
+<h2 id="r1-try">Tratamento de erro (try/except)</h2>
+${pre(`
+def ler_inteiro(msg):              # leitura modularizada
+    while True:
+        try:
+            return int(input(msg))
+        except ValueError:         # digitou texto onde era número
+            print("Digite um número inteiro.")`)}
+<ul>
+<li><code>int("abc")</code> e <code>float("abc")</code> → <code>ValueError</code>.</li>
+<li>Usar variável que não existe → <code>NameError</code>. Comparar texto com número usando <code>&gt;</code> → <code>TypeError</code>.</li>
+<li><code>try:</code> sem <code>except</code> (ou <code>finally</code>) é erro de sintaxe. O <code>except</code> fica na mesma indentação do <code>try</code>.</li>
+</ul>
+
+<h2 id="r1-menu">Menu: o esqueleto que vale ponto</h2>
+${pre(`
+while True:
+    print("1 - Testar número")
+    print("Qualquer outra tecla - Sair")
+    opcao = input("Opção: ")
+    if opcao != "1":
+        print("Programa encerrado.")
+        break
+    try:
+        n = int(input("Número: "))
+        if numero_primo(n):
+            print(f"{n} é primo")
+        else:
+            print(f"{n} não é primo")
+    except ValueError:
+        print("Valor inválido")`)}
+`;
+
+const RESUMO2 = `
+<h2 id="r2-formato">Como é a prova</h2>
+<ul>
+<li>Q1: objetiva de <b>afirmações sobre NumPy</b> (marcar quais são verdadeiras). Cai <code>np.argsort</code> e máscara booleana.</li>
+<li>Q2: <b>lista + menu + função de leitura</b> (cadastrar, consultar posição, retirar por posição ou remover por nome).</li>
+<li>Q3: <b>Pandas</b> carregando o CSV numa lista de listas e respondendo A, B e C só com listas.</li>
+<li>Q4: <b>NumPy</b> com <code>dataset.npy</code>: total de uma coluna calculada, média com máscara, seleção pelo máximo ou mínimo.</li>
+</ul>
+<div class="callout exam"><p class="callout-title">Regras que a prova cobra</p><ul>
+<li>Nas questões de lista, <b>sem tuplas</b>: nada de <code>enumerate</code> nem <code>in ("MODA", "BELEZA")</code>. Use <code>== ... or == ...</code>. No NumPy, <code>enumerate</code> pode.</li>
+<li>Empate: <code>.index()</code> devolve a <b>primeira</b> ocorrência.</li>
+<li>Texto igual ao arquivo: <code>"NÃO"</code> com til, <code>"SIM"</code> maiúsculo.</li>
+</ul></div>
+
+<h2 id="r2-listas">Listas</h2>
+<div class="table-wrap"><table>
+<tr><th>Operação</th><th>O que faz</th></tr>
+<tr><td><code>lista.append(x)</code></td><td>põe x no fim</td></tr>
+<tr><td><code>x in lista</code></td><td>True se x está na lista</td></tr>
+<tr><td><code>lista.index(x)</code></td><td>índice da 1ª ocorrência (erro <code>ValueError</code> se não existe). Posição "humana" = <code>index + 1</code></td></tr>
+<tr><td><code>lista.pop(i)</code></td><td>remove pelo <b>índice</b> e devolve o item. Posição p do usuário → <code>pop(p - 1)</code></td></tr>
+<tr><td><code>lista.remove(x)</code></td><td>remove pelo <b>valor</b> (1ª ocorrência)</td></tr>
+<tr><td><code>len, max, min, sum</code></td><td>tamanho, maior, menor, soma</td></tr>
+</table></div>
+${pre(`
+def ler_nome():
+    while True:
+        nome = input("Nome: ").strip()
+        if len(nome) >= 5:
+            return nome
+        print("Digite pelo menos 5 caracteres.")
+
+itens = []
+while True:
+    print("0 - Cadastrar | 1 - Consultar | outra - Encerrar")
+    try:
+        opcao = int(input("Opção: "))
+    except ValueError:
+        print("Programa encerrado.")
+        break
+    if opcao == 0:
+        itens.append(ler_nome())
+    elif opcao == 1:
+        nome = ler_nome()
+        if nome in itens:
+            print(f"Posição {itens.index(nome) + 1}")
+        else:
+            print("Ausente")
+    else:
+        print("Programa encerrado.")
+        break`)}
+<ul>
+<li>Código alfanumérico sem espaço: <code>codigo.isalnum()</code> (letras e números; espaço e hífen reprovam).</li>
+<li>Exigir try/except <b>dentro</b> da função de leitura: <code>if len(nome) &lt; 5: raise ValueError</code> e trate no <code>except</code>.</li>
+</ul>
+
+<h2 id="r2-pandas">Pandas → lista de listas</h2>
+${pre(`
+import pandas as pd
+tabela = pd.read_csv("tabela.csv").values.tolist()   # ponto, values com s, tolist()
+
+PLANO = 1; FRETES = 2; ISENCAO = 4                   # constantes = número da coluna
+
+total = len(tabela)
+com = len([l for l in tabela if l[ISENCAO] == "SIM"])
+print(f"Com isenção: {com} ({com / total * 100:.2f}%)")
+
+fretes = [l[FRETES] for l in tabela]
+print("Maior na posição", fretes.index(max(fretes)) + 1)
+
+vip = [l for l in tabela if l[PLANO] == "VIP" and l[FRETES] >= 4000]
+media = sum([l[FRETES] for l in vip]) / len(vip)`)}
+<ul>
+<li>Cada linha do CSV vira uma lista; <code>l[2]</code> é a 3ª coluna.</li>
+<li>Filtrar = list comprehension com <code>if</code>. Contar = <code>len(...)</code>. Média = <code>sum / len</code>. Amplitude = <code>max − min</code>.</li>
+<li>Lista vazia: <code>max([])</code> dá <code>ValueError</code> e a média divide por zero.</li>
+</ul>
+
+<h2 id="r2-numpy">NumPy</h2>
+${pre(`
+import numpy as np
+dataset = np.load("dataset.npy")
+CODIGO = 0; TARIFA = 1; DESCONTO = 2; TELEMEDICAO = 4
+
+col = dataset[:, TARIFA]                  # coluna inteira
+linha = dataset[3]                        # 4ª linha inteira
+
+descontos = dataset[:, TARIFA] * 1000 * dataset[:, DESCONTO] / 100   # elemento a elemento
+print(f"Total: R$ {descontos.sum():.2f}")
+
+mascara = dataset[:, TELEMEDICAO] == 1   # vetor de True/False
+com_tele = dataset[mascara]              # só as LINHAS com True (todas as colunas)
+print(com_tele[:, TARIFA].mean())
+
+ref = 0.99 * com_tele[:, TARIFA].max()
+sel = com_tele[com_tele[:, TARIFA] > ref]
+for i, l in enumerate(sel, start=1):
+    print(f"{i}. Código {int(l[CODIGO])}")
+
+ordem = np.argsort(col)                   # ÍNDICES em ordem CRESCENTE
+cinco_menores = dataset[ordem[:5]]
+decrescente = dataset[ordem[::-1], TARIFA]`)}
+<ul>
+<li><code>dataset[mascara]</code> → linhas completas. <code>dataset[mascara, COL]</code> → só aquela coluna das linhas filtradas.</li>
+<li><code>np.argsort</code> devolve índices, não valores, e sempre em ordem <b>crescente</b>. Para decrescente: <code>ordem[::-1]</code>.</li>
+<li><code>.sum() .mean() .max() .min()</code> funcionam direto na coluna.</li>
+</ul>
+`;
+
+/* ============================ SIMULADOS ============================
+   Cada questão: {b: prova de origem, q: enunciado, c: código opcional,
+   o: [CORRETA, errada, errada, errada], e: explicação}.
+   As alternativas são embaralhadas com semente fixa (sempre a mesma ordem). */
+const SIM1 = [
+{b: '1º bim · Q2 (TMB)', q: 'A fórmula da TMB usa 6,25 × altura. Como isso deve ser escrito em Python?',
+ o: ['`6.25 * altura`', '`6,25 * altura`', '`6.25altura`', '`6,25(altura)`'],
+ e: 'Decimal em Python usa ponto. Com vírgula, `6,25 * altura` vira a tupla `(6, 25*altura)` e a conta sai errada. Foi um dos descontos reais da Q2.'},
+{b: '1º bim · Q2 (TMB)', q: 'O programa precisa calcular a TMB de exatamente 100 pessoas. Qual laço faz isso?',
+ o: ['`for i in range(100):`', '`for i in range(1, 100):`', '`for i in range(0, 101):`', '`while i < 100:` sem alterar `i` dentro do laço'],
+ e: '`range(100)` gera 0 a 99 = 100 voltas. `range(1, 100)` dá 99, `range(0, 101)` dá 101 e o `while` sem incremento nunca termina.'},
+{b: '1º bim · Q2 (TMB)', q: 'O usuário digita <code>abc</code> na leitura abaixo. Qual exceção ocorre?', c: 'massa = float(input("Massa: "))',
+ o: ['`ValueError`', '`TypeError`', '`NameError`', '`ZeroDivisionError`'],
+ e: 'Converter um texto que não é número com `float()` ou `int()` gera `ValueError`, e é ela que o `except` deve tratar.'},
+{b: '1º bim · Q2 (TMB)', q: 'O que acontece ao executar o trecho, se nenhuma variável <code>M</code> foi criada?', c: 'sexo = input("Sexo: ")\nif sexo == M:\n    tmb = tmb + 5',
+ o: ['`NameError`, porque `M` sem aspas é tratado como nome de variável', 'Funciona, pois Python entende `M` como texto', '`ValueError` na leitura do sexo', 'O `if` é sempre falso, sem erro'],
+ e: 'Texto precisa de aspas: `sexo == "M"`. Sem aspas, Python procura uma variável chamada M e dá `NameError`.'},
+{b: '1º bim · Q3 (primo)', q: 'Qual é o protótipo correto da função que recebe um número?',
+ o: ['`def numero_primo(numero):`', '`def numero_primo(numero >= 1):`', '`def numero_primo(int numero):`', '`numero_primo(numero) = def:`'],
+ e: 'No protótipo vai só o nome do parâmetro. A condição `numero >= 1` vai dentro da função ou na leitura. `def f(numero >= 1)` é erro de sintaxe e custou ponto na prova.'},
+{b: '1º bim · Q3 (primo)', q: 'Qual expressão testa se <code>d</code> é divisor de <code>n</code>?',
+ o: ['`n % d == 0`', '`n // d == 0`', '`n / d == 0`', '`n % d == 1`'],
+ e: '`%` é o resto da divisão; resto zero significa que d divide n. `//` é divisão inteira e só dá 0 quando d > n.'},
+{b: '1º bim · Q3 (primo)', q: 'O que acontece ao executar <code>numero // 0</code>?',
+ o: ['`ZeroDivisionError`', 'Resultado 0', 'Resultado infinito', '`ValueError`'],
+ e: 'Dividir (ou tirar resto) por zero gera `ZeroDivisionError`. O laço de divisores começa em 2: `range(2, n)`.'},
+{b: '1º bim · Q3 (primo)', q: 'Com a função abaixo, quais são os resultados de <code>numero_primo(1)</code>, <code>numero_primo(9)</code> e <code>numero_primo(7)</code>?',
+ c: 'def numero_primo(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True',
+ o: ['False, False, True', 'True, False, True', 'False, True, True', 'True, True, True'],
+ e: '1 não é primo (n < 2). 9 tem divisor 3. 7 não tem divisor entre 2 e 6, então chega ao `return True`.'},
+{b: '1º bim · Q3 (primo)', q: 'O que o trecho mostra na tela?', c: 'n = 7\nprint(numero_primo)',
+ o: ['Algo como `<function numero_primo at 0x...>`, porque a função não foi chamada', '`True`', '`7`', 'Erro de sintaxe'],
+ e: 'Sem parênteses é só o objeto da função. O certo é `print(numero_primo(n))`. "Uso e exibição" vale 0,5 e foi zerado por isso.'},
+{b: '1º bim · Q3 (menu)', q: 'O usuário digita 1. Por que a comparação abaixo dá <code>False</code>?', c: 'opcao = input("Opção: ")\nif opcao == 1:\n    print("testar")',
+ o: ['`input()` devolve o texto `"1"`, e `"1"` é diferente do número `1`', 'Porque `==` não compara números', 'Porque falta `else`', 'Porque `input` devolve `None`'],
+ e: 'Ou converta (`int(input())`) ou compare com texto (`opcao == "1"`).'},
+{b: '1º bim · Q3 (menu)', q: 'O que acontece ao executar o trecho, com <code>numero</code> vindo direto do <code>input()</code>?', c: 'numero = input("Número: ")\nif numero > 1:\n    print("ok")',
+ o: ['`TypeError`: não dá para comparar str com int usando `>`', 'Funciona normalmente', '`ValueError`', '`NameError`'],
+ e: '`>` entre texto e número não é permitido em Python 3. Converta antes: `numero = int(input(...))`.'},
+{b: '1º bim · Q3/Q4 (menu)', q: 'Sobre <code>match</code>/<code>case</code>, qual afirmação é correta?',
+ o: ['`case` só pode aparecer dentro de um bloco `match valor:`', '`case` pode ser usado sozinho dentro de um `while`', '`case` substitui o `try`', '`case _:` significa "valor igual a zero"'],
+ e: 'Na prova apareceu `case 1:` solto dentro do `while`, o que é erro de sintaxe. `case _:` é o "qualquer outro valor".'},
+{b: '1º bim · Q3/Q4 (menu)', q: 'Em um menu com <code>while True:</code>, qual comando encerra o laço quando o usuário escolhe sair?',
+ o: ['`break`', '`continue`', '`pass`', '`exit` sem parênteses'],
+ e: '`break` sai do laço. `continue` volta ao início da repetição e `pass` não faz nada.'},
+{b: '1º bim · Q4 (myGame)', q: 'Qual linha é um nome de variável válido?',
+ o: ['`ponto_extra = 10`', '`ponto extra = 10`', '`2ponto = 10`', '`ponto-extra = 10`'],
+ e: 'Nomes não podem ter espaço nem hífen e não começam com número. O nome `ponto extra` custou ponto na Q4.'},
+{b: '1º bim · Q4 (myGame)', q: 'Uma função calcula <code>PT</code> mas não tem <code>return</code>. O que <code>x = myGame(1)</code> guarda em <code>x</code>?',
+ o: ['`None`', 'O valor de `PT`', '`0`', 'Dá erro de sintaxe'],
+ e: 'Sem `return`, a função devolve `None`. A parte "lógica e retorno" da correção exige `return PT`.'},
+{b: '1º bim · Q4 (myGame)', q: 'Qual expressão soma os pares de 10 até 50 (inclusive)?',
+ o: ['`sum(range(10, 51, 2))`', '`sum(range(10, 50, 2))`', '`sum(range(10, 51))`', '`sum(10, 50, 2)`'],
+ e: '`range` não inclui o fim, então é 51 para pegar o 50. O passo 2 pega só os pares. Resultado: 630. Escrever `10 + 12 + … + 50` na mão também funciona, mas `range` é o que a prova espera.'},
+{b: '1º bim · Q2/Q3', q: 'Qual estrutura de tratamento de erro é válida?',
+ o: ['`try:` com o bloco e depois `except ValueError:` na mesma indentação do `try`', '`try:` sozinho, sem `except`', '`except:` antes do `try:`', '`try` dentro do `print`'],
+ e: '`try` exige `except` (ou `finally`) logo depois, alinhado com ele. Faltou `except` na Q2 da prova.'},
+{b: '1º bim · critério de correção', q: 'Seu código não roda por um erro de sintaxe, mas tem o <code>def</code>, a lógica e o menu. Segundo o critério usado, o que acontece?',
+ o: ['Ganha nota parcial pelas partes certas (protótipo, lógica, menu, try, uso)', 'Fica com zero, porque só vale código que executa', 'Ganha a nota toda', 'Só a Q1 é corrigida'],
+ e: 'A correção é fracionada por critério e não exige execução integral. Por isso vale escrever todas as partes, mesmo incompletas.'}
+];
+
+const SIM2 = [
+{b: '2º bim · V1 Q1', q: 'Com <code>ordem = np.argsort(estoque[:, CUSTO])</code>, o que <code>estoque[ordem, CUSTO]</code> devolve?',
+ o: ['Os custos do menor para o maior', 'Os custos do maior para o menor', 'Os índices dos custos', 'Só o menor custo'],
+ e: '`argsort` dá os índices em ordem crescente; usando esses índices, os custos saem do menor para o maior. A afirmação IV da prova (dizia "maior para menor") era a falsa.'},
+{b: '2º bim · V1 Q1', q: 'Como listar os custos do <b>maior para o menor</b> usando o mesmo <code>ordem</code>?',
+ o: ['`estoque[ordem[::-1], CUSTO]`', '`estoque[ordem, CUSTO].reverse`', '`estoque[-ordem, CUSTO]`', '`np.argsort(estoque, desc=True)`'],
+ e: '`[::-1]` inverte o vetor de índices, que passa a ir do maior para o menor.'},
+{b: '2º bim · V1/V2 Q1', q: 'O que <code>np.argsort(v)</code> retorna?',
+ o: ['Os índices que colocariam `v` em ordem crescente', 'O vetor `v` já ordenado', 'O índice do maior valor', 'Os valores em ordem decrescente'],
+ e: 'É a armadilha da Q1: argsort devolve posições, não valores, e sempre na ordem crescente.'},
+{b: '2º bim · V2 Q1', q: 'O que <code>entregas[entregas[:, NO_PRAZO] == 0]</code> retorna?',
+ o: ['As linhas completas (todas as colunas) das entregas fora do prazo', 'Só a coluna FRETE das entregas fora do prazo', 'A quantidade de entregas fora do prazo', 'Um vetor de True/False'],
+ e: 'A máscara filtra linhas e mantém todas as colunas. A afirmação II da prova dizia que retornava só os fretes e era a falsa.'},
+{b: '2º bim · V2 Q1', q: 'Para obter <b>somente os fretes</b> das entregas fora do prazo, use:',
+ o: ['`entregas[entregas[:, NO_PRAZO] == 0, FRETE]`', '`entregas[FRETE][NO_PRAZO == 0]`', '`entregas[:, FRETE] == 0`', '`entregas[NO_PRAZO == 0]`'],
+ e: 'Máscara na posição das linhas e índice da coluna depois da vírgula.'},
+{b: '2º bim · Q4 (NumPy)', q: 'O que <code>dataset[:, 1]</code> seleciona?',
+ o: ['A coluna 1 inteira (todas as linhas)', 'A linha 1 inteira', 'Só o elemento [1][1]', 'As colunas de 0 a 1'],
+ e: 'Antes da vírgula ficam as linhas (`:` = todas), depois da vírgula a coluna. `dataset[1]` seria a linha 1.'},
+{b: '2º bim · V1 Q4 (energia)', q: 'Qual linha calcula o total de descontos, em que o desconto de cada contrato é tarifa × 1000 × desconto%?',
+ o: ['`(dataset[:, TARIFA] * 1000 * dataset[:, DESCONTO] / 100).sum()`', '`dataset[TARIFA] * 1000 * dataset[DESCONTO] / 100`', '`sum(dataset) * 1000 / 100`', '`dataset[:, TARIFA].sum() * dataset[:, DESCONTO].sum() * 10`'],
+ e: 'As operações entre colunas são elemento a elemento; depois `.sum()` totaliza. A última opção multiplica as somas, o que é diferente da soma dos produtos.'},
+{b: '2º bim · V1 Q4 (energia)', q: 'Média da tarifa só dos contratos com telemedição (coluna = 1):',
+ o: ['`dataset[dataset[:, TELEMEDICAO] == 1][:, TARIFA].mean()`', '`dataset[:, TARIFA].mean() == 1`', '`dataset[TELEMEDICAO == 1].mean()`', '`np.mean(dataset[:, TELEMEDICAO])`'],
+ e: 'Primeiro filtra as linhas pela máscara, depois pega a coluna da tarifa e tira a média.'},
+{b: '2º bim · V1 Q4 (energia)', q: 'Selecionar os contratos com tarifa <b>acima de 99% da maior tarifa</b> (em <code>c</code>):',
+ o: ['`c[c[:, TARIFA] > 0.99 * c[:, TARIFA].max()]`', '`c[c[:, TARIFA].max() * 0.99]`', '`c[:, TARIFA] > 99`', '`c[np.argsort(c)[-1]]`'],
+ e: 'Calcula a referência (0,99 × máximo) e usa como máscara. A última opção pega só uma linha.'},
+{b: '2º bim · V3 Q4 (hospedagem)', q: 'Ofertas com diária até 5% acima da menor diária:',
+ o: ['`o[o[:, DIARIA] <= 1.05 * o[:, DIARIA].min()]`', '`o[o[:, DIARIA] >= 1.05 * o[:, DIARIA].min()]`', '`o[:, DIARIA].min() * 0.05`', '`o[o[:, DIARIA] <= 0.05]`'],
+ e: '"No máximo 5% acima do menor" = menor ou igual a 1,05 × mínimo.'},
+{b: '2º bim · V2 Q4 (Natal)', q: 'Como pegar as 5 cotações online de <b>menor preço</b>?',
+ o: ['`ordem = np.argsort(on[:, PRECO])` e depois `on[ordem[:5]]`', '`on[np.argsort(on[:, PRECO])[-5:]]`', '`np.sort(on)[:5]`', '`on[:5]`'],
+ e: 'argsort crescente: os 5 primeiros índices são os 5 menores. `[-5:]` daria os 5 maiores e `np.sort(on)` ordena cada linha separadamente.'},
+{b: '2º bim · Q3 (Pandas)', q: 'Qual linha carrega o CSV como lista de listas?',
+ o: ['`tabela = pd.read_csv("tabela.csv").values.tolist()`', '`tabela = pd.read_csv("tabela.csv").value.tolist()`', '`tabela = pd.read_csv("tabela.csv").values.tolist`', '`tabela = pd.readcsv("tabela.csv").values.tolist()`'],
+ e: 'Ponto em `read_csv`, `values` com s e `tolist()` com parênteses. Sem os parênteses, `tabela` vira o método e não a lista.'},
+{b: '2º bim · Q3 (Pandas)', q: 'O arquivo guarda <code>"NÃO"</code>. Por que a contagem abaixo dá 0?', c: 'sem = len([l for l in tabela if l[ISENCAO] == "NAO"])',
+ o: ['Porque "NAO" sem til é outro texto e nenhuma linha é igual a ele', 'Porque `len` não funciona em list comprehension', 'Porque falta `.values`', 'Porque `==` não compara textos'],
+ e: 'A comparação de texto é exata (acento e maiúsculas contam). Escreva igual ao arquivo.'},
+{b: '2º bim · V1 Q3 (fretes)', q: 'Como achar a <b>posição na tabela</b> (contando de 1) do maior TOTAL_FRETES_MES?',
+ o: ['`fretes.index(max(fretes)) + 1`', '`max(fretes) + 1`', '`fretes.index(max(fretes))`', '`len(fretes) - 1`'],
+ e: '`index` dá o índice (começa em 0) da primeira ocorrência, o que resolve empates; `+ 1` converte para posição.'},
+{b: '2º bim · V1 Q3 (fretes)', q: 'Clientes VIP com fretes ≥ 4000. Qual filtro está correto?',
+ o: ['`[l for l in tabela if l[PLANO] == "VIP" and l[FRETES] >= 4000]`', '`[l for l in tabela if l[PLANO] == "VIP" or l[FRETES] >= 4000]`', '`[l[PLANO] == "VIP" for l in tabela]`', '`tabela[PLANO == "VIP"]`'],
+ e: 'As duas condições juntas pedem `and`. A terceira opção gera uma lista de True/False e a quarta é sintaxe de NumPy, que não vale numa lista.'},
+{b: '2º bim · V2 Q3 (Black Friday)', q: 'Nas questões de lista a prova proíbe tuplas. Como filtrar MODA ou BELEZA?',
+ o: ['`l[CAT] == "MODA" or l[CAT] == "BELEZA"`', '`l[CAT] in ("MODA", "BELEZA")`', '`l[CAT] == ("MODA" or "BELEZA")`', '`l[CAT] == "MODA" and l[CAT] == "BELEZA"`'],
+ e: '`("MODA", "BELEZA")` é uma tupla. A terceira opção compara só com "MODA", e a quarta nunca é verdadeira.'},
+{b: '2º bim · V3 Q3 (academias)', q: 'Amplitude das mensalidades dos selecionados:',
+ o: ['`max(m) - min(m)`', '`max(m) + min(m) / 2`', '`sum(m) / len(m)`', '`len(m)`'],
+ e: 'Amplitude = maior − menor. `sum/len` é a média.'},
+{b: '2º bim · V2 Q2 (cupons)', q: 'A lista tem 4 cupons e o usuário pede para retirar a <b>posição 2</b>. Qual comando?',
+ o: ['`cupons.pop(1)`', '`cupons.pop(2)`', '`cupons.remove(2)`', '`del cupons`'],
+ e: 'Posição 2 é o índice 1 (posição − 1). `pop` remove pelo índice e devolve o item; `remove(2)` procuraria o valor 2.'},
+{b: '2º bim · V3 Q2 (campanhas)', q: 'Para remover uma campanha <b>pelo nome</b>, sem erro quando ela não existe:',
+ o: ['`if nome in campanhas: campanhas.remove(nome)`', '`campanhas.pop(nome)`', '`campanhas.remove(nome)` sem testar antes', '`campanhas.index(nome) - 1`'],
+ e: '`remove` apaga pelo valor, mas gera `ValueError` se o nome não está na lista; teste com `in` antes. `pop` espera um índice.'},
+{b: '2º bim · V2 Q2 (cupons)', q: 'O código exige "5 ou mais caracteres alfanuméricos, sem espaço" (<code>len(c) &gt;= 5 and c.isalnum()</code>). Qual código é aceito?',
+ o: ['`PROMO10`', '`PR10`', '`PROMO 10`', '`PROMO-10`'],
+ e: '`PR10` tem 4 caracteres; espaço e hífen não são alfanuméricos.'},
+{b: '2º bim · V1 Q2 (indicadores)', q: 'No menu, o usuário digita <code>x</code> em <code>opcao = int(input())</code> dentro de um <code>try</code>. O enunciado manda encerrar com entrada não inteira. O que vai no <code>except ValueError:</code>?',
+ o: ['Uma mensagem e `break`', '`continue`', '`opcao = 0`', 'Nada, o `int` aceita a letra'],
+ e: '`int("x")` gera `ValueError`; o `except` mostra a mensagem e sai do `while True` com `break`.'},
+{b: '2º bim · Q2 (listas)', q: 'Qual é a diferença entre <code>nome in lista</code> e <code>lista.index(nome)</code> quando o nome não existe?',
+ o: ['`in` devolve False; `index` gera `ValueError`', 'Os dois devolvem -1', 'Os dois geram erro', '`in` gera erro; `index` devolve None'],
+ e: 'Por isso o padrão é testar com `in` e só depois chamar `index`.'},
+{b: '2º bim · V3 Q2 (try na função)', q: 'A versão 3 exige try/except <b>dentro</b> da função de leitura. Como forçar o erro quando o nome tem menos de 5 caracteres?',
+ o: ['`if len(nome) < 5: raise ValueError`', '`if len(nome) < 5: return ValueError`', '`except len(nome) < 5:`', '`try len(nome) >= 5:`'],
+ e: '`raise` lança a exceção, que cai no `except ValueError` da própria função e repete a leitura.'},
+{b: '2º bim · Q3/Q4', q: 'Se nenhuma linha passar no filtro, o que acontece com <code>sum(v) / len(v)</code> e <code>max(v)</code>?',
+ o: ['`ZeroDivisionError` na média e `ValueError` no max', 'Os dois devolvem 0', 'Os dois devolvem None', 'Funciona normalmente'],
+ e: 'Lista vazia: `len` = 0 (divisão por zero) e `max([])` não tem o que comparar. Teste `if len(v) > 0` quando fizer sentido.'}
+];
+
+/* ============================ PROVAS RESOLVIDAS ============================ */
+const PROVAS1 = `
+<div class="callout"><p>O material do 1º bimestre traz a correção por critérios, não o enunciado completo. As respostas abaixo seguem o que cada critério pedia. Na Q4, confira os valores de ponto fixo e extra no enunciado.</p></div>
+<h2 id="p1-q2">Q2 · Taxa Metabólica Basal (2,0)</h2>
+<p class="muted">Critérios: leitura (0,4) · erro e exceção (0,2) · cálculo e exibição da TMB (1,4). Fórmula de Mifflin-St Jeor, a que usa 6,25: homem = 10·massa + 6,25·altura − 5·idade + 5; mulher = mesma conta − 161.</p>
+${pre(`
+def ler_numero(msg):
+    while True:
+        try:
+            v = float(input(msg))
+            if v > 0:
+                return v
+            print("Digite um valor maior que zero.")
+        except ValueError:
+            print("Valor inválido. Digite um número.")
+
+def ler_sexo():
+    while True:
+        s = input("Sexo (M/F): ").strip().upper()
+        if s == "M" or s == "F":
+            return s
+        print("Digite M ou F.")
+
+def tmb(sexo, massa, altura, idade):
+    base = 10 * massa + 6.25 * altura - 5 * idade
+    if sexo == "M":
+        return base + 5
+    return base - 161
+
+for i in range(100):
+    print(f"Pessoa {i + 1}")
+    sexo = ler_sexo()
+    massa = ler_numero("Massa (kg): ")
+    altura = ler_numero("Altura (cm): ")
+    idade = ler_numero("Idade (anos): ")
+    print(f"TMB: {tmb(sexo, massa, altura, idade):.2f} kcal/dia")`)}
+
+<h2 id="p1-q3">Q3 · Função número primo e menu (2,0)</h2>
+<p class="muted">Critérios: protótipo (0,3) · lógica e retorno (0,7) · menu e leitura (0,3) · erro e exceção (0,2) · uso e exibição (0,5).</p>
+${pre(`
+def numero_primo(numero):
+    if numero < 2:
+        return False
+    for d in range(2, numero):
+        if numero % d == 0:
+            return False
+    return True
+
+while True:
+    opcao = input("Digite 1 para testar um número ou outra tecla para sair: ")
+    if opcao != "1":
+        print("Programa encerrado.")
+        break
+    try:
+        numero = int(input("Número: "))
+        if numero < 1:
+            print("Digite um número maior ou igual a 1.")
+        elif numero_primo(numero):
+            print(f"{numero} é primo.")
+        else:
+            print(f"{numero} não é primo.")
+    except ValueError:
+        print("Você não digitou um número inteiro.")`)}
+
+<h2 id="p1-q4">Q4 · myGame e pontuação do jogador (2,5)</h2>
+<p class="muted">Critérios: protótipo (0,3) · seleção, repetição e cálculo com retorno de PT (0,7) · leitura modularizada da escolha (0,5) · menu cadastrar/sair (0,3) · try-except (0,2) · chamada e exibição (0,5).</p>
+${pre(`
+# Os valores abaixo seguem o rascunho da prova (ponto fixo + soma dos pontos extras).
+# Troque pelos números exatos do enunciado.
+def myGame(escolha):
+    if escolha == 1:
+        PT = 200 + sum(range(10, 51, 2))     # fixo + extras 10, 12, ..., 50
+    elif escolha == 2:
+        PT = 100 + sum(range(51, 100, 2))    # fixo + extras 51, 53, ...
+    else:
+        PT = 0
+    return PT
+
+def ler_escolha():                           # leitura modularizada
+    while True:
+        try:
+            e = int(input("Escolha (1 ou 2): "))
+            if e == 1 or e == 2:
+                return e
+            print("Escolha 1 ou 2.")
+        except ValueError:
+            print("Digite um número inteiro.")
+
+while True:
+    try:
+        opcao = int(input("1 - Cadastrar jogador | 0 - Sair: "))
+    except ValueError:
+        print("Opção inválida.")
+        continue
+    match opcao:
+        case 1:
+            nome = input("Nome do jogador: ")
+            pontos = myGame(ler_escolha())
+            print(f"{nome} fez {pontos} pontos.")
+        case 0:
+            print("Programa encerrado.")
+            break
+        case _:
+            print("Opção inválida.")`)}
+`;
+
+const V = (t, body) => `<h3 class="version-title">${t}</h3>${body}`;
+const PROVAS2 = `
+<div class="callout tip"><p>Os resultados numéricos dependem de <code>tabela.csv</code> e <code>dataset.npy</code>. Rode cada bloco no Jupyter para ver os valores.</p></div>
+<h2 id="p2-v1">Versão 1 · Estoque, indicadores, fretes e energia</h2>
+${V('Q1 · objetiva', '<p><b>Alternativa A (I, II, III e V).</b> A falsa é a IV: <code>estoque[ordem, CUSTO]</code> com <code>ordem = np.argsort(...)</code> organiza do <b>menor</b> para o maior. Decrescente: <code>estoque[ordem[::-1], CUSTO]</code>.</p>')}
+${V('Q2 · catálogo de indicadores', pre(`
+def ler_nome():
+    while True:
+        nome = input("Nome do indicador: ").strip()
+        if len(nome) >= 5:
+            return nome
+        print("Nome inválido. Digite pelo menos 5 caracteres.")
+
+indicadores = []
+while True:
+    print("0 - Cadastrar indicador")
+    print("1 - Consultar indicador")
+    print("Qualquer outra entrada - Encerrar")
+    try:
+        opcao = int(input("Opção: "))
+    except ValueError:
+        print("Entrada não inteira. Programa encerrado.")
+        break
+    if opcao == 0:
+        nome = ler_nome()
+        indicadores.append(nome)
+        print(f"Indicador '{nome}' cadastrado.")
+    elif opcao == 1:
+        nome = ler_nome()
+        if nome in indicadores:
+            posicao = indicadores.index(nome) + 1
+            print(f"O indicador '{nome}' está na posição {posicao}.")
+        else:
+            print(f"O indicador '{nome}' está ausente.")
+    else:
+        print("Programa encerrado.")
+        break`))}
+${V('Q3 · fretes (Pandas)', '<p class="muted">Colunas: 0 CODIGO, 1 PLANO, 2 TOTAL_FRETES_MES, 3 TOTAL_REMESSAS_MES, 4 ISENCAO_TAXA_COLETA.</p>' + pre(`
+import pandas as pd
+tabela = pd.read_csv("tabela.csv").values.tolist()
+PLANO = 1
+FRETES = 2
+ISENCAO = 4
+
+# Letra A
+total = len(tabela)
+com_isencao = len([linha for linha in tabela if linha[ISENCAO] == "SIM"])
+sem_isencao = len([linha for linha in tabela if linha[ISENCAO] == "NÃO"])
+print(f"Total de clientes: {total}")
+print(f"Com isenção: {com_isencao} ({com_isencao / total * 100:.2f}%)")
+print(f"Sem isenção: {sem_isencao} ({sem_isencao / total * 100:.2f}%)")
+
+# Letra B
+fretes = [linha[FRETES] for linha in tabela]
+indice_maior = fretes.index(max(fretes))
+print(f"Maior TOTAL_FRETES_MES está na posição {indice_maior + 1} da tabela.")
+
+# Letra C
+vip_selecionados = [linha for linha in tabela
+                    if linha[PLANO] == "VIP" and linha[FRETES] >= 4000]
+fretes_vip = [linha[FRETES] for linha in vip_selecionados]
+quantidade = len(vip_selecionados)
+media = sum(fretes_vip) / quantidade
+print(f"Clientes VIP selecionados: {quantidade}")
+print(f"Média do TOTAL_FRETES_MES: R$ {media:.2f}")`))}
+${V('Q4 · energia (NumPy)', pre(`
+import numpy as np
+dataset = np.load("dataset.npy")
+CODIGO = 0
+TARIFA = 1
+DESCONTO = 2
+TELEMEDICAO = 4
+
+# Letra A
+descontos = dataset[:, TARIFA] * 1000 * dataset[:, DESCONTO] / 100
+print(f"Total de descontos: R$ {descontos.sum():.2f}")
+
+# Letra B
+mascara = dataset[:, TELEMEDICAO] == 1
+contratos_telemedicao = dataset[mascara]
+media = contratos_telemedicao[:, TARIFA].mean()
+print(f"Tarifa média com telemedição: R$ {media:.4f}/kWh")
+
+# Letra C
+maior_tarifa = contratos_telemedicao[:, TARIFA].max()
+referencia = 0.99 * maior_tarifa
+selecionados = contratos_telemedicao[contratos_telemedicao[:, TARIFA] > referencia]
+for i, linha in enumerate(selecionados, start=1):
+    print(f"{i}. Código {int(linha[CODIGO])} - Tarifa R$ {linha[TARIFA]:.4f}/kWh")`))}
+
+<h2 id="p2-v2">Versão 2 · Entregas, cupons, Black Friday e Natal</h2>
+${V('Q1 · objetiva', '<p><b>Alternativa D (I, III, IV e V).</b> A falsa é a II: <code>entregas[entregas[:, NO_PRAZO] == 0]</code> devolve as <b>linhas completas</b> das entregas fora do prazo. Só os fretes: <code>entregas[entregas[:, NO_PRAZO] == 0, FRETE]</code>.</p>')}
+${V('Q2 · cupons', pre(`
+def ler_codigo():
+    while True:
+        codigo = input("Código do cupom: ").strip()
+        if len(codigo) >= 5 and codigo.isalnum():
+            return codigo
+        print("Código inválido. Use 5 ou mais caracteres alfanuméricos, sem espaços.")
+
+cupons = []
+while True:
+    print("0 - Cadastrar cupom")
+    print("1 - Retirar cupom pela posição")
+    print("Qualquer outra entrada - Encerrar")
+    try:
+        opcao = int(input("Opção: "))
+    except ValueError:
+        print("Programa encerrado.")
+        break
+    if opcao == 0:
+        codigo = ler_codigo()
+        cupons.append(codigo)
+        print(f"Cupom {codigo} cadastrado.")
+    elif opcao == 1:
+        if len(cupons) == 0:
+            print("A lista está vazia.")
+        else:
+            try:
+                posicao = int(input(f"Posição (1 a {len(cupons)}): "))
+                if 1 <= posicao <= len(cupons):
+                    retirado = cupons.pop(posicao - 1)
+                    print(f"Cupom retirado: {retirado}")
+                else:
+                    print("Posição inválida.")
+            except ValueError:
+                print("Posição inválida: digite um número inteiro.")
+    else:
+        print("Programa encerrado.")
+        break`))}
+${V('Q3 · Black Friday (Pandas)', pre(`
+import pandas as pd
+tabela = pd.read_csv("tabela.csv").values.tolist()
+CATEGORIA = 1
+PRECO_ORIGINAL = 2
+PRECO_OFERTA = 3
+FRETE_GRATIS = 4
+
+# Letra A
+moda_beleza = [linha for linha in tabela
+               if linha[CATEGORIA] == "MODA" or linha[CATEGORIA] == "BELEZA"]
+print(f"Produtos MODA ou BELEZA: {len(moda_beleza)}")
+moda_beleza_frete = [linha for linha in moda_beleza if linha[FRETE_GRATIS] == "SIM"]
+print(f"MODA ou BELEZA com frete grátis: {len(moda_beleza_frete)}")
+
+# Letra B
+frete_gratis = [linha for linha in tabela if linha[FRETE_GRATIS] == "SIM"]
+precos_oferta = [linha[PRECO_OFERTA] for linha in frete_gratis]
+print(f"Maior PRECO_OFERTA com frete grátis: R$ {max(precos_oferta):.2f}")
+
+# Letra C (desconto de pelo menos R$ 30,00; se o enunciado disser "no máximo", troque >= por <=)
+mini_ofertas = [linha for linha in tabela
+                if linha[PRECO_ORIGINAL] - linha[PRECO_OFERTA] >= 30]
+precos_mini = [linha[PRECO_OFERTA] for linha in mini_ofertas]
+print(f"Quantidade de mini ofertas: {len(mini_ofertas)}")
+print(f"Amplitude dos preços de oferta: R$ {max(precos_mini) - min(precos_mini):.2f}")`))}
+${V('Q4 · cotações de Natal (NumPy)', pre(`
+import numpy as np
+dataset = np.load("dataset.npy")
+CODIGO = 0
+PRECO = 1
+REFERENCIA = 2
+CANAL = 4
+
+# Letra A
+economia = dataset[:, REFERENCIA] - dataset[:, PRECO]
+print(f"Economia total: R$ {economia.sum():.2f}")
+
+# Letra B
+mascara = dataset[:, CANAL] == 1
+cotacoes_online = dataset[mascara]
+amplitude = cotacoes_online[:, PRECO].max() - cotacoes_online[:, PRECO].min()
+print(f"Amplitude dos preços online: R$ {amplitude:.2f}")
+
+# Letra C
+ordem = np.argsort(cotacoes_online[:, PRECO])
+cinco_menores = cotacoes_online[ordem[:5]]
+for i, linha in enumerate(cinco_menores, start=1):
+    print(f"{i}. Código {int(linha[CODIGO])} - R$ {linha[PRECO]:.2f}")`))}
+
+<h2 id="p2-v3">Versão 3 · Campanhas, academias e hospedagem</h2>
+${V('Q1 · objetiva', '<p class="muted">Não estava nas fotos. Ela segue o padrão das outras versões: afirmações sobre <code>argsort</code> e máscaras do NumPy.</p>')}
+${V('Q2 · campanhas (try/except dentro da função)', pre(`
+def ler_nome():
+    while True:
+        try:
+            nome = input("Nome da campanha: ").strip()
+            if len(nome) < 5:
+                raise ValueError
+            return nome
+        except ValueError:
+            print("Nome inválido. Digite 5 ou mais caracteres.")
+
+campanhas = []
+while True:
+    print("0 - Cadastrar campanha")
+    print("1 - Remover por nome")
+    print("Qualquer outra entrada - Encerrar")
+    try:
+        opcao = int(input("Opção: "))
+    except ValueError:
+        print("Programa encerrado.")
+        break
+    if opcao == 0:
+        nome = ler_nome()
+        campanhas.append(nome)
+        print(f"Campanha {nome} cadastrada.")
+    elif opcao == 1:
+        nome = ler_nome()
+        if nome in campanhas:
+            campanhas.remove(nome)
+            print(f"Campanha {nome} removida com sucesso.")
+        else:
+            print(f"A campanha {nome} não está na lista.")
+    else:
+        print("Programa encerrado.")
+        break`))}
+${V('Q3 · academias (Pandas)', pre(`
+import pandas as pd
+tabela = pd.read_csv("tabela.csv").values.tolist()
+PLANO = 1
+MENSALIDADE = 2
+ACESSOS = 3
+BOLSA = 4
+
+# Letra A
+total = len(tabela)
+com_bolsa = len([linha for linha in tabela if linha[BOLSA] == "SIM"])
+sem_bolsa = len([linha for linha in tabela if linha[BOLSA] == "NÃO"])
+print(f"Total de assinantes: {total}")
+print(f"Com bolsa: {com_bolsa} ({com_bolsa / total * 100:.2f}%)")
+print(f"Sem bolsa: {sem_bolsa} ({sem_bolsa / total * 100:.2f}%)")
+
+# Letra B
+acessos = [linha[ACESSOS] for linha in tabela]
+indice_menor = acessos.index(min(acessos))
+print(f"Menor ACESSOS_MES: índice {indice_menor} (posição {indice_menor + 1}) da tabela.")
+
+# Letra C
+plus_selecionados = [linha for linha in tabela
+                     if linha[PLANO] == "PLUS" and linha[ACESSOS] >= 12]
+mensalidades = [linha[MENSALIDADE] for linha in plus_selecionados]
+print(f"Assinantes PLUS com 12 ou mais acessos: {len(plus_selecionados)}")
+print(f"Amplitude das mensalidades: R$ {max(mensalidades) - min(mensalidades):.2f}")`))}
+${V('Q4 · hospedagem (NumPy)', pre(`
+import numpy as np
+dataset = np.load("dataset.npy")
+CODIGO = 0
+DIARIA = 1
+TAXA = 2
+CAFE = 4
+
+# Letra A
+taxas = 2 * dataset[:, DIARIA] * dataset[:, TAXA] / 100
+print(f"Total das taxas de serviço: R$ {taxas.sum():.2f}")
+
+# Letra B
+mascara = dataset[:, CAFE] == 1
+ofertas_cafe = dataset[mascara]
+print(f"Diária média com café incluso: R$ {ofertas_cafe[:, DIARIA].mean():.2f}")
+
+# Letra C
+menor_diaria = ofertas_cafe[:, DIARIA].min()
+referencia = 1.05 * menor_diaria
+selecionadas = ofertas_cafe[ofertas_cafe[:, DIARIA] <= referencia]
+for i, linha in enumerate(selecionadas, start=1):
+    print(f"{i}. Código {int(linha[CODIGO])} - Diária R$ {linha[DIARIA]:.2f}")`))}
+`;
+
+/* ============================ ROTAS ============================ */
+const SIMS = {
+  sim1: {t: 'Simulado de marcar X · 1º bimestre', d: 'Python básico: entrada, tipos, if, laços, funções, try/except e menu. Baseado na prova de 01/10 e nos descontos da correção.', q: SIM1},
+  sim2: {t: 'Simulado de marcar X · 2º bimestre', d: 'Listas, Pandas e NumPy. Baseado nas 3 versões da prova (objetivas e discursivas).', q: SIM2}
+};
+const PAGES = [
+  {id: '', t: 'Visão geral', g: 'Curso'},
+  {id: 'resumo1', t: 'Resumo · 1º bimestre', g: 'Resumo'},
+  {id: 'resumo2', t: 'Resumo · 2º bimestre', g: 'Resumo'},
+  {id: 'sim1', t: 'Simulado · 1º bimestre', g: 'Simulados de marcar X', n: SIM1.length},
+  {id: 'sim2', t: 'Simulado · 2º bimestre', g: 'Simulados de marcar X', n: SIM2.length},
+  {id: 'provas1', t: 'Prova 1º bimestre resolvida', g: 'Provas resolvidas'},
+  {id: 'provas2', t: 'Prova 2º bimestre · 3 versões', g: 'Provas resolvidas'}
+];
+const KEY = 'lab-v1';
+const state = LS.get(KEY) || {lidos: {}, sim: {}};
+state.lidos = state.lidos || {}; state.sim = state.sim || {};
+function salvar() {
+  LS.set(KEY, state);
+  const feitos = ['resumo1', 'resumo2'].filter(k => state.lidos[k]).length + ['sim1', 'sim2'].filter(k => state.sim[k] && state.sim[k].done).length;
+  LS.set('progresso:lab', {feitos, total: 4});
+}
+
+function sidebar(cur) {
+  let html = '<div class="sidebar-head"><h2>Laboratório de Programação</h2></div><nav class="course-nav">';
+  let g = null;
+  PAGES.forEach(p => {
+    if (p.g !== g) { g = p.g; html += `<div class="sb-group">${esc(g)}</div>`; }
+    const done = (state.lidos[p.id]) || (state.sim[p.id] && state.sim[p.id].done);
+    html += `<a href="#/${p.id}" class="${p.id === cur ? 'active' : ''}"${p.id === cur ? ' aria-current="page"' : ''}>${esc(p.t)}${p.n ? `<span class="count">${p.n}</span>` : done ? '<span class="count">✓</span>' : ''}</a>`;
+  });
+  html += '</nav><p class="sidebar-foot">O progresso fica salvo só neste navegador.</p>';
+  document.getElementById('sidebar').innerHTML = html;
+}
+
+function head(t, sub) {
+  return `<nav class="breadcrumb"><a href="../">Meus cursos</a><span>/</span><a href="#/">Laboratório de Programação</a></nav><h1 class="page-title">${t}</h1>${sub ? `<p class="page-sub">${sub}</p>` : ''}`;
+}
+
+function viewHome() {
+  const card = (href, t, d, meta) => `<a class="card go-card" href="${href}"><h3>${t}</h3><p>${d}</p>${meta ? `<div class="meta">${meta}</div>` : ''}</a>`;
+  const simMeta = id => { const s = state.sim[id]; return s && s.done ? `Última nota: ${s.score} de ${SIMS[id].q.length}` : SIMS[id].q.length + ' questões · correção automática'; };
+  return head('Laboratório de Programação', 'Python no Jupyter: 1º bimestre (lógica, funções, try/except, menu) e 2º bimestre (listas, Pandas e NumPy).') + `
+  <div class="callout exam"><p class="callout-title">Como estudar</p><p>1) Leia o resumo do bimestre. 2) Faça o simulado de marcar X; cada questão vem de uma questão ou de um erro real da prova. 3) Reescreva no Jupyter as respostas das provas resolvidas sem olhar.</p></div>
+  <h2 class="sec-title">Resumos diretos</h2>
+  <div class="cards-2">
+    ${card('#/resumo1', 'Resumo · 1º bimestre', 'Entrada e tipos, operadores, if/match, laços, funções, try/except e o esqueleto do menu.', 'Critérios de correção incluídos')}
+    ${card('#/resumo2', 'Resumo · 2º bimestre', 'Listas (append, index, pop, remove), Pandas para lista de listas e NumPy com máscaras e argsort.', 'Regras: sem tuplas, empate, acentos')}
+  </div>
+  <h2 class="sec-title">Simulados de marcar X</h2>
+  <div class="cards-2">
+    ${card('#/sim1', SIMS.sim1.t, SIMS.sim1.d, simMeta('sim1'))}
+    ${card('#/sim2', SIMS.sim2.t, SIMS.sim2.d, simMeta('sim2'))}
+  </div>
+  <h2 class="sec-title">Provas resolvidas</h2>
+  <div class="cards-2">
+    ${card('#/provas1', 'Prova do 1º bimestre', 'TMB, número primo com menu e myGame, com a resposta completa de cada critério.', '3 questões de código')}
+    ${card('#/provas2', 'Prova do 2º bimestre · 3 versões', 'Estoque/indicadores/fretes/energia, entregas/cupons/Black Friday/Natal, campanhas/academias/hospedagem.', '12 questões com código')}
+  </div>`;
+}
+
+// Embaralha as alternativas com semente fixa por questão
+function ordem(seed, n) {
+  let a = (seed * 2654435761) >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const idx = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+
+function viewSim(id) {
+  const S = SIMS[id], st = state.sim[id] || {ans: {}, done: false};
+  state.sim[id] = st;
+  const base = id === 'sim1' ? 100 : 200;
+  const qs = S.q.map((q, i) => {
+    const ord = ordem(base + i, q.o.length);
+    const opts = ord.map((oi, k) => {
+      let cls = 'option';
+      if (st.ans[i] === oi) cls += ' selected';
+      if (st.done && oi === 0) cls += ' correct';
+      if (st.done && st.ans[i] === oi && oi !== 0) cls += ' wrong';
+      return `<button type="button" class="${cls}" data-q="${i}" data-o="${oi}" ${st.done ? 'disabled' : ''} aria-pressed="${st.ans[i] === oi}"><span class="letter">${'ABCD'[k]}</span><span>${inl(q.o[oi])}</span></button>`;
+    }).join('');
+    let fb = '';
+    if (st.done) {
+      const ok = st.ans[i] === 0;
+      const certa = 'ABCD'[ord.indexOf(0)];
+      fb = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Acertou.' : st.ans[i] === undefined ? `Em branco. Resposta: ${certa}.` : `Errou. Resposta: ${certa}.`}</b> ${inl(q.e)}</div>`;
+    }
+    return `<article class="question" id="q${i + 1}"><div class="q-head"><span class="q-num">Questão ${i + 1}</span><span class="src">${esc(q.b)}</span></div><div class="q-text"><p>${q.q}</p>${q.c ? pre(q.c) : ''}</div><div class="options">${opts}</div>${fb}</article>`;
+  }).join('');
+  const resp = Object.keys(st.ans).length, n = S.q.length;
+  const bar = st.done
+    ? `<div><div class="score">${st.score}/${n}</div><div class="stat-line">${Math.round(100 * st.score / n)}% de acerto · confira a explicação embaixo de cada questão</div></div><button class="btn" id="simReset" type="button">Refazer</button>`
+    : `<div class="stat-line"><b>${resp}</b> de ${n} respondidas</div><button class="btn btn-primary" id="simEnd" type="button">Entregar e corrigir</button>`;
+  return head(S.t, S.d) + `<p class="muted">Marque uma alternativa por questão e entregue no fim para ver a nota e a explicação. As marcações ficam salvas neste navegador.</p>${qs}<div class="sim-bar" id="simBar">${bar}</div>`;
+}
+
+function bindSim(id) {
+  const st = state.sim[id], v = document.getElementById('view');
+  v.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => {
+    if (st.done) return;
+    const qi = +b.dataset.q, oi = +b.dataset.o;
+    st.ans[qi] = oi; salvar();
+    b.parentElement.querySelectorAll('.option').forEach(x => { const on = x === b; x.classList.toggle('selected', on); x.setAttribute('aria-pressed', on); });
+    const line = document.querySelector('#simBar .stat-line b'); if (line) line.textContent = Object.keys(st.ans).length;
+  }));
+  const end = document.getElementById('simEnd');
+  if (end) end.addEventListener('click', () => {
+    const n = SIMS[id].q.length, falta = n - Object.keys(st.ans).length;
+    if (falta && !confirm(`Faltam ${falta} questões. Entregar assim mesmo?`)) return;
+    st.done = true;
+    st.score = SIMS[id].q.filter((q, i) => st.ans[i] === 0).length;
+    salvar(); render(); window.scrollTo(0, 0);
+  });
+  const rs = document.getElementById('simReset');
+  if (rs) rs.addEventListener('click', () => { state.sim[id] = {ans: {}, done: false}; salvar(); render(); window.scrollTo(0, 0); });
+}
+
+function viewLesson(id) {
+  const map = {
+    resumo1: ['Resumo direto · 1º bimestre', 'Só o que cai: o que a correção cobra e a sintaxe que tirou ponto.', RESUMO1],
+    resumo2: ['Resumo direto · 2º bimestre', 'Listas, Pandas e NumPy no formato das 3 versões da prova.', RESUMO2],
+    provas1: ['Prova do 1º bimestre resolvida', 'Laboratório de Programação · 1º bimestre · prova de 01/10/2026.', PROVAS1],
+    provas2: ['Prova do 2º bimestre resolvida · 3 versões', 'Questão objetiva, lista com menu, Pandas e NumPy.', PROVAS2]
+  };
+  const [t, s, body] = map[id];
+  const next = {resumo1: ['#/sim1', 'Fazer o simulado do 1º bimestre'], resumo2: ['#/sim2', 'Fazer o simulado do 2º bimestre'], provas1: ['#/provas2', 'Ver a prova do 2º bimestre'], provas2: ['#/sim2', 'Fazer o simulado do 2º bimestre']}[id];
+  return head(t, s) + `<div class="lesson">${body}</div><div class="lesson-footer"><a class="btn btn-primary" href="${next[0]}">${next[1]} →</a></div>`;
+}
+
+function render() {
+  const id = (location.hash.replace(/^#\/?/, '') || '').split('?')[0];
+  const known = PAGES.some(p => p.id === id) ? id : '';
+  const v = document.getElementById('view');
+  if (SIMS[known]) { v.innerHTML = viewSim(known); bindSim(known); }
+  else if (known) { v.innerHTML = viewLesson(known); if (/^resumo/.test(known)) { state.lidos[known] = true; salvar(); } }
+  else v.innerHTML = viewHome();
+  v.querySelectorAll('pre').forEach(p => p.setAttribute('tabindex', '0'));
+  sidebar(known);
+  const p = PAGES.find(x => x.id === known);
+  document.title = (known ? p.t + ' · ' : '') + 'Laboratório de Programação · Estudos UVV';
+  if (document.body.classList.contains('sidebar-open') && window.Plataforma) Plataforma.abrirMenu(false);
+}
+let lastHash = null;
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>

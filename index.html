@@ -86,7 +86,7 @@
 <main>
   <section class="catalog-head" aria-labelledby="titulo">
     <h1 id="titulo">Meus cursos</h1>
-    <p class="lead" id="lead">4 cursos de revisão para as provas do fim do semestre.</p>
+    <p class="lead" id="lead">5 cursos de revisão para as provas do fim do semestre.</p>
 
     <div class="exams" aria-labelledby="t-provas">
       <div class="exams-head"><h2 id="t-provas">Próximas provas</h2><span id="hoje"></span></div>
@@ -137,6 +137,15 @@
           <div class="cc-foot"><span class="badge" data-exam-badge>Sem data</span><span class="go">Continuar →</span></div>
         </div>
       </a>
+      <a class="course-card" href="laboratorio/" data-id="lab" style="--course:#0369a1">
+        <div class="cover"><h3>Laboratório de Programação</h3></div>
+        <div class="cc-body">
+          <p class="cc-desc">Python no Jupyter: funções, try/except e menu (1º bim), listas, Pandas e NumPy (2º bim), com as provas resolvidas.</p>
+          <div class="cc-meta">2 resumos · 2 simulados de marcar X (42 questões) · 4 provas resolvidas</div>
+          <div class="cc-progress" data-progress hidden></div>
+          <div class="cc-foot"><span class="badge" data-exam-badge>Sem data</span><span class="go">Continuar →</span></div>
+        </div>
+      </a>
     </div>
   </section>
 </main>
@@ -150,7 +159,8 @@
     {id: 'so', curta: '02/12',  nome: 'Sistemas Operacionais', href: 'sistemas-operacionais/', cor: '#0f766e', data: '2026-12-02', quando: 'qua 02/12', nota: 'Prova'},
     {id: 'alg', curta: '07/12', nome: 'Álgebra para Computação', href: 'algebra/', cor: '#6d4fc2', data: '2026-12-07', quando: 'seg 07/12', nota: 'Prova discursiva · recuperação'},
     {id: 'arq', curta: '08–09/12', nome: 'Arquitetura de Computadores', href: 'arquitetura/', cor: '#b45309', data: '2026-12-08', quando: '08 ou 09/12', nota: 'Prova final · 10 questões discursivas (ter 08 ou qua 09)'},
-    {id: 'req', nome: 'Engenharia de Requisitos', href: 'requisitos/', cor: '#1d4ed8', data: null, quando: 'Sem data', nota: 'Data da prova ainda não definida'}
+    {id: 'req', nome: 'Engenharia de Requisitos', href: 'requisitos/', cor: '#1d4ed8', data: null, quando: 'Sem data', nota: 'Data da prova ainda não definida'},
+    {id: 'lab', nome: 'Laboratório de Programação', href: 'laboratorio/', cor: '#0369a1', data: null, quando: 'Sem data', nota: 'Data da prova ainda não definida'}
   ];
   var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
@@ -186,7 +196,7 @@
       '<a class="btn btn-sm" href="' + p.href + '" aria-label="Estudar ' + esc(p.nome) + '">Estudar</a>' +
       '</li>';
   }).join('');
-  if (futuras) document.getElementById('lead').textContent = '4 cursos de revisão · ' + futuras + (futuras === 1 ? ' prova marcada' : ' provas marcadas') + ' nos próximos dias.';
+  if (futuras) document.getElementById('lead').textContent = '5 cursos de revisão · ' + futuras + (futuras === 1 ? ' prova marcada' : ' provas marcadas') + ' nos próximos dias.';
 
   // Selo de prova no rodapé de cada cartão
   PROVAS.forEach(function (p) {
@@ -209,7 +219,8 @@
     so:  function () { return padrao('so') || (function () { var s = ler('so-prova-0212-v1'); return {feito: s ? conta(s.done) : 0, total: 16, un: 'módulos concluídos'}; })(); },
     alg: function () { return padrao('algebra'); },
     arq: function () { return padrao('arquitetura') || (function () { var s = ler('arq-final-v1'); return {feito: s ? conta(s.nota) : 0, total: 53, un: 'discursivas avaliadas'}; })(); },
-    req: function () { return padrao('requisitos') || {feito: conta(ler('req-mods')), total: 16, un: 'módulos estudados'}; }
+    req: function () { return padrao('requisitos') || {feito: conta(ler('req-mods')), total: 16, un: 'módulos estudados'}; },
+    lab: function () { var s = ler('progresso:lab'); return s && s.total ? {feito: +s.feitos || 0, total: +s.total, un: 'resumos e simulados'} : null; }
   };
   Object.keys(PROG).forEach(function (id) {
     var box = document.querySelector('.course-card[data-id="' + id + '"] [data-progress]');
