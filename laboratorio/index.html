@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laboratório de Programação · Estudos UVV</title>
-<meta name="description" content="Laboratório de Programação: resumo do 1º e 2º bimestre (Python, listas, Pandas e NumPy), simulados de marcar X e provas resolvidas.">
+<meta name="description" content="Laboratório de Programação: problemas de Python, listas, Pandas e NumPy com editor e correção automática no navegador, no estilo LeetCode.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230369a1'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='13' fill='white' text-anchor='middle'%3ELP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="../assets/plataforma.js"></script>
 <link rel="stylesheet" href="../assets/plataforma.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/matchbrackets.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/addon/edit/closebrackets.min.js"></script>
+<script src="problemas.js"></script>
+
 <style>
 /* Só o que é específico deste curso. Usa os tokens de ../assets/plataforma.css. */
 html[data-theme=dark] body{--course-soft:#132c3d !important}
@@ -25,18 +32,111 @@ html[data-theme=dark] .ico-moon{display:none}
 .go-card p{margin:0;color:var(--text-2);font-size:.9375rem}
 .go-card .meta{margin-top:10px;font-size:.8125rem;color:var(--text-3)}
 .q-text pre,.answer-body pre{margin:10px 0}
-.option code{font-size:.875em;white-space:normal;overflow-wrap:anywhere}
-.option>span:last-child{min-width:0;overflow-wrap:anywhere}
-.feedback code{overflow-wrap:anywhere}
-.sim-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg)}
-.sim-bar .stat-line{font-size:.9375rem;color:var(--text-2)}
-.sim-bar .stat-line b{color:var(--text)}
-.score{font-size:1.75rem;font-weight:700;line-height:1}
 .src{font-size:.75rem;font-weight:600;color:var(--course);background:var(--course-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
 .crit{width:100%}
 .crit td:last-child,.crit th:last-child{text-align:right;white-space:nowrap}
 .version-title{margin:36px 0 6px;font-size:1.125rem}
 .lesson h2{scroll-margin-top:80px}
+/* ---------- lista de problemas ---------- */
+.sb-dot{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--border-strong);margin-right:8px;flex:none;vertical-align:middle}
+.sb-dot.ok{background:#16a34a;border-color:#16a34a}
+.sb-dot.try{background:#f59e0b;border-color:#f59e0b}
+.lab-hero{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:20px 24px;margin:8px 0 8px}
+.lab-big{font-size:2.5rem;font-weight:800;line-height:1;color:var(--course)}
+.lab-big span{font-size:1.25rem;color:var(--text-3);font-weight:600}
+.lab-how ol{margin:6px 0 0;padding-left:20px;font-size:.9375rem;color:var(--text-2)}
+.lab-how li{margin:2px 0}
+.mod-block{margin-top:36px}
+.mod-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:10px}
+.mod-head h2{margin:2px 0 2px;font-size:1.25rem}
+.mod-head p{margin:0;font-size:.9375rem}
+.mod-bim{font-size:.75rem;font-weight:700;color:var(--course);text-transform:uppercase;letter-spacing:.04em}
+.mod-count{font-weight:700;color:var(--text-2);white-space:nowrap}
+.prob-table{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+.prob-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto 72px;gap:12px;align-items:center;padding:11px 16px;color:var(--text);text-decoration:none;border-top:1px solid var(--border)}
+.prob-row:first-child{border-top:0}
+.prob-row:nth-child(even){background:var(--surface-2)}
+.prob-row:hover{text-decoration:none;background:var(--course-soft)}
+.prob-row .pt{font-weight:600}
+.prob-row .ps{font-size:.8125rem;color:var(--text-3);white-space:nowrap}
+.st{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8125rem;font-weight:800;border:1.5px solid var(--border-strong);color:transparent}
+.st.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.st.try{border-color:#f59e0b;color:#f59e0b}
+.dif{font-size:.8125rem;font-weight:700;text-align:right}
+.dif.facil{color:#0f9d58}.dif.medio{color:#d97706}.dif.dificil{color:#dc2626}
+html[data-theme=dark] .dif.facil{color:#4ade80}html[data-theme=dark] .dif.medio{color:#fbbf24}html[data-theme=dark] .dif.dificil{color:#f87171}
+/* ---------- área de trabalho ---------- */
+@media (min-width:961px){
+  body.ws-mode .course{grid-template-columns:minmax(0,1fr)}
+  body.ws-mode .sidebar,body.ws-mode .sidebar-backdrop{display:none}
+  body.ws-mode .main{padding:12px 16px}
+  body.ws-mode .main-inner{max-width:none}
+  body.ws-mode .ws{height:calc(100vh - var(--topbar-h) - 24px)}
+  body.ws-mode .ws-left,body.ws-mode .ws-right{overflow:auto}
+  body.ws-mode .ws-right{display:flex;flex-direction:column}
+  body.ws-mode .ed-wrap{flex:1 1 55%;min-height:240px}
+  body.ws-mode .out{flex:1 1 45%;overflow:auto;min-height:140px}
+}
+body.ws-mode .main-inner{max-width:none}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}
+.ws-left,.ws-right{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg)}
+.ws-left{padding:16px 22px 28px}
+.ws-nav{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;font-weight:600}
+.ws-arrows a{display:inline-grid;place-items:center;width:30px;height:30px;border:1px solid var(--border);border-radius:8px;margin-left:6px;font-size:1.25rem;text-decoration:none;color:var(--text-2)}
+.ws-arrows a:hover{background:var(--surface-2)}
+.ws-title{font-size:1.375rem;margin:12px 0 8px;line-height:1.3}
+.ws-tags{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ws-tags .dif{text-align:left;padding:2px 10px;border-radius:999px;background:var(--surface-2)}
+.ws-pane{padding-top:4px}
+.ws-pane h4{margin:18px 0 8px}
+.case{border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin:8px 0;background:var(--surface-2)}
+.case-h{font-size:.8125rem;font-weight:700;color:var(--text-2);margin-bottom:4px}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:start;font-size:.875rem;margin:4px 0}
+.kv>span{color:var(--text-3);font-weight:600;padding-top:2px}
+.kv code{white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+.kv.diff code{background:#fee2e2;color:#991b1b}
+html[data-theme=dark] .kv.diff code{background:#4c1d1d;color:#fecaca}
+.ed-bar,.ed-actions{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border)}
+.ed-actions{border-bottom:0;border-top:1px solid var(--border)}
+.ed-bar .spacer,.ed-actions .spacer{flex:1}
+.ed-lang{font-size:.8125rem;font-weight:700;background:var(--surface-2);border-radius:6px;padding:3px 10px}
+.py-status{font-size:.8125rem;color:var(--text-3)}
+.py-status.ok::before{content:'●';color:#16a34a;margin-right:5px}
+.py-status.load::before{content:'●';color:#f59e0b;margin-right:5px}
+.py-status.bad{color:#dc2626}
+.ed-wrap{position:relative;min-height:320px;display:flex}
+.ed-wrap textarea{width:100%;min-height:320px;border:0;padding:12px;font:14px/1.55 var(--mono,ui-monospace,Consolas,monospace);background:var(--surface);color:var(--text);resize:vertical}
+.ed-wrap .CodeMirror{flex:1;height:auto;min-height:100%;font:14px/1.55 var(--mono,ui-monospace,Consolas,monospace);background:var(--surface);color:var(--text)}
+@media (min-width:961px){body.ws-mode .ed-wrap .CodeMirror{position:absolute;inset:0;height:100%}body.ws-mode .ed-wrap .CodeMirror-scroll{min-height:100%}}
+.CodeMirror-gutters{background:var(--surface-2);border-right:1px solid var(--border)}
+.CodeMirror-linenumber{color:var(--text-3)}
+.CodeMirror-cursor{border-left:2px solid var(--text)}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:color-mix(in srgb,var(--course) 22%,transparent)!important}
+.CodeMirror-matchingbracket{color:inherit!important;background:color-mix(in srgb,var(--course) 25%,transparent);text-decoration:none!important}
+.cm-s-default .cm-keyword{color:#7c3aed;font-weight:600}.cm-s-default .cm-def{color:#0369a1;font-weight:600}.cm-s-default .cm-string{color:#15803d}.cm-s-default .cm-number{color:#c2410c}.cm-s-default .cm-comment{color:#8a8578;font-style:italic}.cm-s-default .cm-builtin{color:#0e7490}.cm-s-default .cm-variable-2{color:#1d4ed8}.cm-s-default .cm-operator{color:inherit}.cm-s-default .cm-property{color:#9333ea}
+html[data-theme=dark] .cm-s-default .cm-keyword{color:#c4b5fd}html[data-theme=dark] .cm-s-default .cm-def{color:#7dd3fc}html[data-theme=dark] .cm-s-default .cm-string{color:#86efac}html[data-theme=dark] .cm-s-default .cm-number{color:#fdba74}html[data-theme=dark] .cm-s-default .cm-comment{color:#a39d91}html[data-theme=dark] .cm-s-default .cm-builtin{color:#67e8f9}html[data-theme=dark] .cm-s-default .cm-variable-2{color:#93c5fd}html[data-theme=dark] .cm-s-default .cm-property{color:#d8b4fe}html[data-theme=dark] .cm-s-default .cm-variable{color:var(--text)}
+.out{padding:12px 14px;border-top:1px solid var(--border)}
+.verdict{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.verdict b{font-size:1.25rem}
+.verdict.ok b{color:#16a34a}.verdict.bad b{color:#dc2626}
+.verdict span{color:var(--text-2);font-size:.9375rem}
+.case-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.case-tabs button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:4px 10px;font-size:.8125rem;font-weight:600;cursor:pointer;color:var(--text-2)}
+.case-tabs button.ok{color:#16a34a}.case-tabs button.bad{color:#dc2626}
+.case-tabs button.active{background:var(--surface-2);border-color:var(--border-strong)}
+.err pre{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;margin:8px 0}
+html[data-theme=dark] .err pre{background:#2a1515;border-color:#5b2323;color:#fecaca}
+.dica{background:var(--course-soft);border-radius:var(--r);padding:8px 12px;font-size:.9375rem;margin:8px 0}
+.term-h{font-size:.75rem;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+pre.term{margin:0;max-height:240px;overflow:auto}
+@media (max-width:960px){
+  .ws{grid-template-columns:minmax(0,1fr)}
+  .lab-hero{grid-template-columns:1fr}
+  .prob-row{grid-template-columns:24px minmax(0,1fr) 60px}
+  .prob-row .ps{display:none}
+  .kv{grid-template-columns:minmax(0,1fr);gap:2px}
+  .ed-actions .muted{display:none}
+}
 </style>
 </head>
 <body style="--course:#0369a1;--course-soft:#e0f2fe">
@@ -289,143 +389,6 @@ decrescente = dataset[ordem[::-1], TARIFA]`)}
 <li><code>.sum() .mean() .max() .min()</code> funcionam direto na coluna.</li>
 </ul>
 `;
-
-/* ============================ SIMULADOS ============================
-   Cada questão: {b: prova de origem, q: enunciado, c: código opcional,
-   o: [CORRETA, errada, errada, errada], e: explicação}.
-   As alternativas são embaralhadas com semente fixa (sempre a mesma ordem). */
-const SIM1 = [
-{b: '1º bim · Q2 (TMB)', q: 'A fórmula da TMB usa 6,25 × altura. Como isso deve ser escrito em Python?',
- o: ['`6.25 * altura`', '`6,25 * altura`', '`6.25altura`', '`6,25(altura)`'],
- e: 'Decimal em Python usa ponto. Com vírgula, `6,25 * altura` vira a tupla `(6, 25*altura)` e a conta sai errada. Foi um dos descontos reais da Q2.'},
-{b: '1º bim · Q2 (TMB)', q: 'O programa precisa calcular a TMB de exatamente 100 pessoas. Qual laço faz isso?',
- o: ['`for i in range(100):`', '`for i in range(1, 100):`', '`for i in range(0, 101):`', '`while i < 100:` sem alterar `i` dentro do laço'],
- e: '`range(100)` gera 0 a 99 = 100 voltas. `range(1, 100)` dá 99, `range(0, 101)` dá 101 e o `while` sem incremento nunca termina.'},
-{b: '1º bim · Q2 (TMB)', q: 'O usuário digita <code>abc</code> na leitura abaixo. Qual exceção ocorre?', c: 'massa = float(input("Massa: "))',
- o: ['`ValueError`', '`TypeError`', '`NameError`', '`ZeroDivisionError`'],
- e: 'Converter um texto que não é número com `float()` ou `int()` gera `ValueError`, e é ela que o `except` deve tratar.'},
-{b: '1º bim · Q2 (TMB)', q: 'O que acontece ao executar o trecho, se nenhuma variável <code>M</code> foi criada?', c: 'sexo = input("Sexo: ")\nif sexo == M:\n    tmb = tmb + 5',
- o: ['`NameError`, porque `M` sem aspas é tratado como nome de variável', 'Funciona, pois Python entende `M` como texto', '`ValueError` na leitura do sexo', 'O `if` é sempre falso, sem erro'],
- e: 'Texto precisa de aspas: `sexo == "M"`. Sem aspas, Python procura uma variável chamada M e dá `NameError`.'},
-{b: '1º bim · Q3 (primo)', q: 'Qual é o protótipo correto da função que recebe um número?',
- o: ['`def numero_primo(numero):`', '`def numero_primo(numero >= 1):`', '`def numero_primo(int numero):`', '`numero_primo(numero) = def:`'],
- e: 'No protótipo vai só o nome do parâmetro. A condição `numero >= 1` vai dentro da função ou na leitura. `def f(numero >= 1)` é erro de sintaxe e custou ponto na prova.'},
-{b: '1º bim · Q3 (primo)', q: 'Qual expressão testa se <code>d</code> é divisor de <code>n</code>?',
- o: ['`n % d == 0`', '`n // d == 0`', '`n / d == 0`', '`n % d == 1`'],
- e: '`%` é o resto da divisão; resto zero significa que d divide n. `//` é divisão inteira e só dá 0 quando d > n.'},
-{b: '1º bim · Q3 (primo)', q: 'O que acontece ao executar <code>numero // 0</code>?',
- o: ['`ZeroDivisionError`', 'Resultado 0', 'Resultado infinito', '`ValueError`'],
- e: 'Dividir (ou tirar resto) por zero gera `ZeroDivisionError`. O laço de divisores começa em 2: `range(2, n)`.'},
-{b: '1º bim · Q3 (primo)', q: 'Com a função abaixo, quais são os resultados de <code>numero_primo(1)</code>, <code>numero_primo(9)</code> e <code>numero_primo(7)</code>?',
- c: 'def numero_primo(n):\n    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True',
- o: ['False, False, True', 'True, False, True', 'False, True, True', 'True, True, True'],
- e: '1 não é primo (n < 2). 9 tem divisor 3. 7 não tem divisor entre 2 e 6, então chega ao `return True`.'},
-{b: '1º bim · Q3 (primo)', q: 'O que o trecho mostra na tela?', c: 'n = 7\nprint(numero_primo)',
- o: ['Algo como `<function numero_primo at 0x...>`, porque a função não foi chamada', '`True`', '`7`', 'Erro de sintaxe'],
- e: 'Sem parênteses é só o objeto da função. O certo é `print(numero_primo(n))`. "Uso e exibição" vale 0,5 e foi zerado por isso.'},
-{b: '1º bim · Q3 (menu)', q: 'O usuário digita 1. Por que a comparação abaixo dá <code>False</code>?', c: 'opcao = input("Opção: ")\nif opcao == 1:\n    print("testar")',
- o: ['`input()` devolve o texto `"1"`, e `"1"` é diferente do número `1`', 'Porque `==` não compara números', 'Porque falta `else`', 'Porque `input` devolve `None`'],
- e: 'Ou converta (`int(input())`) ou compare com texto (`opcao == "1"`).'},
-{b: '1º bim · Q3 (menu)', q: 'O que acontece ao executar o trecho, com <code>numero</code> vindo direto do <code>input()</code>?', c: 'numero = input("Número: ")\nif numero > 1:\n    print("ok")',
- o: ['`TypeError`: não dá para comparar str com int usando `>`', 'Funciona normalmente', '`ValueError`', '`NameError`'],
- e: '`>` entre texto e número não é permitido em Python 3. Converta antes: `numero = int(input(...))`.'},
-{b: '1º bim · Q3/Q4 (menu)', q: 'Sobre <code>match</code>/<code>case</code>, qual afirmação é correta?',
- o: ['`case` só pode aparecer dentro de um bloco `match valor:`', '`case` pode ser usado sozinho dentro de um `while`', '`case` substitui o `try`', '`case _:` significa "valor igual a zero"'],
- e: 'Na prova apareceu `case 1:` solto dentro do `while`, o que é erro de sintaxe. `case _:` é o "qualquer outro valor".'},
-{b: '1º bim · Q3/Q4 (menu)', q: 'Em um menu com <code>while True:</code>, qual comando encerra o laço quando o usuário escolhe sair?',
- o: ['`break`', '`continue`', '`pass`', '`exit` sem parênteses'],
- e: '`break` sai do laço. `continue` volta ao início da repetição e `pass` não faz nada.'},
-{b: '1º bim · Q4 (myGame)', q: 'Qual linha é um nome de variável válido?',
- o: ['`ponto_extra = 10`', '`ponto extra = 10`', '`2ponto = 10`', '`ponto-extra = 10`'],
- e: 'Nomes não podem ter espaço nem hífen e não começam com número. O nome `ponto extra` custou ponto na Q4.'},
-{b: '1º bim · Q4 (myGame)', q: 'Uma função calcula <code>PT</code> mas não tem <code>return</code>. O que <code>x = myGame(1)</code> guarda em <code>x</code>?',
- o: ['`None`', 'O valor de `PT`', '`0`', 'Dá erro de sintaxe'],
- e: 'Sem `return`, a função devolve `None`. A parte "lógica e retorno" da correção exige `return PT`.'},
-{b: '1º bim · Q4 (myGame)', q: 'Qual expressão soma os pares de 10 até 50 (inclusive)?',
- o: ['`sum(range(10, 51, 2))`', '`sum(range(10, 50, 2))`', '`sum(range(10, 51))`', '`sum(10, 50, 2)`'],
- e: '`range` não inclui o fim, então é 51 para pegar o 50. O passo 2 pega só os pares. Resultado: 630. Escrever `10 + 12 + … + 50` na mão também funciona, mas `range` é o que a prova espera.'},
-{b: '1º bim · Q2/Q3', q: 'Qual estrutura de tratamento de erro é válida?',
- o: ['`try:` com o bloco e depois `except ValueError:` na mesma indentação do `try`', '`try:` sozinho, sem `except`', '`except:` antes do `try:`', '`try` dentro do `print`'],
- e: '`try` exige `except` (ou `finally`) logo depois, alinhado com ele. Faltou `except` na Q2 da prova.'},
-{b: '1º bim · critério de correção', q: 'Seu código não roda por um erro de sintaxe, mas tem o <code>def</code>, a lógica e o menu. Segundo o critério usado, o que acontece?',
- o: ['Ganha nota parcial pelas partes certas (protótipo, lógica, menu, try, uso)', 'Fica com zero, porque só vale código que executa', 'Ganha a nota toda', 'Só a Q1 é corrigida'],
- e: 'A correção é fracionada por critério e não exige execução integral. Por isso vale escrever todas as partes, mesmo incompletas.'}
-];
-
-const SIM2 = [
-{b: '2º bim · V1 Q1', q: 'Com <code>ordem = np.argsort(estoque[:, CUSTO])</code>, o que <code>estoque[ordem, CUSTO]</code> devolve?',
- o: ['Os custos do menor para o maior', 'Os custos do maior para o menor', 'Os índices dos custos', 'Só o menor custo'],
- e: '`argsort` dá os índices em ordem crescente; usando esses índices, os custos saem do menor para o maior. A afirmação IV da prova (dizia "maior para menor") era a falsa.'},
-{b: '2º bim · V1 Q1', q: 'Como listar os custos do <b>maior para o menor</b> usando o mesmo <code>ordem</code>?',
- o: ['`estoque[ordem[::-1], CUSTO]`', '`estoque[ordem, CUSTO].reverse`', '`estoque[-ordem, CUSTO]`', '`np.argsort(estoque, desc=True)`'],
- e: '`[::-1]` inverte o vetor de índices, que passa a ir do maior para o menor.'},
-{b: '2º bim · V1/V2 Q1', q: 'O que <code>np.argsort(v)</code> retorna?',
- o: ['Os índices que colocariam `v` em ordem crescente', 'O vetor `v` já ordenado', 'O índice do maior valor', 'Os valores em ordem decrescente'],
- e: 'É a armadilha da Q1: argsort devolve posições, não valores, e sempre na ordem crescente.'},
-{b: '2º bim · V2 Q1', q: 'O que <code>entregas[entregas[:, NO_PRAZO] == 0]</code> retorna?',
- o: ['As linhas completas (todas as colunas) das entregas fora do prazo', 'Só a coluna FRETE das entregas fora do prazo', 'A quantidade de entregas fora do prazo', 'Um vetor de True/False'],
- e: 'A máscara filtra linhas e mantém todas as colunas. A afirmação II da prova dizia que retornava só os fretes e era a falsa.'},
-{b: '2º bim · V2 Q1', q: 'Para obter <b>somente os fretes</b> das entregas fora do prazo, use:',
- o: ['`entregas[entregas[:, NO_PRAZO] == 0, FRETE]`', '`entregas[FRETE][NO_PRAZO == 0]`', '`entregas[:, FRETE] == 0`', '`entregas[NO_PRAZO == 0]`'],
- e: 'Máscara na posição das linhas e índice da coluna depois da vírgula.'},
-{b: '2º bim · Q4 (NumPy)', q: 'O que <code>dataset[:, 1]</code> seleciona?',
- o: ['A coluna 1 inteira (todas as linhas)', 'A linha 1 inteira', 'Só o elemento [1][1]', 'As colunas de 0 a 1'],
- e: 'Antes da vírgula ficam as linhas (`:` = todas), depois da vírgula a coluna. `dataset[1]` seria a linha 1.'},
-{b: '2º bim · V1 Q4 (energia)', q: 'Qual linha calcula o total de descontos, em que o desconto de cada contrato é tarifa × 1000 × desconto%?',
- o: ['`(dataset[:, TARIFA] * 1000 * dataset[:, DESCONTO] / 100).sum()`', '`dataset[TARIFA] * 1000 * dataset[DESCONTO] / 100`', '`sum(dataset) * 1000 / 100`', '`dataset[:, TARIFA].sum() * dataset[:, DESCONTO].sum() * 10`'],
- e: 'As operações entre colunas são elemento a elemento; depois `.sum()` totaliza. A última opção multiplica as somas, o que é diferente da soma dos produtos.'},
-{b: '2º bim · V1 Q4 (energia)', q: 'Média da tarifa só dos contratos com telemedição (coluna = 1):',
- o: ['`dataset[dataset[:, TELEMEDICAO] == 1][:, TARIFA].mean()`', '`dataset[:, TARIFA].mean() == 1`', '`dataset[TELEMEDICAO == 1].mean()`', '`np.mean(dataset[:, TELEMEDICAO])`'],
- e: 'Primeiro filtra as linhas pela máscara, depois pega a coluna da tarifa e tira a média.'},
-{b: '2º bim · V1 Q4 (energia)', q: 'Selecionar os contratos com tarifa <b>acima de 99% da maior tarifa</b> (em <code>c</code>):',
- o: ['`c[c[:, TARIFA] > 0.99 * c[:, TARIFA].max()]`', '`c[c[:, TARIFA].max() * 0.99]`', '`c[:, TARIFA] > 99`', '`c[np.argsort(c)[-1]]`'],
- e: 'Calcula a referência (0,99 × máximo) e usa como máscara. A última opção pega só uma linha.'},
-{b: '2º bim · V3 Q4 (hospedagem)', q: 'Ofertas com diária até 5% acima da menor diária:',
- o: ['`o[o[:, DIARIA] <= 1.05 * o[:, DIARIA].min()]`', '`o[o[:, DIARIA] >= 1.05 * o[:, DIARIA].min()]`', '`o[:, DIARIA].min() * 0.05`', '`o[o[:, DIARIA] <= 0.05]`'],
- e: '"No máximo 5% acima do menor" = menor ou igual a 1,05 × mínimo.'},
-{b: '2º bim · V2 Q4 (Natal)', q: 'Como pegar as 5 cotações online de <b>menor preço</b>?',
- o: ['`ordem = np.argsort(on[:, PRECO])` e depois `on[ordem[:5]]`', '`on[np.argsort(on[:, PRECO])[-5:]]`', '`np.sort(on)[:5]`', '`on[:5]`'],
- e: 'argsort crescente: os 5 primeiros índices são os 5 menores. `[-5:]` daria os 5 maiores e `np.sort(on)` ordena cada linha separadamente.'},
-{b: '2º bim · Q3 (Pandas)', q: 'Qual linha carrega o CSV como lista de listas?',
- o: ['`tabela = pd.read_csv("tabela.csv").values.tolist()`', '`tabela = pd.read_csv("tabela.csv").value.tolist()`', '`tabela = pd.read_csv("tabela.csv").values.tolist`', '`tabela = pd.readcsv("tabela.csv").values.tolist()`'],
- e: 'Ponto em `read_csv`, `values` com s e `tolist()` com parênteses. Sem os parênteses, `tabela` vira o método e não a lista.'},
-{b: '2º bim · Q3 (Pandas)', q: 'O arquivo guarda <code>"NÃO"</code>. Por que a contagem abaixo dá 0?', c: 'sem = len([l for l in tabela if l[ISENCAO] == "NAO"])',
- o: ['Porque "NAO" sem til é outro texto e nenhuma linha é igual a ele', 'Porque `len` não funciona em list comprehension', 'Porque falta `.values`', 'Porque `==` não compara textos'],
- e: 'A comparação de texto é exata (acento e maiúsculas contam). Escreva igual ao arquivo.'},
-{b: '2º bim · V1 Q3 (fretes)', q: 'Como achar a <b>posição na tabela</b> (contando de 1) do maior TOTAL_FRETES_MES?',
- o: ['`fretes.index(max(fretes)) + 1`', '`max(fretes) + 1`', '`fretes.index(max(fretes))`', '`len(fretes) - 1`'],
- e: '`index` dá o índice (começa em 0) da primeira ocorrência, o que resolve empates; `+ 1` converte para posição.'},
-{b: '2º bim · V1 Q3 (fretes)', q: 'Clientes VIP com fretes ≥ 4000. Qual filtro está correto?',
- o: ['`[l for l in tabela if l[PLANO] == "VIP" and l[FRETES] >= 4000]`', '`[l for l in tabela if l[PLANO] == "VIP" or l[FRETES] >= 4000]`', '`[l[PLANO] == "VIP" for l in tabela]`', '`tabela[PLANO == "VIP"]`'],
- e: 'As duas condições juntas pedem `and`. A terceira opção gera uma lista de True/False e a quarta é sintaxe de NumPy, que não vale numa lista.'},
-{b: '2º bim · V2 Q3 (Black Friday)', q: 'Nas questões de lista a prova proíbe tuplas. Como filtrar MODA ou BELEZA?',
- o: ['`l[CAT] == "MODA" or l[CAT] == "BELEZA"`', '`l[CAT] in ("MODA", "BELEZA")`', '`l[CAT] == ("MODA" or "BELEZA")`', '`l[CAT] == "MODA" and l[CAT] == "BELEZA"`'],
- e: '`("MODA", "BELEZA")` é uma tupla. A terceira opção compara só com "MODA", e a quarta nunca é verdadeira.'},
-{b: '2º bim · V3 Q3 (academias)', q: 'Amplitude das mensalidades dos selecionados:',
- o: ['`max(m) - min(m)`', '`max(m) + min(m) / 2`', '`sum(m) / len(m)`', '`len(m)`'],
- e: 'Amplitude = maior − menor. `sum/len` é a média.'},
-{b: '2º bim · V2 Q2 (cupons)', q: 'A lista tem 4 cupons e o usuário pede para retirar a <b>posição 2</b>. Qual comando?',
- o: ['`cupons.pop(1)`', '`cupons.pop(2)`', '`cupons.remove(2)`', '`del cupons`'],
- e: 'Posição 2 é o índice 1 (posição − 1). `pop` remove pelo índice e devolve o item; `remove(2)` procuraria o valor 2.'},
-{b: '2º bim · V3 Q2 (campanhas)', q: 'Para remover uma campanha <b>pelo nome</b>, sem erro quando ela não existe:',
- o: ['`if nome in campanhas: campanhas.remove(nome)`', '`campanhas.pop(nome)`', '`campanhas.remove(nome)` sem testar antes', '`campanhas.index(nome) - 1`'],
- e: '`remove` apaga pelo valor, mas gera `ValueError` se o nome não está na lista; teste com `in` antes. `pop` espera um índice.'},
-{b: '2º bim · V2 Q2 (cupons)', q: 'O código exige "5 ou mais caracteres alfanuméricos, sem espaço" (<code>len(c) &gt;= 5 and c.isalnum()</code>). Qual código é aceito?',
- o: ['`PROMO10`', '`PR10`', '`PROMO 10`', '`PROMO-10`'],
- e: '`PR10` tem 4 caracteres; espaço e hífen não são alfanuméricos.'},
-{b: '2º bim · V1 Q2 (indicadores)', q: 'No menu, o usuário digita <code>x</code> em <code>opcao = int(input())</code> dentro de um <code>try</code>. O enunciado manda encerrar com entrada não inteira. O que vai no <code>except ValueError:</code>?',
- o: ['Uma mensagem e `break`', '`continue`', '`opcao = 0`', 'Nada, o `int` aceita a letra'],
- e: '`int("x")` gera `ValueError`; o `except` mostra a mensagem e sai do `while True` com `break`.'},
-{b: '2º bim · Q2 (listas)', q: 'Qual é a diferença entre <code>nome in lista</code> e <code>lista.index(nome)</code> quando o nome não existe?',
- o: ['`in` devolve False; `index` gera `ValueError`', 'Os dois devolvem -1', 'Os dois geram erro', '`in` gera erro; `index` devolve None'],
- e: 'Por isso o padrão é testar com `in` e só depois chamar `index`.'},
-{b: '2º bim · V3 Q2 (try na função)', q: 'A versão 3 exige try/except <b>dentro</b> da função de leitura. Como forçar o erro quando o nome tem menos de 5 caracteres?',
- o: ['`if len(nome) < 5: raise ValueError`', '`if len(nome) < 5: return ValueError`', '`except len(nome) < 5:`', '`try len(nome) >= 5:`'],
- e: '`raise` lança a exceção, que cai no `except ValueError` da própria função e repete a leitura.'},
-{b: '2º bim · Q3/Q4', q: 'Se nenhuma linha passar no filtro, o que acontece com <code>sum(v) / len(v)</code> e <code>max(v)</code>?',
- o: ['`ZeroDivisionError` na média e `ValueError` no max', 'Os dois devolvem 0', 'Os dois devolvem None', 'Funciona normalmente'],
- e: 'Lista vazia: `len` = 0 (divisão por zero) e `max([])` não tem o que comparar. Teste `if len(v) > 0` quando fizer sentido.'}
-];
 
 /* ============================ PROVAS RESOLVIDAS ============================ */
 const PROVAS1 = `
@@ -802,125 +765,230 @@ for i, linha in enumerate(selecionadas, start=1):
     print(f"{i}. Código {int(linha[CODIGO])} - Diária R$ {linha[DIARIA]:.2f}")`))}
 `;
 
-/* ============================ ROTAS ============================ */
-const SIMS = {
-  sim1: {t: 'Simulado de marcar X · 1º bimestre', d: 'Python básico: entrada, tipos, if, laços, funções, try/except e menu. Baseado na prova de 01/10 e nos descontos da correção.', q: SIM1},
-  sim2: {t: 'Simulado de marcar X · 2º bimestre', d: 'Listas, Pandas e NumPy. Baseado nas 3 versões da prova (objetivas e discursivas).', q: SIM2}
+/* ============================ JUIZ (Pyodide num worker) ============================ */
+const Juiz = {
+  w: null, pronto: false, fila: null, timer: null, seq: 0, ouvintes: new Set(),
+  status(msg, tipo) { this.ouvintes.forEach(f => f(msg, tipo)); },
+  iniciar() {
+    if (this.w) return;
+    this.pronto = false;
+    this.status('Carregando o Python… (só na primeira vez, uns segundos)', 'load');
+    this.w = new Worker('juiz-worker.js');
+    this.w.onmessage = e => {
+      const m = e.data;
+      if (m.type === 'ready') { this.pronto = true; this.status('Python pronto', 'ok'); }
+      else if (m.type === 'fatal') this.status('Não foi possível carregar o Python. Confira a internet e recarregue a página.', 'bad');
+      else if (m.type === 'status') this.status(m.msg, 'load');
+      else if (m.type === 'running' && this.fila && m.id === this.fila.id) {
+        this.status('Rodando os testes…', 'load');
+        clearTimeout(this.timer);
+        this.timer = setTimeout(() => this.estourou(), 8000);
+      } else if (m.type === 'result' && this.fila && m.id === this.fila.id) {
+        clearTimeout(this.timer);
+        const f = this.fila; this.fila = null;
+        this.status('Python pronto', 'ok');
+        f.resolve(m.data);
+      }
+    };
+    this.w.onerror = () => this.status('Erro ao carregar o corretor. Recarregue a página.', 'bad');
+  },
+  estourou() {
+    const f = this.fila; this.fila = null;
+    this.w.terminate(); this.w = null;
+    this.iniciar();
+    if (f) f.resolve({ok: false, timeout: true});
+  },
+  rodar(code, sol, spec) {
+    // uma execução por vez: as seguintes esperam a anterior terminar
+    const vez = (this.cadeia || Promise.resolve()).then(() => new Promise(resolve => {
+      this.iniciar();
+      const id = ++this.seq;
+      this.fila = {id, resolve};
+      this.w.postMessage({id, code, sol, spec});
+    }));
+    this.cadeia = vez.catch(() => {});
+    return vez;
+  }
 };
-const PAGES = [
-  {id: '', t: 'Visão geral', g: 'Curso'},
-  {id: 'resumo1', t: 'Resumo · 1º bimestre', g: 'Resumo'},
-  {id: 'resumo2', t: 'Resumo · 2º bimestre', g: 'Resumo'},
-  {id: 'sim1', t: 'Simulado · 1º bimestre', g: 'Simulados de marcar X', n: SIM1.length},
-  {id: 'sim2', t: 'Simulado · 2º bimestre', g: 'Simulados de marcar X', n: SIM2.length},
-  {id: 'provas1', t: 'Prova 1º bimestre resolvida', g: 'Provas resolvidas'},
-  {id: 'provas2', t: 'Prova 2º bimestre · 3 versões', g: 'Provas resolvidas'}
-];
-const KEY = 'lab-v1';
-const state = LS.get(KEY) || {lidos: {}, sim: {}};
-state.lidos = state.lidos || {}; state.sim = state.sim || {};
+
+/* ============================ DADOS E ESTADO ============================ */
+const MODS = window.LAB_MODULOS, PROBS = window.LAB_PROBLEMAS;
+const byId = Object.fromEntries(PROBS.map(p => [p.id, p]));
+const KEY = 'lab-v2';
+const state = LS.get(KEY) || {};
+state.code = state.code || {}; state.ok = state.ok || {}; state.tent = state.tent || {}; state.lidos = state.lidos || {};
 function salvar() {
   LS.set(KEY, state);
-  const feitos = ['resumo1', 'resumo2'].filter(k => state.lidos[k]).length + ['sim1', 'sim2'].filter(k => state.sim[k] && state.sim[k].done).length;
-  LS.set('progresso:lab', {feitos, total: 4});
+  LS.set('progresso:lab', {feitos: PROBS.filter(p => state.ok[p.id]).length, total: PROBS.length});
 }
+salvar();
+const APOIO = [
+  {id: 'resumo1', t: 'Resumo · 1º bimestre', d: 'Critérios de correção e a sintaxe que tirou ponto.'},
+  {id: 'resumo2', t: 'Resumo · 2º bimestre', d: 'Listas, Pandas e NumPy no formato das provas.'},
+  {id: 'provas1', t: 'Prova do 1º bimestre resolvida', d: 'TMB, primo com menu e myGame.'},
+  {id: 'provas2', t: 'Prova do 2º bimestre · 3 versões', d: 'As 12 questões com o código completo.'}
+];
+const difCls = d => d === 'Fácil' ? 'facil' : d === 'Médio' ? 'medio' : 'dificil';
 
+/* ============================ LAYOUT COMUM ============================ */
 function sidebar(cur) {
-  let html = '<div class="sidebar-head"><h2>Laboratório de Programação</h2></div><nav class="course-nav">';
-  let g = null;
-  PAGES.forEach(p => {
-    if (p.g !== g) { g = p.g; html += `<div class="sb-group">${esc(g)}</div>`; }
-    const done = (state.lidos[p.id]) || (state.sim[p.id] && state.sim[p.id].done);
-    html += `<a href="#/${p.id}" class="${p.id === cur ? 'active' : ''}"${p.id === cur ? ' aria-current="page"' : ''}>${esc(p.t)}${p.n ? `<span class="count">${p.n}</span>` : done ? '<span class="count">✓</span>' : ''}</a>`;
+  const feitos = PROBS.filter(p => state.ok[p.id]).length;
+  let html = `<div class="sidebar-head"><h2>Laboratório de Programação</h2><div class="progress" aria-hidden="true"><i style="width:${Math.round(100 * feitos / PROBS.length)}%"></i></div><p class="progress-label"><span>${feitos} de ${PROBS.length} resolvidos</span></p></div><nav class="course-nav">`;
+  html += `<a href="#/" class="${cur === '' ? 'active' : ''}">Todos os problemas</a>`;
+  MODS.forEach((m, i) => {
+    html += `<div class="sb-group">${i + 1}. ${esc(m.t)}</div>`;
+    PROBS.filter(p => p.m === m.id).forEach(p => {
+      html += `<a href="#/p/${p.id}" class="${cur === 'p/' + p.id ? 'active' : ''}"${cur === 'p/' + p.id ? ' aria-current="page"' : ''}><span class="sb-dot ${state.ok[p.id] ? 'ok' : state.tent[p.id] ? 'try' : ''}" aria-hidden="true"></span>${esc(p.t)}</a>`;
+    });
   });
-  html += '</nav><p class="sidebar-foot">O progresso fica salvo só neste navegador.</p>';
+  html += `<div class="sb-group">Material de apoio</div>`;
+  APOIO.forEach(a => { html += `<a href="#/${a.id}" class="${cur === a.id ? 'active' : ''}">${esc(a.t)}</a>`; });
+  html += '</nav><p class="sidebar-foot">Seu código e o progresso ficam salvos neste navegador.</p>';
   document.getElementById('sidebar').innerHTML = html;
 }
-
 function head(t, sub) {
   return `<nav class="breadcrumb"><a href="../">Meus cursos</a><span>/</span><a href="#/">Laboratório de Programação</a></nav><h1 class="page-title">${t}</h1>${sub ? `<p class="page-sub">${sub}</p>` : ''}`;
 }
 
+/* ============================ LISTA DE PROBLEMAS ============================ */
 function viewHome() {
-  const card = (href, t, d, meta) => `<a class="card go-card" href="${href}"><h3>${t}</h3><p>${d}</p>${meta ? `<div class="meta">${meta}</div>` : ''}</a>`;
-  const simMeta = id => { const s = state.sim[id]; return s && s.done ? `Última nota: ${s.score} de ${SIMS[id].q.length}` : SIMS[id].q.length + ' questões · correção automática'; };
-  return head('Laboratório de Programação', 'Python no Jupyter: 1º bimestre (lógica, funções, try/except, menu) e 2º bimestre (listas, Pandas e NumPy).') + `
-  <div class="callout exam"><p class="callout-title">Como estudar</p><p>1) Leia o resumo do bimestre. 2) Faça o simulado de marcar X; cada questão vem de uma questão ou de um erro real da prova. 3) Reescreva no Jupyter as respostas das provas resolvidas sem olhar.</p></div>
-  <h2 class="sec-title">Resumos diretos</h2>
-  <div class="cards-2">
-    ${card('#/resumo1', 'Resumo · 1º bimestre', 'Entrada e tipos, operadores, if/match, laços, funções, try/except e o esqueleto do menu.', 'Critérios de correção incluídos')}
-    ${card('#/resumo2', 'Resumo · 2º bimestre', 'Listas (append, index, pop, remove), Pandas para lista de listas e NumPy com máscaras e argsort.', 'Regras: sem tuplas, empate, acentos')}
-  </div>
-  <h2 class="sec-title">Simulados de marcar X</h2>
-  <div class="cards-2">
-    ${card('#/sim1', SIMS.sim1.t, SIMS.sim1.d, simMeta('sim1'))}
-    ${card('#/sim2', SIMS.sim2.t, SIMS.sim2.d, simMeta('sim2'))}
-  </div>
-  <h2 class="sec-title">Provas resolvidas</h2>
-  <div class="cards-2">
-    ${card('#/provas1', 'Prova do 1º bimestre', 'TMB, número primo com menu e myGame, com a resposta completa de cada critério.', '3 questões de código')}
-    ${card('#/provas2', 'Prova do 2º bimestre · 3 versões', 'Estoque/indicadores/fretes/energia, entregas/cupons/Black Friday/Natal, campanhas/academias/hospedagem.', '12 questões com código')}
+  const feitos = PROBS.filter(p => state.ok[p.id]).length;
+  const prox = PROBS.find(p => !state.ok[p.id]);
+  let html = head('Laboratório de Programação', 'Aprenda escrevendo código. Cada problema tem enunciado, mini-aula, dicas e correção automática: você clica em Enviar e os testes dizem na hora se passou.') + `
+  <div class="lab-hero card">
+    <div><div class="lab-big">${feitos}<span>/${PROBS.length}</span></div><div class="muted small">problemas resolvidos</div></div>
+    <div class="lab-how"><b>Como funciona</b><ol><li>Leia o enunciado e, se precisar, a aba <b>Aula</b>.</li><li>Escreva o código no editor e clique em <b>Executar</b> para testar os exemplos.</li><li>Clique em <b>Enviar</b>: roda também os testes escondidos. Passou em todos, está resolvido.</li></ol></div>
+    ${prox ? `<a class="btn btn-primary" href="#/p/${prox.id}">${feitos ? 'Continuar' : 'Começar'}: ${esc(prox.t)} →</a>` : '<span class="badge ok">Tudo resolvido 🎉</span>'}
   </div>`;
-}
-
-// Embaralha as alternativas com semente fixa por questão
-function ordem(seed, n) {
-  let a = (seed * 2654435761) >>> 0;
-  const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const idx = [...Array(n).keys()];
-  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  return idx;
-}
-
-function viewSim(id) {
-  const S = SIMS[id], st = state.sim[id] || {ans: {}, done: false};
-  state.sim[id] = st;
-  const base = id === 'sim1' ? 100 : 200;
-  const qs = S.q.map((q, i) => {
-    const ord = ordem(base + i, q.o.length);
-    const opts = ord.map((oi, k) => {
-      let cls = 'option';
-      if (st.ans[i] === oi) cls += ' selected';
-      if (st.done && oi === 0) cls += ' correct';
-      if (st.done && st.ans[i] === oi && oi !== 0) cls += ' wrong';
-      return `<button type="button" class="${cls}" data-q="${i}" data-o="${oi}" ${st.done ? 'disabled' : ''} aria-pressed="${st.ans[i] === oi}"><span class="letter">${'ABCD'[k]}</span><span>${inl(q.o[oi])}</span></button>`;
-    }).join('');
-    let fb = '';
-    if (st.done) {
-      const ok = st.ans[i] === 0;
-      const certa = 'ABCD'[ord.indexOf(0)];
-      fb = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Acertou.' : st.ans[i] === undefined ? `Em branco. Resposta: ${certa}.` : `Errou. Resposta: ${certa}.`}</b> ${inl(q.e)}</div>`;
-    }
-    return `<article class="question" id="q${i + 1}"><div class="q-head"><span class="q-num">Questão ${i + 1}</span><span class="src">${esc(q.b)}</span></div><div class="q-text"><p>${q.q}</p>${q.c ? pre(q.c) : ''}</div><div class="options">${opts}</div>${fb}</article>`;
-  }).join('');
-  const resp = Object.keys(st.ans).length, n = S.q.length;
-  const bar = st.done
-    ? `<div><div class="score">${st.score}/${n}</div><div class="stat-line">${Math.round(100 * st.score / n)}% de acerto · confira a explicação embaixo de cada questão</div></div><button class="btn" id="simReset" type="button">Refazer</button>`
-    : `<div class="stat-line"><b>${resp}</b> de ${n} respondidas</div><button class="btn btn-primary" id="simEnd" type="button">Entregar e corrigir</button>`;
-  return head(S.t, S.d) + `<p class="muted">Marque uma alternativa por questão e entregue no fim para ver a nota e a explicação. As marcações ficam salvas neste navegador.</p>${qs}<div class="sim-bar" id="simBar">${bar}</div>`;
-}
-
-function bindSim(id) {
-  const st = state.sim[id], v = document.getElementById('view');
-  v.querySelectorAll('.option').forEach(b => b.addEventListener('click', () => {
-    if (st.done) return;
-    const qi = +b.dataset.q, oi = +b.dataset.o;
-    st.ans[qi] = oi; salvar();
-    b.parentElement.querySelectorAll('.option').forEach(x => { const on = x === b; x.classList.toggle('selected', on); x.setAttribute('aria-pressed', on); });
-    const line = document.querySelector('#simBar .stat-line b'); if (line) line.textContent = Object.keys(st.ans).length;
-  }));
-  const end = document.getElementById('simEnd');
-  if (end) end.addEventListener('click', () => {
-    const n = SIMS[id].q.length, falta = n - Object.keys(st.ans).length;
-    if (falta && !confirm(`Faltam ${falta} questões. Entregar assim mesmo?`)) return;
-    st.done = true;
-    st.score = SIMS[id].q.filter((q, i) => st.ans[i] === 0).length;
-    salvar(); render(); window.scrollTo(0, 0);
+  MODS.forEach((m, i) => {
+    const ps = PROBS.filter(p => p.m === m.id), ok = ps.filter(p => state.ok[p.id]).length;
+    html += `<section class="mod-block"><div class="mod-head"><div><span class="mod-bim">${m.bim}</span><h2>${i + 1}. ${esc(m.t)}</h2><p class="muted">${esc(m.d)}</p></div><span class="mod-count">${ok}/${ps.length}</span></div>
+    <div class="prob-table" role="list">${ps.map(p => `<a role="listitem" class="prob-row" href="#/p/${p.id}"><span class="st ${state.ok[p.id] ? 'ok' : state.tent[p.id] ? 'try' : ''}" aria-label="${state.ok[p.id] ? 'Resolvido' : state.tent[p.id] ? 'Tentado' : 'Não feito'}">${state.ok[p.id] ? '✓' : state.tent[p.id] ? '•' : ''}</span><span class="pt">${esc(p.t)}</span><span class="ps">${esc(p.src)}</span><span class="dif ${difCls(p.dif)}">${p.dif}</span></a>`).join('')}</div></section>`;
   });
-  const rs = document.getElementById('simReset');
-  if (rs) rs.addEventListener('click', () => { state.sim[id] = {ans: {}, done: false}; salvar(); render(); window.scrollTo(0, 0); });
+  html += `<h2 class="sec-title">Material de apoio</h2><div class="cards-2">${APOIO.map(a => `<a class="card go-card" href="#/${a.id}"><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p></a>`).join('')}</div>`;
+  return html;
 }
 
+/* ============================ ÁREA DE TRABALHO ============================ */
+let editor = null, probAtual = null;
+function viewProb(p) {
+  const i = PROBS.indexOf(p), ant = PROBS[i - 1], prox = PROBS[i + 1];
+  const mod = MODS.find(m => m.id === p.m);
+  const vis = p.tests.filter(t => !t.hidden);
+  const casos = vis.map((t, k) => `<div class="case"><div class="case-h">Exemplo ${k + 1}</div>${p.kind === 'func'
+    ? `<div class="kv"><span>Chamada</span><code>${esc(t.show || t.call)}</code></div>${t.in ? `<div class="kv"><span>Digitado</span><code>${t.in.map(x => esc(JSON.stringify(x))).join(', ')}</code></div>` : ''}`
+    : `<div class="kv"><span>Digitado</span><code>${t.in.map(x => esc(JSON.stringify(x))).join(', ')}</code></div><div class="kv"><span>Deve aparecer</span><code>${t.has.map(esc).join(' · ')}</code></div>`}</div>`).join('');
+  return `<div class="ws">
+  <section class="ws-left" aria-label="Enunciado">
+    <div class="ws-nav"><a href="#/">← Problemas</a><span class="ws-arrows">${ant ? `<a href="#/p/${ant.id}" aria-label="Problema anterior">‹</a>` : ''}${prox ? `<a href="#/p/${prox.id}" aria-label="Próximo problema">›</a>` : ''}</span></div>
+    <h1 class="ws-title">${i + 1}. ${esc(p.t)}</h1>
+    <div class="ws-tags"><span class="dif ${difCls(p.dif)}">${p.dif}</span><span class="src">${esc(p.src)}</span><span class="muted small">${esc(mod.t)}</span>${state.ok[p.id] ? '<span class="badge ok">Resolvido ✓</span>' : ''}</div>
+    <div class="tabs" role="tablist"><button role="tab" data-tab="enun" class="active" aria-selected="true">Enunciado</button><button role="tab" data-tab="aula" aria-selected="false">Aula</button><button role="tab" data-tab="dicas" aria-selected="false">Dicas</button><button role="tab" data-tab="sol" aria-selected="false">Solução</button></div>
+    <div class="ws-pane lesson" data-pane="enun">${p.desc}<h4>Testes de exemplo</h4>${casos}<p class="muted small">Além desses, o <b>Enviar</b> roda ${p.tests.length - vis.length} teste(s) escondido(s) com casos difíceis.</p></div>
+    <div class="ws-pane lesson" data-pane="aula" hidden><p class="muted small">Mini-aula do módulo <b>${esc(mod.t)}</b></p>${mod.teoria}</div>
+    <div class="ws-pane lesson" data-pane="dicas" hidden><p class="muted">Abra uma de cada vez. Tente de novo depois de cada dica.</p>${p.dicas.map((d, k) => `<details class="answer"><summary>Dica ${k + 1}</summary><div class="answer-body"><p>${d}</p></div></details>`).join('')}</div>
+    <div class="ws-pane lesson" data-pane="sol" hidden><div id="solBox"></div></div>
+  </section>
+  <section class="ws-right" aria-label="Editor de código">
+    <div class="ed-bar"><span class="ed-lang">Python 3</span><span class="py-status" id="pyStatus" role="status"></span><span class="spacer"></span><button class="btn btn-sm btn-ghost" id="btnReset" type="button" title="Voltar ao código inicial">Restaurar</button></div>
+    <div class="ed-wrap"><textarea id="code" spellcheck="false" aria-label="Seu código Python"></textarea></div>
+    <div class="ed-actions"><span class="muted small">Ctrl+Enter executa · Ctrl+Shift+Enter envia</span><span class="spacer"></span><button class="btn" id="btnRun" type="button">▶ Executar</button><button class="btn btn-primary" id="btnSend" type="button">Enviar</button></div>
+    <div class="out" id="out" aria-live="polite"><p class="muted small">Clique em <b>Executar</b> para rodar os exemplos ou em <b>Enviar</b> para a correção completa.</p></div>
+  </section></div>`;
+}
+
+function renderSol(p) {
+  const box = document.getElementById('solBox');
+  if (state.ok[p.id] || state.solAberta && state.solAberta[p.id]) {
+    box.innerHTML = `<p class="muted">Compare com a sua: existem outras formas certas. O importante é passar nos testes.</p>${pre(p.sol)}<button class="btn btn-sm" type="button" id="usarSol">Copiar para o editor</button>`;
+    document.getElementById('usarSol').onclick = () => { if (confirm('Substituir o seu código pela solução?')) editor.setValue(p.sol); };
+  } else {
+    box.innerHTML = `<div class="callout"><p>Tente resolver antes: você aprende muito mais errando e corrigindo com as dicas.</p></div><button class="btn" type="button" id="verSol">Mostrar a solução mesmo assim</button>`;
+    document.getElementById('verSol').onclick = () => { state.solAberta = state.solAberta || {}; state.solAberta[p.id] = true; salvar(); renderSol(p); };
+  }
+}
+
+function bindProb(p) {
+  probAtual = p;
+  const v = document.getElementById('view');
+  v.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click', () => {
+    v.querySelectorAll('[role=tab]').forEach(x => { const on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); });
+    v.querySelectorAll('.ws-pane').forEach(x => { x.hidden = x.dataset.pane !== b.dataset.tab; });
+  }));
+  renderSol(p);
+  const ta = document.getElementById('code');
+  ta.value = state.code[p.id] != null ? state.code[p.id] : p.starter;
+  if (window.CodeMirror) {
+    editor = CodeMirror.fromTextArea(ta, {mode: 'python', lineNumbers: true, indentUnit: 4, tabSize: 4, matchBrackets: true, autoCloseBrackets: true, viewportMargin: Infinity,
+      extraKeys: {Tab: cm => cm.somethingSelected() ? cm.indentSelection('add') : cm.replaceSelection('    ', 'end'), 'Shift-Tab': cm => cm.indentSelection('subtract'),
+        'Ctrl-Enter': () => rodar(p, false), 'Cmd-Enter': () => rodar(p, false), 'Shift-Ctrl-Enter': () => rodar(p, true), 'Shift-Cmd-Enter': () => rodar(p, true)}});
+    editor.on('change', () => { state.code[p.id] = editor.getValue(); salvar(); });
+  } else {
+    editor = {getValue: () => ta.value, setValue: s => { ta.value = s; }};
+    ta.addEventListener('input', () => { state.code[p.id] = ta.value; salvar(); });
+    ta.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); const s = ta.selectionStart; ta.setRangeText('    ', s, ta.selectionEnd, 'end'); } if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); rodar(p, e.shiftKey); } });
+  }
+  document.getElementById('btnReset').onclick = () => { if (confirm('Apagar o seu código e voltar ao inicial?')) { editor.setValue(p.starter); } };
+  document.getElementById('btnRun').onclick = () => rodar(p, false);
+  document.getElementById('btnSend').onclick = () => rodar(p, true);
+  const st = document.getElementById('pyStatus');
+  const ouvir = (msg, tipo) => { if (st.isConnected) { st.textContent = msg; st.className = 'py-status ' + (tipo || ''); } else Juiz.ouvintes.delete(ouvir); };
+  Juiz.ouvintes.clear(); Juiz.ouvintes.add(ouvir);
+  if (Juiz.w) ouvir(Juiz.pronto ? 'Python pronto' : 'Carregando o Python…', Juiz.pronto ? 'ok' : 'load');
+  Juiz.iniciar();
+}
+
+async function rodar(p, enviar) {
+  const out = document.getElementById('out');
+  const bR = document.getElementById('btnRun'), bS = document.getElementById('btnSend');
+  if (!out || bR.disabled) return;
+  bR.disabled = bS.disabled = true;
+  out.innerHTML = `<p class="muted">${enviar ? 'Enviando: rodando todos os testes…' : 'Executando os exemplos…'}</p>`;
+  const spec = {kind: p.kind, pkgs: p.pkgs || [], tests: enviar ? p.tests : p.tests.filter(t => !t.hidden)};
+  const code = editor.getValue();
+  const r = await Juiz.rodar(code, p.sol, spec);
+  bR.disabled = bS.disabled = false;
+  if (!r || !document.getElementById('out')) return;
+  state.tent[p.id] = true;
+  if (enviar && r.ok) state.ok[p.id] = true;
+  salvar(); sidebar('p/' + p.id);
+  out.innerHTML = resultado(p, r, enviar);
+  out.querySelectorAll('[data-case]').forEach(b => b.addEventListener('click', () => {
+    out.querySelectorAll('[data-case]').forEach(x => x.classList.toggle('active', x === b));
+    out.querySelectorAll('.case-res').forEach(x => { x.hidden = x.dataset.res !== b.dataset.case; });
+  }));
+  if (enviar && r.ok) { renderSol(p); const tag = document.querySelector('.ws-tags'); if (tag && !tag.querySelector('.badge.ok')) tag.insertAdjacentHTML('beforeend', '<span class="badge ok">Resolvido ✓</span>'); }
+  out.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+
+function resultado(p, r, enviar) {
+  if (r.timeout) return `<div class="verdict bad"><b>Tempo esgotado</b><span>O código rodou por mais de 8 segundos.</span></div><p class="dica">💡 Quase sempre é laço infinito: um <code>while True</code> sem <code>break</code>/<code>return</code>, ou um <code>except</code> que captura tudo e repete para sempre.</p>`;
+  if (r.fatal) return `<div class="verdict bad"><b>Erro do corretor</b><span>${esc(r.fatal)}</span></div>`;
+  const res = r.results, ok = res.filter(x => x.ok).length;
+  const prox = PROBS[PROBS.indexOf(p) + 1];
+  let h = r.ok
+    ? `<div class="verdict ok"><b>${enviar ? 'Aceito ✓' : 'Exemplos passaram ✓'}</b><span>${ok}/${res.length} testes</span></div>${enviar ? `<p>Resolvido! ${prox ? `<a class="btn btn-sm btn-primary" href="#/p/${prox.id}">Próximo: ${esc(prox.t)} →</a>` : ''} <button class="btn btn-sm btn-ghost" type="button" onclick="document.querySelector('[data-tab=sol]').click()">Comparar com a solução</button></p>` : '<p class="muted small">Agora clique em <b>Enviar</b> para rodar também os testes escondidos.</p>'}`
+    : `<div class="verdict bad"><b>${res.some(x => x.erro) ? 'Erro ao rodar' : 'Resposta errada'}</b><span>${ok}/${res.length} testes passaram</span></div>`;
+  const primeiro = Math.max(0, res.findIndex(x => !x.ok));
+  h += `<div class="case-tabs" role="tablist">${res.map((x, k) => `<button type="button" data-case="${k}" class="${k === primeiro ? 'active' : ''} ${x.ok ? 'ok' : 'bad'}">${x.ok ? '✓' : '✗'} ${x.hidden ? 'Oculto' : 'Caso'} ${k + 1}</button>`).join('')}</div>`;
+  h += res.map((x, k) => {
+    let b = '';
+    if (x.entrada) b += `<div class="kv"><span>Chamada</span><code>${esc(x.entrada)}</code></div>`;
+    if (x.digitado && x.digitado.length) b += `<div class="kv"><span>Digitado</span><code>${x.digitado.map(y => esc(JSON.stringify(y))).join(', ')}</code></div>`;
+    if (x.esperado !== undefined) b += `<div class="kv"><span>Esperado</span><code>${esc(x.esperado)}</code></div>`;
+    if (x.obtido !== undefined) b += `<div class="kv ${x.ok ? '' : 'diff'}"><span>Sua resposta</span><code>${esc(x.obtido)}</code></div>`;
+    if (x.esperado_has) b += `<div class="kv"><span>Deve aparecer</span><code>${x.esperado_has.map(esc).join(' · ')}</code></div>`;
+    if (x.faltou && x.faltou.length) b += `<div class="kv diff"><span>Não apareceu</span><code>${x.faltou.map(esc).join(' · ')}</code></div>`;
+    if (x.sobrou && x.sobrou.length) b += `<div class="kv diff"><span>Não devia aparecer</span><code>${x.sobrou.map(esc).join(' · ')}</code></div>`;
+    if (x.erro) b += `<div class="err"><pre><code>${esc(x.erro)}</code></pre></div>`;
+    if (x.dica) b += `<p class="dica">💡 ${esc(x.dica)}</p>`;
+    if (x.saida) b += `<div class="term-h">${p.kind === 'prog' ? 'Tela do seu programa' : 'O que foi impresso (print)'}</div><pre class="term"><code>${esc(x.saida.length > 4000 ? x.saida.slice(0, 4000) + '\n…' : x.saida)}</code></pre>`;
+    return `<div class="case-res" data-res="${k}" ${k === primeiro ? '' : 'hidden'}>${b}</div>`;
+  }).join('');
+  return h;
+}
+
+/* ============================ APOIO (resumos e provas) ============================ */
 function viewLesson(id) {
   const map = {
     resumo1: ['Resumo direto · 1º bimestre', 'Só o que cai: o que a correção cobra e a sintaxe que tirou ponto.', RESUMO1],
@@ -929,24 +997,31 @@ function viewLesson(id) {
     provas2: ['Prova do 2º bimestre resolvida · 3 versões', 'Questão objetiva, lista com menu, Pandas e NumPy.', PROVAS2]
   };
   const [t, s, body] = map[id];
-  const next = {resumo1: ['#/sim1', 'Fazer o simulado do 1º bimestre'], resumo2: ['#/sim2', 'Fazer o simulado do 2º bimestre'], provas1: ['#/provas2', 'Ver a prova do 2º bimestre'], provas2: ['#/sim2', 'Fazer o simulado do 2º bimestre']}[id];
-  return head(t, s) + `<div class="lesson">${body}</div><div class="lesson-footer"><a class="btn btn-primary" href="${next[0]}">${next[1]} →</a></div>`;
+  return head(t, s) + `<div class="lesson">${body}</div><div class="lesson-footer"><a class="btn btn-primary" href="#/">Praticar nos problemas →</a></div>`;
 }
 
+/* ============================ ROTEADOR ============================ */
 function render() {
-  const id = (location.hash.replace(/^#\/?/, '') || '').split('?')[0];
-  const known = PAGES.some(p => p.id === id) ? id : '';
+  const rota = (location.hash.replace(/^#\/?/, '') || '').split('?')[0];
   const v = document.getElementById('view');
-  if (SIMS[known]) { v.innerHTML = viewSim(known); bindSim(known); }
-  else if (known) { v.innerHTML = viewLesson(known); if (/^resumo/.test(known)) { state.lidos[known] = true; salvar(); } }
-  else v.innerHTML = viewHome();
-  v.querySelectorAll('pre').forEach(p => p.setAttribute('tabindex', '0'));
-  sidebar(known);
-  const p = PAGES.find(x => x.id === known);
-  document.title = (known ? p.t + ' · ' : '') + 'Laboratório de Programação · Estudos UVV';
+  editor = null;
+  let cur = '', titulo = '';
+  const mp = rota.match(/^p\/(.+)$/);
+  if (mp && byId[mp[1]]) {
+    const p = byId[mp[1]];
+    document.body.classList.add('ws-mode');
+    v.innerHTML = viewProb(p); bindProb(p);
+    cur = rota; titulo = p.t;
+  } else {
+    document.body.classList.remove('ws-mode');
+    if (APOIO.some(a => a.id === rota)) { v.innerHTML = viewLesson(rota); cur = rota; titulo = APOIO.find(a => a.id === rota).t; }
+    else v.innerHTML = viewHome();
+  }
+  v.querySelectorAll('pre').forEach(x => x.setAttribute('tabindex', '0'));
+  sidebar(cur);
+  document.title = (titulo ? titulo + ' · ' : '') + 'Laboratório de Programação · Estudos UVV';
   if (document.body.classList.contains('sidebar-open') && window.Plataforma) Plataforma.abrirMenu(false);
 }
-let lastHash = null;
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 render();
 </script>

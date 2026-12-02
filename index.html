@@ -140,8 +140,8 @@
       <a class="course-card" href="laboratorio/" data-id="lab" style="--course:#0369a1">
         <div class="cover"><h3>Laboratório de Programação</h3></div>
         <div class="cc-body">
-          <p class="cc-desc">Python no Jupyter: funções, try/except e menu (1º bim), listas, Pandas e NumPy (2º bim), com as provas resolvidas.</p>
-          <div class="cc-meta">2 resumos · 2 simulados de marcar X (42 questões) · 4 provas resolvidas</div>
+          <p class="cc-desc">Estilo LeetCode: escreva Python no navegador e os testes corrigem na hora. Funções, menus, listas, Pandas e NumPy.</p>
+          <div class="cc-meta">34 problemas com correção automática · mini-aulas · provas resolvidas</div>
           <div class="cc-progress" data-progress hidden></div>
           <div class="cc-foot"><span class="badge" data-exam-badge>Sem data</span><span class="go">Continuar →</span></div>
         </div>
@@ -220,7 +220,7 @@
     alg: function () { return padrao('algebra'); },
     arq: function () { return padrao('arquitetura') || (function () { var s = ler('arq-final-v1'); return {feito: s ? conta(s.nota) : 0, total: 53, un: 'discursivas avaliadas'}; })(); },
     req: function () { return padrao('requisitos') || {feito: conta(ler('req-mods')), total: 16, un: 'módulos estudados'}; },
-    lab: function () { var s = ler('progresso:lab'); return s && s.total ? {feito: +s.feitos || 0, total: +s.total, un: 'resumos e simulados'} : null; }
+    lab: function () { var s = ler('progresso:lab'); return s && s.total ? {feito: +s.feitos || 0, total: +s.total, un: 'problemas resolvidos'} : null; }
   };
   Object.keys(PROG).forEach(function (id) {
     var box = document.querySelector('.course-card[data-id="' + id + '"] [data-progress]');
