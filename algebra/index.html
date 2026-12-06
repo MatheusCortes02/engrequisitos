@@ -6,793 +6,850 @@
 <title>Álgebra para Computação · Recuperação</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fa;--paper:#fff;--ink:#16213a;--muted:#5d6880;--line:#dde2ec;--acc:#2f5bea;--acc-soft:#e6ecff;--warm:#e8692c;--warm-soft:#fff1e8;--ok:#13804f;--ok-bg:#e3f5eb;--pink:#d6337f;--code:#f3f5f9}
+:root{--bg:#f5f6f8;--paper:#fff;--ink:#1d2433;--muted:#667085;--line:#e4e7ec;--acc:#2f5bea;--acc-soft:#eef2ff;--ok:#12805c;--ok-soft:#e8f6f0;--warm:#c4570f;--warm-soft:#fff6ed;--side:270px}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 a{color:var(--acc)}
-nav.top{position:sticky;top:0;z-index:20;background:var(--ink)}
-nav.top .in{max-width:1100px;margin:auto;display:flex;gap:2px;align-items:center;padding:8px 16px;overflow-x:auto}
-nav.top b{color:#fff;font-size:16px;margin-right:12px;white-space:nowrap}
-nav.top a{color:#d9e0f2;text-decoration:none;font-size:13.5px;padding:6px 9px;border-radius:6px;white-space:nowrap}
-nav.top a:hover{background:#ffffff1c;color:#fff}
-nav.top .prog{margin-left:auto;color:#fff;font-size:13px;white-space:nowrap;padding-left:12px}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
-.hero{padding:36px 0 18px}
-.hero h1{font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
-.hero p{color:var(--muted);max-width:760px;margin:0 0 6px}
-section{padding:26px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
-h2 small{font-size:14px;color:var(--muted);font-weight:500;margin-left:6px}
-.sub{color:var(--muted);margin:0 0 16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
-.card h3{margin:0 0 6px;font-size:17px}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warm);margin-bottom:4px}
-.src{display:inline-block;font-size:12px;background:var(--acc-soft);color:var(--acc);border-radius:99px;padding:1px 9px;margin:0 4px 4px 0;font-weight:600}
-.metodo{background:var(--warm-soft);border-left:3px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;margin:10px 0 14px;font-size:14.5px}
-.metodo ol,.metodo ul{margin:4px 0;padding-left:20px}
-.enun{font-size:14.5px}
-.versoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-top:10px}
-.ver{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfcfe}
-.ver h4{margin:0 0 6px;font-size:14px;color:var(--acc)}
-.ver p{margin:4px 0;font-size:14.5px}
-.alts{list-style:none;padding:0;margin:6px 0;font-size:14.5px}
-.alts li{padding:1px 0}
-details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
-summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ok);list-style:none}
-summary::before{content:"▸ ";}
-details[open] summary::before{content:"▾ ";}
-.res{background:var(--ok-bg);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:14.5px}
-.res p{margin:3px 0}
-.res b.ans{color:var(--ok)}
-.chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-top:8px;cursor:pointer;user-select:none}
-.chk input{width:16px;height:16px;accent-color:var(--ok)}
-.ver.done{border-color:#9fd8b8;background:#f4fbf7}
-.note{font-size:13px;color:var(--muted)}
-.warn{background:#fff7e0;border-left:3px solid #d9a400;border-radius:0 8px 8px 0;padding:6px 12px;font-size:13.5px;margin:6px 0}
-.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+button{font:inherit;cursor:pointer}
+
+.topbar{position:fixed;inset:0 0 auto 0;height:56px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;z-index:30}
+.topbar .marca{font-weight:700;font-size:16px}
+.topbar .voltar{font-size:14px;text-decoration:none;color:var(--muted)}
+.topbar .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.bar{width:140px;height:8px;background:#eceff3;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px}
+
+aside{position:fixed;top:56px;bottom:0;left:0;width:var(--side);background:#fff;border-right:1px solid var(--line);overflow-y:auto;padding:14px 10px 40px;z-index:20}
+aside h4{margin:18px 10px 6px;font-size:13px;color:var(--muted);font-weight:600}
+aside a{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;line-height:1.35}
+aside a:hover{background:#f2f4f7}
+aside a.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+aside a .ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #cfd4dc;margin-top:1px;display:grid;place-items:center;font-size:11px;color:#fff}
+aside a.feito .ck{background:var(--ok);border-color:var(--ok)}
+aside a.feito .ck::after{content:"✓"}
+aside a.plano-link .ck{border:0;font-size:15px;color:var(--acc)}
+
+main{margin-left:var(--side);padding:88px 28px 80px}
+.aula{max-width:780px;margin:0 auto;display:none}
+.aula.on{display:block}
+.migalha{font-size:14px;color:var(--muted);margin-bottom:4px}
+.aula h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.caiu{font-size:14px;color:var(--muted);margin:0 0 24px}
+h2.sec{font-size:19px;margin:30px 0 10px}
+
+.metodo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.metodo ol,.metodo ul{margin:6px 0 0;padding-left:22px}
+.metodo li{margin:6px 0}
+.metodo p{margin:8px 0 0}
+
+.contexto{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;font-size:16.5px}
+.contexto p{margin:0 0 10px}
+.contexto p:last-child{margin-bottom:0}
+.itens{list-style:none;padding:0;margin:10px 0 0}
+.itens li{padding:6px 0 6px 34px;position:relative;border-top:1px solid #f0f2f5}
+.itens li:first-child{border-top:0}
+.itens li b.l{position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:6px;background:#f2f4f7;display:grid;place-items:center;font-size:13px}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;color:var(--ink)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ver{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.ver.on{display:block}
+.dados{background:#f8f9fb;border-radius:10px;padding:12px 16px;font-size:16.5px;margin-bottom:6px}
+.dados p{margin:4px 0}
+.alts{list-style:none;padding:0;margin:12px 0 0}
+.alts li{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:15.5px}
+.ver-sub{font-size:15.5px;margin:12px 0 0}
+
+.mostrar{margin-top:18px;border:0;background:var(--acc);color:#fff;border-radius:8px;padding:10px 18px;font-weight:600;font-size:15px}
+.mostrar.aberto{background:#eef0f4;color:var(--ink)}
+.res{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.res.on{display:block}
+.passos{margin:0 0 6px;padding-left:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p;position:relative;padding:4px 0 10px 40px;font-size:16.5px}
+.passos li::before{content:counter(p);position:absolute;left:0;top:3px;width:26px;height:26px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;font-size:13px;display:grid;place-items:center}
+.resp{background:var(--ok-soft);border-radius:10px;padding:12px 16px;font-size:16.5px}
+.resp p{margin:3px 0}
+.resp .t{font-size:13px;font-weight:700;color:var(--ok);margin-bottom:4px}
+.aviso{background:var(--warm-soft);border-left:3px solid var(--warm);border-radius:0 8px 8px 0;padding:10px 14px;font-size:15px;margin:14px 0}
+
+.video{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.video:hover{border-color:var(--acc)}
+.video img{width:128px;height:72px;object-fit:cover;border-radius:8px;flex:none;background:#e4e7ec}
+.video small{display:block;color:var(--muted);font-size:13px}
+
+.rodape{display:flex;gap:10px;align-items:center;margin-top:34px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.rodape .entendi{border:1px solid var(--ok);background:#fff;color:var(--ok);border-radius:8px;padding:10px 16px;font-weight:600}
+.rodape .entendi.sim{background:var(--ok);color:#fff}
+.rodape .nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.rodape .nav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 16px}
+.rodape .nav button.prox{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.2;margin:0 3px}
 .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
 .fr>span:last-child{padding:0 3px}
-table.t{border-collapse:collapse;font-size:14px;margin:6px 0}
-table.t td,table.t th{border:1px solid var(--line);padding:4px 9px;text-align:center}
-table.t th{background:#f0f3f9;font-weight:600}
-svg.fig{display:block;max-width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:6px 0}
-.plano{counter-reset:p}
-.plano .blk{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.plano .blk:last-child{border-bottom:0}
-.plano .hr{font-weight:800;font-size:18px;color:var(--acc)}
-.plano .hr small{display:block;font-size:12px;color:var(--muted);font-weight:500}
-.plano h3{margin:0 0 2px;font-size:16px}
-.plano p{margin:2px 0;font-size:14.5px}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
-.vid{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:var(--ink);background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:8px}
-.vid:hover{border-color:var(--acc)}
-.vid img{width:96px;height:54px;object-fit:cover;border-radius:6px;flex:none;background:#dde2ec}
-.vid span{font-size:13px;line-height:1.35}
-.vid em{display:block;font-style:normal;font-size:11.5px;color:var(--warm);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.form{columns:2 300px;column-gap:20px}
-.form .card{break-inside:avoid}
-.form p,.form li{font-size:14.5px;margin:3px 0}
-.pill{display:inline-block;font-size:12px;border-radius:99px;padding:1px 8px;background:#eef1f6;margin-right:4px}
-.leg{font-size:13px;margin:2px 0}
-.leg i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:4px}
-@media print{nav.top,.chk{display:none}details{display:block}details>*{display:block}.card,.ver{break-inside:avoid}}
+table.t{border-collapse:collapse;font-size:15px;margin:4px 0 10px}
+table.t td,table.t th{border:1px solid var(--line);padding:5px 10px;text-align:center}
+table.t th{background:#f5f6f8;font-weight:600}
+svg.fig{display:block;width:100%;max-width:420px;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+svg.fig.larga{max-width:640px}
+
+.agenda{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.agenda .l{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:14px 20px;border-top:1px solid var(--line)}
+.agenda .l:first-child{border-top:0}
+.agenda .h{font-weight:700;color:var(--acc)}
+.agenda .l.pausa{background:#fafbfc;color:var(--muted)}
+.agenda .l p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.form .c{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.form h3{margin:0 0 8px;font-size:16px}
+.form p{margin:5px 0;font-size:15.5px}
+
+.fundo{display:none}
+@media (max-width:900px){
+ aside{transform:translateX(-100%);transition:transform .2s;width:290px;box-shadow:0 10px 30px #0002}
+ body.menu aside{transform:none}
+ body.menu .fundo{display:block;position:fixed;inset:56px 0 0 0;background:#0003;z-index:15}
+ .menu-btn{display:block}
+ main{margin-left:0;padding:80px 16px 60px}
+ .topbar .voltar,.bar{display:none}
+ .topbar .marca,.menu-btn,.topbar .prog{white-space:nowrap}
+ .topbar .marca{font-size:15px}
+ .topbar .prog{font-size:13px}
+ .aula h1{font-size:25px}
+ .ver,.contexto,.metodo{padding:16px}
+ .agenda .l{grid-template-columns:70px 1fr;gap:10px;padding:12px 14px}
+}
 </style>
 </head>
 <body>
-<nav class="top"><div class="in">
-<b>Álgebra · Recuperação</b>
-<a href="../">← Meus cursos</a>
-<a href="#plano">Plano 13h</a>
-<a href="#b1">1 Conjuntos</a>
-<a href="#b2">2 Relações</a>
-<a href="#b3">3 Funções</a>
-<a href="#b4">4 Contagem</a>
-<a href="#b5">5 PA/PG e Indução</a>
-<a href="#form">Fórmulas</a>
-<span class="prog" id="prog">0 / 0 feitas</span>
-</div></nav>
+<header class="topbar">
+ <button class="menu-btn" id="menuBtn">☰ Aulas</button>
+ <span class="marca">Álgebra · Recuperação</span>
+ <a class="voltar" href="../">← Meus cursos</a>
+ <div class="prog"><span id="progTxt">0 de 0</span><div class="bar"><i id="progBar"></i></div></div>
+</header>
+<aside id="lado"></aside>
+<div class="fundo" id="fundo"></div>
+<main id="main">
 
-<div class="wrap">
-<div class="hero" id="inicio">
-<h1>Álgebra para Computação<br>Recuperação</h1>
-<p>Feito só com as questões das suas 4 avaliações: Teste e Prova do 1º bimestre, Teste e Prova do 2º bimestre. A professora repete o mesmo tipo de questão e só troca os números. Por isso o site está organizado por <b>tipo de questão</b>, com todas as versões que já caíram e a resolução do gabarito.</p>
-<p><b>Como usar:</b> leia o "Como resolver", tente a versão no papel, só depois abra "Ver resolução". Marque "Acertei sem olhar" e o contador lá em cima avança. O progresso fica salvo neste navegador.</p>
-</div>
-
-<!-- ================= PLANO ================= -->
-<section id="plano">
-<h2>Plano a partir das 13h</h2>
-<p class="sub">Uma hora por bloco, do mais rápido de pontuar para o mais trabalhoso. Os vídeos são opcionais: assista só se travar naquele tipo, em velocidade 1,5×.</p>
-<div class="card plano">
- <div class="blk"><div class="hr">13:00<small>45 min</small></div><div>
-  <h3>Bloco 1 · Conjuntos</h3>
-  <p>Conjunto das partes, operações (∪ ∩ − complementar), diagrama de Venn com 3 conjuntos, MDC dos pacotes, mod.</p>
-  <div class="vids">
-   <a class="vid" href="https://www.youtube.com/watch?v=l_QSk4Iv5nU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/l_QSk4Iv5nU/mqdefault.jpg" alt=""><span><em>Venn</em>Como resolver problemas de conjuntos com diagrama de Venn</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=8WpY6YUBIO8" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/8WpY6YUBIO8/mqdefault.jpg" alt=""><span><em>MDC</em>Problemas com MDC (maior tamanho possível)</span></a>
-  </div></div></div>
- <div class="blk"><div class="hr">13:45<small>60 min</small></div><div>
-  <h3>Bloco 2 · Relações</h3>
-  <p>Dígrafo, reflexiva / simétrica / transitiva, fecho reflexivo, simétrico e transitivo, diagrama de Hasse (ínfimo e supremo). É o bloco com mais questões nas provas.</p>
-  <div class="vids">
-   <a class="vid" href="https://www.youtube.com/watch?v=_geepTS1sew" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/_geepTS1sew/mqdefault.jpg" alt=""><span><em>Essencial</em>Reflexiva, simétrica e transitiva (Matemática Discreta)</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=A7HUt3tIico" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/A7HUt3tIico/mqdefault.jpg" alt=""><span><em>Fechos</em>Fecho simétrico e transitivo</span></a>
-  </div></div></div>
- <div class="blk"><div class="hr">14:45<small>15 min</small></div><div><h3>Pausa</h3><p>Levante, água, sem celular.</p></div></div>
- <div class="blk"><div class="hr">15:00<small>60 min</small></div><div>
-  <h3>Bloco 3 · Funções</h3>
-  <p>Domínio e imagem, injetora / sobrejetora / bijetora, função inversa (inclusive com fração), função composta pela fórmula e pelo gráfico.</p>
-  <div class="vids">
-   <a class="vid" href="https://www.youtube.com/watch?v=rq_-66Qm3F4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/rq_-66Qm3F4/mqdefault.jpg" alt=""><span><em>Essencial</em>Como encontrar a função inversa (Pré-Cálculo, aula 24)</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=QSz549tsv0g" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/QSz549tsv0g/mqdefault.jpg" alt=""><span><em>Essencial</em>Função composta com gráfico</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=K7MRwY9bXzM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/K7MRwY9bXzM/mqdefault.jpg" alt=""><span><em>Composta + inversa</em>Funções, aula 6 (Prof. Gui)</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=zv6m9ww3Jfs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/zv6m9ww3Jfs/mqdefault.jpg" alt=""><span><em>Injetora…</em>Injetora, sobrejetora e bijetora (Brasil Escola)</span></a>
-  </div></div></div>
- <div class="blk"><div class="hr">16:00<small>45 min</small></div><div>
-  <h3>Bloco 4 · Contagem</h3>
-  <p>Senhas e anagramas com letras repetidas, letras juntas, começa e termina com; combinação para montar equipes.</p>
-  <div class="vids">
-   <a class="vid" href="https://www.youtube.com/watch?v=nODPaz3FDLI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/nODPaz3FDLI/mqdefault.jpg" alt=""><span><em>Essencial</em>Todos os casos de anagramas em uma aula</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=O35Tcw3xAqE" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/O35Tcw3xAqE/mqdefault.jpg" alt=""><span><em>Combinação</em>Combinações simples (Professora Angela)</span></a>
-  </div></div></div>
- <div class="blk"><div class="hr">16:45<small>15 min</small></div><div><h3>Pausa</h3></div></div>
- <div class="blk"><div class="hr">17:00<small>45 min</small></div><div>
-  <h3>Bloco 5 · PA, PG e Indução</h3>
-  <p>Tabela dos 7 dias, soma de 6 dias. Indução: a prova vale 1,5 e o roteiro é sempre o mesmo, decore os 3 passos.</p>
-  <div class="vids">
-   <a class="vid" href="https://www.youtube.com/watch?v=n82dDIOdydU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/n82dDIOdydU/mqdefault.jpg" alt=""><span><em>Essencial</em>Indução matemática, soma dos n primeiros naturais</span></a>
-   <a class="vid" href="https://www.youtube.com/watch?v=MP-SPxbwLe4" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/MP-SPxbwLe4/mqdefault.jpg" alt=""><span><em>PA e PG</em>Soma dos termos de PA e PG</span></a>
-  </div></div></div>
- <div class="blk"><div class="hr">17:45<small>até acabar</small></div><div>
-  <h3>Revisão final</h3>
-  <p>Refaça só as versões que ficaram sem "Acertei sem olhar". Depois leia a página de <a href="#form">Fórmulas</a> uma vez.</p>
- </div></div>
-</div>
-</section>
-
-<!-- ================= BLOCO 1 ================= -->
-<section id="b1">
-<h2>Bloco 1 · Conjuntos <small>6 tipos</small></h2>
-<p class="sub">Os pontos mais rápidos da prova.</p>
-
-<div class="card" id="q-partes">
-<span class="tag">Tipo 1.1 · caiu em 2 avaliações</span>
-<h3>Conjunto das partes P(A)</h3>
-<span class="src">Teste 1º bim · Q1 (0,6)</span><span class="src">Prova 1º bim · Q3 (0,7)</span>
-<div class="metodo"><b>Como resolver</b><ul>
-<li>Se A tem <b>n</b> elementos, P(A) tem <b>2ⁿ</b> elementos (conta o vazio e o próprio A).</li>
-<li>"Exatamente k ativados" = combinação <b>C(n,k)</b>. Com n = 5: C(5,2) = C(5,3) = 10.</li>
-<li>"Um dos recursos desativado" = sobram n−1 recursos, então <b>2ⁿ⁻¹</b>.</li>
-</ul></div>
-<p class="enun"><b>Teste:</b> Uma equipe de Engenharia de Software está configurando um sistema embarcado com cinco recursos opcionais R = {A, B, C, D, E} (A comunicação sem fio, B criptografia, C armazenamento local, D monitoramento térmico, E controle remoto). Qualquer subconjunto pode ser ativado, inclusive nenhum ou todos. Cada configuração é um elemento de P(R).</p>
-<div class="versoes">
- <div class="ver" data-id="partes-t12"><h4>Teste · tipos 1 e 2</h4>
-  <p>a) Número total de configurações possíveis.<br>b) Quantas possuem <u>exatamente três</u> recursos ativados?<br>c) Quantas teríamos se um dos recursos fosse desativado?</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) 2⁵ = <b class="ans">32</b></p>
-   <p>b) <b class="ans">10</b>: {A,B,C}, {A,B,D}, {A,B,E}, {A,C,D}, {A,C,E}, {A,D,E}, {B,C,D}, {B,C,E}, {B,D,E}, {C,D,E}</p>
-   <p>c) 2⁴ = <b class="ans">16</b></p></div></details></div>
- <div class="ver" data-id="partes-t3"><h4>Teste · tipo 3</h4>
-  <p>a) Número total de configurações.<br>b) Quantas possuem <u>exatamente dois</u> recursos ativados?<br>c) Se um dos recursos fosse desativado?</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) 2⁵ = <b class="ans">32</b></p>
-   <p>b) <b class="ans">10</b>: {A,B}, {A,C}, {A,D}, {A,E}, {B,C}, {B,D}, {B,E}, {C,D}, {C,E}, {D,E}</p>
-   <p>c) 2⁴ = <b class="ans">16</b></p></div></details></div>
- <div class="ver" data-id="partes-p5"><h4>Prova · 5 mecanismos</h4>
-  <p>A = {Senha, Token, Biometria, Certificado Digital, Reconhecimento Facial}. Cada subconjunto é uma seleção possível, incluindo nenhum. O número de elementos do conjunto das partes de A é:</p>
-  <ul class="alts"><li>(A) 8</li><li>(B) 16</li><li>(C) 32</li><li>(D) 64</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>5 elementos → 2⁵ = 32. <b class="ans">(C) 32</b></p></div></details></div>
- <div class="ver" data-id="partes-p4"><h4>Prova · 4 mecanismos</h4>
-  <p>A = {Senha, Token, Biometria, Reconhecimento Facial}. Mesmo enunciado. O número de elementos de P(A) é:</p>
-  <ul class="alts"><li>(A) 8</li><li>(B) 16</li><li>(C) 32</li><li>(D) 64</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>4 elementos → 2⁴ = 16. <b class="ans">(B) 16</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-oper">
-<span class="tag">Tipo 1.2 · caiu em 2 avaliações</span>
-<h3>Operações com conjuntos: ∪, ∩, diferença, complementar</h3>
-<span class="src">Teste 1º bim · Q3 (0,5)</span><span class="src">Prova 1º bim · Q4 (0,5)</span>
-<div class="metodo"><b>Como resolver</b><ul>
-<li><b>S ∪ D</b>: tudo que está em um <i>ou</i> no outro (sem repetir). <b>S ∩ D</b>: só o que está nos dois.</li>
-<li><b>S − D</b>: está em S e <b>não</b> está em D. "Usa Java mas não usa Python" = J − P.</li>
-<li><b>D′</b>: o que está em U e não está em D. Dica: escreva U de 1 a 15 e risque os de D.</li>
-</ul></div>
-<p class="enun"><b>Teste:</b> Uma equipe avalia 15 módulos, U = {1, 2, …, 15}. S = módulos aprovados nos testes de segurança, D = aprovados nos testes de desempenho. Determine a) S ∪ D, b) S ∩ D, c) S − D, d) D − S, e) D′.</p>
-<div class="versoes">
- <div class="ver" data-id="oper-t1"><h4>Teste · tipo 1</h4>
-  <p>S = {1,2,3,5,6,8,10,12,14}<br>D = {2,3,4,5,6,7,11,13,15}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) S ∪ D = {1,2,3,4,5,6,7,8,10,11,12,13,14,15}</p><p>b) S ∩ D = {2,3,5,6}</p><p>c) S − D = {1,8,10,12,14}</p><p>d) D − S = {4,7,11,13,15}</p><p>e) D′ = {1,8,9,10,12,14}</p></div></details></div>
- <div class="ver" data-id="oper-t2"><h4>Teste · tipo 2</h4>
-  <p>S = {1,2,3,5,6,7,10,11,14}<br>D = {2,3,4,6,7,8,11,12,15}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) S ∪ D = {1,2,3,4,5,6,7,8,10,11,12,14,15}</p><p>b) S ∩ D = {2,3,6,7,11}</p><p>c) S − D = {1,5,10,14}</p><p>d) D − S = {4,8,12,15}</p><p>e) D′ = {1,5,9,10,13,14}</p></div></details></div>
- <div class="ver" data-id="oper-t3"><h4>Teste · tipo 3</h4>
-  <p>S = {1,2,3,5,6,8,10,12,14}<br>D = {2,3,4,6,7,8,11,12,15}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) S ∪ D = {1,2,3,4,5,6,7,8,10,11,12,14,15}</p><p>b) S ∩ D = {2,3,6,8,12}</p><p>c) S − D = {1,5,10,14}</p><p>d) D − S = {4,7,11,15}</p><p>e) D′ = {1,5,9,10,13,14}</p></div></details></div>
-</div>
-<p class="enun" style="margin-top:14px"><b>Prova:</b> J = profissionais que usam Java, P = os que usam Python. O gerente precisa dos que <b>usam Java mas não usam Python</b>. Utilizando as operações entre conjuntos, o grupo procurado corresponde a:</p>
-<div class="versoes">
- <div class="ver" data-id="oper-p1"><h4>Prova · versão 1</h4>
-  <p>J = {a,b,c,d,e} e P = {c,d,e,f,g}</p>
-  <ul class="alts"><li>(A) {f,g}</li><li>(B) {a,b}</li><li>(C) {c,d,e}</li><li>(D) {a,b,f,g}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>J ∩ P = {c,d,e}; J − P = {a,b}. <b class="ans">(B)</b></p></div></details></div>
- <div class="ver" data-id="oper-p2"><h4>Prova · versão 2</h4>
-  <p>J = {a,b,c,d,e} e P = {d,e,f,g,h}</p>
-  <ul class="alts"><li>(A) {f,g}</li><li>(B) {d,e}</li><li>(C) {f,g,h}</li><li>(D) {a,b,c}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>J ∩ P = {d,e}; J − P = {a,b,c}. <b class="ans">(D)</b></p></div></details></div>
- <div class="ver" data-id="oper-p3"><h4>Prova · versão 3</h4>
-  <p>J = {a,b,c,d,e} e P = {e,f,g,h}</p>
-  <ul class="alts"><li>(A) {e}</li><li>(B) {e,f,g}</li><li>(C) {e,f,g,h}</li><li>(D) {a,b,c,d}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>J ∩ P = {e}; J − P = {a,b,c,d}. <b class="ans">(D)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-venn">
-<span class="tag">Tipo 1.3 · Teste 1º bim</span>
-<h3>Diagrama de Venn com 3 conjuntos</h3>
-<span class="src">Teste 1º bim · Q6 (0,6)</span>
-<div class="metodo"><b>Como resolver: preencha sempre de dentro para fora</b><ol>
-<li>Centro (os 3): valor dado.</li>
-<li>Cada interseção de 2: <b>valor dado − centro</b>. Ex.: P∩J = 48, centro 15 → só P e J = 33.</li>
-<li>Cada "só um": <b>total do conjunto − as 3 regiões dele que já estão preenchidas</b>.</li>
-<li>"Pelo menos duas" = 3 regiões de dupla + centro. "Apenas uma" = soma das 3 regiões externas.</li>
+<!-- ======================= PLANO ======================= -->
+<article class="aula" id="plano" data-titulo="Plano de hoje" data-bloco="0">
+<div class="migalha">Comece aqui</div>
+<h1>Plano de hoje: 16h30 até meia-noite</h1>
+<p class="caiu">Tudo aqui saiu dos seus 4 testes e provas. A professora repete o tipo de questão e só troca os números.</p>
+<div class="metodo"><b>Como usar cada aula</b><ol>
+<li>Leia o quadro "Como resolver" (1 minuto).</li>
+<li>Faça a primeira versão no papel, sem olhar.</li>
+<li>Clique em "Mostrar resolução" e confira passo a passo.</li>
+<li>Acertou? Faça mais uma versão. Acertou de novo? Clique em "Entendi" e vá para a próxima aula.</li>
 </ol></div>
-<p class="enun">Uma empresa fez um levantamento das linguagens usadas pelos desenvolvedores: Python, Java e C++.</p>
-<div class="versoes">
- <div class="ver" data-id="venn-t1"><h4>Teste · tipo 1</h4>
-  <p>125 usam Python; 90 Java; 75 C++; 48 Python e Java; 35 Python e C++; 30 Java e C++; 15 as três.<br>Quantos usam <u>pelo menos duas</u> das três linguagens?</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 300 230" data-venn="57,33,27,20,15,15,25"></svg>
-   <p>Só P∩J = 48−15 = 33; só P∩C = 35−15 = 20; só J∩C = 30−15 = 15.</p>
-   <p>Pelo menos duas: 33 + 20 + 15 + 15 = <b class="ans">83 desenvolvedores</b></p></div></details></div>
- <div class="ver" data-id="venn-t2"><h4>Teste · tipo 2</h4>
-  <p>125 Python; 90 Java; 75 C++; 48 Python e Java; 35 Python e C++; 30 Java e C++; <b>10</b> as três.<br>Quantos usam <u>apenas uma</u> das três linguagens?</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 300 230" data-venn="52,38,22,25,10,20,20"></svg>
-   <p>Duplas: 48−10 = 38; 35−10 = 25; 30−10 = 20.</p>
-   <p>Só P = 125−38−10−25 = 52; só J = 90−38−10−20 = 22; só C = 75−25−10−20 = 20.</p>
-   <p>Apenas uma: 52 + 22 + 20 = <b class="ans">94 desenvolvedores</b></p></div></details></div>
- <div class="ver" data-id="venn-t3"><h4>Teste · tipo 3</h4>
-  <p>125 Python; 90 Java; <b>70</b> C++; 48 Python e Java; 35 Python e C++; 30 Java e C++; 15 as três.<br>Quantos usam <u>pelo menos duas</u>?</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 300 230" data-venn="57,33,27,20,15,15,20"></svg>
-   <p>Pelo menos duas: 33 + 20 + 15 + 15 = <b class="ans">83 desenvolvedores</b> (o total de C++ não muda essa conta).</p></div></details></div>
-</div></div>
-
-<div class="card" id="q-mdc">
-<span class="tag">Tipo 1.4 · Prova 1º bim · modelo ENADE</span>
-<h3>MDC: dividir em pacotes do maior tamanho possível</h3>
-<span class="src">Prova 1º bim · Q1 (1,0)</span>
-<div class="metodo"><b>Como resolver</b><ol>
-<li>"Mesmo tamanho, sem sobra, maior tamanho possível" = <b>MDC</b>.</li>
-<li>Fatore os três números juntos e circule só os primos que dividem <b>os três</b> ao mesmo tempo. O produto deles é o MDC.</li>
-<li>Número de pacotes = soma das divisões de cada valor pelo MDC.</li>
-</ol></div>
-<p class="enun">Uma empresa migra dados de três bancos. Três conjuntos de arquivos com os tamanhos abaixo serão divididos em pacotes: nenhum pacote mistura conjuntos, não pode haver sobra, todos os pacotes com o mesmo tamanho e o maior tamanho possível. O número total de pacotes gerados é: (A) 7 (B) 9 (C) 12 (D) 15</p>
-<div class="versoes">
- <div class="ver" data-id="mdc-1"><h4>Versão 1</h4><p>210 MB, 350 MB e 490 MB</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>MDC(210, 350, 490) = 2·5·7 = 70</p><p>210÷70 = 3; 350÷70 = 5; 490÷70 = 7 → 3+5+7 = <b class="ans">15 pacotes (D)</b></p></div></details></div>
- <div class="ver" data-id="mdc-2"><h4>Versão 2</h4><p>180 MB, 270 MB e 360 MB</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>MDC(180, 270, 360) = 2·3·3·5 = 90</p><p>2 + 3 + 4 = <b class="ans">9 pacotes (B)</b></p></div></details></div>
- <div class="ver" data-id="mdc-3"><h4>Versão 3</h4><p>420 MB, 630 MB e 840 MB</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>MDC(420, 630, 840) = 2·3·5·7 = 210</p><p>2 + 3 + 4 = <b class="ans">9 pacotes (B)</b></p></div></details></div>
- <div class="ver" data-id="mdc-4"><h4>Versão 4</h4><p>320 MB, 400 MB e 480 MB</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>MDC(320, 400, 480) = 2⁴·5 = 80</p><p>4 + 5 + 6 = <b class="ans">15 pacotes (D)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-mod">
-<span class="tag">Tipo 1.5 · Prova 1º bim</span>
-<h3>Resto da divisão (mod)</h3>
-<span class="src">Prova 1º bim · Q2 (0,7)</span>
-<div class="metodo"><b>Como resolver</b>: a mod b = <b>resto</b> da divisão de a por b. Ache o maior múltiplo de b que não passa de a e subtraia.</div>
-<p class="enun">Um sistema distribuído decide o servidor de cada registro pelo resto da divisão do identificador n por um número. Para n = 2026 o resultado encontrado foi: (A) 0 (B) 2 (C) 3 (D) 4</p>
-<div class="versoes">
- <div class="ver" data-id="mod-11"><h4>2026 mod 11</h4><details><summary>Ver resolução</summary><div class="res"><p>11 × 184 = 2024 → 2026 − 2024 = <b class="ans">2 (B)</b></p></div></details></div>
- <div class="ver" data-id="mod-6"><h4>2026 mod 6</h4><details><summary>Ver resolução</summary><div class="res"><p>6 × 337 = 2022 → resto <b class="ans">4 (D)</b></p></div></details></div>
- <div class="ver" data-id="mod-7"><h4>2026 mod 7</h4><details><summary>Ver resolução</summary><div class="res"><p>7 × 289 = 2023 → resto <b class="ans">3 (C)</b></p></div></details></div>
-</div></div>
-</section>
-
-<!-- ================= BLOCO 2 ================= -->
-<section id="b2">
-<h2>Bloco 2 · Relações <small>6 tipos</small></h2>
-<div class="card">
-<div class="metodo" style="margin-top:0"><b>As 3 propriedades (vale para todas as questões deste bloco)</b><ul>
-<li><b>Reflexiva</b>: todo elemento tem laço, ou seja, (x,x) ∈ R para <b>todos</b> os x. Se falta um laço, não é reflexiva.</li>
-<li><b>Simétrica</b>: para cada seta (x,y) tem que existir a volta (y,x). Laço não atrapalha.</li>
-<li><b>Transitiva</b>: se tem (x,y) e (y,z), tem que ter o atalho (x,z). Para dizer que <b>não</b> é, mostre um caso: "(1,2) e (2,4) ⇒ (1,4) ∉ R".</li>
-<li><b>Fecho</b> = acrescentar <b>só</b> os pares que faltam para ter a propriedade. Reflexivo: os laços que faltam. Simétrico: as voltas que faltam.</li>
-</ul></div>
+<h2 class="sec">Horários</h2>
+<div class="agenda">
+ <div class="l"><div class="h">16:30</div><div><b>Conjuntos</b> · 40 min<p>Aulas 1 a 6. Rápido de pontuar.</p></div></div>
+ <div class="l"><div class="h">17:10</div><div><b>Relações e Hasse</b> · 1h20<p>Aulas 7 a 13. O bloco com mais questões.</p></div></div>
+ <div class="l pausa"><div class="h">18:30</div><div><b>Jantar</b> · 30 min</div></div>
+ <div class="l"><div class="h">19:00</div><div><b>Funções</b> · 1h30<p>Aulas 14 a 20. Domínio, injetora, inversa e composta.</p></div></div>
+ <div class="l pausa"><div class="h">20:30</div><div><b>Pausa</b> · 15 min</div></div>
+ <div class="l"><div class="h">20:45</div><div><b>Contagem</b> · 1h<p>Aulas 21 a 23. Senhas, anagramas e combinação.</p></div></div>
+ <div class="l"><div class="h">21:45</div><div><b>PA, PG e Indução</b> · 1h15<p>Aulas 24 e 25. Juntas valem 3 pontos na prova do 2º bimestre.</p></div></div>
+ <div class="l"><div class="h">23:00</div><div><b>Revisão</b> · até meia-noite<p>Refaça as aulas sem "Entendi" e leia a <a href="#formulas">página de fórmulas</a>.</p></div></div>
 </div>
+<h2 class="sec">Vídeos: só se travar</h2>
+<p>Conjuntos, MDC, Hasse e PA/PG não precisam de vídeo: o "Como resolver" da aula basta. Para o resto, uma aula de professor conhecido por assunto. Cada vídeo também aparece dentro da aula dele.</p>
+<a class="video" href="https://www.youtube.com/watch?v=BoprUnYvibo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/BoprUnYvibo/mqdefault.jpg" alt=""><div>Relações: reflexiva, simétrica e transitiva<small>Matemática Discreta para Computação, aula 20 (UFF) · aulas 7 a 12</small></div></a>
+<a class="video" href="https://www.youtube.com/watch?v=OUybGR-Z1OI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/OUybGR-Z1OI/mqdefault.jpg" alt=""><div>Injetora, sobrejetora e bijetora<small>Equaciona, Prof. Paulo Pereira · aula 15</small></div></a>
+<a class="video" href="https://www.youtube.com/watch?v=5x-detAH3gk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/5x-detAH3gk/mqdefault.jpg" alt=""><div>Função inversa<small>Matemática Rio, Prof. Rafael Procopio · aulas 16 e 17</small></div></a>
+<a class="video" href="https://www.youtube.com/watch?v=EBRXQpXbXio" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EBRXQpXbXio/mqdefault.jpg" alt=""><div>Função composta<small>Equaciona, Prof. Paulo Pereira · aulas 18 a 20</small></div></a>
+<a class="video" href="https://www.youtube.com/watch?v=imVRJaTp4lg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/imVRJaTp4lg/mqdefault.jpg" alt=""><div>Permutação (senhas e anagramas)<small>Prof. Ferretto · aulas 21 e 22</small></div></a>
+<a class="video" href="https://www.youtube.com/watch?v=QhoTDQZsfcU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/QhoTDQZsfcU/mqdefault.jpg" alt=""><div>Princípio da Indução Finita<small>Lógica e Matemática Discreta, aula 9 (Univesp) · aula 25</small></div></a>
+</article>
 
-<div class="card" id="q-digrafo">
-<span class="tag">Tipo 2.1 · Teste 1º bim</span>
-<h3>Desenhar o dígrafo e testar reflexiva / simétrica</h3>
-<span class="src">Teste 1º bim · Q2 (0,6)</span>
-<p class="enun">Em um sistema distribuído, cinco unidades U = {1,2,3,4,5}. A relação R indica que uma unidade pode enviar dados diretamente para outra. a) Represente R por meio de um dígrafo, uma única seta para cada par ordenado. b) A relação é reflexiva? Justifique. c) A relação é simétrica? Justifique.</p>
-<div class="versoes">
- <div class="ver" data-id="dig-t1"><h4>Teste · tipo 1</h4>
-  <p>R = {(1,1),(2,2),(3,3),(4,4),(5,5),(1,2),(2,1),(2,3),(3,2),(3,4),(4,5)}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,1],[2,3],[3,2],[3,4],[4,5]],"l":[1,2,3,4,5]}'></svg>
-   <p>b) <b class="ans">Sim</b>, pois todos os nós têm laço.</p>
-   <p>c) <b class="ans">Não</b>, pois (3,4) ∈ R mas (4,3) ∉ R; (4,5) ∈ R mas (5,4) ∉ R.</p></div></details></div>
- <div class="ver" data-id="dig-t2"><h4>Teste · tipo 2</h4>
-  <p>R = {(1,1),(2,2),(3,3),(4,4),(5,5),(1,2),(2,3),(3,2),(3,4),(4,3),(4,5)}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,3],[3,2],[3,4],[4,3],[4,5]],"l":[1,2,3,4,5]}'></svg>
-   <p>b) <b class="ans">Sim</b>, todos os nós têm laço.</p>
-   <p>c) <b class="ans">Não</b>, pois (5,4) ∉ R e (2,1) ∉ R.</p></div></details></div>
- <div class="ver" data-id="dig-t3"><h4>Teste · tipo 3</h4>
-  <p>R = {(1,1),(2,2),(3,3),(4,4),(5,5),(1,2),(2,1),(2,3),(3,4),(4,3),(4,5)}</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,1],[2,3],[3,4],[4,3],[4,5]],"l":[1,2,3,4,5]}'></svg>
-   <p>b) <b class="ans">Sim</b>, todos os nós têm laço.</p>
-   <p>c) <b class="ans">Não</b>, pois (5,4) ∉ R e (3,2) ∉ R.</p></div></details></div>
-</div></div>
+<!-- ======================= BLOCO 1 ======================= -->
+<article class="aula" id="partes" data-bloco="1" data-titulo="Conjunto das partes">
+<p class="caiu">Caiu no Teste do 1º bim (questão 1) e na Prova do 1º bim (questão 3)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li>Conjunto com <b>n</b> elementos → tem <b>2ⁿ</b> subconjuntos.</li>
+<li>"Exatamente k ativados" → combinação <b>C(n, k)</b>. Com 5 elementos: C(5,2) = C(5,3) = 10.</li>
+<li>"Um recurso desativado" → sobram n − 1 → <b>2ⁿ⁻¹</b>.</li>
+</ul></div>
+<h2 class="sec">Questões</h2>
+<div class="ver" data-nome="Teste (3 recursos)">
+ <div class="dados"><p>Um sistema tem 5 recursos opcionais: R = {A, B, C, D, E}.</p><p>Qualquer subconjunto pode ser ativado, inclusive nenhum ou todos.</p></div>
+ <ul class="itens"><li><b class="l">a</b>Quantas configurações são possíveis?</li><li><b class="l">b</b>Quantas têm exatamente <b>três</b> recursos ativados? Liste.</li><li><b class="l">c</b>Quantas seriam se um recurso fosse desativado?</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+  <p><b>a)</b> 2⁵ = <b>32</b></p>
+  <p><b>b)</b> C(5,3) = <b>10</b>: {A,B,C}, {A,B,D}, {A,B,E}, {A,C,D}, {A,C,E}, {A,D,E}, {B,C,D}, {B,C,E}, {B,D,E}, {C,D,E}</p>
+  <p><b>c)</b> 2⁴ = <b>16</b></p></div></div>
+</div>
+<div class="ver" data-nome="Teste (2 recursos)">
+ <div class="dados"><p>Mesmos 5 recursos: R = {A, B, C, D, E}.</p></div>
+ <ul class="itens"><li><b class="l">a</b>Quantas configurações são possíveis?</li><li><b class="l">b</b>Quantas têm exatamente <b>dois</b> recursos ativados? Liste.</li><li><b class="l">c</b>Quantas seriam se um recurso fosse desativado?</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+  <p><b>a)</b> 2⁵ = <b>32</b></p>
+  <p><b>b)</b> C(5,2) = <b>10</b>: {A,B}, {A,C}, {A,D}, {A,E}, {B,C}, {B,D}, {B,E}, {C,D}, {C,E}, {D,E}</p>
+  <p><b>c)</b> 2⁴ = <b>16</b></p></div></div>
+</div>
+<div class="ver" data-nome="Prova (5 mecanismos)">
+ <div class="dados"><p>A = {Senha, Token, Biometria, Certificado Digital, Reconhecimento Facial}</p></div>
+ <p class="ver-sub">Quantos elementos tem o conjunto das partes de A?</p>
+ <ul class="alts"><li>(A) 8</li><li>(B) 16</li><li>(C) 32</li><li>(D) 64</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p>5 elementos → 2⁵ = 32 → <b>(C)</b></p></div></div>
+</div>
+<div class="ver" data-nome="Prova (4 mecanismos)">
+ <div class="dados"><p>A = {Senha, Token, Biometria, Reconhecimento Facial}</p></div>
+ <p class="ver-sub">Quantos elementos tem o conjunto das partes de A?</p>
+ <ul class="alts"><li>(A) 8</li><li>(B) 16</li><li>(C) 32</li><li>(D) 64</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p>4 elementos → 2⁴ = 16 → <b>(B)</b></p></div></div>
+</div>
+</article>
 
-<div class="card" id="q-sensores">
-<span class="tag">Tipo 2.2 · Teste 1º bim</span>
-<h3>Ler o dígrafo: reflexiva, transitiva, "só recebe"</h3>
-<span class="src">Teste 1º bim · Q4 (0,4)</span>
-<p class="enun">Em uma planta química, cinco sensores S = {1,2,3,4,5}. Uma seta de 1 para 2 indica que 1 transmite para 2; um laço indica comunicação consigo próprio. a) A relação é reflexiva? Justifique pelos laços. b) É transitiva? Justifique com pares ordenados. c) Existe sensor que recebe de outros mas não transmite para nenhum diferente dele? Identifique. d) Quais pares deveriam ser acrescentados para torná-la reflexiva?</p>
-<div class="versoes">
- <div class="ver" data-id="sen-t1"><h4>Teste · tipo 1</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[2,1],[1,3],[1,5],[2,3],[2,4],[4,2],[2,5],[3,5],[4,5]],"l":[1,4,5]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) <b class="ans">Não</b>, pois (2,2) e (3,3) ∉ R.</p>
-   <p>b) <b class="ans">Não</b>, pois (1,2) e (2,4) ⇒ (1,4) ∉ R. Outro: (4,2) e (2,1) ⇒ (4,1) ∉ R.</p>
-   <p>c) <b class="ans">Sim, o sensor 5</b>: só recebe e tem laço.</p>
-   <p>d) (2,2) e (3,3).</p></div></details></div>
- <div class="ver" data-id="sen-t2"><h4>Teste · tipo 2</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[2,1],[1,3],[1,5],[2,3],[2,4],[4,2],[2,5],[3,4],[3,5],[4,5]],"l":[1,2,4,5]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) <b class="ans">Não</b>, pois (3,3) ∉ R.</p>
-   <p>b) <b class="ans">Não</b>: (1,2) e (2,4) ⇒ (1,4) ∉ R; (4,2) e (2,1) ⇒ (4,1) ∉ R.</p>
-   <p>c) <b class="ans">Sim, o sensor 5.</b></p>
-   <p>d) Somente o par (3,3).</p></div></details></div>
- <div class="ver" data-id="sen-t3"><h4>Teste · tipo 3</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[1,3],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"l":[1,2,4,5]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>a) <b class="ans">Não</b>, pois (3,3) ∉ R.</p>
-   <p>b) <b class="ans">Não</b>: (1,2) e (2,4) ⇒ (1,4) ∉ R.</p>
-   <p>c) <b class="ans">Sim, o sensor 5.</b></p>
-   <p>d) Somente o par (3,3).</p></div></details></div>
-</div></div>
+<article class="aula" id="operacoes" data-bloco="1" data-titulo="União, interseção, diferença e complementar">
+<p class="caiu">Caiu no Teste do 1º bim (questão 3)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li><b>S ∪ D</b>: junta os dois, sem repetir.</li>
+<li><b>S ∩ D</b>: só o que aparece nos dois.</li>
+<li><b>S − D</b>: o que está em S e <b>não</b> está em D.</li>
+<li><b>D′</b>: escreva U de 1 a 15 e risque o que está em D. O que sobrar é D′.</li>
+</ul></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>15 módulos de software: U = {1, 2, …, 15}. S = aprovados em segurança, D = aprovados em desempenho. Determine:</p>
+<ul class="itens"><li><b class="l">a</b>S ∪ D</li><li><b class="l">b</b>S ∩ D</li><li><b class="l">c</b>S − D</li><li><b class="l">d</b>D − S</li><li><b class="l">e</b>D′</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Tipo 1">
+ <div class="dados"><p>S = {1, 2, 3, 5, 6, 8, 10, 12, 14}</p><p>D = {2, 3, 4, 5, 6, 7, 11, 13, 15}</p></div>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15}</p><p><b>b)</b> {2, 3, 5, 6}</p><p><b>c)</b> {1, 8, 10, 12, 14}</p><p><b>d)</b> {4, 7, 11, 13, 15}</p><p><b>e)</b> {1, 8, 9, 10, 12, 14}</p></div></div>
+</div>
+<div class="ver" data-nome="Tipo 2">
+ <div class="dados"><p>S = {1, 2, 3, 5, 6, 7, 10, 11, 14}</p><p>D = {2, 3, 4, 6, 7, 8, 11, 12, 15}</p></div>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15}</p><p><b>b)</b> {2, 3, 6, 7, 11}</p><p><b>c)</b> {1, 5, 10, 14}</p><p><b>d)</b> {4, 8, 12, 15}</p><p><b>e)</b> {1, 5, 9, 10, 13, 14}</p></div></div>
+</div>
+<div class="ver" data-nome="Tipo 3">
+ <div class="dados"><p>S = {1, 2, 3, 5, 6, 8, 10, 12, 14}</p><p>D = {2, 3, 4, 6, 7, 8, 11, 12, 15}</p></div>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> {1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15}</p><p><b>b)</b> {2, 3, 6, 8, 12}</p><p><b>c)</b> {1, 5, 10, 14}</p><p><b>d)</b> {4, 7, 11, 15}</p><p><b>e)</b> {1, 5, 9, 10, 13, 14}</p></div></div>
+</div>
+</article>
 
-<div class="card" id="q-trans">
-<span class="tag">Tipo 2.3 · Teste 1º bim</span>
-<h3>A relação é transitiva? (dígrafo com letras)</h3>
-<span class="src">Teste 1º bim · Q5 (0,2 a 0,3)</span>
-<div class="metodo"><b>Truque:</b> procure um caminho de <b>duas setas</b> (x → y → z, com x ≠ y ≠ z) em que <b>não</b> existe a seta direta x → z. Achou um, já é "não transitiva".</div>
-<p class="enun">No dígrafo abaixo temos a relação R no conjunto A. Essa relação é transitiva? Caso não seja, apresente pelo menos um exemplo que demonstre a falha da transitividade.</p>
-<div class="versoes">
- <div class="ver" data-id="tr-t1"><h4>Teste · tipo 1 (A = {a,b,c,d,e,f})</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,45],"b":[45,115],"c":[215,115],"d":[45,190],"e":[150,205]},"e":[["a","b"],["a","c"],["a","e"],["b","c"],["b","d"],["b","e"],["c","d"],["c","e"],["d","e"]],"l":["a","b","d","e"]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res"><p><b class="ans">Não é transitiva.</b></p><p>(a,c) e (c,d) ⇒ (a,d) ∉ R<br>(a,b) e (b,d) ⇒ (a,d) ∉ R</p></div></details></div>
- <div class="ver" data-id="tr-t2"><h4>Teste · tipo 2 (A = {a,b,c,d,e,f})</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,40],"e":[45,110],"c":[215,110],"d":[45,180],"b":[130,205]},"e":[["a","e"],["a","c"],["a","b"],["e","c"],["e","d"],["c","d"],["d","b"]],"l":["a","e","b"]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res"><p><b class="ans">Não é transitiva.</b></p><p>(a,e) e (e,d) ⇒ (a,d) ∉ R<br>(e,d) e (d,b) ⇒ (e,b) ∉ R</p></div></details></div>
- <div class="ver" data-id="tr-t3"><h4>Teste · tipo 3 (A = {a,b,c,d,e})</h4>
-  <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,40],"b":[45,110],"c":[215,110],"d":[45,180],"e":[130,205]},"e":[["a","b"],["a","c"],["a","e"],["b","c"],["b","d"],["c","d"],["d","e"]],"l":["a","b","d","e"]}'></svg>
-  <details><summary>Ver resolução</summary><div class="res"><p><b class="ans">Não é transitiva.</b></p><p>(a,c) e (c,d) ⇒ (a,d) ∉ R<br>(a,b) e (b,d) ⇒ (a,d) ∉ R<br>(c,d) e (d,e) ⇒ (c,e) ∉ R<br>(b,d) e (d,e) ⇒ (b,e) ∉ R</p></div></details></div>
-</div></div>
+<article class="aula" id="diferenca" data-bloco="1" data-titulo="Usa Java mas não usa Python (J − P)">
+<p class="caiu">Caiu na Prova do 1º bim (questão 4)</p>
+<div class="metodo"><b>Como resolver</b><p>"Usa Java <b>mas não</b> usa Python" = <b>J − P</b>: pegue J e tire o que também está em P.</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>J = quem usa Java, P = quem usa Python. O gerente quer quem <b>usa Java mas não usa Python</b>. Qual é esse grupo?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1">
+ <div class="dados"><p>J = {a, b, c, d, e}</p><p>P = {c, d, e, f, g}</p></div>
+ <ul class="alts"><li>(A) {f, g}</li><li>(B) {a, b}</li><li>(C) {c, d, e}</li><li>(D) {a, b, f, g}</li></ul>
+ <div class="res"><ol class="passos"><li>Em comum: J ∩ P = {c, d, e}</li><li>Tira de J: J − P = {a, b}</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(B)</b> {a, b}</p></div></div>
+</div>
+<div class="ver" data-nome="Versão 2">
+ <div class="dados"><p>J = {a, b, c, d, e}</p><p>P = {d, e, f, g, h}</p></div>
+ <ul class="alts"><li>(A) {f, g}</li><li>(B) {d, e}</li><li>(C) {f, g, h}</li><li>(D) {a, b, c}</li></ul>
+ <div class="res"><ol class="passos"><li>Em comum: {d, e}</li><li>J − P = {a, b, c}</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(D)</b> {a, b, c}</p></div></div>
+</div>
+<div class="ver" data-nome="Versão 3">
+ <div class="dados"><p>J = {a, b, c, d, e}</p><p>P = {e, f, g, h}</p></div>
+ <ul class="alts"><li>(A) {e}</li><li>(B) {e, f, g}</li><li>(C) {e, f, g, h}</li><li>(D) {a, b, c, d}</li></ul>
+ <div class="res"><ol class="passos"><li>Em comum: {e}</li><li>J − P = {a, b, c, d}</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(D)</b> {a, b, c, d}</p></div></div>
+</div>
+</article>
 
-<div class="card" id="q-fechotr">
-<span class="tag">Tipo 2.4 · Prova 1º bim</span>
-<h3>Fecho transitivo (dependências indiretas)</h3>
-<span class="src">Prova 1º bim · Q5 (0,7)</span>
-<div class="metodo"><b>Como resolver</b>: desenhe as setas. Para cada módulo, siga as setas até o fim: <b>todo módulo alcançável</b> por um caminho precisa de uma seta direta. Liste os pares novos.<br>Ex.: A → B → C → D → E. A alcança C, D, E; B alcança D, E; C alcança E.</div>
-<p class="enun">Uma equipe dividiu a aplicação em módulos M = {A,B,C,D,E}. (X,Y) indica que X depende diretamente de Y. Para incluir as dependências indiretas, deve-se determinar o fecho transitivo de R. Quais pares devem ser acrescentados a R para torná-la transitiva?</p>
-<div class="versoes">
- <div class="ver" data-id="ft-1"><h4>Versão 1</h4><p>R = {(A,B),(B,C),(C,D),(D,E)}</p>
-  <details><summary>Ver resolução</summary><div class="res"><p><b class="ans">(A,C), (A,D), (A,E), (B,D), (B,E), (C,E)</b></p></div></details></div>
- <div class="ver" data-id="ft-2"><h4>Versão 2</h4><p>R = {(A,B),(B,C),(C,D),(B,D),(D,E)}</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>(B,D) já existe. <b class="ans">(A,C), (A,D), (A,E), (B,E), (C,E)</b></p></div></details></div>
- <div class="ver" data-id="ft-3"><h4>Versão 3</h4><p>R = {(A,B),(B,C),(C,D),(B,E)}</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>D não aponta para ninguém, então C só alcança D. <b class="ans">(A,C), (B,D), (A,D), (A,E)</b></p></div></details></div>
-</div></div>
+<article class="aula" id="venn" data-bloco="1" data-titulo="Diagrama de Venn com 3 conjuntos">
+<p class="caiu">Caiu no Teste do 1º bim (questão 6)</p>
+<div class="metodo"><b>Como resolver: preencha de dentro para fora</b><ol>
+<li><b>Centro</b> (as três): o valor dado.</li>
+<li><b>Cada dupla</b>: valor dado − centro. Ex.: Python e Java = 48, centro 15 → 33.</li>
+<li><b>Cada "só um"</b>: total do conjunto − as três regiões dele já preenchidas.</li>
+<li>"<b>Pelo menos duas</b>" = 3 duplas + centro. "<b>Apenas uma</b>" = soma dos três "só".</li>
+</ol></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Levantamento das linguagens usadas pelos desenvolvedores de uma empresa: Python, Java e C++.</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Tipo 1">
+ <div class="dados"><p>125 Python · 90 Java · 75 C++</p><p>48 Python e Java · 35 Python e C++ · 30 Java e C++</p><p>15 usam as três</p></div>
+ <p class="ver-sub">Quantos usam <b>pelo menos duas</b> linguagens?</p>
+ <div class="res"><svg class="fig" viewBox="0 0 300 230" data-venn="57,33,27,20,15,15,25"></svg>
+ <ol class="passos"><li>Centro = 15</li><li>Só Python e Java = 48 − 15 = 33</li><li>Só Python e C++ = 35 − 15 = 20</li><li>Só Java e C++ = 30 − 15 = 15</li><li>Pelo menos duas = 33 + 20 + 15 + 15</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>83 desenvolvedores</b></p></div></div>
+</div>
+<div class="ver" data-nome="Tipo 2">
+ <div class="dados"><p>125 Python · 90 Java · 75 C++</p><p>48 Python e Java · 35 Python e C++ · 30 Java e C++</p><p><b>10</b> usam as três</p></div>
+ <p class="ver-sub">Quantos usam <b>apenas uma</b> linguagem?</p>
+ <div class="res"><svg class="fig" viewBox="0 0 300 230" data-venn="52,38,22,25,10,20,20"></svg>
+ <ol class="passos"><li>Centro = 10</li><li>Duplas: 48 − 10 = 38 · 35 − 10 = 25 · 30 − 10 = 20</li><li>Só Python = 125 − 38 − 10 − 25 = 52</li><li>Só Java = 90 − 38 − 10 − 20 = 22</li><li>Só C++ = 75 − 25 − 10 − 20 = 20</li><li>Apenas uma = 52 + 22 + 20</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>94 desenvolvedores</b></p></div></div>
+</div>
+<div class="ver" data-nome="Tipo 3">
+ <div class="dados"><p>125 Python · 90 Java · <b>70</b> C++</p><p>48 Python e Java · 35 Python e C++ · 30 Java e C++</p><p>15 usam as três</p></div>
+ <p class="ver-sub">Quantos usam <b>pelo menos duas</b> linguagens?</p>
+ <div class="res"><svg class="fig" viewBox="0 0 300 230" data-venn="57,33,27,20,15,15,20"></svg>
+ <ol class="passos"><li>As duplas são as mesmas do tipo 1: 33, 20 e 15, com centro 15</li><li>O total de C++ não entra nessa conta</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>83 desenvolvedores</b></p></div></div>
+</div>
+</article>
 
-<div class="card" id="q-prop">
-<span class="tag">Tipo 2.5 · Prova 1º bim</span>
-<h3>Classificar a relação (alternativa correta)</h3>
-<span class="src">Prova 1º bim · Q6 (0,7)</span>
-<p class="enun">Quatro componentes A = {1,2,3,4}. Cada par (x,y) indica ligação direcionada de x para y. A partir da análise da relação R, assinale a alternativa correta.</p>
-<div class="versoes">
- <div class="ver" data-id="pr-1"><h4>Versão 1 (caiu em 3 das 4 provas)</h4>
-  <p>R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3)}</p>
-  <ul class="alts"><li>(A) A relação não é reflexiva.</li><li>(B) A relação é reflexiva e transitiva.</li><li>(C) A relação é reflexiva e simétrica.</li><li>(D) A relação é simétrica e transitiva.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Tem os 4 laços: reflexiva. (1,2) e (2,3) ⇒ (1,3) ∈ R: transitiva.</p><p>R não é simétrica, pois faltam (2,1), (3,2) e (3,1). <b class="ans">(B)</b></p></div></details></div>
- <div class="ver" data-id="pr-2"><h4>Versão 2</h4>
-  <p>R = {(1,1),(2,2),(3,3),(1,2),(2,1),(1,3),(3,1)}</p>
-  <ul class="alts"><li>(A) R é reflexiva, simétrica e transitiva.</li><li>(B) R é reflexiva e simétrica, mas não transitiva.</li><li>(C) R é simétrica, mas não é reflexiva nem transitiva.</li><li>(D) R é transitiva, mas não é reflexiva nem simétrica.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Não é reflexiva: falta (4,4). Não é transitiva: (2,1) e (1,3) ⇒ (2,3) ∉ R (e (3,1),(1,2) ⇒ (3,2) ∉ R). É simétrica. <b class="ans">(C)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-fechors">
-<span class="tag">Tipo 2.6 · Prova 1º bim</span>
-<h3>Fecho reflexivo + fecho simétrico</h3>
-<span class="src">Prova 1º bim · Q7 (0,7)</span>
-<div class="metodo"><b>Como resolver</b><ol><li>Reflexivo: liste os laços que faltam entre (1,1), (2,2), (3,3), (4,4).</li><li>Simétrico: para cada seta sem volta, acrescente a volta. Não conte laço.</li><li>Procure a alternativa com <b>exatamente</b> esses pares, nem a mais, nem a menos.</li></ol></div>
-<p class="enun">Usuários A = {1,2,3,4}. Em uma nova versão a relação deverá ser reflexiva e, em seguida, simétrica, acrescentando somente os pares indispensáveis. Qual conjunto contém exatamente os pares que precisam ser acrescentados?</p>
-<div class="versoes">
- <div class="ver" data-id="frs-1"><h4>Versão 1</h4><p>R = {(1,1),(1,2),(2,3),(3,2),(4,4)}</p>
-  <ul class="alts"><li>(A) {(2,2),(3,3),(2,1)}</li><li>(B) {(1,2),(2,3),(3,2)}</li><li>(C) {(2,2),(3,3),(2,1),(3,1)}</li><li>(D) {(2,2),(3,3),(2,1),(4,1)}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Reflexivo: (2,2), (3,3). Simétrico: (2,1). <b class="ans">(A)</b></p></div></details></div>
- <div class="ver" data-id="frs-2"><h4>Versão 2</h4><p>R = {(1,1),(1,2),(2,3),(3,2),(4,2)}</p>
-  <ul class="alts"><li>(A) {(1,1),(2,2),(3,3),(4,4),(2,1),(2,4)}</li><li>(B) {(2,2),(3,3),(4,4),(1,2),(4,2)}</li><li>(C) {(2,2),(3,3),(4,4),(2,1),(4,1)}</li><li>(D) {(2,2),(3,3),(4,4),(2,1),(2,4)}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Reflexivo: (2,2), (3,3), (4,4). Simétrico: (2,1), (2,4). A (A) erra por incluir (1,1), que já existe. <b class="ans">(D)</b></p></div></details></div>
- <div class="ver" data-id="frs-3"><h4>Versão 3</h4><p>R = {(1,1),(1,2),(2,3),(3,2),(4,1)}</p>
-  <ul class="alts"><li>(A) {(2,2),(3,3),(4,4),(2,1),(4,2)}</li><li>(B) {(2,2),(3,3),(4,4),(1,2),(3,1),(1,4)}</li><li>(C) {(2,2),(3,3),(4,4),(1,2),(4,1)}</li><li>(D) {(2,2),(3,3),(4,4),(2,1),(1,4)}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Reflexivo: (2,2), (3,3), (4,4). Simétrico: (2,1), (1,4). <b class="ans">(D)</b></p></div></details></div>
- <div class="ver" data-id="frs-4"><h4>Versão 4</h4><p>R = {(1,1),(1,2),(2,3),(3,2),(4,3)}</p>
-  <ul class="alts"><li>(A) {(2,2),(3,3),(4,4),(1,3),(3,4)}</li><li>(B) {(2,2),(3,3),(4,4),(2,1),(3,1),(3,4)}</li><li>(C) {(2,2),(3,3),(4,4),(2,1),(3,4)}</li><li>(D) {(2,2),(3,3),(4,4),(2,1),(4,2)}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Reflexivo: (2,2), (3,3), (4,4). Simétrico: (2,1), (3,4). <b class="ans">(C)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-hasse">
-<span class="tag">Tipo 2.7 · Prova 1º bim</span>
-<h3>Diagrama de Hasse: cotas, ínfimo e supremo</h3>
-<span class="src">Prova 1º bim · Q9 (0,6)</span>
-<div class="grid">
-<div><svg class="fig" viewBox="0 0 220 250" id="hasse"></svg><p class="note">O mesmo diagrama nas 4 provas. Subir uma linha = ficar "maior". b e c estão abaixo de h; h está abaixo de d e de e.</p></div>
+<article class="aula" id="mdc" data-bloco="1" data-titulo="MDC: dividir em pacotes iguais">
+<p class="caiu">Caiu na Prova do 1º bim (questão 1, modelo ENADE, vale 1,0)</p>
 <div class="metodo"><b>Como resolver</b><ol>
-<li><b>Cotas inferiores</b> de S: elementos dos quais você consegue <b>subir</b> até <b>todos</b> os elementos de S (inclui um elemento de S, se ele estiver abaixo dos outros).</li>
-<li><b>Ínfimo</b> = a maior das cotas inferiores.</li>
-<li><b>Cotas superiores</b>: elementos que ficam acima de <b>todos</b> os de S.</li>
-<li><b>Supremo</b> = a menor das cotas superiores.</li>
+<li>"Mesmo tamanho, sem sobra, o maior possível" = <b>MDC</b>.</li>
+<li>Fatore os três números e pegue só os primos que dividem <b>os três</b>.</li>
+<li>Total de pacotes = soma de (cada valor ÷ MDC).</li>
+</ol></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Três conjuntos de arquivos serão divididos em pacotes do mesmo tamanho, o maior possível, sem sobra e sem misturar conjuntos. Quantos pacotes no total?</p>
+<p>(A) 7 &nbsp; (B) 9 &nbsp; (C) 12 &nbsp; (D) 15</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>210 MB, 350 MB e 490 MB</p></div>
+ <div class="res"><ol class="passos"><li>MDC(210, 350, 490) = 2 · 5 · 7 = 70</li><li>210 ÷ 70 = 3 · 350 ÷ 70 = 5 · 490 ÷ 70 = 7</li><li>3 + 5 + 7 = 15</li></ol><div class="resp"><div class="t">Resposta</div><p><b>15 pacotes (D)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>180 MB, 270 MB e 360 MB</p></div>
+ <div class="res"><ol class="passos"><li>MDC = 2 · 3 · 3 · 5 = 90</li><li>180 ÷ 90 = 2 · 270 ÷ 90 = 3 · 360 ÷ 90 = 4</li><li>2 + 3 + 4 = 9</li></ol><div class="resp"><div class="t">Resposta</div><p><b>9 pacotes (B)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>420 MB, 630 MB e 840 MB</p></div>
+ <div class="res"><ol class="passos"><li>MDC = 2 · 3 · 5 · 7 = 210</li><li>420 ÷ 210 = 2 · 630 ÷ 210 = 3 · 840 ÷ 210 = 4</li><li>2 + 3 + 4 = 9</li></ol><div class="resp"><div class="t">Resposta</div><p><b>9 pacotes (B)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 4"><div class="dados"><p>320 MB, 400 MB e 480 MB</p></div>
+ <div class="res"><ol class="passos"><li>MDC = 2⁴ · 5 = 80</li><li>320 ÷ 80 = 4 · 400 ÷ 80 = 5 · 480 ÷ 80 = 6</li><li>4 + 5 + 6 = 15</li></ol><div class="resp"><div class="t">Resposta</div><p><b>15 pacotes (D)</b></p></div></div></div>
+</article>
+
+<article class="aula" id="mod" data-bloco="1" data-titulo="Resto da divisão (mod)">
+<p class="caiu">Caiu na Prova do 1º bim (questão 2)</p>
+<div class="metodo"><b>Como resolver</b><p>a mod b = <b>resto</b> de a ÷ b. Ache o maior múltiplo de b que não passa de a e subtraia.</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>O servidor de cada registro é o resto da divisão do identificador n por um número. Para n = 2026, qual o resultado?</p><p>(A) 0 &nbsp; (B) 2 &nbsp; (C) 3 &nbsp; (D) 4</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="mod 11"><div class="dados"><p>2026 mod 11</p></div><div class="res"><ol class="passos"><li>11 × 184 = 2024</li><li>2026 − 2024 = 2</li></ol><div class="resp"><div class="t">Resposta</div><p><b>2 (B)</b></p></div></div></div>
+<div class="ver" data-nome="mod 6"><div class="dados"><p>2026 mod 6</p></div><div class="res"><ol class="passos"><li>6 × 337 = 2022</li><li>2026 − 2022 = 4</li></ol><div class="resp"><div class="t">Resposta</div><p><b>4 (D)</b></p></div></div></div>
+<div class="ver" data-nome="mod 7"><div class="dados"><p>2026 mod 7</p></div><div class="res"><ol class="passos"><li>7 × 289 = 2023</li><li>2026 − 2023 = 3</li></ol><div class="resp"><div class="t">Resposta</div><p><b>3 (C)</b></p></div></div></div>
+</article>
+
+<!-- ======================= BLOCO 2 ======================= -->
+<article class="aula" id="digrafo" data-bloco="2" data-titulo="Desenhar o dígrafo e testar propriedades">
+<p class="caiu">Caiu no Teste do 1º bim (questão 2)</p>
+<div class="metodo"><b>As 3 propriedades (servem para todo este bloco)</b><ul>
+<li><b>Reflexiva</b>: todo elemento tem laço (x, x). Faltou um laço → não é.</li>
+<li><b>Simétrica</b>: toda seta (x, y) tem a volta (y, x).</li>
+<li><b>Transitiva</b>: se tem (x, y) e (y, z), tem que ter (x, z).</li>
+<li>Para dizer que <b>não</b> é, mostre o par que falta. Ex.: "(4, 5) ∈ R mas (5, 4) ∉ R".</li>
+</ul></div>
+<a class="video" href="https://www.youtube.com/watch?v=BoprUnYvibo" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/BoprUnYvibo/mqdefault.jpg" alt=""><div>Vídeo, se travar: propriedades das relações<small>Matemática Discreta para Computação, aula 20 (UFF)</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Cinco unidades U = {1, 2, 3, 4, 5}. A relação R diz que uma unidade envia dados diretamente para outra.</p>
+<ul class="itens"><li><b class="l">a</b>Desenhe o dígrafo de R (uma seta por par).</li><li><b class="l">b</b>R é reflexiva? Justifique.</li><li><b class="l">c</b>R é simétrica? Justifique.</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Tipo 1"><div class="dados"><p>R = {(1,1), (2,2), (3,3), (4,4), (5,5), (1,2), (2,1), (2,3), (3,2), (3,4), (4,5)}</p></div>
+ <div class="res"><svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,1],[2,3],[3,2],[3,4],[4,5]],"l":[1,2,3,4,5]}'></svg>
+ <div class="resp"><div class="t">Resposta</div><p><b>b)</b> Sim, todos os elementos têm laço.</p><p><b>c)</b> Não: (3,4) ∈ R mas (4,3) ∉ R; (4,5) ∈ R mas (5,4) ∉ R.</p></div></div></div>
+<div class="ver" data-nome="Tipo 2"><div class="dados"><p>R = {(1,1), (2,2), (3,3), (4,4), (5,5), (1,2), (2,3), (3,2), (3,4), (4,3), (4,5)}</p></div>
+ <div class="res"><svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,3],[3,2],[3,4],[4,3],[4,5]],"l":[1,2,3,4,5]}'></svg>
+ <div class="resp"><div class="t">Resposta</div><p><b>b)</b> Sim, todos têm laço.</p><p><b>c)</b> Não: (1,2) ∈ R mas (2,1) ∉ R; (4,5) ∈ R mas (5,4) ∉ R.</p></div></div></div>
+<div class="ver" data-nome="Tipo 3"><div class="dados"><p>R = {(1,1), (2,2), (3,3), (4,4), (5,5), (1,2), (2,1), (2,3), (3,4), (4,3), (4,5)}</p></div>
+ <div class="res"><svg class="fig" viewBox="0 0 280 200" data-g='{"n":{"1":[150,35],"2":[240,85],"3":[190,165],"4":[90,165],"5":[40,85]},"e":[[1,2],[2,1],[2,3],[3,4],[4,3],[4,5]],"l":[1,2,3,4,5]}'></svg>
+ <div class="resp"><div class="t">Resposta</div><p><b>b)</b> Sim, todos têm laço.</p><p><b>c)</b> Não: (2,3) ∈ R mas (3,2) ∉ R; (4,5) ∈ R mas (5,4) ∉ R.</p></div></div></div>
+</article>
+
+<article class="aula" id="sensores" data-bloco="2" data-titulo="Ler o dígrafo dos sensores">
+<p class="caiu">Caiu no Teste do 1º bim (questão 4)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li><b>Reflexiva?</b> Procure um nó sem laço.</li>
+<li><b>Transitiva?</b> Procure um caminho de duas setas x → y → z sem a seta direta x → z.</li>
+<li><b>"Recebe mas não transmite"</b>: o nó onde só chegam setas (pode ter laço).</li>
+</ul></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Cinco sensores S = {1, 2, 3, 4, 5}. Seta de 1 para 2 = o sensor 1 transmite para o 2. Laço = comunica consigo mesmo.</p>
+<ul class="itens"><li><b class="l">a</b>A relação é reflexiva? Justifique pelos laços.</li><li><b class="l">b</b>É transitiva? Justifique com pares ordenados.</li><li><b class="l">c</b>Algum sensor recebe dos outros mas não transmite para nenhum diferente dele?</li><li><b class="l">d</b>Que pares acrescentar para ficar reflexiva?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Tipo 1">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[2,1],[1,3],[1,5],[2,3],[2,4],[4,2],[2,5],[3,5],[4,5]],"l":[1,4,5]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> Não, (2,2) e (3,3) ∉ R.</p><p><b>b)</b> Não: (1,2) e (2,4) estão, mas (1,4) ∉ R.</p><p><b>c)</b> Sim, o sensor 5.</p><p><b>d)</b> (2,2) e (3,3).</p></div></div></div>
+<div class="ver" data-nome="Tipo 2">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[2,1],[1,3],[1,5],[2,3],[2,4],[4,2],[2,5],[3,4],[3,5],[4,5]],"l":[1,2,4,5]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> Não, (3,3) ∉ R.</p><p><b>b)</b> Não: (1,2) e (2,4) estão, mas (1,4) ∉ R.</p><p><b>c)</b> Sim, o sensor 5.</p><p><b>d)</b> Só (3,3).</p></div></div></div>
+<div class="ver" data-nome="Tipo 3">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"1":[175,40],"2":[70,95],"3":[225,95],"4":[70,170],"5":[175,200]},"e":[[1,2],[1,3],[1,5],[2,3],[2,4],[2,5],[3,4],[3,5],[4,5]],"l":[1,2,4,5]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div>
+ <p><b>a)</b> Não, (3,3) ∉ R.</p><p><b>b)</b> Não: (1,2) e (2,4) estão, mas (1,4) ∉ R.</p><p><b>c)</b> Sim, o sensor 5.</p><p><b>d)</b> Só (3,3).</p></div></div></div>
+</article>
+
+<article class="aula" id="transitiva" data-bloco="2" data-titulo="A relação é transitiva?">
+<p class="caiu">Caiu no Teste do 1º bim (questão 5)</p>
+<div class="metodo"><b>Como resolver</b><p>Ache um caminho de <b>duas setas</b> x → y → z (com elementos diferentes) em que <b>falta</b> a seta direta x → z. Um exemplo já basta para dizer "não é transitiva".</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>O dígrafo mostra a relação R no conjunto A. R é transitiva? Se não for, dê um exemplo da falha.</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Tipo 1">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,45],"b":[45,115],"c":[215,115],"d":[45,190],"e":[150,205]},"e":[["a","b"],["a","c"],["a","e"],["b","c"],["b","d"],["b","e"],["c","d"],["c","e"],["d","e"]],"l":["a","b","d","e"]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>Não é transitiva.</b></p><p>(a, c) e (c, d) estão em R, mas (a, d) ∉ R.</p></div></div></div>
+<div class="ver" data-nome="Tipo 2">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,40],"e":[45,110],"c":[215,110],"d":[45,180],"b":[130,205]},"e":[["a","e"],["a","c"],["a","b"],["e","c"],["e","d"],["c","d"],["d","b"]],"l":["a","e","b"]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>Não é transitiva.</b></p><p>(a, e) e (e, d) estão em R, mas (a, d) ∉ R.</p><p>Outro: (e, d) e (d, b), mas (e, b) ∉ R.</p></div></div></div>
+<div class="ver" data-nome="Tipo 3">
+ <svg class="fig" viewBox="0 0 260 230" data-g='{"n":{"a":[130,40],"b":[45,110],"c":[215,110],"d":[45,180],"e":[130,205]},"e":[["a","b"],["a","c"],["a","e"],["b","c"],["b","d"],["c","d"],["d","e"]],"l":["a","b","d","e"]}'></svg>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>Não é transitiva.</b></p><p>(a, c) e (c, d) estão em R, mas (a, d) ∉ R.</p><p>Outro: (c, d) e (d, e), mas (c, e) ∉ R.</p></div></div></div>
+</article>
+
+<article class="aula" id="fechotr" data-bloco="2" data-titulo="Fecho transitivo">
+<p class="caiu">Caiu na Prova do 1º bim (questão 5)</p>
+<div class="metodo"><b>Como resolver</b><ol>
+<li>Desenhe as setas em fila: A → B → C → …</li>
+<li>Para cada módulo, siga as setas até o fim. Todo módulo que ele <b>alcança</b> precisa de seta direta.</li>
+<li>Liste só os pares que ainda <b>não</b> existem.</li>
+</ol></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Módulos M = {A, B, C, D, E}. (X, Y) quer dizer que X depende diretamente de Y. Quais pares acrescentar para R ficar transitiva?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>R = {(A,B), (B,C), (C,D), (D,E)}</p></div>
+ <div class="res"><ol class="passos"><li>A alcança C, D, E</li><li>B alcança D, E</li><li>C alcança E</li></ol><div class="resp"><div class="t">Resposta</div><p>(A,C), (A,D), (A,E), (B,D), (B,E), (C,E)</p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>R = {(A,B), (B,C), (C,D), (B,D), (D,E)}</p></div>
+ <div class="res"><ol class="passos"><li>A alcança C, D, E</li><li>B alcança E (B → D já existe)</li><li>C alcança E</li></ol><div class="resp"><div class="t">Resposta</div><p>(A,C), (A,D), (A,E), (B,E), (C,E)</p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>R = {(A,B), (B,C), (C,D), (B,E)}</p></div>
+ <div class="res"><ol class="passos"><li>A alcança C, D, E</li><li>B alcança D</li><li>C só alcança D, que já existe</li></ol><div class="resp"><div class="t">Resposta</div><p>(A,C), (A,D), (A,E), (B,D)</p></div></div></div>
+</article>
+
+<article class="aula" id="classificar" data-bloco="2" data-titulo="Classificar a relação">
+<p class="caiu">Caiu na Prova do 1º bim (questão 6)</p>
+<div class="metodo"><b>Como resolver</b><p>Teste as três propriedades uma por uma (laços, voltas, atalhos) e só depois olhe as alternativas.</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Componentes A = {1, 2, 3, 4}. Cada par (x, y) é uma ligação de x para y. Qual alternativa é correta?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1 (caiu 3 vezes)"><div class="dados"><p>R = {(1,1), (2,2), (3,3), (4,4), (1,2), (2,3), (1,3)}</p></div>
+ <ul class="alts"><li>(A) Não é reflexiva.</li><li>(B) É reflexiva e transitiva.</li><li>(C) É reflexiva e simétrica.</li><li>(D) É simétrica e transitiva.</li></ul>
+ <div class="res"><ol class="passos"><li>Tem os 4 laços → reflexiva</li><li>(1,2) e (2,3) → (1,3) está → transitiva</li><li>Falta (2,1) → não é simétrica</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(B)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>R = {(1,1), (2,2), (3,3), (1,2), (2,1), (1,3), (3,1)}</p></div>
+ <ul class="alts"><li>(A) Reflexiva, simétrica e transitiva.</li><li>(B) Reflexiva e simétrica, mas não transitiva.</li><li>(C) Simétrica, mas não reflexiva nem transitiva.</li><li>(D) Transitiva, mas não reflexiva nem simétrica.</li></ul>
+ <div class="res"><ol class="passos"><li>Falta (4,4) → não é reflexiva</li><li>Toda seta tem volta → simétrica</li><li>(2,1) e (1,3), mas (2,3) não está → não é transitiva</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(C)</b></p></div></div></div>
+</article>
+
+<article class="aula" id="fechors" data-bloco="2" data-titulo="Fecho reflexivo + fecho simétrico">
+<p class="caiu">Caiu na Prova do 1º bim (questão 7)</p>
+<div class="metodo"><b>Como resolver</b><ol>
+<li><b>Reflexivo</b>: liste os laços que faltam entre (1,1), (2,2), (3,3), (4,4).</li>
+<li><b>Simétrico</b>: para cada seta sem volta, acrescente a volta.</li>
+<li>A alternativa certa tem <b>exatamente</b> esses pares: nenhum a mais, nenhum a menos.</li>
+</ol></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Usuários A = {1, 2, 3, 4}. A relação deve virar reflexiva e depois simétrica, acrescentando só o indispensável. Quais pares acrescentar?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>R = {(1,1), (1,2), (2,3), (3,2), (4,4)}</p></div>
+ <ul class="alts"><li>(A) {(2,2), (3,3), (2,1)}</li><li>(B) {(1,2), (2,3), (3,2)}</li><li>(C) {(2,2), (3,3), (2,1), (3,1)}</li><li>(D) {(2,2), (3,3), (2,1), (4,1)}</li></ul>
+ <div class="res"><ol class="passos"><li>Laços que faltam: (2,2), (3,3)</li><li>Volta que falta: (2,1)</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(A)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>R = {(1,1), (1,2), (2,3), (3,2), (4,2)}</p></div>
+ <ul class="alts"><li>(A) {(1,1), (2,2), (3,3), (4,4), (2,1), (2,4)}</li><li>(B) {(2,2), (3,3), (4,4), (1,2), (4,2)}</li><li>(C) {(2,2), (3,3), (4,4), (2,1), (4,1)}</li><li>(D) {(2,2), (3,3), (4,4), (2,1), (2,4)}</li></ul>
+ <div class="res"><ol class="passos"><li>Laços: (2,2), (3,3), (4,4)</li><li>Voltas: (2,1), (2,4)</li><li>A (A) está errada porque (1,1) já existia</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(D)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>R = {(1,1), (1,2), (2,3), (3,2), (4,1)}</p></div>
+ <ul class="alts"><li>(A) {(2,2), (3,3), (4,4), (2,1), (4,2)}</li><li>(B) {(2,2), (3,3), (4,4), (1,2), (3,1), (1,4)}</li><li>(C) {(2,2), (3,3), (4,4), (1,2), (4,1)}</li><li>(D) {(2,2), (3,3), (4,4), (2,1), (1,4)}</li></ul>
+ <div class="res"><ol class="passos"><li>Laços: (2,2), (3,3), (4,4)</li><li>Voltas: (2,1), (1,4)</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(D)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 4"><div class="dados"><p>R = {(1,1), (1,2), (2,3), (3,2), (4,3)}</p></div>
+ <ul class="alts"><li>(A) {(2,2), (3,3), (4,4), (1,3), (3,4)}</li><li>(B) {(2,2), (3,3), (4,4), (2,1), (3,1), (3,4)}</li><li>(C) {(2,2), (3,3), (4,4), (2,1), (3,4)}</li><li>(D) {(2,2), (3,3), (4,4), (2,1), (4,2)}</li></ul>
+ <div class="res"><ol class="passos"><li>Laços: (2,2), (3,3), (4,4)</li><li>Voltas: (2,1), (3,4)</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(C)</b></p></div></div></div>
+</article>
+
+<article class="aula" id="hasse" data-bloco="2" data-titulo="Diagrama de Hasse: ínfimo e supremo">
+<p class="caiu">Caiu na Prova do 1º bim (questão 9). É o mesmo diagrama nas 4 provas.</p>
+<svg class="fig" viewBox="0 0 220 260" id="hasseFig"></svg>
+<div class="metodo"><b>Como resolver</b><ol>
+<li>Subir uma linha = ficar "maior". Aqui: b e c estão abaixo de h; h está abaixo de d e de e.</li>
+<li><b>Cotas inferiores</b> de S: elementos de onde você sobe até <b>todos</b> os de S (pode ser um elemento do próprio S).</li>
+<li><b>Ínfimo</b> = a <b>maior</b> cota inferior.</li>
+<li><b>Cotas superiores</b>: elementos acima de <b>todos</b> os de S. <b>Supremo</b> = a <b>menor</b> delas.</li>
+<li>Atalho: se S forma uma linha reta (ex.: c, h, e), o ínfimo é o de baixo e o supremo é o de cima.</li>
+</ol></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Os níveis de permissão formam uma ordem parcial (o diagrama acima). Para o subconjunto S, ache as cotas inferiores e superiores e, se existirem, o ínfimo e o supremo.</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="S = {c, h, e}"><div class="dados"><p>S = {c, h, e} (caiu em 2 provas)</p></div>
+ <ul class="alts"><li>(A) Ínfimo a e supremo g.</li><li>(B) Ínfimo c e supremo e.</li><li>(C) Não tem ínfimo nem supremo.</li><li>(D) Ínfimo a, sem supremo.</li><li>(E) Supremo f, sem ínfimo.</li></ul>
+ <div class="res"><ol class="passos"><li>Cotas inferiores: a, c → a maior é c</li><li>Cotas superiores: e, g → a menor é e</li></ol><div class="resp"><div class="t">Resposta</div><p>Ínfimo = c, supremo = e → <b>(B)</b></p></div></div></div>
+<div class="ver" data-nome="S = {c, h, d}"><div class="dados"><p>S = {c, h, d}</p></div>
+ <ul class="alts"><li>(A) Ínfimo c e supremo d.</li><li>(B) Ínfimo a e supremo f.</li><li>(C) Não tem ínfimo nem supremo.</li><li>(D) Ínfimo a, sem supremo.</li><li>(E) Supremo f, sem ínfimo.</li></ul>
+ <div class="res"><ol class="passos"><li>Cotas inferiores: a, c → ínfimo c</li><li>Cotas superiores: d, f → supremo d</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(A)</b></p></div></div></div>
+<div class="ver" data-nome="S = {b, h, e}"><div class="dados"><p>S = {b, h, e}</p></div>
+ <ul class="alts"><li>(A) Ínfimo b e supremo e.</li><li>(B) Ínfimo a e supremo g.</li><li>(C) Não tem ínfimo nem supremo.</li><li>(D) Ínfimo a, sem supremo.</li><li>(E) Supremo f, sem ínfimo.</li></ul>
+ <div class="res"><ol class="passos"><li>Cotas inferiores: a, b → ínfimo b</li><li>Cotas superiores: e, g → supremo e</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(A)</b></p></div></div></div>
+</article>
+
+<!-- ======================= BLOCO 3 ======================= -->
+<article class="aula" id="dominio" data-bloco="3" data-titulo="Domínio e imagem">
+<p class="caiu">Caiu na Prova do 1º bim (questão 8)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li><b>Domínio</b> = o conjunto de partida (o A em f: A → B).</li>
+<li><b>Imagem</b> = calcule f(x) para cada x de A. Os resultados são a imagem.</li>
+<li>Cuidado: B é o contradomínio, <b>não</b> a imagem.</li>
+</ul></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Dada f: A → B, qual alternativa mostra corretamente o domínio e a imagem de f?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>A = {1, 2, 3, 4} · B = {1, 3, 5, 7, 9, 11} · f(x) = 2x + 1</p></div>
+ <ul class="alts"><li>(A) D = {1, 2, 3, 4} e Im = {3, 5, 7, 9}</li><li>(B) D = {1, 2, 3, 4} e Im = {1, 3, 5, 7, 9}</li><li>(C) D = {1, 3, 5, 7, 9, 11} e Im = {3, 5, 7, 9}</li><li>(D) D = {1, 2, 3, 4} e Im = {1, 3, 5, 7, 9, 11}</li></ul>
+ <div class="res"><ol class="passos"><li>f(1) = 3 · f(2) = 5 · f(3) = 7 · f(4) = 9</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(A)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>A = {2, 3, 4, 5} · B = {1, 3, 5, 7, 9, 11} · f(x) = 2x − 3</p></div>
+ <ul class="alts"><li>(A) D = {2, 3, 4, 5} e Im = {3, 5, 7, 9}</li><li>(B) D = {2, 3, 4, 5} e Im = {1, 3, 5, 7}</li><li>(C) D = {1, 3, 5, 7, 9, 11} e Im = {3, 5, 7, 9}</li><li>(D) D = {2, 3, 4, 5} e Im = {1, 3, 5, 7, 9, 11}</li></ul>
+ <div class="res"><ol class="passos"><li>f(2) = 1 · f(3) = 3 · f(4) = 5 · f(5) = 7</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(B)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>A = {1, 2, 3, 4} · B = {1, 4, 7, 10, 13} · f(x) = 3x − 2</p></div>
+ <ul class="alts"><li>(A) D = {1, 2, 3, 4} e Im = {1, 4, 7, 10}</li><li>(B) D = {1, 2, 3, 4} e Im = {4, 7, 10, 13}</li><li>(C) D = {1, 2, 3, 4} e Im = {1, 4, 7, 10, 13}</li><li>(D) D = {1, 4, 7, 10, 13} e Im = {1, 4, 7, 10}</li></ul>
+ <div class="res"><ol class="passos"><li>f(1) = 1 · f(2) = 4 · f(3) = 7 · f(4) = 10</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(A)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 4"><div class="dados"><p>A = {2, 3, 4, 5} · B = {1, 2, 5, 8, 11} · f(x) = 3x − 4</p></div>
+ <ul class="alts"><li>(A) D = {2, 3, 4, 5} e Im = {1, 2, 5, 8}</li><li>(B) D = {2, 3, 4, 5} e Im = {2, 5, 8, 11}</li><li>(C) D = {2, 3, 4, 5} e Im = {1, 2, 5, 8, 11}</li><li>(D) D = {1, 2, 5, 8, 11} e Im = {2, 5, 8, 11}</li></ul>
+ <div class="res"><ol class="passos"><li>f(2) = 2 · f(3) = 5 · f(4) = 8 · f(5) = 11</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(B)</b></p></div></div></div>
+</article>
+
+<article class="aula" id="injetora" data-bloco="3" data-titulo="Injetora, sobrejetora, bijetora">
+<p class="caiu">Caiu na Prova do 1º bim (questão 10)</p>
+<div class="metodo"><b>Como resolver: olhe sempre o que está escrito na seta (domínio → contradomínio)</b>
+<table class="t" style="margin-top:10px"><tr><th>Função</th><th>Classificação</th></tr>
+<tr><td>3x − 2, ℝ → ℝ</td><td>bijetora</td></tr>
+<tr><td>x², ℝ → ℝ</td><td>nem injetora nem sobrejetora</td></tr>
+<tr><td>x², ℝ → ℝ₊</td><td>só sobrejetora</td></tr>
+<tr><td>x², ℝ₊ → ℝ₊</td><td>bijetora</td></tr>
+<tr><td>√x, ℝ₊ → ℝ</td><td>só injetora</td></tr></table>
+<p>Por quê: x² com domínio ℝ dá f(−1) = f(1), então não é injetora. Sobrejetora é quando a imagem é igual ao contradomínio.</p></div>
+<a class="video" href="https://www.youtube.com/watch?v=OUybGR-Z1OI" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/OUybGR-Z1OI/mqdefault.jpg" alt=""><div>Vídeo, se travar: injetora, sobrejetora e bijetora<small>Equaciona, Prof. Paulo Pereira</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Classifique f, g, h e p em injetora, sobrejetora ou bijetora. (ℝ₊ = reais não negativos.)</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1 (caiu 2 vezes)"><div class="dados"><p>f: ℝ → ℝ, f(x) = 3x − 2</p><p>g: ℝ → ℝ, g(x) = x²</p><p>h: ℝ → ℝ₊, h(x) = x²</p><p>p: ℝ₊ → ℝ₊, p(x) = x²</p></div>
+ <ul class="alts"><li>(A) f só injetora; g sobrejetora; h bijetora; p só sobrejetora.</li><li>(B) f bijetora; g só injetora; h sobrejetora e injetora; p não é sobrejetora.</li><li>(C) f só sobrejetora; g nem injetora nem sobrejetora; h bijetora; p só injetora.</li><li>(D) f bijetora; g nem injetora nem sobrejetora; h sobrejetora, não injetora; p bijetora.</li></ul>
+ <div class="res"><ol class="passos"><li>f: reta → bijetora</li><li>g: g(1) = g(−1) e nunca dá negativo → nem uma nem outra</li><li>h: não injetora, mas imagem = ℝ₊ = contradomínio → sobrejetora</li><li>p: bijetora</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(D)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>f: ℝ → ℝ, f(x) = 3x − 2</p><p>g: ℝ₊ → ℝ, g(x) = √x</p><p>h: ℝ → ℝ₊, h(x) = x²</p><p>p: ℝ₊ → ℝ₊, p(x) = x²</p></div>
+ <ul class="alts"><li>(A) f só injetora; g sobrejetora; h bijetora; p só sobrejetora.</li><li>(B) f bijetora; g só injetora; h sobrejetora, não injetora; p bijetora.</li><li>(C) f só sobrejetora; g nem injetora nem sobrejetora; h bijetora; p só injetora.</li><li>(D) f bijetora; g nem injetora nem sobrejetora; h sobrejetora, não injetora; p bijetora.</li></ul>
+ <div class="res"><ol class="passos"><li>g = √x: valores diferentes dão raízes diferentes → injetora</li><li>g nunca dá negativo, e o contradomínio é ℝ → não sobrejetora</li><li>f, h e p: iguais à versão 1</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(B)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>f: ℝ → ℝ₊, f(x) = x²</p><p>g: ℝ → ℝ, g(x) = 3x − 2</p><p>h: ℝ → ℝ, h(x) = x²</p><p>p: ℝ₊ → ℝ₊, p(x) = x²</p></div>
+ <ul class="alts"><li>(A) f só injetora; g sobrejetora; h bijetora; p só sobrejetora.</li><li>(B) f bijetora; g só injetora; h sobrejetora e injetora; p não é sobrejetora.</li><li>(C) f só sobrejetora; g bijetora; h nem injetora nem sobrejetora; p bijetora.</li><li>(D) f bijetora; g nem injetora nem sobrejetora; h sobrejetora, não injetora; p bijetora.</li></ul>
+ <div class="res"><ol class="passos"><li>f: x² com contradomínio ℝ₊ → só sobrejetora</li><li>g: reta → bijetora</li><li>h: x² com contradomínio ℝ → nem uma nem outra</li><li>p: bijetora</li></ol><div class="resp"><div class="t">Resposta</div><p><b>(C)</b></p></div></div></div>
+</article>
+
+<article class="aula" id="inversa" data-bloco="3" data-titulo="Função inversa (teste)">
+<p class="caiu">Caiu no Teste do 2º bim (questão 1)</p>
+<div class="metodo"><b>Como resolver</b><ol>
+<li>Escreva y = f(x).</li>
+<li><b>Troque</b> x por y e y por x.</li>
+<li>Isole o y. O resultado é f⁻¹(x).</li>
+<li>"Qual era o valor original?" → calcule f⁻¹(valor armazenado).</li>
+</ol></div>
+<a class="video" href="https://www.youtube.com/watch?v=5x-detAH3gk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/5x-detAH3gk/mqdefault.jpg" alt=""><div>Vídeo, se travar: função inversa<small>Matemática Rio, Prof. Rafael Procopio</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Os valores são transformados por f(x) antes de serem armazenados. Para recuperar o original usamos a inversa.</p>
+<ul class="itens"><li><b class="l">a</b>Determine f⁻¹(x).</li><li><b class="l">b</b>Se o valor armazenado é o indicado, qual era o valor original?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Teste A"><div class="dados"><p>f(x) = <span class="fr"><span>4x − 8</span><span>3</span></span> · valor armazenado: 24</p></div>
+ <div class="res"><ol class="passos"><li>Troca: x = <span class="fr"><span>4y − 8</span><span>3</span></span></li><li>Multiplica por 3: 3x = 4y − 8</li><li>Isola: 4y = 3x + 8 → y = <span class="fr"><span>3x + 8</span><span>4</span></span></li><li>f⁻¹(24) = <span class="fr"><span>72 + 8</span><span>4</span></span> = 20</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> f⁻¹(x) = <span class="fr"><span>3x + 8</span><span>4</span></span></p><p><b>b)</b> 20</p></div></div></div>
+<div class="ver" data-nome="Teste B"><div class="dados"><p>f(x) = <span class="fr"><span>3x + 6</span><span>4</span></span> · valor armazenado: 24</p></div>
+ <div class="res"><ol class="passos"><li>Troca: x = <span class="fr"><span>3y + 6</span><span>4</span></span></li><li>4x = 3y + 6</li><li>3y = 4x − 6 → y = <span class="fr"><span>4x − 6</span><span>3</span></span></li><li>f⁻¹(24) = <span class="fr"><span>96 − 6</span><span>3</span></span> = 30</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> f⁻¹(x) = <span class="fr"><span>4x − 6</span><span>3</span></span></p><p><b>b)</b> 30</p></div></div></div>
+<div class="ver" data-nome="Teste C"><div class="dados"><p>f(x) = <span class="fr"><span>5x + 4</span><span>6</span></span> · valor armazenado: 14</p></div>
+ <div class="res"><ol class="passos"><li>Troca: x = <span class="fr"><span>5y + 4</span><span>6</span></span></li><li>6x = 5y + 4</li><li>5y = 6x − 4 → y = <span class="fr"><span>6x − 4</span><span>5</span></span></li><li>f⁻¹(14) = <span class="fr"><span>84 − 4</span><span>5</span></span> = 16</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> f⁻¹(x) = <span class="fr"><span>6x − 4</span><span>5</span></span></p><p><b>b)</b> 16</p></div></div></div>
+</article>
+
+<article class="aula" id="inversa2" data-bloco="3" data-titulo="Função inversa com fração (prova)">
+<p class="caiu">Caiu na Prova do 2º bim (questão 1, modelo ENADE, vale 1,0)</p>
+<div class="metodo"><b>Como resolver (y aparece em cima e embaixo)</b><ol>
+<li>Troque x e y: x = <span class="fr"><span>ay + b</span><span>cy + d</span></span></li>
+<li>Passe o denominador multiplicando: x(cy + d) = ay + b</li>
+<li>Junte os termos com y de um lado, coloque y em evidência e divida.</li>
+<li>Substitua o valor pedido.</li>
 </ol>
-<p>Se S está numa "linha reta" (ex. c &lt; h &lt; e), o ínfimo é o de baixo e o supremo é o de cima.</p></div>
-</div>
-<p class="enun">Os níveis de permissão foram modelados por uma relação de ordem parcial (um nível é menor ou igual a outro quando todos os privilégios do primeiro estão contidos no segundo). Considere o subconjunto S. Determine as cotas inferiores e superiores e, quando existirem, o ínfimo e o supremo. Assinale a alternativa correta.</p>
-<div class="versoes">
- <div class="ver" data-id="ha-1"><h4>S = {c, h, e} (caiu 2 vezes)</h4>
-  <ul class="alts"><li>(A) O ínfimo de S é a e o supremo de S é g.</li><li>(B) O ínfimo de S é c e o supremo de S é e.</li><li>(C) S não possui ínfimo nem supremo.</li><li>(D) O ínfimo de S é a, mas S não possui supremo.</li><li>(E) S possui supremo igual a f, mas não possui ínfimo.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Cotas inferiores: a, c. Cotas superiores: e, g.</p><p>Ínfimo = c; supremo = e. <b class="ans">(B)</b></p></div></details></div>
- <div class="ver" data-id="ha-2"><h4>S = {c, h, d}</h4>
-  <ul class="alts"><li>(A) O ínfimo de S é c e o supremo de S é d.</li><li>(B) O ínfimo de S é a e o supremo de S é f.</li><li>(C) S não possui ínfimo nem supremo.</li><li>(D) O ínfimo de S é a, mas S não possui supremo.</li><li>(E) S possui supremo igual a f, mas não possui ínfimo.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Cotas inferiores: a, c. Cotas superiores: d, f.</p><p>Ínfimo = c; supremo = d. <b class="ans">(A)</b></p></div></details></div>
- <div class="ver" data-id="ha-3"><h4>S = {b, h, e}</h4>
-  <ul class="alts"><li>(A) O ínfimo de S é b e o supremo de S é e.</li><li>(B) O ínfimo de S é a e o supremo de S é g.</li><li>(C) S não possui ínfimo nem supremo.</li><li>(D) O ínfimo de S é a, mas S não possui supremo.</li><li>(E) S possui supremo igual a f, mas não possui ínfimo.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>Cotas inferiores: a, b. Cotas superiores: e, g.</p><p>Ínfimo = b; supremo = e. <b class="ans">(A)</b></p></div></details></div>
- <div class="ver" data-id="ha-4"><h4>Treino extra (não caiu): S = {b, h, d}</h4>
-  <p>Mesmo raciocínio.</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>Cotas inferiores: a, b. Cotas superiores: d, f. Ínfimo = b; supremo = d.</p></div></details></div>
-</div></div>
-</section>
+<p><b>Atalho para conferir:</b> a inversa de <span class="fr"><span>ax + b</span><span>cx + d</span></span> é <span class="fr"><span>−dx + b</span><span>cx − a</span></span>.</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Uma codificação bijetora transforma cada identificador. Qual o valor de <b>f⁻¹(4)</b>?</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>f(x) = <span class="fr"><span>8x + 5</span><span>3x − 2</span></span>, x ≠ 2/3</p></div>
+ <ul class="alts"><li>(A) 13/4</li><li>(B) 13/8</li><li>(C) −13/4</li><li>(D) −13/8</li></ul>
+ <div class="res"><ol class="passos"><li>x = <span class="fr"><span>8y + 5</span><span>3y − 2</span></span> → 3xy − 2x = 8y + 5</li><li>8y − 3xy = −2x − 5 → y(8 − 3x) = −2x − 5</li><li>f⁻¹(x) = <span class="fr"><span>−2x − 5</span><span>8 − 3x</span></span></li><li>f⁻¹(4) = <span class="fr"><span>−8 − 5</span><span>8 − 12</span></span> = <span class="fr"><span>−13</span><span>−4</span></span> = 13/4</li></ol><div class="resp"><div class="t">Resposta</div><p><b>13/4 (A)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>f(x) = <span class="fr"><span>2x + 8</span><span>3x − 5</span></span>, x ≠ 5/3</p></div>
+ <ul class="alts"><li>(A) 14/5</li><li>(B) 14/3</li><li>(C) −14/5</li><li>(D) −14/3</li></ul>
+ <div class="res"><ol class="passos"><li>x = <span class="fr"><span>2y + 8</span><span>3y − 5</span></span> → 3xy − 5x = 2y + 8</li><li>y(2 − 3x) = −5x − 8 → f⁻¹(x) = <span class="fr"><span>−5x − 8</span><span>2 − 3x</span></span></li><li>f⁻¹(4) = <span class="fr"><span>−20 − 8</span><span>2 − 12</span></span> = <span class="fr"><span>−28</span><span>−10</span></span> = 14/5</li></ol><div class="resp"><div class="t">Resposta</div><p><b>14/5 (A)</b></p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>f(x) = <span class="fr"><span>5x + 8</span><span>3x − 2</span></span>, x ≠ 2/3</p></div>
+ <ul class="alts"><li>(A) 16/5</li><li>(B) 16/7</li><li>(C) −16/5</li><li>(D) −16/7</li></ul>
+ <div class="res"><ol class="passos"><li>x = <span class="fr"><span>5y + 8</span><span>3y − 2</span></span> → 3xy − 2x = 5y + 8</li><li>y(5 − 3x) = −2x − 8 → f⁻¹(x) = <span class="fr"><span>−2x − 8</span><span>5 − 3x</span></span></li><li>f⁻¹(4) = <span class="fr"><span>−8 − 8</span><span>5 − 12</span></span> = <span class="fr"><span>−16</span><span>−7</span></span> = 16/7</li></ol><div class="resp"><div class="t">Resposta</div><p><b>16/7 (B)</b></p></div></div></div>
+</article>
 
-<!-- ================= BLOCO 3 ================= -->
-<section id="b3">
-<h2>Bloco 3 · Funções <small>5 tipos</small></h2>
+<article class="aula" id="compalg" data-bloco="3" data-titulo="Função composta pela fórmula">
+<p class="caiu">Caiu no Teste do 2º bim (questão 3)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li><b>f(g(x))</b>: coloque a g(x) inteira no lugar do x da f.</li>
+<li>Ex.: f(x) = 2x − 4 e g(x) = 3x + 5 → f(g(x)) = 2·(3x + 5) − 4.</li>
+<li>Depois distribua e some. Para "= 10", isole o x.</li>
+</ul></div>
+<a class="video" href="https://www.youtube.com/watch?v=EBRXQpXbXio" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/EBRXQpXbXio/mqdefault.jpg" alt=""><div>Vídeo, se travar: função composta<small>Equaciona, Prof. Paulo Pereira</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><ul class="itens"><li><b class="l">a</b>Determine f(g(x)) e g(f(x)).</li><li><b class="l">b</b>Ache x para o qual g(f(x)) = 10.</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Teste A"><div class="dados"><p>f(x) = 2x − 4 · g(x) = 3x + 5</p></div>
+ <div class="res"><ol class="passos"><li>f(g(x)) = 2(3x + 5) − 4 = 6x + 10 − 4 = 6x + 6</li><li>g(f(x)) = 3(2x − 4) + 5 = 6x − 12 + 5 = 6x − 7</li><li>6x − 7 = 10 → 6x = 17</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> f(g(x)) = 6x + 6 · g(f(x)) = 6x − 7</p><p><b>b)</b> x = 17/6</p></div></div></div>
+<div class="ver" data-nome="Teste B"><div class="dados"><p>f(x) = 2x − 5 · g(x) = 3x + 2</p></div>
+ <div class="res"><ol class="passos"><li>f(g(x)) = 2(3x + 2) − 5 = 6x − 1</li><li>g(f(x)) = 3(2x − 5) + 2 = 6x − 13</li><li>6x − 13 = 10 → 6x = 23</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> f(g(x)) = 6x − 1 · g(f(x)) = 6x − 13</p><p><b>b)</b> x = 23/6</p></div></div></div>
+<div class="ver" data-nome="Teste C"><div class="dados"><p>f(x) = 2x − 3 · g(x) = 4x + 5</p></div>
+ <div class="res"><ol class="passos"><li>f(g(x)) = 2(4x + 5) − 3 = 8x + 7</li><li>g(f(x)) = 4(2x − 3) + 5 = 8x − 7</li><li>8x − 7 = 10 → 8x = 17</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> f(g(x)) = 8x + 7 · g(f(x)) = 8x − 7</p><p><b>b)</b> x = 17/8</p></div></div></div>
+</article>
 
-<div class="card" id="q-dom">
-<span class="tag">Tipo 3.1 · Prova 1º bim</span>
-<h3>Domínio e imagem de f: A → B</h3>
-<span class="src">Prova 1º bim · Q8 (0,8)</span>
-<div class="metodo"><b>Como resolver</b>: <b>domínio = A</b> (sempre o primeiro conjunto). Calcule f(x) para cada x de A numa tabelinha: os resultados formam a <b>imagem</b>. B é o contradomínio, não a imagem.</div>
-<p class="enun">Para transformar códigos foram definidos A e B e a função f: A → B. Assinale a alternativa que apresenta corretamente o domínio e a imagem de f.</p>
-<div class="versoes">
- <div class="ver" data-id="dom-1"><h4>Versão 1</h4><p>A = {1,2,3,4}, B = {1,3,5,7,9,11}, f(x) = 2x + 1</p>
-  <ul class="alts"><li>(A) D: {1,2,3,4} e Im: {3,5,7,9}</li><li>(B) D: {1,2,3,4} e Im: {1,3,5,7,9}</li><li>(C) D: {1,3,5,7,9,11} e Im: {3,5,7,9}</li><li>(D) D: {1,2,3,4} e Im: {1,3,5,7,9,11}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(1)=3, f(2)=5, f(3)=7, f(4)=9. <b class="ans">(A)</b></p></div></details></div>
- <div class="ver" data-id="dom-2"><h4>Versão 2</h4><p>A = {2,3,4,5}, B = {1,3,5,7,9,11}, f(x) = 2x − 3</p>
-  <ul class="alts"><li>(A) D: {2,3,4,5} e Im: {3,5,7,9}</li><li>(B) D: {2,3,4,5} e Im: {1,3,5,7}</li><li>(C) D: {1,3,5,7,9,11} e Im: {3,5,7,9}</li><li>(D) D: {2,3,4,5} e Im: {1,3,5,7,9,11}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(2)=1, f(3)=3, f(4)=5, f(5)=7. <b class="ans">(B)</b></p></div></details></div>
- <div class="ver" data-id="dom-3"><h4>Versão 3</h4><p>A = {1,2,3,4}, B = {1,4,7,10,13}, f(x) = 3x − 2</p>
-  <ul class="alts"><li>(A) D: {1,2,3,4} e Im: {1,4,7,10}</li><li>(B) D: {1,2,3,4} e Im: {4,7,10,13}</li><li>(C) D: {1,2,3,4} e Im: {1,4,7,10,13}</li><li>(D) D: {1,4,7,10,13} e Im: {1,4,7,10}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(1)=1, f(2)=4, f(3)=7, f(4)=10. <b class="ans">(A)</b></p></div></details></div>
- <div class="ver" data-id="dom-4"><h4>Versão 4</h4><p>A = {2,3,4,5}, B = {1,2,5,8,11}, f(x) = 3x − 4</p>
-  <ul class="alts"><li>(A) D: {2,3,4,5} e Im: {1,2,5,8}</li><li>(B) D: {2,3,4,5} e Im: {2,5,8,11}</li><li>(C) D: {2,3,4,5} e Im: {1,2,5,8,11}</li><li>(D) D: {1,2,5,8,11} e Im: {2,5,8,11}</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(2)=2, f(3)=5, f(4)=8, f(5)=11. <b class="ans">(B)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-inj">
-<span class="tag">Tipo 3.2 · Prova 1º bim</span>
-<h3>Injetora, sobrejetora, bijetora</h3>
-<span class="src">Prova 1º bim · Q10 (0,6)</span>
-<div class="metodo"><b>Como resolver: olhe sempre o domínio e o contradomínio escritos na seta</b><ul>
-<li><b>3x − 2</b> de ℝ → ℝ: reta, é <b>bijetora</b>.</li>
-<li><b>x²</b> com domínio <b>ℝ</b>: f(−1) = f(1) = 1, então <b>não é injetora</b>. Se o contradomínio é ℝ₊ é sobrejetora; se é ℝ, não é (negativos nunca saem).</li>
-<li><b>x²</b> de ℝ₊ → ℝ₊: injetora e sobrejetora, ou seja, <b>bijetora</b>.</li>
-<li><b>√x</b> de ℝ₊ → ℝ: injetora, mas a imagem é ℝ₊ ≠ ℝ, então <b>apenas injetora</b>.</li>
-<li>Sobrejetora ⇔ imagem = contradomínio (CD = Im).</li></ul></div>
-<p class="enun">Considerando os domínios e contradomínios e os conceitos de função injetora, sobrejetora e bijetora, assinale a classificação correta. (Em h e p, ℝ₊ é o conjunto dos reais não negativos.)</p>
-<div class="versoes">
- <div class="ver" data-id="inj-1"><h4>Versão 1 (caiu 2 vezes)</h4>
-  <p>f: ℝ→ℝ, f(x)=3x−2 · g: ℝ→ℝ, g(x)=x² · h: ℝ→ℝ₊, h(x)=x² · p: ℝ₊→ℝ₊, p(x)=x²</p>
-  <ul class="alts"><li>(A) f apenas injetora; g sobrejetora; h bijetora; p apenas sobrejetora.</li><li>(B) f bijetora; g apenas injetora; h sobrejetora e injetora; p não é sobrejetora.</li><li>(C) f apenas sobrejetora; g não é injetora nem sobrejetora; h bijetora; p apenas injetora.</li><li>(D) f bijetora; g não é injetora nem sobrejetora; h sobrejetora, mas não injetora; p bijetora.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f: reta, bijetora. g: g(1)=g(−1), não injetora; CD = ℝ e Im = ℝ₊, não sobrejetora. h: não injetora; CD = Im = ℝ₊, sobrejetora. p: injetora e CD = Im, bijetora. <b class="ans">(D)</b></p></div></details></div>
- <div class="ver" data-id="inj-2"><h4>Versão 2</h4>
-  <p>f: ℝ→ℝ, f(x)=3x−2 · g: ℝ₊→ℝ, g(x)=√x · h: ℝ→ℝ₊, h(x)=x² · p: ℝ₊→ℝ₊, p(x)=x²</p>
-  <ul class="alts"><li>(A) f apenas injetora; g sobrejetora; h bijetora; p apenas sobrejetora.</li><li>(B) f bijetora; g apenas injetora; h sobrejetora, mas não injetora; p bijetora.</li><li>(C) f apenas sobrejetora; g não é injetora nem sobrejetora; h bijetora; p apenas injetora.</li><li>(D) f bijetora; g não é injetora nem sobrejetora; h sobrejetora, mas não injetora; p bijetora.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>g: x₁ ≠ x₂ ⇒ √x₁ ≠ √x₂, injetora; CD = ℝ e Im = ℝ₊, não sobrejetora. Resto igual à versão 1. <b class="ans">(B)</b></p></div></details></div>
- <div class="ver" data-id="inj-3"><h4>Versão 3</h4>
-  <p>f: ℝ→ℝ₊, f(x)=x² · g: ℝ→ℝ, g(x)=3x−2 · h: ℝ→ℝ, h(x)=x² · p: ℝ₊→ℝ₊, p(x)=x²</p>
-  <ul class="alts"><li>(A) f apenas injetora; g sobrejetora; h bijetora; p apenas sobrejetora.</li><li>(B) f bijetora; g apenas injetora; h sobrejetora e injetora; p não é sobrejetora.</li><li>(C) f apenas sobrejetora; g bijetora; h não é injetora nem sobrejetora; p bijetora.</li><li>(D) f bijetora; g não é injetora nem sobrejetora; h sobrejetora, mas não injetora; p bijetora.</li></ul>
-  <details><summary>Ver resolução</summary><div class="res"><p>f: f(−1)=f(1), não injetora; CD = Im = ℝ₊, sobrejetora. g: bijetora. h: não injetora e CD = ℝ ≠ Im = ℝ₊, não sobrejetora. p: bijetora. <b class="ans">(C)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-inv">
-<span class="tag">Tipo 3.3 · caiu em 2 avaliações</span>
-<h3>Função inversa</h3>
-<span class="src">Teste 2º bim · Q1 (0,6)</span><span class="src">Prova 2º bim · Q1 ENADE (1,0)</span>
-<div class="metodo"><b>Como resolver (sempre os mesmos passos)</b><ol>
-<li>Escreva y = f(x).</li><li><b>Troque x por y</b> e y por x.</li><li>Isole o y: passe o denominador multiplicando.</li>
-<li>Com fração dos dois lados (y em cima e embaixo): junte os termos com y de um lado, coloque y em evidência e divida.</li>
-<li>Para "qual era o valor original" basta calcular f⁻¹(valor armazenado).</li></ol>
-<p><b>Atalho para conferir</b> a racional: a inversa de <span class="fr"><span>ax + b</span><span>cx + d</span></span> é <span class="fr"><span>−dx + b</span><span>cx − a</span></span> (troca a com −d).</p></div>
-<p class="enun"><b>Teste:</b> Para padronizar os dados recebidos, os valores são transformados antes de serem armazenados por meio de f(x). Para recuperar os valores originais é preciso a função inversa. a) Determine f⁻¹(x). b) Se um valor armazenado no banco é igual ao indicado, qual era o valor original?</p>
-<div class="versoes">
- <div class="ver" data-id="inv-tA"><h4>Teste · A</h4><p>f(x) = <span class="fr"><span>4x − 8</span><span>3</span></span>; valor armazenado 24</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>x = <span class="fr"><span>4y − 8</span><span>3</span></span> → 4y − 8 = 3x → 4y = 3x + 8</p><p>a) <b class="ans">f⁻¹(x) = <span class="fr"><span>3x + 8</span><span>4</span></span></b></p><p>b) f⁻¹(24) = (72 + 8)/4 = 80/4 = <b class="ans">20</b></p></div></details></div>
- <div class="ver" data-id="inv-tB"><h4>Teste · B</h4><p>f(x) = <span class="fr"><span>3x + 6</span><span>4</span></span>; valor armazenado 24</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>x = <span class="fr"><span>3y + 6</span><span>4</span></span> → 3y + 6 = 4x → 3y = 4x − 6</p><p>a) <b class="ans">f⁻¹(x) = <span class="fr"><span>4x − 6</span><span>3</span></span></b></p><p>b) f⁻¹(24) = (96 − 6)/3 = 90/3 = <b class="ans">30</b></p></div></details></div>
- <div class="ver" data-id="inv-tC"><h4>Teste · C</h4><p>f(x) = <span class="fr"><span>5x + 4</span><span>6</span></span>; valor armazenado 14</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>x = <span class="fr"><span>5y + 4</span><span>6</span></span> → 5y + 4 = 6x → 5y = 6x − 4</p><p>a) <b class="ans">f⁻¹(x) = <span class="fr"><span>6x − 4</span><span>5</span></span></b></p><p>b) f⁻¹(14) = (84 − 4)/5 = 80/5 = <b class="ans">16</b></p></div></details></div>
-</div>
-<p class="enun" style="margin-top:14px"><b>Prova (modelo ENADE):</b> Um sistema de codificação associa cada identificador numérico a um único código, permitindo recuperar o original por meio da função inversa. Considerando que a transformação é bijetora, o valor de f⁻¹(4) é igual a:</p>
-<div class="versoes">
- <div class="ver" data-id="inv-p1"><h4>Prova · versão 1</h4><p>f(x) = <span class="fr"><span>8x + 5</span><span>3x − 2</span></span>, x ≠ 2/3</p>
-  <ul class="alts"><li>(A) 13/4</li><li>(B) 13/8</li><li>(C) −13/4</li><li>(D) −13/8</li></ul>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>x = <span class="fr"><span>8y + 5</span><span>3y − 2</span></span> → 8y + 5 = 3xy − 2x → 8y − 3xy = −2x − 5 → y(8 − 3x) = −2x − 5</p>
-   <p>f⁻¹(x) = <span class="fr"><span>−2x − 5</span><span>8 − 3x</span></span> → f⁻¹(4) = <span class="fr"><span>−8 − 5</span><span>8 − 12</span></span> = <span class="fr"><span>−13</span><span>−4</span></span> = <b class="ans">13/4 (A)</b></p></div></details></div>
- <div class="ver" data-id="inv-p2"><h4>Prova · versão 2</h4><p>f(x) = <span class="fr"><span>2x + 8</span><span>3x − 5</span></span>, x ≠ 5/3</p>
-  <ul class="alts"><li>(A) 14/5</li><li>(B) 14/3</li><li>(C) −14/5</li><li>(D) −14/3</li></ul>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>2y + 8 = 3xy − 5x → y(2 − 3x) = −5x − 8 → f⁻¹(x) = <span class="fr"><span>−5x − 8</span><span>2 − 3x</span></span></p>
-   <p>f⁻¹(4) = <span class="fr"><span>−20 − 8</span><span>2 − 12</span></span> = <span class="fr"><span>−28</span><span>−10</span></span> = <b class="ans">14/5 (A)</b></p></div></details></div>
- <div class="ver" data-id="inv-p3"><h4>Prova · versão 3</h4><p>f(x) = <span class="fr"><span>5x + 8</span><span>3x − 2</span></span>, x ≠ 2/3</p>
-  <ul class="alts"><li>(A) 16/5</li><li>(B) 16/7</li><li>(C) −16/5</li><li>(D) −16/7</li></ul>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p>5y + 8 = 3xy − 2x → y(5 − 3x) = −2x − 8 → f⁻¹(x) = <span class="fr"><span>−2x − 8</span><span>5 − 3x</span></span></p>
-   <p>f⁻¹(4) = <span class="fr"><span>−8 − 8</span><span>5 − 12</span></span> = <span class="fr"><span>−16</span><span>−7</span></span> = <b class="ans">16/7 (B)</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-compalg">
-<span class="tag">Tipo 3.4 · Teste 2º bim</span>
-<h3>Função composta pela fórmula</h3>
-<span class="src">Teste 2º bim · Q3 (0,6)</span>
-<div class="metodo"><b>Como resolver</b>: f(g(x)) = "coloque <b>g(x) inteira</b> no lugar do x de f". Distribua e some. Depois iguale a 10 e isole x.<br>Ex.: f(x) = 2x − 4, g(x) = 3x + 5 → f(g(x)) = 2·(3x + 5) − 4.</div>
-<p class="enun">Um sistema usa duas funções: f (ajuste dos valores de entrada) e g (transformação linear). a) Determine f(g(x)) e g(f(x)). b) Determine o valor de x para o qual g(f(x)) = 10.</p>
-<div class="versoes">
- <div class="ver" data-id="ca-A"><h4>Teste · A</h4><p>f(x) = 2x − 4 e g(x) = 3x + 5</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(g(x)) = 2(3x + 5) − 4 = 6x + 10 − 4 = <b class="ans">6x + 6</b></p><p>g(f(x)) = 3(2x − 4) + 5 = 6x − 12 + 5 = <b class="ans">6x − 7</b></p><p>b) 6x − 7 = 10 → 6x = 17 → <b class="ans">x = 17/6</b></p></div></details></div>
- <div class="ver" data-id="ca-B"><h4>Teste · B</h4><p>f(x) = 2x − 5 e g(x) = 3x + 2</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(g(x)) = 2(3x + 2) − 5 = <b class="ans">6x − 1</b></p><p>g(f(x)) = 3(2x − 5) + 2 = <b class="ans">6x − 13</b></p><p>b) 6x − 13 = 10 → <b class="ans">x = 23/6</b></p></div></details></div>
- <div class="ver" data-id="ca-C"><h4>Teste · C</h4><p>f(x) = 2x − 3 e g(x) = 4x + 5</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>f(g(x)) = 2(4x + 5) − 3 = <b class="ans">8x + 7</b></p><p>g(f(x)) = 4(2x − 3) + 5 = <b class="ans">8x − 7</b></p><p>b) 8x − 7 = 10 → <b class="ans">x = 17/8</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-compgraf">
-<span class="tag">Tipo 3.5 · caiu em 2 avaliações</span>
-<h3>Função composta pelo gráfico</h3>
-<span class="src">Teste 2º bim · Q2 (0,4)</span><span class="src">Prova 2º bim · Q2 (1,5 · 0,3 cada)</span>
+<article class="aula" id="compgraf1" data-bloco="3" data-titulo="Composta pelo gráfico (teste)">
+<p class="caiu">Caiu no Teste do 2º bim (questão 2)</p>
 <div class="metodo"><b>Como resolver: de dentro para fora</b><ol>
-<li>f(g(5)): primeiro ache <b>g(5)</b>: vá em x = 5 e leia a altura da linha de <b>g</b>.</li>
-<li>Esse resultado vira o novo x: leia a altura da linha de <b>f</b> nele.</li>
-<li>Se cair entre dois pontos marcados, a linha é reta: faça a média proporcional. Ex.: f vai de (1, 2) a (4, 1); em x = 2 desceu 1/3, f(2) = 5/3 ≈ 1,7.</li></ol></div>
-<p class="leg"><i style="background:#d6337f"></i>f(x) &nbsp; <i style="background:#2f5bea"></i>g(x) (tracejada nos gráficos da prova)</p>
+<li>f(g(2)): primeiro ache <b>g(2)</b> no gráfico (vá em x = 2 e leia a altura da linha <b>azul</b>).</li>
+<li>O resultado vira o novo x: leia a altura da linha <b>rosa</b> (f) nele.</li>
+<li>Caiu entre dois pontos? A linha é reta: divida a subida ou descida em partes iguais. Ex.: f vai de 2 (em x = 1) a 1 (em x = 4); em x = 2 desceu 1/3 → f(2) = 5/3 ≈ 1,7.</li>
+</ol></div>
+<h2 class="sec">Gráfico (igual nas 3 versões)</h2>
+<svg class="fig larga" viewBox="0 0 440 230" data-plot='{"f":[[0,1],[1,2],[4,1],[6,3],[8,4],[10,4]],"g":[[0,2],[2,4],[4,2],[6,1],[8,2],[10,3]],"dash":false}'></svg>
+<div class="aviso">No gabarito a professora leu o ponto mais alto de g (em x = 2) como <b>3,8</b>. Se na prova ficar em dúvida, escreva "≅".</div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Teste A"><ul class="itens"><li><b class="l">a</b>f(g(2))</li><li><b class="l">b</b>g(f(0))</li><li><b class="l">c</b>g(g(0))</li><li><b class="l">d</b>f(f(10))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(2) = 3,8 → f(3,8) ≅ <b>1</b></p><p><b>b)</b> f(0) = 1 → g(1) = <b>3</b></p><p><b>c)</b> g(0) = 2 → g(2) = <b>3,8</b></p><p><b>d)</b> f(10) = 4 → f(4) = <b>1</b></p></div></div></div>
+<div class="ver" data-nome="Teste B"><ul class="itens"><li><b class="l">a</b>f(g(0))</li><li><b class="l">b</b>g(f(5))</li><li><b class="l">c</b>g(g(8))</li><li><b class="l">d</b>f(f(0))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(0) = 2 → f(2) = 5/3 ≅ <b>1,7</b></p><p><b>b)</b> f(5) = 2 → g(2) = <b>3,8</b></p><p><b>c)</b> g(8) = 2 → g(2) = <b>3,8</b></p><p><b>d)</b> f(0) = 1 → f(1) = <b>2</b></p></div></div></div>
+<div class="ver" data-nome="Teste C"><ul class="itens"><li><b class="l">a</b>f(g(0))</li><li><b class="l">b</b>g(f(4))</li><li><b class="l">c</b>g(g(6))</li><li><b class="l">d</b>f(f(8))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(0) = 2 → f(2) = 5/3 ≅ <b>1,67</b></p><p><b>b)</b> f(4) = 1 → g(1) = <b>3</b></p><p><b>c)</b> g(6) = 1 → g(1) = <b>3</b></p><p><b>d)</b> f(8) = 4 → f(4) = <b>1</b></p></div></div></div>
+</article>
 
-<p class="enun"><b>Teste:</b> Em um sistema de processamento de imagens, f(x) é ajuste de contraste e g(x) é compressão de brilho. O gráfico mostra os valores de f e g. Calcule:</p>
-<svg class="fig" viewBox="0 0 440 230" data-plot='{"f":[[0,1],[1,2],[4,1],[6,3],[8,4],[10,4]],"g":[[0,2],[2,4],[4,2],[6,1],[8,2],[10,3]],"dash":false}'></svg>
-<div class="warn">No gabarito a professora leu o pico de g em x = 2 como <b>3,8</b> (e f(8), f(10) também próximos de 4). Na prova, leia o gráfico com cuidado; se ficar ambíguo, escreva "≅".</div>
-<div class="versoes">
- <div class="ver" data-id="cg-tA"><h4>Teste · A</h4><p>a) f(g(2)) b) g(f(0)) c) g(g(0)) d) f(f(10))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(2)) = f(3,8) ≅ <b class="ans">1</b></p><p>b) g(f(0)) = g(1) = <b class="ans">3</b></p><p>c) g(g(0)) = g(2) = <b class="ans">3,8</b></p><p>d) f(f(10)) = f(4) = <b class="ans">1</b></p></div></details></div>
- <div class="ver" data-id="cg-tB"><h4>Teste · B</h4><p>a) f(g(0)) b) g(f(5)) c) g(g(8)) d) f(f(0))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(0)) = f(2) = 1 + 2/3 = 5/3 ≅ <b class="ans">1,7</b></p><p>b) g(f(5)) = g(2) = <b class="ans">3,8</b></p><p>c) g(g(8)) = g(2) = <b class="ans">3,8</b></p><p>d) f(f(0)) = f(1) = <b class="ans">2</b></p></div></details></div>
- <div class="ver" data-id="cg-tC"><h4>Teste · C</h4><p>a) f(g(0)) b) g(f(4)) c) g(g(6)) d) f(f(8))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(0)) = f(2) = 5/3 = <b class="ans">1,666…</b></p><p>b) g(f(4)) = g(1) = <b class="ans">3</b></p><p>c) g(g(6)) = g(1) = <b class="ans">3</b></p><p>d) f(f(8)) = f(4) = <b class="ans">1</b></p></div></details></div>
-</div>
+<article class="aula" id="compgraf2" data-bloco="3" data-titulo="Composta pelo gráfico (prova)">
+<p class="caiu">Caiu na Prova do 2º bim (questão 2, vale 1,5: 0,3 por item)</p>
+<div class="metodo"><b>Como resolver</b><p>Igual ao teste: primeiro a função de dentro, depois a de fora. Na prova, <b>f é a linha cheia</b> (rosa aqui) e <b>g é a tracejada</b> (azul aqui).</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Gráfico 1">
+ <svg class="fig larga" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[4,3],[6,2],[8,4],[10,3]],"g":[[0,1],[2,2],[4,1],[6,1],[8,0],[10,2]],"dash":true}'></svg>
+ <ul class="itens"><li><b class="l">a</b>f(g(0))</li><li><b class="l">b</b>f(g(5))</li><li><b class="l">c</b>g(f(6))</li><li><b class="l">d</b>g(f(8))</li><li><b class="l">e</b>f(g(10))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(0) = 1 → f(1) = <b>2</b></p><p><b>b)</b> g(5) = 1 → f(1) = <b>2</b></p><p><b>c)</b> f(6) = 2 → g(2) = <b>2</b></p><p><b>d)</b> f(8) = 4 → g(4) = <b>1</b></p><p><b>e)</b> g(10) = 2 → f(2) = <b>1</b></p></div></div></div>
+<div class="ver" data-nome="Gráfico 2">
+ <svg class="fig larga" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[5,4],[7,3],[8,4],[10,2]],"g":[[0,2],[2,3],[5,1],[7,2],[8,0],[10,1]],"dash":true}'></svg>
+ <ul class="itens"><li><b class="l">a</b>f(g(0))</li><li><b class="l">b</b>f(g(5))</li><li><b class="l">c</b>g(f(7))</li><li><b class="l">d</b>g(f(2))</li><li><b class="l">e</b>g(g(7))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(0) = 2 → f(2) = <b>1</b></p><p><b>b)</b> g(5) = 1 → f(1) = <b>2</b></p><p><b>c)</b> f(7) = 3 → g(3) ≅ <b>2,3</b></p><p><b>d)</b> f(2) = 1 → g(1) = <b>2,5</b></p><p><b>e)</b> g(7) = 2 → g(2) = <b>3</b></p></div></div></div>
+<div class="ver" data-nome="Gráfico 3">
+ <svg class="fig larga" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[4,3],[6,2],[8,4],[10,3]],"g":[[0,1],[2,4],[4,0],[6,3],[8,1],[10,2]],"dash":true}'></svg>
+ <ul class="itens"><li><b class="l">a</b>f(g(0))</li><li><b class="l">b</b>f(g(4))</li><li><b class="l">c</b>g(f(7))</li><li><b class="l">d</b>g(f(4))</li><li><b class="l">e</b>g(g(7))</li></ul>
+ <div class="res"><div class="resp"><div class="t">Resposta</div><p><b>a)</b> g(0) = 1 → f(1) = <b>2</b></p><p><b>b)</b> g(4) = 0 → f(0) = <b>3</b></p><p><b>c)</b> f(7) = 3 → g(3) = <b>2</b></p><p><b>d)</b> f(4) = 3 → g(3) = <b>2</b></p><p><b>e)</b> g(7) = 2 → g(2) = <b>4</b></p></div></div></div>
+</article>
 
-<p class="enun" style="margin-top:16px"><b>Prova:</b> Uma empresa usa dois algoritmos, representados por f (linha cheia) e g (tracejada). Observe os gráficos e calcule:</p>
-<div class="versoes">
- <div class="ver" data-id="cg-p1"><h4>Prova · gráfico 1</h4>
-  <svg class="fig" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[4,3],[6,2],[8,4],[10,3]],"g":[[0,1],[2,2],[4,1],[6,1],[8,0],[10,2]],"dash":true}'></svg>
-  <p>a) f(g(0)) b) f(g(5)) c) g(f(6)) d) g(f(8)) e) f(g(10))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(0)) = f(1) = <b class="ans">2</b></p><p>b) f(g(5)) = f(1) = <b class="ans">2</b></p><p>c) g(f(6)) = g(2) = <b class="ans">2</b></p><p>d) g(f(8)) = g(4) = <b class="ans">1</b></p><p>e) f(g(10)) = f(2) = <b class="ans">1</b></p></div></details></div>
- <div class="ver" data-id="cg-p2"><h4>Prova · gráfico 2</h4>
-  <svg class="fig" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[5,4],[7,3],[8,4],[10,2]],"g":[[0,2],[2,3],[5,1],[7,2],[8,0],[10,1]],"dash":true}'></svg>
-  <p>a) f(g(0)) b) f(g(5)) c) g(f(7)) d) g(f(2)) e) g(g(7))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(0)) = f(2) = <b class="ans">1</b></p><p>b) f(g(5)) = f(1) = <b class="ans">2</b></p><p>c) g(f(7)) = g(3) ≅ <b class="ans">2,3</b></p><p>d) g(f(2)) = g(1) = <b class="ans">2,5</b></p><p>e) g(g(7)) = g(2) = <b class="ans">3</b></p></div></details></div>
- <div class="ver" data-id="cg-p3"><h4>Prova · gráfico 3</h4>
-  <svg class="fig" viewBox="0 0 440 230" data-plot='{"f":[[0,3],[2,1],[4,3],[6,2],[8,4],[10,3]],"g":[[0,1],[2,4],[4,0],[6,3],[8,1],[10,2]],"dash":true}'></svg>
-  <p>a) f(g(0)) b) f(g(4)) c) g(f(7)) d) g(f(4)) e) g(g(7))</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) f(g(0)) = f(1) = <b class="ans">2</b></p><p>b) f(g(4)) = f(0) = <b class="ans">3</b></p><p>c) g(f(7)) = g(3) = <b class="ans">2</b></p><p>d) g(f(4)) = g(3) = <b class="ans">2</b></p><p>e) g(g(7)) = g(2) = <b class="ans">4</b></p></div></details></div>
-</div></div>
-</section>
+<!-- ======================= BLOCO 4 ======================= -->
+<article class="aula" id="senhas" data-bloco="4" data-titulo="Senhas com algarismos repetidos">
+<p class="caiu">Caiu no Teste do 2º bim (questão 4)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li><b>Com repetição</b>: <span class="fr"><span>total!</span><span>repetição₁! · repetição₂! · …</span></span></li>
+<li><b>"Precisam ficar juntos"</b>: o grupo vira <b>1 bloco</b>. Conte o bloco como um elemento e divida só pelas repetições que ficaram fora dele.</li>
+<li><b>"Começa com X e termina com Y"</b>: fixe as pontas e permute só o meio.</li>
+</ul></div>
+<a class="video" href="https://www.youtube.com/watch?v=imVRJaTp4lg" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/imVRJaTp4lg/mqdefault.jpg" alt=""><div>Vídeo, se travar: permutação<small>Prof. Ferretto</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Senhas de 8 algarismos usando todos os algarismos dados, em qualquer ordem.</p>
+<ul class="itens"><li><b class="l">a</b>Quantas senhas distintas?</li><li><b class="l">b</b>Quantas, se os algarismos indicados ficarem juntos?</li><li><b class="l">c</b>Quantas começam com 2 e terminam com 5?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Teste A"><div class="dados"><p>Dois 2, dois 5 e quatro 8 (ex.: 22558888)</p><p>b) os quatro 8 juntos</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>8!</span><span>2! · 2! · 4!</span></span> = <span class="fr"><span>40320</span><span>96</span></span> = 420</li><li>b) [8888] + 2, 2, 5, 5 = 5 elementos → <span class="fr"><span>5!</span><span>2! · 2!</span></span> = 30</li><li>c) 2 _ _ _ _ _ _ 5 · meio: 2, 5, 8, 8, 8, 8 → <span class="fr"><span>6!</span><span>4!</span></span> = 30</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> 420 · <b>b)</b> 30 · <b>c)</b> 30</p></div></div></div>
+<div class="ver" data-nome="Teste B"><div class="dados"><p>Três 2, três 5 e dois 8 (ex.: 22255588)</p><p>b) os dois 8 juntos</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>8!</span><span>3! · 3! · 2!</span></span> = 560</li><li>b) [88] + 2, 2, 2, 5, 5, 5 = 7 elementos → <span class="fr"><span>7!</span><span>3! · 3!</span></span> = 140</li><li>c) meio: 2, 2, 5, 5, 8, 8 → <span class="fr"><span>6!</span><span>2! · 2! · 2!</span></span> = 90</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> 560 · <b>b)</b> 140 · <b>c)</b> 90</p></div></div></div>
+<div class="ver" data-nome="Teste C"><div class="dados"><p>Três 8, três 5 e dois 2 (ex.: 88855522)</p><p>b) os três 8 juntos</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>8!</span><span>3! · 3! · 2!</span></span> = 560</li><li>b) [888] + 5, 5, 5, 2, 2 = 6 elementos → <span class="fr"><span>6!</span><span>3! · 2!</span></span> = 60</li><li>c) meio: 8, 8, 8, 5, 5, 2 → <span class="fr"><span>6!</span><span>3! · 2!</span></span> = 60</li></ol>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> 560 · <b>b)</b> 60 · <b>c)</b> 60</p></div></div></div>
+</article>
 
-<!-- ================= BLOCO 4 ================= -->
-<section id="b4">
-<h2>Bloco 4 · Contagem <small>3 tipos</small></h2>
-<div class="card">
-<div class="metodo" style="margin-top:0"><b>Regras que resolvem tudo deste bloco</b><ul>
-<li><b>Permutação com repetição</b>: n! dividido pelo fatorial de cada repetição. 8 dígitos com dois 2, dois 5 e quatro 8 → <span class="fr"><span>8!</span><span>2!·2!·4!</span></span>.</li>
-<li><b>"Precisam ficar juntos"</b>: o grupo vira <b>um bloco só</b>. Conte o bloco como 1 elemento e permute (dividindo pelas repetições que <b>sobraram fora</b> do bloco).</li>
-<li><b>"Começa com X e termina com Y"</b>: fixe as duas pontas, tire esses dois elementos e permute o meio.</li>
-<li><b>Combinação</b> (equipe, ordem não importa): C(n,p) = <span class="fr"><span>n!</span><span>p!·(n−p)!</span></span>. "Exatamente a de um tipo e b de outro" = C(·,a) × C(·,b).</li>
-</ul></div></div>
+<article class="aula" id="anagramas" data-bloco="4" data-titulo="Anagramas de uma palavra">
+<p class="caiu">Caiu na Prova do 2º bim (questão 4, vale 1,5: 0,5 por item)</p>
+<div class="metodo"><b>Como resolver</b><p>Mesmas regras das senhas: divida pelas letras repetidas, letras juntas viram um bloco, e "começa e termina com" fixa as pontas.</p></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Códigos de acesso formados reorganizando todas as letras de uma palavra.</p>
+<ul class="itens"><li><b class="l">a</b>Quantos códigos distintos?</li><li><b class="l">b</b>Quantos começam e terminam com a letra indicada?</li><li><b class="l">c</b>Quantos, se as letras repetidas ficarem juntas?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="SUCESSO"><div class="dados"><p>SUCESSO: 7 letras, com três S</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>7!</span><span>3!</span></span> = 840</li><li>b) S _ _ _ _ _ S · meio: U, C, E, S, O (todas diferentes) → 5! = 120</li><li>c) [SSS] + U, C, E, O = 5 elementos → 5! = 120</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 840 · <b>b)</b> 120 · <b>c)</b> 120</p></div></div></div>
+<div class="ver" data-nome="PASSADO"><div class="dados"><p>PASSADO: 7 letras, com dois A e dois S</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>7!</span><span>2! · 2!</span></span> = 1260</li><li>b) A _ _ _ _ _ A · meio: P, S, S, D, O → <span class="fr"><span>5!</span><span>2!</span></span> = 60</li><li>c) [AA] + P, S, S, D, O = 6 elementos, S repete → <span class="fr"><span>6!</span><span>2!</span></span> = 360</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 1260 · <b>b)</b> 60 · <b>c)</b> 360</p></div></div></div>
+<div class="ver" data-nome="OUTLOOK"><div class="dados"><p>OUTLOOK: 7 letras, com três O</p></div>
+ <div class="res"><ol class="passos"><li>a) <span class="fr"><span>7!</span><span>3!</span></span> = 840</li><li>b) O _ _ _ _ _ O · meio: U, T, L, O, K → 5! = 120</li><li>c) Foi <b>anulada</b> (o enunciado dizia "duas letras O"). Se cair certo: [OOO] + U, T, L, K → 5! = 120</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 840 · <b>b)</b> 120 · <b>c)</b> 120</p></div></div></div>
+</article>
 
-<div class="card" id="q-senha">
-<span class="tag">Tipo 4.1 · Teste 2º bim</span>
-<h3>Senhas de 8 dígitos com algarismos repetidos</h3>
-<span class="src">Teste 2º bim · Q4 (0,6)</span>
-<p class="enun">Um sistema de autenticação usa senhas formadas por 8 caracteres numéricos, com a quantidade de cada algarismo indicada, em qualquer ordem. Todos os caracteres devem ser utilizados. a) Quantas senhas distintas? b) Quantas, se os algarismos indicados precisarem permanecer juntos? c) Quantas, se a senha começar com 2 e terminar com 5?</p>
-<div class="versoes">
- <div class="ver" data-id="se-A"><h4>Teste · A</h4><p>dois 2, dois 5 e quatro 8 (ex.: 22558888). b) os quatro 8 juntos</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>8!</span><span>2!·2!·4!</span></span> = <span class="fr"><span>1680</span><span>4</span></span> = <b class="ans">420</b></p><p>b) [8888] + 2, 2, 5, 5 = 5 elementos → <span class="fr"><span>5!</span><span>2!·2!</span></span> = <b class="ans">30</b></p><p>c) 2 _ _ _ _ _ _ 5, meio: 2, 5, 8, 8, 8, 8 → <span class="fr"><span>6!</span><span>4!</span></span> = <b class="ans">30</b></p></div></details></div>
- <div class="ver" data-id="se-B"><h4>Teste · B</h4><p>três 2, três 5 e dois 8 (ex.: 22255588). b) os dois 8 juntos</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>8!</span><span>3!·3!·2!</span></span> = <b class="ans">560</b></p><p>b) [88] + 2,2,2,5,5,5 = 7 elementos → <span class="fr"><span>7!</span><span>3!·3!</span></span> = <b class="ans">140</b></p><p>c) meio: 2,2,5,5,8,8 → <span class="fr"><span>6!</span><span>2!·2!·2!</span></span> = 720/8 = <b class="ans">90</b></p></div></details></div>
- <div class="ver" data-id="se-C"><h4>Teste · C</h4><p>três 8, três 5 e dois 2 (ex.: 88855522). b) os três 8 juntos</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>8!</span><span>3!·3!·2!</span></span> = <b class="ans">560</b></p><p>b) [888] + 5,5,5,2,2 = 6 elementos → <span class="fr"><span>6!</span><span>3!·2!</span></span> = <b class="ans">60</b></p><p>c) meio: 8,8,8,5,5,2 → <span class="fr"><span>6!</span><span>3!·2!</span></span> = <b class="ans">60</b></p></div></details></div>
-</div></div>
+<article class="aula" id="combinacao" data-bloco="4" data-titulo="Combinação: montar equipes">
+<p class="caiu">Caiu no Teste do 2º bim (questão 5)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li>Equipe = a ordem não importa → <b>combinação</b>: C(n, p) = <span class="fr"><span>n!</span><span>p! · (n − p)!</span></span></li>
+<li>Atalho: C(9, 6) = C(9, 3) = <span class="fr"><span>9 · 8 · 7</span><span>3 · 2 · 1</span></span></li>
+<li>"Exatamente 4 de um tipo e 2 do outro" → C(tipo 1, 4) × C(tipo 2, 2).</li>
+</ul></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Profissionais back-end e front-end vão formar uma equipe.</p>
+<ul class="itens"><li><b class="l">a</b>De quantas maneiras, sem restrição?</li><li><b class="l">b</b>Quantas equipes com a composição pedida?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Teste A"><div class="dados"><p>9 pessoas (5 back, 4 front), equipe de 6</p><p>b) 4 back e 2 front</p></div>
+ <div class="res"><ol class="passos"><li>a) C(9, 6) = <span class="fr"><span>9 · 8 · 7</span><span>3 · 2 · 1</span></span> = 84</li><li>b) C(5, 4) · C(4, 2) = 5 · 6 = 30</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 84 · <b>b)</b> 30</p></div></div></div>
+<div class="ver" data-nome="Teste B"><div class="dados"><p>7 pessoas (4 back, 3 front), equipe de 5</p><p>b) 3 back e 2 front</p></div>
+ <div class="res"><ol class="passos"><li>a) C(7, 5) = <span class="fr"><span>7 · 6</span><span>2</span></span> = 21</li><li>b) C(4, 3) · C(3, 2) = 4 · 3 = 12</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 21 · <b>b)</b> 12</p></div></div></div>
+<div class="ver" data-nome="Teste C"><div class="dados"><p>8 pessoas (5 back, 3 front), equipe de 6</p><p>b) 4 back e 2 front</p></div>
+ <div class="res"><ol class="passos"><li>a) C(8, 6) = <span class="fr"><span>8 · 7</span><span>2</span></span> = 28</li><li>b) C(5, 4) · C(3, 2) = 5 · 3 = 15</li></ol><div class="resp"><div class="t">Resposta</div><p><b>a)</b> 28 · <b>b)</b> 15</p></div></div></div>
+</article>
 
-<div class="card" id="q-anag">
-<span class="tag">Tipo 4.2 · Prova 2º bim</span>
-<h3>Anagramas de uma palavra (códigos de acesso)</h3>
-<span class="src">Prova 2º bim · Q4 (1,5 · 0,5 cada)</span>
-<p class="enun">Um sistema de autenticação usa códigos de letras maiúsculas reorganizando as letras de uma palavra; todas as letras devem ser usadas, sem acrescentar ou retirar. a) Quantos códigos distintos podem ser formados? b) Quantos começam e terminam com a letra indicada? c) Quantos podem ser formados se as letras repetidas precisarem permanecer juntas? Apresente os cálculos.</p>
-<div class="versoes">
- <div class="ver" data-id="an-1"><h4>SUCESSO (três S)</h4><p>b) começam e terminam com S · c) as três letras S juntas</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>7!</span><span>3!</span></span> = <b class="ans">840</b></p><p>b) S _ _ _ _ _ S, meio: U, C, E, S, O (todas diferentes) → 5! = <b class="ans">120</b></p><p>c) [SSS] + U, C, E, O = 5 elementos → 5! = <b class="ans">120</b></p></div></details></div>
- <div class="ver" data-id="an-2"><h4>PASSADO (dois A, dois S)</h4><p>b) começam e terminam com A · c) as duas letras A juntas</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>7!</span><span>2!·2!</span></span> = <b class="ans">1260</b></p><p>b) A _ _ _ _ _ A, meio: P, S, S, D, O → <span class="fr"><span>5!</span><span>2!</span></span> = <b class="ans">60</b></p><p>c) [AA] + P, S, S, D, O = 6 elementos, S repete → <span class="fr"><span>6!</span><span>2!</span></span> = <b class="ans">360</b></p></div></details></div>
- <div class="ver" data-id="an-3"><h4>OUTLOOK (três O)</h4><p>b) começam e terminam com O · c) "as duas letras O" juntas</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) <span class="fr"><span>7!</span><span>3!</span></span> = <b class="ans">840</b></p><p>b) O _ _ _ _ _ O, meio: U, T, L, O, K → 5! = <b class="ans">120</b></p><p>c) <b>Anulada</b> pela professora (erro de digitação: OUTLOOK tem três O). Se cair corrigida, "os três O juntos": [OOO] + U, T, L, K → 5! = 120.</p></div></details></div>
-</div></div>
+<!-- ======================= BLOCO 5 ======================= -->
+<article class="aula" id="papg" data-bloco="5" data-titulo="PA × PG: arquivos por dia">
+<p class="caiu">Caiu na Prova do 2º bim (questão 3, vale 1,5)</p>
+<div class="metodo"><b>Como resolver</b><ul>
+<li>"Aumentou r por dia" = <b>PA</b> (soma r). "Foi o triplo" = <b>PG</b> (multiplica por 3).</li>
+<li>O jeito mais seguro, que foi o da professora: <b>faça a tabela dos 7 dias</b> e some os 6 primeiros.</li>
+</ul></div>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Durante 6 dias, dois algoritmos processaram arquivos. No A, cada dia teve r a mais que o anterior. No B, cada dia teve o triplo do anterior.</p>
+<ul class="itens"><li><b class="l">a</b>Quanto cada um processa no 7º dia?</li><li><b class="l">b</b>Total de cada um nos 6 dias.</li><li><b class="l">c</b>Qual processou mais nos 6 dias, e quantos a mais?</li></ul></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>A: 12 no 1º dia, +8 por dia · B: 6 no 1º dia, ×3</p></div>
+ <div class="res"><table class="t"><tr><th>Dia</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>A</th><td>12</td><td>20</td><td>28</td><td>36</td><td>44</td><td>52</td><td>60</td></tr><tr><th>B</th><td>6</td><td>18</td><td>54</td><td>162</td><td>486</td><td>1458</td><td>4374</td></tr></table>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> A = 60 · B = 4374</p><p><b>b)</b> A = 192 · B = 2184</p><p><b>c)</b> B, com 2184 − 192 = 1992 a mais</p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>A: 10 no 1º dia, +8 por dia · B: 5 no 1º dia, ×3</p></div>
+ <div class="res"><table class="t"><tr><th>Dia</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>A</th><td>10</td><td>18</td><td>26</td><td>34</td><td>42</td><td>50</td><td>58</td></tr><tr><th>B</th><td>5</td><td>15</td><td>45</td><td>135</td><td>405</td><td>1215</td><td>3645</td></tr></table>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> A = 58 · B = 3645</p><p><b>b)</b> A = 180 · B = 1820</p><p><b>c)</b> B, com 1820 − 180 = 1640 a mais</p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>A: 20 no 1º dia, +5 por dia · B: 4 no 1º dia, ×3</p></div>
+ <div class="res"><table class="t"><tr><th>Dia</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><th>A</th><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th>B</th><td>4</td><td>12</td><td>36</td><td>108</td><td>324</td><td>972</td><td>2916</td></tr></table>
+ <div class="resp"><div class="t">Resposta</div><p><b>a)</b> A = 50 · B = 2916</p><p><b>b)</b> A = 195 · B = 1456</p><p><b>c)</b> B, com 1456 − 195 = 1261 a mais</p></div></div></div>
+</article>
 
-<div class="card" id="q-comb">
-<span class="tag">Tipo 4.3 · Teste 2º bim</span>
-<h3>Combinação: montar equipes</h3>
-<span class="src">Teste 2º bim · Q5 (0,8)</span>
-<p class="enun">Uma empresa de tecnologia dispõe de profissionais back-end e front-end e vai formar uma equipe. a) De quantas maneiras a equipe pode ser formada, sem restrições? b) Quantas equipes com a composição exata pedida?</p>
-<div class="versoes">
- <div class="ver" data-id="co-A"><h4>Teste · A</h4><p>9 profissionais (5 back, 4 front), equipe de 6. b) 4 back e 2 front</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) C(9,6) = <span class="fr"><span>9!</span><span>3!·6!</span></span> = <span class="fr"><span>9·8·7</span><span>3·2·1</span></span> = <b class="ans">84</b></p><p>b) C(5,4)·C(4,2) = 5·6 = <b class="ans">30</b></p></div></details></div>
- <div class="ver" data-id="co-B"><h4>Teste · B</h4><p>7 profissionais (4 back, 3 front), equipe de 5. b) 3 back e 2 front</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) C(7,5) = <span class="fr"><span>7·6</span><span>2</span></span> = <b class="ans">21</b></p><p>b) C(4,3)·C(3,2) = 4·3 = <b class="ans">12</b></p></div></details></div>
- <div class="ver" data-id="co-C"><h4>Teste · C</h4><p>8 profissionais (5 back, 3 front), equipe de 6. b) 4 back e 2 front</p>
-  <details><summary>Ver resolução</summary><div class="res"><p>a) C(8,6) = <span class="fr"><span>8·7</span><span>2</span></span> = <b class="ans">28</b></p><p>b) C(5,4)·C(3,2) = 5·3 = <b class="ans">15</b></p></div></details></div>
-</div></div>
-</section>
+<article class="aula" id="inducao" data-bloco="5" data-titulo="Indução matemática">
+<p class="caiu">Caiu na Prova do 2º bim (questão 5, vale 1,5)</p>
+<div class="metodo"><b>Roteiro, com a pontuação da professora</b><ol>
+<li><b>Base, n = 1 (0,2)</b>: calcule o 1º termo e a fórmula com n = 1. Tem que dar igual.</li>
+<li><b>Hipótese, n = k (0,3)</b>: escreva "Suponha verdadeira para n = k" e a fórmula com k.</li>
+<li><b>Passo, n = k + 1 (1,0)</b>: some o próximo termo aos dois lados, use a hipótese, ponha <b>(k + 1)</b> em evidência e fatore até chegar na fórmula com k + 1. Termine com C.Q.D.</li>
+</ol>
+<p><b>Truque da fatoração:</b> o colchete vira k² + (algo)k + (número). Quebre em k² + 2k + … para fatorar por (k + 2).</p></div>
+<a class="video" href="https://www.youtube.com/watch?v=QhoTDQZsfcU" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/QhoTDQZsfcU/mqdefault.jpg" alt=""><div>Vídeo, se travar: Princípio da Indução Finita<small>Lógica e Matemática Discreta, aula 9 (Univesp)</small></div></a>
+<h2 class="sec">Enunciado</h2>
+<div class="contexto"><p>Prove por indução que a igualdade vale para todo natural n ≥ 1.</p></div>
+<h2 class="sec">Versões</h2>
+<div class="ver" data-nome="Versão 1"><div class="dados"><p>8 + 18 + 30 + … + n(n + 7) = <span class="fr"><span>n(n + 1)(n + 11)</span><span>3</span></span></p></div>
+ <div class="res"><ol class="passos">
+ <li><b>Base:</b> n = 1 → lado esquerdo 8; lado direito <span class="fr"><span>1 · 2 · 12</span><span>3</span></span> = 8 ✓</li>
+ <li><b>Hipótese:</b> 8 + … + k(k + 7) = <span class="fr"><span>k(k + 1)(k + 11)</span><span>3</span></span></li>
+ <li><b>Passo:</b> some o próximo termo (k + 1)(k + 8): <span class="fr"><span>k(k + 1)(k + 11)</span><span>3</span></span> + (k + 1)(k + 8)</li>
+ <li>Mesmo denominador: <span class="fr"><span>k(k + 1)(k + 11) + 3(k + 1)(k + 8)</span><span>3</span></span></li>
+ <li>(k + 1) em evidência: <span class="fr"><span>(k + 1)[k² + 11k + 3k + 24]</span><span>3</span></span> = <span class="fr"><span>(k + 1)(k² + 14k + 24)</span><span>3</span></span></li>
+ <li>Fatora: k² + 14k + 24 = (k + 2)(k + 12)</li></ol>
+ <div class="resp"><div class="t">Resultado</div><p><span class="fr"><span>(k + 1)(k + 2)(k + 12)</span><span>3</span></span> &nbsp;é a fórmula com n = k + 1. C.Q.D.</p></div></div></div>
+<div class="ver" data-nome="Versão 2"><div class="dados"><p>4 + 10 + 18 + … + n(n + 3) = <span class="fr"><span>n(n + 1)(n + 5)</span><span>3</span></span></p></div>
+ <div class="res"><ol class="passos">
+ <li><b>Base:</b> n = 1 → 4 e <span class="fr"><span>1 · 2 · 6</span><span>3</span></span> = 4 ✓</li>
+ <li><b>Hipótese:</b> 4 + … + k(k + 3) = <span class="fr"><span>k(k + 1)(k + 5)</span><span>3</span></span></li>
+ <li><b>Passo:</b> some (k + 1)(k + 4): <span class="fr"><span>k(k + 1)(k + 5) + 3(k + 1)(k + 4)</span><span>3</span></span></li>
+ <li>(k + 1) em evidência: <span class="fr"><span>(k + 1)(k² + 8k + 12)</span><span>3</span></span></li>
+ <li>Fatora: k² + 8k + 12 = (k + 2)(k + 6)</li></ol>
+ <div class="resp"><div class="t">Resultado</div><p><span class="fr"><span>(k + 1)(k + 2)(k + 6)</span><span>3</span></span> &nbsp;C.Q.D.</p></div></div></div>
+<div class="ver" data-nome="Versão 3"><div class="dados"><p>10 + 23 + 36 + … + n(n + 9) = <span class="fr"><span>n(n + 1)(n + 14)</span><span>3</span></span></p></div>
+ <div class="res"><ol class="passos">
+ <li><b>Base:</b> n = 1 → 10 e <span class="fr"><span>1 · 2 · 15</span><span>3</span></span> = 10 ✓</li>
+ <li><b>Hipótese:</b> 10 + … + k(k + 9) = <span class="fr"><span>k(k + 1)(k + 14)</span><span>3</span></span></li>
+ <li><b>Passo:</b> some (k + 1)(k + 10): <span class="fr"><span>k(k + 1)(k + 14) + 3(k + 1)(k + 10)</span><span>3</span></span></li>
+ <li>(k + 1) em evidência: <span class="fr"><span>(k + 1)(k² + 17k + 30)</span><span>3</span></span></li>
+ <li>Fatora: k² + 17k + 30 = (k + 2)(k + 15)</li></ol>
+ <div class="resp"><div class="t">Resultado</div><p><span class="fr"><span>(k + 1)(k + 2)(k + 15)</span><span>3</span></span> &nbsp;C.Q.D.</p></div>
+ <div class="aviso">O enunciado da prova dizia "23", mas pela fórmula o 2º termo é 2 · 11 = 22. A demonstração não muda.</div></div></div>
+</article>
 
-<!-- ================= BLOCO 5 ================= -->
-<section id="b5">
-<h2>Bloco 5 · PA, PG e Indução <small>2 tipos · 3,0 pontos na prova</small></h2>
-
-<div class="card" id="q-papg">
-<span class="tag">Tipo 5.1 · Prova 2º bim</span>
-<h3>PA × PG: arquivos processados por dia</h3>
-<span class="src">Prova 2º bim · Q3 (1,5 · 0,5 cada)</span>
-<div class="metodo"><b>Como resolver</b>: "aumentou em r unidades" = <b>PA</b> (soma r). "Foi o triplo" = <b>PG</b> (multiplica por 3). O jeito mais seguro, que a professora usou, é <b>fazer a tabela dos 7 dias</b> e somar os 6 primeiros.<br>Fórmulas para conferir: PA aₙ = a₁ + (n−1)r, Sₙ = <span class="fr"><span>(a₁ + aₙ)·n</span><span>2</span></span>. PG aₙ = a₁·qⁿ⁻¹, Sₙ = <span class="fr"><span>a₁(qⁿ − 1)</span><span>q − 1</span></span>.</div>
-<p class="enun">Durante seis dias consecutivos registrou-se a quantidade de arquivos processados por dois algoritmos. No Algoritmo A, a cada dia seguinte a quantidade aumentou em r unidades. No Algoritmo B, a cada dia seguinte foi o triplo do dia anterior. a) Determine a quantidade processada por cada algoritmo no 7º dia. b) Calcule o total de cada um nos seis dias. c) Qual processou mais nos seis dias? Quantos arquivos a mais?</p>
-<div class="versoes">
- <div class="ver" data-id="pg-1"><h4>Versão 1</h4><p>A: 12 no 1º dia, +8 por dia · B: 6 no 1º dia, ×3</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <table class="t"><tr><th></th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>5º</th><th>6º</th><th>7º</th></tr><tr><th>A</th><td>12</td><td>20</td><td>28</td><td>36</td><td>44</td><td>52</td><td>60</td></tr><tr><th>B</th><td>6</td><td>18</td><td>54</td><td>162</td><td>486</td><td>1458</td><td>4374</td></tr></table>
-   <p>a) A = <b class="ans">60</b>; B = <b class="ans">4374</b></p><p>b) A = <b class="ans">192</b>; B = <b class="ans">2184</b></p><p>c) Algoritmo B: 2184 − 192 = <b class="ans">1992 a mais</b></p></div></details></div>
- <div class="ver" data-id="pg-2"><h4>Versão 2</h4><p>A: 10 no 1º dia, +8 por dia · B: 5 no 1º dia, ×3</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <table class="t"><tr><th></th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>5º</th><th>6º</th><th>7º</th></tr><tr><th>A</th><td>10</td><td>18</td><td>26</td><td>34</td><td>42</td><td>50</td><td>58</td></tr><tr><th>B</th><td>5</td><td>15</td><td>45</td><td>135</td><td>405</td><td>1215</td><td>3645</td></tr></table>
-   <p>a) A = <b class="ans">58</b>; B = <b class="ans">3645</b></p><p>b) A = <b class="ans">180</b>; B = <b class="ans">1820</b></p><p>c) Algoritmo B: 1820 − 180 = <b class="ans">1640 a mais</b></p></div></details></div>
- <div class="ver" data-id="pg-3"><h4>Versão 3</h4><p>A: 20 no 1º dia, +5 por dia · B: 4 no 1º dia, ×3</p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <table class="t"><tr><th></th><th>1º</th><th>2º</th><th>3º</th><th>4º</th><th>5º</th><th>6º</th><th>7º</th></tr><tr><th>A</th><td>20</td><td>25</td><td>30</td><td>35</td><td>40</td><td>45</td><td>50</td></tr><tr><th>B</th><td>4</td><td>12</td><td>36</td><td>108</td><td>324</td><td>972</td><td>2916</td></tr></table>
-   <p>a) A = <b class="ans">50</b>; B = <b class="ans">2916</b></p><p>b) A = <b class="ans">195</b>; B = <b class="ans">1456</b></p><p>c) Algoritmo B: 1456 − 195 = <b class="ans">1261 a mais</b></p></div></details></div>
-</div></div>
-
-<div class="card" id="q-ind">
-<span class="tag">Tipo 5.2 · Prova 2º bim</span>
-<h3>Indução matemática</h3>
-<span class="src">Prova 2º bim · Q5 (1,5)</span>
-<div class="metodo"><b>Roteiro da professora (com a pontuação dela)</b><ol>
-<li><b>(0,2) Base, n = 1</b>: calcule o 1º termo e a fórmula com n = 1. Têm que dar igual.</li>
-<li><b>(0,3) Hipótese, n = k</b>: "Suponha que a equação 1 seja verdadeira para n = k" e reescreva com k.</li>
-<li><b>(1,0) Passo, n = k+1</b>: some o próximo termo (troque n por k+1 no termo geral) dos dois lados, use a hipótese, ponha <b>(k+1)</b> em evidência, abra o colchete e <b>fatore</b> até chegar em <span class="fr"><span>(k+1)(k+2)(k+…)</span><span>3</span></span>. Termine com C.Q.D.</li></ol>
-<p><b>Truque da fatoração:</b> o colchete sempre vira k² + (soma)k + (produto). Separe em k² + 2k + … para fatorar por (k + 2).</p></div>
-<p class="enun">Um algoritmo de organização de registros realiza um número de operações por etapa seguindo um padrão. Para o total nas primeiras n etapas a equipe propôs a expressão abaixo (equação 1). Utilizando o princípio da indução matemática, demonstre que a igualdade é verdadeira para todo natural n ≥ 1.</p>
-<div class="versoes">
- <div class="ver" data-id="in-1"><h4>Versão 1</h4><p>8 + 18 + 30 + … + n(n + 7) = <span class="fr"><span>n(n + 1)(n + 11)</span><span>3</span></span></p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p><b>I) n = 1:</b> 8 e <span class="fr"><span>1·2·12</span><span>3</span></span> = 24/3 = 8 ✓</p>
-   <p><b>II)</b> Suponha verdadeira para n = k: 8 + 18 + … + k(k+7) = <span class="fr"><span>k(k+1)(k+11)</span><span>3</span></span></p>
-   <p><b>III)</b> Para n = k+1: 8 + … + k(k+7) + (k+1)(k+8) = <span class="fr"><span>k(k+1)(k+11)</span><span>3</span></span> + (k+1)(k+8)</p>
-   <p>= <span class="fr"><span>k(k+1)(k+11) + 3(k+1)(k+8)</span><span>3</span></span> = <span class="fr"><span>(k+1)[k(k+11) + 3(k+8)]</span><span>3</span></span></p>
-   <p>= <span class="fr"><span>(k+1)[k² + 14k + 24]</span><span>3</span></span> = <span class="fr"><span>(k+1)[k² + 2k + 12k + 24]</span><span>3</span></span> = <span class="fr"><span>(k+1)[k(k+2) + 12(k+2)]</span><span>3</span></span></p>
-   <p>= <b class="ans"><span class="fr"><span>(k+1)(k+2)(k+12)</span><span>3</span></span></b> &nbsp; C.Q.D.</p></div></details></div>
- <div class="ver" data-id="in-2"><h4>Versão 2</h4><p>4 + 10 + 18 + … + n(n + 3) = <span class="fr"><span>n(n + 1)(n + 5)</span><span>3</span></span></p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p><b>I) n = 1:</b> 4 e <span class="fr"><span>1·2·6</span><span>3</span></span> = 12/3 = 4 ✓</p>
-   <p><b>II)</b> Suponha verdadeira para n = k: 4 + 10 + … + k(k+3) = <span class="fr"><span>k(k+1)(k+5)</span><span>3</span></span></p>
-   <p><b>III)</b> Para n = k+1: soma + (k+1)(k+4) = <span class="fr"><span>k(k+1)(k+5) + 3(k+1)(k+4)</span><span>3</span></span> = <span class="fr"><span>(k+1)[k(k+5) + 3(k+4)]</span><span>3</span></span></p>
-   <p>= <span class="fr"><span>(k+1)[k² + 8k + 12]</span><span>3</span></span> = <span class="fr"><span>(k+1)[k(k+2) + 6(k+2)]</span><span>3</span></span> = <b class="ans"><span class="fr"><span>(k+1)(k+2)(k+6)</span><span>3</span></span></b> &nbsp; C.Q.D.</p></div></details></div>
- <div class="ver" data-id="in-3"><h4>Versão 3</h4><p>10 + 23 + 36 + … + n(n + 9) = <span class="fr"><span>n(n + 1)(n + 14)</span><span>3</span></span></p>
-  <details><summary>Ver resolução</summary><div class="res">
-   <p><b>I) n = 1:</b> 10 e <span class="fr"><span>1·2·15</span><span>3</span></span> = 30/3 = 10 ✓</p>
-   <p><b>II)</b> Suponha verdadeira para n = k: 10 + 23 + … + k(k+9) = <span class="fr"><span>k(k+1)(k+14)</span><span>3</span></span></p>
-   <p><b>III)</b> Para n = k+1: soma + (k+1)(k+10) = <span class="fr"><span>(k+1)[k(k+14) + 3(k+10)]</span><span>3</span></span></p>
-   <p>= <span class="fr"><span>(k+1)[k² + 17k + 30]</span><span>3</span></span> = <span class="fr"><span>(k+1)[k(k+2) + 15(k+2)]</span><span>3</span></span> = <b class="ans"><span class="fr"><span>(k+1)(k+2)(k+15)</span><span>3</span></span></b> &nbsp; C.Q.D.</p>
-   <p class="note">Obs.: a professora escreveu "23, 36" no enunciado, mas pela fórmula n(n+9) os termos são 10, 22, 36. A demonstração não muda.</p></div></details></div>
-</div></div>
-</section>
-
-<!-- ================= FORMULAS ================= -->
-<section id="form">
-<h2>Fórmulas em uma página</h2>
-<p class="sub">Leia uma vez no fim e uma vez antes de entrar na sala.</p>
+<!-- ======================= FÓRMULAS ======================= -->
+<article class="aula" id="formulas" data-bloco="9" data-titulo="Fórmulas em uma página">
+<div class="migalha">Revisão final</div>
+<h1>Fórmulas em uma página</h1>
+<p class="caiu">Leia no fim da noite e de novo antes de entrar na sala.</p>
 <div class="form">
- <div class="card"><h3>Conjuntos</h3><p>|P(A)| = 2ⁿ</p><p>Exatamente k de n: C(n,k)</p><p>A − B: está em A e não em B</p><p>A′: U − A</p><p>Venn: centro → duplas (dado − centro) → sozinhos</p><p>Maior tamanho sem sobra: MDC</p><p>a mod b = resto</p></div>
- <div class="card"><h3>Relações</h3><p><b>Reflexiva</b>: todos os laços</p><p><b>Simétrica</b>: toda seta tem volta</p><p><b>Transitiva</b>: x→y→z exige x→z</p><p>Fecho = acrescentar só o que falta</p><p>Hasse: ínfimo = maior cota inferior; supremo = menor cota superior</p></div>
- <div class="card"><h3>Funções</h3><p>Domínio = conjunto de partida · Imagem = o que realmente sai</p><p>Injetora: x diferente → y diferente (x² em ℝ não é)</p><p>Sobrejetora: Im = CD</p><p>Bijetora: as duas</p><p>Inversa: troca x e y, isola y</p><p><span class="fr"><span>ax+b</span><span>cx+d</span></span> → <span class="fr"><span>−dx+b</span><span>cx−a</span></span></p><p>f(g(x)): g inteira no lugar do x de f · gráfico: de dentro para fora</p></div>
- <div class="card"><h3>Contagem</h3><p>Repetição: <span class="fr"><span>n!</span><span>a!·b!·…</span></span></p><p>Juntos: vira 1 bloco</p><p>Começa e termina: fixa as pontas, permuta o meio</p><p>C(n,p) = <span class="fr"><span>n!</span><span>p!(n−p)!</span></span></p><p>4 de um tipo e 2 de outro: C(·,4)·C(·,2)</p></div>
- <div class="card"><h3>PA e PG</h3><p>PA: aₙ = a₁ + (n−1)r · Sₙ = (a₁ + aₙ)n/2</p><p>PG: aₙ = a₁·qⁿ⁻¹ · Sₙ = a₁(qⁿ − 1)/(q − 1)</p><p>Na dúvida: tabela dos 7 dias</p></div>
- <div class="card"><h3>Indução</h3><p>I) n = 1 (0,2)</p><p>II) supõe n = k (0,3)</p><p>III) n = k+1: soma o termo (k+1)(…), põe (k+1) em evidência, fatora (1,0)</p><p>Fecha com C.Q.D.</p></div>
+ <div class="c"><h3>Conjuntos</h3><p>Partes: 2ⁿ</p><p>Exatamente k de n: C(n, k)</p><p>A − B: está em A e não em B</p><p>Venn: centro → duplas (dado − centro) → só um</p><p>Maior pacote sem sobra: MDC</p><p>a mod b = resto</p></div>
+ <div class="c"><h3>Relações</h3><p>Reflexiva: todos os laços</p><p>Simétrica: toda seta tem volta</p><p>Transitiva: x → y → z exige x → z</p><p>Fecho: acrescentar só o que falta</p><p>Ínfimo: maior cota inferior · Supremo: menor cota superior</p></div>
+ <div class="c"><h3>Funções</h3><p>Domínio = conjunto de partida · Imagem = o que sai de verdade</p><p>Sobrejetora: imagem = contradomínio</p><p>x² em ℝ não é injetora</p><p>Inversa: troca x e y, isola y</p><p>f(g(x)): g inteira no lugar do x de f</p></div>
+ <div class="c"><h3>Contagem</h3><p>Repetição: n! ÷ (repetições!)</p><p>Juntos: vira 1 bloco</p><p>Começa e termina: fixa as pontas</p><p>C(n, p) = n! ÷ [p! (n − p)!]</p></div>
+ <div class="c"><h3>PA e PG</h3><p>Faça a tabela dos 7 dias</p><p>PA: aₙ = a₁ + (n − 1)r</p><p>PG: aₙ = a₁ · qⁿ⁻¹</p></div>
+ <div class="c"><h3>Indução</h3><p>Base n = 1 (0,2)</p><p>Hipótese n = k (0,3)</p><p>Passo n = k + 1: soma o termo, (k + 1) em evidência, fatora (1,0)</p></div>
 </div>
-<p class="note" style="margin-top:8px">Fonte: Teste e Prova do 1º bimestre e Teste e Prova do 2º bimestre de Álgebra para Computação (gabaritos da professora). Vídeos escolhidos pelo título e pelo canal; abra só se travar no assunto.</p>
-</section>
-</div>
+</article>
+</main>
 
 <script>
-/* ---------- dígrafos ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const BLOCOS={0:'Comece aqui',1:'1 · Conjuntos',2:'2 · Relações',3:'3 · Funções',4:'4 · Contagem',5:'5 · PA, PG e Indução',9:'Revisão'};
+const aulas=$$('article.aula');
+const KEY='alg-rec-entendi';const feito=JSON.parse(localStorage.getItem(KEY)||'{}');
+const contaveis=aulas.filter(a=>+a.dataset.bloco>=1&&+a.dataset.bloco<=5);
+let num=0;contaveis.forEach(a=>a.dataset.num=++num);
+
+aulas.forEach((a,i)=>{
+  if(a.dataset.num){
+    const h=document.createElement('div');
+    h.innerHTML=`<div class="migalha">${BLOCOS[a.dataset.bloco]} · Aula ${a.dataset.num} de ${contaveis.length}</div><h1>${a.dataset.titulo}</h1>`;
+    a.prepend(...h.childNodes);
+  }
+  const vers=$$('.ver',a);
+  if(vers.length){
+    const tabs=document.createElement('div');tabs.className='tabs';
+    vers.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v.dataset.nome;b.onclick=()=>{$$('button',tabs).forEach(x=>x.classList.remove('on'));vers.forEach(x=>x.classList.remove('on'));b.classList.add('on');v.classList.add('on')};tabs.appendChild(b);if(!j){b.classList.add('on');v.classList.add('on')}});
+    vers[0].before(tabs);
+    vers.forEach(v=>{const r=$('.res',v);if(!r)return;const b=document.createElement('button');b.className='mostrar';b.textContent='Mostrar resolução';b.onclick=()=>{const on=r.classList.toggle('on');b.textContent=on?'Esconder resolução':'Mostrar resolução';b.classList.toggle('aberto',on)};r.before(b)});
+  }
+  const rod=document.createElement('div');rod.className='rodape';
+  const ant=aulas[i-1],prx=aulas[i+1];
+  rod.innerHTML=(a.dataset.num?`<button class="entendi">Entendi esta aula</button>`:'')+`<div class="nav">${ant?`<button data-go="${ant.id}">← Anterior</button>`:''}${prx?`<button class="prox" data-go="${prx.id}">Próxima →</button>`:''}</div>`;
+  a.appendChild(rod);
+  const e=$('.entendi',rod);
+  if(e){const pinta=()=>{e.classList.toggle('sim',!!feito[a.id]);e.textContent=feito[a.id]?'✓ Entendi':'Entendi esta aula'};pinta();
+    e.onclick=()=>{feito[a.id]?delete feito[a.id]:feito[a.id]=1;localStorage.setItem(KEY,JSON.stringify(feito));pinta();menu();prog()}}
+  $$('[data-go]',rod).forEach(b=>b.onclick=()=>location.hash=b.dataset.go);
+});
+
+function menu(){
+  let h='',bl=null;const atual=location.hash.slice(1);
+  aulas.forEach(a=>{
+    if(a.dataset.bloco!==bl){bl=a.dataset.bloco;if(bl!=='0')h+=`<h4>${BLOCOS[bl]}</h4>`}
+    const cls=a.dataset.num?(feito[a.id]?'feito':''):'plano-link';
+    const ic=a.dataset.num?'':(a.id==='plano'?'⏱':'∑');
+    h+=`<a href="#${a.id}" class="${cls}${atual===a.id?' on':''}"><span class="ck">${ic}</span><span>${a.dataset.num?a.dataset.num+'. ':''}${a.dataset.titulo}</span></a>`;
+  });
+  $('#lado').innerHTML=h;
+}
+function prog(){const n=contaveis.filter(a=>feito[a.id]).length;$('#progTxt').textContent=`${n} de ${contaveis.length} aulas`;$('#progBar').style.width=(100*n/contaveis.length)+'%'}
+function abrir(){
+  let id=location.hash.slice(1);
+  if(!id||!document.getElementById(id)||!document.getElementById(id).classList.contains('aula'))id='plano';
+  aulas.forEach(a=>a.classList.toggle('on',a.id===id));
+  $$('#lado a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+id));
+  document.body.classList.remove('menu');window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{menu();abrir()});
+$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
+$('#fundo').onclick=()=>document.body.classList.remove('menu');
+
+/* ---------- figuras ---------- */
 const NS='http://www.w3.org/2000/svg';
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
-function defs(svg,id,color){const d=el('defs',{},svg);const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},d);el('path',{d:'M0,0 L10,5 L0,10 z',fill:color},m)}
 let mk=0;
-document.querySelectorAll('svg[data-g]').forEach(svg=>{
-  const g=JSON.parse(svg.dataset.g),R=15,id='m'+(mk++);defs(svg,id,'#2f5bea');
-  const P=k=>g.n[String(k)];
-  const has=(a,b)=>g.e.some(([x,y])=>String(x)==String(a)&&String(y)==String(b));
-  const cx=Object.values(g.n).reduce((s,p)=>s+p[0],0)/Object.keys(g.n).length;
-  const cy=Object.values(g.n).reduce((s,p)=>s+p[1],0)/Object.keys(g.n).length;
-  g.e.forEach(([a,b])=>{
-    const [x1,y1]=P(a),[x2,y2]=P(b);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-    const bend=has(b,a)?14:0;const nx=-uy*bend,ny=ux*bend;
-    const sx=x1+ux*R+nx*.35,sy=y1+uy*R+ny*.35,ex=x2-ux*(R+2)+nx*.35,ey=y2-uy*(R+2)+ny*.35;
-    const mx=(x1+x2)/2+nx,my=(y1+y2)/2+ny;
-    el('path',{d:`M${sx},${sy} Q${mx},${my} ${ex},${ey}`,fill:'none',stroke:'#2f5bea','stroke-width':1.6,'marker-end':`url(#${id})`},svg);
-  });
+$$('svg[data-g]').forEach(svg=>{
+  const g=JSON.parse(svg.dataset.g),R=15,id='m'+(mk++);
+  const d=el('defs',{},svg),m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},d);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#2f5bea'},m);
+  const P=k=>g.n[String(k)],has=(a,b)=>g.e.some(([x,y])=>String(x)==String(a)&&String(y)==String(b));
+  const pts=Object.values(g.n),cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+  g.e.forEach(([a,b])=>{const [x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,bend=has(b,a)?14:0,nx=-uy*bend,ny=ux*bend;
+    el('path',{d:`M${x1+ux*R+nx*.35},${y1+uy*R+ny*.35} Q${(x1+x2)/2+nx},${(y1+y2)/2+ny} ${x2-ux*(R+2)+nx*.35},${y2-uy*(R+2)+ny*.35}`,fill:'none',stroke:'#2f5bea','stroke-width':1.6,'marker-end':`url(#${id})`},svg)});
   (g.l||[]).forEach(k=>{const [x,y]=P(k);let vx=x-cx,vy=y-cy;const L=Math.hypot(vx,vy)||1;vx/=L;vy/=L;
-    const ox=x+vx*(R+9),oy=y+vy*(R+9);el('circle',{cx:ox,cy:oy,r:10,fill:'none',stroke:'#2f5bea','stroke-width':1.6},svg);
-    const ang=Math.atan2(vy,vx)+Math.PI*.62;const ax=ox+Math.cos(ang)*10,ay=oy+Math.sin(ang)*10;
-    el('path',{d:`M${ax-Math.cos(ang+1.2)*5},${ay-Math.sin(ang+1.2)*5} L${ax},${ay} L${ax-Math.cos(ang+2.4)*5},${ay-Math.sin(ang+2.4)*5}`,fill:'none',stroke:'#2f5bea','stroke-width':1.6},svg)});
-  for(const k in g.n){const [x,y]=g.n[k];el('circle',{cx:x,cy:y,r:R,fill:'#fff',stroke:'#16213a','stroke-width':1.6},svg);
-    const t=el('text',{x,y:y+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16213a'},svg);t.textContent=k}
+    el('circle',{cx:x+vx*(R+9),cy:y+vy*(R+9),r:10,fill:'none',stroke:'#2f5bea','stroke-width':1.6},svg)});
+  for(const k in g.n){const [x,y]=g.n[k];el('circle',{cx:x,cy:y,r:R,fill:'#fff',stroke:'#1d2433','stroke-width':1.6},svg);el('text',{x,y:y+5,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#1d2433'},svg).textContent=k}
 });
-/* ---------- Venn ---------- */
-document.querySelectorAll('svg[data-venn]').forEach(svg=>{
+$$('svg[data-venn]').forEach(svg=>{
   const [p,pj,j,pc,all,jc,c]=svg.dataset.venn.split(',');
-  el('rect',{x:4,y:4,width:292,height:222,fill:'none',stroke:'#16213a','stroke-width':1.2},svg);
-  [[115,85,'P'],[185,85,'J'],[150,145,'C']].forEach(([x,y,l],i)=>{el('circle',{cx:x,cy:y,r:62,fill:['#d6337f','#2f5bea','#e8692c'][i],'fill-opacity':.08,stroke:'#16213a','stroke-width':1.3},svg);
-    const t=el('text',{x:i==0?x-70:i==1?x+62:x-8,y:i==2?y+80:y-50,'font-size':15,'font-weight':700},svg);t.textContent=l});
-  [[88,72,p],[150,58,pj],[212,72,j],[120,128,pc],[150,108,all],[180,128,jc],[150,175,c]].forEach(([x,y,v])=>{const t=el('text',{x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#16213a'},svg);t.textContent=v});
+  el('rect',{x:4,y:4,width:292,height:222,fill:'none',stroke:'#1d2433','stroke-width':1.2,rx:6},svg);
+  [[115,85,'Python',14,24],[185,85,'Java',250,24],[150,145,'C++',150,222]].forEach(([x,y,l,lx,ly],i)=>{el('circle',{cx:x,cy:y,r:62,fill:['#d6337f','#2f5bea','#e8692c'][i],'fill-opacity':.08,stroke:'#1d2433','stroke-width':1.3},svg);el('text',{x:lx,y:ly,'text-anchor':i==2?'middle':'start','font-size':13,'font-weight':700},svg).textContent=l});
+  [[88,75,p],[150,62,pj],[212,75,j],[118,130,pc],[150,108,all],[182,130,jc],[150,180,c]].forEach(([x,y,v])=>el('text',{x,y,'text-anchor':'middle','font-size':15,'font-weight':700,fill:'#1d2433'},svg).textContent=v);
 });
-/* ---------- gráficos f e g ---------- */
-document.querySelectorAll('svg[data-plot]').forEach(svg=>{
-  const d=JSON.parse(svg.dataset.plot);const X=x=>40+x*36,Y=y=>190-y*38;
-  for(let x=-1;x<=10;x++){el('line',{x1:X(x),y1:Y(-0.6),x2:X(x),y2:Y(4.4),stroke:'#e3e7ef'},svg);const t=el('text',{x:X(x),y:Y(0)+16,'text-anchor':'middle','font-size':11,fill:'#5d6880'},svg);t.textContent=x}
-  for(let y=0;y<=4;y++){el('line',{x1:X(-1),y1:Y(y),x2:X(10.4),y2:Y(y),stroke:'#e3e7ef'},svg);if(y){const t=el('text',{x:X(0)-8,y:Y(y)+4,'text-anchor':'end','font-size':11,fill:'#5d6880'},svg);t.textContent=y}}
-  el('line',{x1:X(-1),y1:Y(0),x2:X(10.5),y2:Y(0),stroke:'#16213a'},svg);el('line',{x1:X(0),y1:Y(-0.6),x2:X(0),y2:Y(4.5),stroke:'#16213a'},svg);
+$$('svg[data-plot]').forEach(svg=>{
+  const d=JSON.parse(svg.dataset.plot),X=x=>40+x*36,Y=y=>190-y*38;
+  for(let x=0;x<=10;x++){el('line',{x1:X(x),y1:Y(-0.4),x2:X(x),y2:Y(4.4),stroke:'#eceff3'},svg);el('text',{x:X(x),y:Y(0)+18,'text-anchor':'middle','font-size':12,fill:'#667085'},svg).textContent=x}
+  for(let y=1;y<=4;y++){el('line',{x1:X(0),y1:Y(y),x2:X(10.4),y2:Y(y),stroke:'#eceff3'},svg);el('text',{x:X(0)-10,y:Y(y)+4,'text-anchor':'end','font-size':12,fill:'#667085'},svg).textContent=y}
+  el('line',{x1:X(0),y1:Y(0),x2:X(10.5),y2:Y(0),stroke:'#1d2433'},svg);el('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(4.5),stroke:'#1d2433'},svg);
   [['f','#d6337f',''],['g','#2f5bea',d.dash?'6 5':'']].forEach(([k,col,da])=>{
     el('polyline',{points:d[k].map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'none',stroke:col,'stroke-width':2.6,'stroke-dasharray':da},svg);
     d[k].forEach(([x,y])=>el('circle',{cx:X(x),cy:Y(y),r:4,fill:col},svg));
-    const [lx,ly]=d[k][d[k].length-1];const t=el('text',{x:X(lx)+8,y:Y(ly)+(k=='f'?-6:14),'font-size':13,'font-weight':700,'font-style':'italic',fill:col},svg);t.textContent=k+'(x)'});
+    const [lx,ly]=d[k][d[k].length-1];el('text',{x:X(lx)+6,y:Y(ly)+(k=='f'?-8:16),'font-size':14,'font-weight':700,'font-style':'italic',fill:col},svg).textContent=k});
 });
-/* ---------- Hasse ---------- */
-(()=>{const s=document.getElementById('hasse');const n={f:[50,30],g:[170,30],d:[50,95],e:[170,95],h:[110,140],b:[50,180],c:[170,180],a:[110,230]};
-  [['f','d'],['g','e'],['d','h'],['h','c'],['b','h'],['h','e'],['b','d'],['c','e'],['a','b'],['a','c']].forEach(([p,q])=>el('line',{x1:n[p][0],y1:n[p][1],x2:n[q][0],y2:n[q][1],stroke:'#16213a','stroke-width':1.6},s));
-  for(const k in n){el('circle',{cx:n[k][0],cy:n[k][1],r:5,fill:'#16213a'},s);const t=el('text',{x:n[k][0]+(n[k][0]<110?-14:n[k][0]>110?10:10),y:n[k][1]+(k=='a'?20:4),'font-size':15,'font-style':'italic','font-weight':600},s);t.textContent=k}
+(()=>{const s=$('#hasseFig');const n={f:[50,30],g:[170,30],d:[50,95],e:[170,95],h:[110,140],b:[50,180],c:[170,180],a:[110,230]};
+  [['f','d'],['g','e'],['d','h'],['h','c'],['b','h'],['h','e'],['b','d'],['c','e'],['a','b'],['a','c']].forEach(([p,q])=>el('line',{x1:n[p][0],y1:n[p][1],x2:n[q][0],y2:n[q][1],stroke:'#1d2433','stroke-width':1.6},s));
+  for(const k in n){el('circle',{cx:n[k][0],cy:n[k][1],r:5,fill:'#1d2433'},s);el('text',{x:n[k][0]+(n[k][0]<110?-16:12),y:n[k][1]+(k=='a'?22:5),'font-size':16,'font-style':'italic','font-weight':600},s).textContent=k}
 })();
-/* ---------- progresso ---------- */
-const KEY='alg-rec-prog';const st=JSON.parse(localStorage.getItem(KEY)||'{}');
-const vers=[...document.querySelectorAll('.ver[data-id]')];
-function upd(){const n=vers.filter(v=>st[v.dataset.id]).length;document.getElementById('prog').textContent=n+' / '+vers.length+' feitas'}
-vers.forEach(v=>{const l=document.createElement('label');l.className='chk';l.innerHTML='<input type="checkbox"> Acertei sem olhar';const i=l.querySelector('input');i.checked=!!st[v.dataset.id];v.classList.toggle('done',i.checked);
-  i.onchange=()=>{st[v.dataset.id]=i.checked;if(!i.checked)delete st[v.dataset.id];localStorage.setItem(KEY,JSON.stringify(st));v.classList.toggle('done',i.checked);upd()};v.appendChild(l)});
-upd();
+
+menu();prog();abrir();
 </script>
 </body>
 </html>
