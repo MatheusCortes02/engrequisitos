@@ -143,7 +143,7 @@ svg.fig.larga{max-width:600px}
  <div class="l pausa"><div class="h">20:30</div><div><b>Pausa</b> · 15 min</div></div>
  <div class="l"><div class="h">20:45</div><div><b>Contagem</b> · 1h<p>Aulas 21 a 23</p></div></div>
  <div class="l"><div class="h">21:45</div><div><b>PA, PG e Indução</b> · 1h15<p>Aulas 24 e 25 (valem 3 pontos juntas na prova do 2º bimestre)</p></div></div>
- <div class="l"><div class="h">23:00</div><div><b>Revisão</b> · até meia-noite<p>Refaça as aulas sem "Entendi" e leia a <a href="#formulas">página de fórmulas</a>.</p></div></div>
+ <div class="l"><div class="h">23:00</div><div><b>Simulado + revisão</b> · até meia-noite<p>Faça o <a href="#simulado1">Simulado 1</a> (são 3, todos com questões que já caíram) e leia a <a href="#formulas">página de fórmulas</a>.</p></div></div>
 </div>
 </article>
 
@@ -839,7 +839,23 @@ svg.fig.larga{max-width:600px}
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const BLOCOS={0:'Comece aqui',1:'1 · Conjuntos',2:'2 · Relações',3:'3 · Funções',4:'4 · Contagem',5:'5 · PA, PG e Indução',9:'Revisão'};
+const BLOCOS={0:'Comece aqui',1:'1 · Conjuntos',2:'2 · Relações',3:'3 · Funções',4:'4 · Contagem',5:'5 · PA, PG e Indução',8:'Simulados',9:'Revisão'};
+/* simulados: só questões que já caíram (cópias exatas das versões acima) */
+const SIMS=[
+ [['mdc',0],['partes',0],['operacoes',0],['digrafo',0],['fechotr',0],['hasse',0],['inversa2',0],['compgraf2',0],['anagramas',0],['inducao',0]],
+ [['mod',0],['diferenca',1],['venn',0],['sensores',0],['classificar',0],['dominio',1],['injetora',0],['inversa',0],['senhas',0],['papg',0]],
+ [['mdc',1],['partes',2],['transitiva',0],['fechors',0],['hasse',1],['compalg',0],['compgraf1',0],['combinacao',0],['papg',1],['inducao',1]]
+];
+SIMS.forEach((lista,si)=>{
+  const art=document.createElement('article');art.className='aula';art.id='simulado'+(si+1);art.dataset.bloco='8';art.dataset.titulo='Simulado '+(si+1);
+  art.innerHTML=`<div class="migalha">Simulados</div><h1>Simulado ${si+1}</h1><p class="caiu">10 questões que já caíram nos seus testes e provas, com o enunciado igual. Faça no papel, sem olhar, em até 1h40. Depois clique em "Corrigir tudo".</p>`;
+  lista.forEach(([aid,idx],k)=>{const orig=$$('#'+aid+' .q')[idx];const q=orig.cloneNode(true);
+    const top=$('.q-top',q),ex=$('span',top);const sp=document.createElement('span');sp.textContent='Questão '+(k+1)+' de 10 · '+orig.dataset.v+(ex?' · '+ex.textContent:'');if(ex)ex.remove();top.appendChild(sp);art.appendChild(q)});
+  const c=document.createElement('button');c.className='mostrar';c.style.marginBottom='10px';c.textContent='Corrigir tudo (abrir todas as resoluções)';
+  c.onclick=()=>{$$('.res',art).forEach(r=>r.classList.add('on'));$$('.q .mostrar',art).forEach(b=>{b.textContent='Esconder resolução';b.classList.add('aberto')})};
+  art.appendChild(c);
+  $('#formulas').before(art);
+});
 const aulas=$$('article.aula');
 const KEY='alg-rec-entendi';const feito=JSON.parse(localStorage.getItem(KEY)||'{}');
 const contaveis=aulas.filter(a=>+a.dataset.bloco>=1&&+a.dataset.bloco<=5);
@@ -872,7 +888,7 @@ aulas.forEach((a,i)=>{
 
 function menu(){let h='',bl=null;const at=location.hash.slice(1)||'plano';
   aulas.forEach(a=>{if(a.dataset.bloco!==bl){bl=a.dataset.bloco;if(bl!=='0')h+=`<h4>${BLOCOS[bl]}</h4>`}
-    const cls=a.dataset.num?(feito[a.id]?'feito':''):'plano-link',ic=a.dataset.num?'':(a.id==='plano'?'⏱':'∑');
+    const cls=a.dataset.num?(feito[a.id]?'feito':''):'plano-link',ic=a.dataset.num?'':(a.id==='plano'?'⏱':a.dataset.bloco==='8'?'✎':'∑');
     h+=`<a href="#${a.id}" class="${cls}${at===a.id?' on':''}"><span class="ck">${ic}</span><span>${a.dataset.num?a.dataset.num+'. ':''}${a.dataset.titulo}</span></a>`});
   $('#lado').innerHTML=h}
 function prog(){const n=contaveis.filter(a=>feito[a.id]).length;$('#progTxt').textContent=`${n} de ${contaveis.length} aulas`;$('#progBar').style.width=(100*n/contaveis.length)+'%'}
