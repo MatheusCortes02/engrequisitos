@@ -143,7 +143,7 @@ svg.fig.larga{max-width:600px}
  <div class="l pausa"><div class="h">20:30</div><div><b>Pausa</b> · 15 min</div></div>
  <div class="l"><div class="h">20:45</div><div><b>Contagem</b> · 1h<p>Aulas 21 a 23</p></div></div>
  <div class="l"><div class="h">21:45</div><div><b>PA, PG e Indução</b> · 1h15<p>Aulas 24 e 25 (valem 3 pontos juntas na prova do 2º bimestre)</p></div></div>
- <div class="l"><div class="h">23:00</div><div><b>Simulado + revisão</b> · até meia-noite<p>Faça o <a href="#simulado1">Simulado 1</a> (são 3, todos com questões que já caíram) e leia a <a href="#formulas">página de fórmulas</a>.</p></div></div>
+ <div class="l"><div class="h">23:00</div><div><b>Simulado + revisão</b> · até meia-noite<p>Faça o <a href="#simulado1">Simulado 1</a> (são 4, como as 4 versões da prova da professora, todos com questões que já caíram) e leia a <a href="#formulas">página de fórmulas</a>.</p></div></div>
 </div>
 </article>
 
@@ -844,7 +844,8 @@ const BLOCOS={0:'Comece aqui',1:'1 · Conjuntos',2:'2 · Relações',3:'3 · Fun
 const SIMS=[
  [['mdc',0],['partes',0],['operacoes',0],['digrafo',0],['fechotr',0],['hasse',0],['inversa2',0],['compgraf2',0],['anagramas',0],['inducao',0]],
  [['mod',0],['diferenca',1],['venn',0],['sensores',0],['classificar',0],['dominio',1],['injetora',0],['inversa',0],['senhas',0],['papg',0]],
- [['mdc',1],['partes',2],['transitiva',0],['fechors',0],['hasse',1],['compalg',0],['compgraf1',0],['combinacao',0],['papg',1],['inducao',1]]
+ [['mdc',1],['partes',2],['transitiva',0],['fechors',0],['hasse',1],['compalg',0],['compgraf1',0],['combinacao',0],['papg',1],['inducao',1]],
+ [['mdc',3],['mod',1],['diferenca',3],['fechors',3],['hasse',2],['inversa2',2],['compgraf2',2],['anagramas',1],['papg',2],['inducao',2]]
 ];
 SIMS.forEach((lista,si)=>{
   const art=document.createElement('article');art.className='aula';art.id='simulado'+(si+1);art.dataset.bloco='8';art.dataset.titulo='Simulado '+(si+1);
