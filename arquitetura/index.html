@@ -85,6 +85,13 @@ svg.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto}
 .lista b{color:var(--acc);min-width:24px}
 .baixar{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:11px 18px;margin:0 0 20px}
 .baixar:hover{background:#000}
+.baixar.secundario{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+.btn-pdf{display:inline-block;border:0;background:var(--ok);color:#fff;font-weight:700;border-radius:8px;padding:12px 20px;margin:0 8px 14px 0;font-size:15px}
+.btn-pdf:hover{background:#0b6b4b}
+.nome-aluno{display:block;width:100%;max-width:420px;border:1px solid #cfd5de;border-radius:8px;padding:9px 12px;font:inherit;margin:0 0 16px}
+ol.it li textarea{display:block;width:100%;min-height:96px;margin:8px 0 14px;border:1px solid #cfd5de;border-radius:8px;padding:10px 12px;font:15px/1.5 Inter,sans-serif;resize:vertical;background:#fcfcfd}
+ol.it li textarea:focus{outline:2px solid #fbd9b0;border-color:var(--acc)}
+.salvo{font-size:13px;color:var(--muted);margin:-6px 0 18px}
 .fundo{display:none}
 @media (max-width:900px){
  aside{transform:translateX(-100%);transition:transform .2s;width:290px;box-shadow:0 10px 30px #0002}
@@ -569,7 +576,45 @@ $$('.res svg.fig').forEach((s,ix)=>{
   const chave=(y1,y2,txt,cor)=>{el('path',{d:`M${X+W+10},${y1} h10 V${y2} h-10`,fill:'none',stroke:cor,'stroke-width':2.5},s);el('text',{x:X+W+28,y:(y1+y2)/2+5,'font-size':15,'font-weight':700,fill:cor},s,txt)};
   chave(30,264,'DINÂMICOS','#c2410c');chave(264,440,'ESTÁTICOS','#0f6e3a');
 });
+/* ===== provas: responder no site e baixar PDF com as respostas ===== */
+const LAT={'−':'-','–':'-','—':'-','≠':'!=','→':'->','←':'<-','↑':'(sobe)','↓':'(desce)','⇒':'=>','≤':'<=','≥':'>=','×':'x','“':'"','”':'"','‘':"'",'’':"'",'…':'...','⁻':'^-','¹':'1','²':'2','³':'3','ⁿ':'^n','₂':'2','✓':'ok','𝒫':'P'};
+const lat=t=>String(t).replace(/[^\x00-\xFF]/g,c=>LAT[c]!==undefined?LAT[c]:'?');
+$$('article[id^=prova]').forEach(art=>{
+  const n=art.id.replace('prova','');
+  const nome=document.createElement('input');nome.className='nome-aluno';nome.placeholder='Seu nome (vai no PDF)';nome.value=localStorage.getItem('arq-nome')||'';
+  nome.oninput=()=>localStorage.setItem('arq-nome',nome.value);
+  const bt=()=>{const b=document.createElement('button');b.className='btn-pdf';b.textContent='⬇ Baixar PDF com as minhas respostas';b.onclick=()=>gerarPDF(art,n,nome.value);return b};
+  const aviso=document.createElement('p');aviso.className='salvo';aviso.textContent='Escreva nas caixas abaixo de cada item. O que você escreve fica salvo neste navegador. No item do diagrama, descreva em texto (ou desenhe no papel e mande a foto junto).';
+  const branco=$('.baixar',art);if(branco){branco.classList.add('secundario');branco.textContent='Baixar PDF em branco (para imprimir)'}
+  const topo=bt();(branco||$('h1',art)).after(nome);nome.before(topo);nome.after(aviso);
+  $$('.q',art).forEach((q,qi)=>{$$('ol.it > li',q).forEach((li,ii)=>{const key=`arq-p${n}-q${qi+1}-${'abc'[ii]}`;const ta=document.createElement('textarea');ta.placeholder='Sua resposta para o item '+'abc'[ii]+')';ta.value=localStorage.getItem(key)||'';ta.oninput=()=>localStorage.setItem(key,ta.value);li.appendChild(ta)})});
+  $$('.q .mostrar',art).forEach(b=>{b.textContent='Ver resposta modelo (só depois de mandar)';const orig=b.onclick;b.onclick=()=>{orig();b.textContent=b.classList.contains('aberto')?'Esconder resposta modelo':'Ver resposta modelo (só depois de mandar)'}});
+  $('.rodape',art).before(bt());
+});
+function gerarPDF(art,n,aluno){
+  if(!window.jspdf){alert('O gerador de PDF ainda está carregando. Tente de novo em alguns segundos.');return}
+  const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});const L=15,W=180,BOT=282;let y=16;
+  const page=h=>{if(y+h>BOT){doc.addPage();y=16}};
+  const txt=(t,o={})=>{const size=o.size||11;doc.setFont(o.mono?'courier':'helvetica',o.bold?'bold':(o.italic?'italic':'normal'));doc.setFontSize(size);const cor=o.color||0;Array.isArray(cor)?doc.setTextColor(...cor):doc.setTextColor(cor);
+    const lh=size*0.42+(o.lead||1.3);String(t).split('\n').forEach(par=>{const ls=doc.splitTextToSize(lat(par)||' ',W-(o.indent||0));ls.forEach(l=>{page(lh);doc.text(l,L+(o.indent||0),y);y+=lh})})};
+  doc.setDrawColor(30);doc.rect(L-3,y-7,W+6,19);txt('ARQUITETURA DE COMPUTADORES - PROVA SIMULADA '+n,{bold:true,size:13});
+  txt('Aluno(a): '+(aluno||'________________________')+'     Data: '+new Date().toLocaleDateString('pt-BR'),{size:10.5});y+=6;
+  $$('.q',art).forEach((q,qi)=>{
+    page(16);y+=2;doc.setFillColor(238,240,244);doc.rect(L,y-5,W,8,'F');txt((qi+1)+'a Questão',{bold:true});y+=1;
+    const body=$('.q-body',q);
+    [...body.children].forEach(el=>{
+      if(el.tagName==='P')txt(el.textContent,{size:10.5});
+      else if(el.tagName==='PRE'){y+=1;txt(el.textContent,{mono:true,size:9,lead:0.9,indent:3});y+=1}
+      else if(el.matches('ol.it')){[...el.children].forEach((li,ii)=>{
+        const ta=$('textarea',li);const pergunta=[...li.childNodes].filter(x=>x!==ta).map(x=>x.textContent).join('').trim();
+        y+=1;txt('abc'[ii]+') '+pergunta,{bold:true,size:10.5});
+        const r=(ta&&ta.value.trim())||'(sem resposta)';const y0=y;txt(r,{size:10.5,indent:4,color:r==='(sem resposta)'?150:[20,60,140]});
+        doc.setDrawColor(180);doc.line(L+1.5,y0-4,L+1.5,y-2);y+=2})}});
+    y+=3});
+  doc.save('Arquitetura - Prova '+n+' - minhas respostas.pdf');
+}
 menu();prog();abrir();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </body>
 </html>
