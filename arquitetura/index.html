@@ -83,6 +83,8 @@ svg.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto}
 .lista a:first-child{border-top:0}
 .lista a:hover{background:#fafbfc}
 .lista b{color:var(--acc);min-width:24px}
+.baixar{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:11px 18px;margin:0 0 20px}
+.baixar:hover{background:#000}
 .fundo{display:none}
 @media (max-width:900px){
  aside{transform:translateX(-100%);transition:transform .2s;width:290px;box-shadow:0 10px 30px #0002}
@@ -124,7 +126,7 @@ svg.fig{display:block;width:100%;max-width:520px;height:auto;margin:10px auto}
  <a href="#diagrama"><b>6</b><span>Diagrama dos segmentos: quais são estáticos e quais são dinâmicos</span></a>
  <a href="#codigo"><b>7</b><span>Código em C: em qual segmento cada variável fica</span></a>
  <a href="#bases"><b>+</b><span>Também pode cair: conversão de bases, faixa e overflow, static / ponteiro pendente / vazamento</span></a>
- <a href="#simulado"><b>✎</b><span>Simulado no formato da prova: 5 questões com a, b e c</span></a>
+ <a href="#prova1"><b>✎</b><span>4 provas simuladas no formato da prova (5 questões com a, b e c), cada uma com PDF para baixar e responder</span></a>
 </div>
 <p style="margin-top:18px">O colega disse que caíram mais questões de que ele não lembra. Para o resto do conteúdo (bases, IEEE-754, RISC-V, ponteiros, compilação com GCC), use o <a href="completo.html">material completo antigo</a>.</p>
 </article>
@@ -362,40 +364,18 @@ int main(void) { f(); f(); f(); }</code></pre>
 <div class="res"><div class="resp"><p><b>a)</b> "1 1", "1 2", "1 3". <code>a</code> é recriada com 0 a cada chamada; <code>b</code> é inicializada uma vez só e acumula.</p><p><b>b)</b> <span class="seg-STACK">a → STACK</span> (local) · <span class="seg-BSS">b → BSS</span> (static = 0)</p><p><b>c)</b> <code>b</code> passa para o <span class="seg-DATA">DATA</span> (static com valor ≠ 0) e imprimiria 8, 9 e 10.</p></div></div></div></div>
 </article>
 
-<!-- ================= SIMULADO ================= -->
-<article class="aula" id="simulado" data-bloco="8" data-titulo="Simulado (5 questões a, b, c)">
-<div class="migalha">Simulado</div>
-<h1>Simulado no formato da prova</h1>
-<p class="caiu">5 questões discursivas, cada uma com itens a, b e c, como na prova. As questões 1 a 4 usam o que caiu na outra turma. A 5 cobre o "tem mais" com o assunto que mais se liga a esse conteúdo (static, ponteiro e malloc). Responda no papel, sem olhar.</p>
-
-<div class="q"><div class="q-top"><b>1ª Questão</b><span>conceitos</span></div><div class="q-body">
-<ol class="it"><li>O que é a arquitetura do conjunto de instruções (ISA)?</li><li>O que é uma instrução? Dê um exemplo.</li><li>Qual a diferença entre as arquiteturas RISC e CISC?</li></ol>
-<div class="res"><h5>Resposta modelo</h5><div class="resp">
-<p><b>a)</b> A ISA é a interface entre o hardware e o software de mais baixo nível. Define o conjunto de instruções que o processador executa, os registradores visíveis, os tipos de dados, os modos de endereçamento e o formato binário das instruções. É um contrato: qualquer processador que implemente a ISA roda os programas compilados para ela (ex.: x86-64, ARM, RISC-V).</p>
-<p><b>b)</b> Uma instrução é uma ordem elementar executada pelo processador, gravada em binário na memória (segmento TEXT). É formada pelo opcode (a operação) e pelos operandos (registradores, imediato ou endereço). Ex.: <code>add x5, x6, x7</code> faz x5 = x6 + x7 no RISC-V.</p>
-<p><b>c)</b> RISC (conjunto reduzido): poucas instruções simples, tamanho fixo, só load/store acessam a memória, muitos registradores, em geral 1 ciclo por instrução e fácil de usar pipeline (RISC-V, ARM). CISC (conjunto complexo): muitas instruções complexas, tamanho variável, instruções que operam direto na memória, vários ciclos por instrução e controle microprogramado (x86).</p></div></div></div></div>
-
-<div class="q"><div class="q-top"><b>2ª Questão</b><span>complemento de 2</span></div><div class="q-body">
-<ol class="it"><li>Represente −33 em binário em complemento de 2 com 8 bits, mostrando os passos.</li><li>Como fica o mesmo número com 16 bits? E em hexadecimal?</li><li>Qual número decimal o byte 1101 0011, em complemento de 2, representa?</li></ol>
-<div class="res"><h5>Resposta modelo</h5><div class="resp">
-<p><b>a)</b> 33 = 0010 0001 → inverte: 1101 1110 → soma 1: <b>1101 1111</b>. Confere: 223 − 256 = −33.</p>
-<p><b>b)</b> Repete o bit de sinal à esquerda: <b>1111 1111 1101 1111</b> = 0xFFDF. Em 8 bits: 0xDF.</p>
-<p><b>c)</b> Começa com 1, é negativo. Inverte: 0010 1100, soma 1: 0010 1101 = 45. Logo <b>−45</b>.</p></div></div></div></div>
-
-<div class="q"><div class="q-top"><b>3ª Questão</b><span>segmentos de memória</span></div><div class="q-body">
-<ol class="it"><li>Qual a função dos segmentos TEXT, DATA e BSS?</li><li>Qual a função dos segmentos HEAP e STACK?</li><li>Monte um diagrama com os cinco segmentos e indique quais são estáticos e quais são dinâmicos.</li></ol>
-<div class="res"><h5>Resposta modelo</h5><div class="resp">
-<p><b>a)</b> TEXT: código de máquina das funções (só leitura/execução). DATA: variáveis globais e static inicializadas com valor ≠ 0 (o valor vem no executável); a parte só leitura (DATA RO) guarda const globais e textos entre aspas. BSS: globais e static sem valor ou = 0, entregues zeradas pelo SO.</p>
-<p><b>b)</b> HEAP: memória alocada em tempo de execução com malloc, liberada com free; cresce para cima. STACK: pilha de chamadas; guarda variáveis locais, parâmetros e endereço de retorno de cada função; cresce para baixo e é liberada no retorno.</p>
-<p><b>c)</b> Diagrama de baixo (endereços baixos) para cima: TEXT, DATA, BSS, HEAP ↑, espaço livre, STACK ↓.</p></div>
-<svg class="fig" viewBox="0 0 520 470"></svg>
-<div class="resp"><p>Estáticos: TEXT, DATA e BSS (tamanho fixo desde o carregamento). Dinâmicos: HEAP e STACK (crescem e diminuem durante a execução).</p></div></div></div></div>
-
-<div class="q"><div class="q-top"><b>4ª Questão</b><span>código em C</span></div><div class="q-body">
-<p>Considere o programa:</p>
-<pre><code>int contador;
+<!-- PROVAS:INICIO -->
+<article class="aula" id="prova1" data-bloco="8" data-titulo="Prova simulada 1">
+<div class="migalha">Provas simuladas</div>
+<h1>Prova simulada 1</h1>
+<p class="caiu">5 questões discursivas com itens a, b e c, no formato da prova. Baixe o PDF, responda no papel e depois mande a foto ou o PDF para correção. As respostas modelo estão abaixo de cada questão.</p>
+<a class="baixar" href="provas/prova-1.pdf" download>⬇ Baixar PDF da prova 1 para responder</a>
+<div class="q"><div class="q-top"><b>1ª Questão</b><span>Conceitos</span></div><div class="q-body"><ol class="it"><li>O que é a arquitetura do conjunto de instruções (ISA)?</li><li>O que é uma instrução? Dê um exemplo.</li><li>Qual a diferença entre as arquiteturas RISC e CISC?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> A ISA é a interface entre o hardware e o software de mais baixo nível. Define o conjunto de instruções que o processador executa, os registradores visíveis, os tipos de dados, os modos de endereçamento e o formato binário das instruções. É um contrato: qualquer processador que implemente a ISA roda os programas compilados para ela (ex.: x86-64, ARM, RISC-V).</p><p><b>b)</b> Uma instrução é uma ordem elementar executada pelo processador, gravada em binário na memória (segmento TEXT). É formada pelo opcode (a operação) e pelos operandos (registradores, imediato ou endereço). Ex.: <code>add x5, x6, x7</code> faz x5 = x6 + x7 no RISC-V.</p><p><b>c)</b> RISC (conjunto reduzido): poucas instruções simples, tamanho fixo, só load/store acessam a memória, muitos registradores, em geral 1 ciclo por instrução e fácil de usar pipeline (RISC-V, ARM). CISC (conjunto complexo): muitas instruções complexas, tamanho variável, instruções que operam direto na memória, vários ciclos por instrução e controle microprogramado (x86).</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>2ª Questão</b><span>Complemento de 2</span></div><div class="q-body"><ol class="it"><li>Represente −33 em binário em complemento de 2 com 8 bits, mostrando os passos.</li><li>Como fica o mesmo número com 16 bits? E em hexadecimal?</li><li>Qual número decimal o byte 1101 0011, em complemento de 2, representa?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> 33 = 0010 0001 → inverte: 1101 1110 → soma 1: <b>1101 1111</b>. Confere: 223 − 256 = −33.</p><p><b>b)</b> Repete o bit de sinal à esquerda: <b>1111 1111 1101 1111</b> = 0xFFDF. Em 8 bits: 0xDF.</p><p><b>c)</b> Começa com 1, é negativo. Inverte: 0010 1100, soma 1: 0010 1101 = 45. Logo <b>−45</b>.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>3ª Questão</b><span>Segmentos de memória</span></div><div class="q-body"><ol class="it"><li>Qual a função dos segmentos TEXT, DATA e BSS?</li><li>Qual a função dos segmentos HEAP e STACK?</li><li>Monte um diagrama com os cinco segmentos e indique quais são estáticos e quais são dinâmicos.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> TEXT: código de máquina das funções (só leitura/execução). DATA: variáveis globais e static inicializadas com valor ≠ 0 (o valor vem no executável); a parte só leitura (DATA RO) guarda const globais e textos entre aspas. BSS: globais e static sem valor ou = 0, entregues zeradas pelo SO.</p><p><b>b)</b> HEAP: memória alocada em tempo de execução com malloc, liberada com free; cresce para cima. STACK: pilha de chamadas; guarda variáveis locais, parâmetros e endereço de retorno de cada função; cresce para baixo e é liberada no retorno.</p><p><b>c)</b> De baixo (endereços baixos) para cima: TEXT, DATA, BSS, HEAP ↑, espaço livre, STACK ↓. Estáticos: TEXT, DATA e BSS (tamanho fixo desde o carregamento). Dinâmicos: HEAP e STACK (crescem e diminuem durante a execução).</p><svg class="fig" viewBox="0 0 520 470"></svg></div></div></div></div>
+<div class="q"><div class="q-top"><b>4ª Questão</b><span>Código em C</span></div><div class="q-body"><p>Considere o programa:</p><pre><code>int contador;
 float taxa = 0.75;
-const char *msg = "Ola";
+const char *msg = &quot;Ola&quot;;
 
 void processa(int qtd) {
     int i;
@@ -403,30 +383,113 @@ void processa(int qtd) {
     double *valores = malloc(qtd * sizeof(double));
     /* ... */
     free(valores);
-}</code></pre>
-<ol class="it"><li>Em qual segmento ficam <code>contador</code> e <code>taxa</code>? Justifique.</li><li>Em qual segmento ficam <code>qtd</code>, <code>i</code> e <code>vezes</code>? Justifique.</li><li>Onde fica o ponteiro <code>valores</code> e onde ficam os doubles alocados? E o texto <code>"Ola"</code>?</li></ol>
-<div class="res"><h5>Resposta modelo</h5><div class="resp">
-<p><b>a)</b> <span class="seg-BSS">contador → BSS</span>: global sem inicializador, é zerada pelo SO. <span class="seg-DATA">taxa → DATA</span>: global com valor ≠ 0, que fica gravado no executável.</p>
-<p><b>b)</b> <span class="seg-STACK">qtd e i → STACK</span>: parâmetro e variável local, criados no stack frame da chamada. <span class="seg-BSS">vezes → BSS</span>: é static (duração estática) com valor 0; mantém o valor entre as chamadas.</p>
-<p><b>c)</b> <span class="seg-STACK">valores (o ponteiro) → STACK</span>, porque é local; <span class="seg-HEAP">os qtd doubles → HEAP</span>, porque foram alocados com malloc. <span class="seg-RO">"Ola" → DATA RO</span> (texto literal, só leitura). O ponteiro <code>msg</code> é global e inicializado, então fica no <span class="seg-DATA">DATA</span>.</p></div></div></div></div>
-
-<div class="q"><div class="q-top"><b>5ª Questão</b><span>provável (o "tem mais")</span></div><div class="q-body">
-<p>Considere a função abaixo, chamada 3 vezes pelo main:</p>
-<pre><code>int *conta(void) {
+}</code></pre><ol class="it"><li>Em qual segmento ficam <code>contador</code> e <code>taxa</code>? Justifique.</li><li>Em qual segmento ficam <code>qtd</code>, <code>i</code> e <code>vezes</code>? Justifique.</li><li>Onde fica o ponteiro <code>valores</code> e onde ficam os doubles alocados? E o texto <code>"Ola"</code>?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <span class='seg-BSS'>contador → BSS</span>: global sem inicializador, zerada pelo SO. <span class='seg-DATA'>taxa → DATA</span>: global com valor ≠ 0, gravado no executável.</p><p><b>b)</b> <span class='seg-STACK'>qtd e i → STACK</span>: parâmetro e variável local, criados no stack frame. <span class='seg-BSS'>vezes → BSS</span>: static com valor 0; mantém o valor entre as chamadas.</p><p><b>c)</b> <span class='seg-STACK'>valores (o ponteiro) → STACK</span>; <span class='seg-HEAP'>os qtd doubles → HEAP</span> (malloc). <span class='seg-RO'>"Ola" → DATA RO</span>; o ponteiro global <code>msg</code>, inicializado, fica no <span class='seg-DATA'>DATA</span>.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>5ª Questão</b><span>static, ponteiros e memória</span></div><div class="q-body"><p>Considere a função abaixo, chamada 3 vezes pelo main:</p><pre><code>int *conta(void) {
     int a = 0;
     static int b = 0;
     int local[5];
     int *p = malloc(5 * sizeof(int));
     a++; b++;
-    printf("%d %d\n", a, b);
+    printf(&quot;%d %d\n&quot;, a, b);
     return p;
-}</code></pre>
-<ol class="it"><li>O que é impresso na 3ª chamada? Explique pela diferença entre STACK e BSS.</li><li>Por que seria errado trocar <code>return p;</code> por <code>return local;</code>?</li><li>O que acontece se o main nunca chamar <code>free</code> nos ponteiros retornados?</li></ol>
-<div class="res"><h5>Resposta modelo</h5><div class="resp">
-<p><b>a)</b> Imprime <b>1 3</b>. <code>a</code> é local (STACK): é criada e zerada a cada chamada, então sempre vale 1. <code>b</code> é static (BSS): é inicializada uma vez só e o valor persiste, então vale 1, 2 e 3.</p>
-<p><b>b)</b> <code>local</code> está no stack frame da função, que é descartado no retorno. O endereço devolvido apontaria para memória inválida (ponteiro pendente). O bloco de <code>p</code> está no HEAP e continua existindo até o free.</p>
-<p><b>c)</b> Vazamento de memória (memory leak): os blocos continuam reservados no HEAP até o programa terminar, mesmo sem uso.</p></div></div></div></div>
+}</code></pre><ol class="it"><li>O que é impresso na 3ª chamada? Explique pela diferença entre STACK e BSS.</li><li>Por que seria errado trocar <code>return p;</code> por <code>return local;</code>?</li><li>O que acontece se o main nunca chamar <code>free</code> nos ponteiros retornados?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> Imprime <b>1 3</b>. <code>a</code> é local (STACK): é criada e zerada a cada chamada. <code>b</code> é static (BSS): inicializada uma vez só, o valor persiste (1, 2, 3).</p><p><b>b)</b> <code>local</code> está no stack frame, que é descartado no retorno: o endereço devolvido seria inválido (ponteiro pendente). O bloco de <code>p</code> está no HEAP e existe até o free.</p><p><b>c)</b> Vazamento de memória: os blocos ficam reservados no HEAP até o programa terminar.</p></div></div></div></div>
 </article>
+<article class="aula" id="prova2" data-bloco="8" data-titulo="Prova simulada 2">
+<div class="migalha">Provas simuladas</div>
+<h1>Prova simulada 2</h1>
+<p class="caiu">5 questões discursivas com itens a, b e c, no formato da prova. Baixe o PDF, responda no papel e depois mande a foto ou o PDF para correção. As respostas modelo estão abaixo de cada questão.</p>
+<a class="baixar" href="provas/prova-2.pdf" download>⬇ Baixar PDF da prova 2 para responder</a>
+<div class="q"><div class="q-top"><b>1ª Questão</b><span>Conceitos</span></div><div class="q-body"><ol class="it"><li>O que é a ISA e por que ela é chamada de "contrato" entre o hardware e o software?</li><li>Qual a diferença entre a ISA e a microarquitetura de um processador?</li><li>Cite três características da arquitetura RISC e três da CISC, com um exemplo de processador de cada.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> A ISA (arquitetura do conjunto de instruções) é a interface entre o hardware e o software: define instruções, registradores, tipos de dados, modos de endereçamento e formato das instruções. É um contrato porque o compilador gera código seguindo a ISA e qualquer processador que a implemente executa esse código, sem o programa precisar saber como o hardware foi construído.</p><p><b>b)</b> A ISA define <b>o que</b> o processador faz (visível ao software). A microarquitetura define <b>como</b> isso é implementado no hardware (pipeline, caches, unidades de execução). Ex.: Intel e AMD têm microarquiteturas diferentes e a mesma ISA x86-64.</p><p><b>c)</b> RISC: instruções simples e de tamanho fixo; só load/store acessam a memória; muitos registradores (ex.: RISC-V, ARM). CISC: muitas instruções complexas e de tamanho variável; instruções operam direto na memória; vários ciclos por instrução (ex.: x86).</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>2ª Questão</b><span>Complemento de 2</span></div><div class="q-body"><ol class="it"><li>Represente −57 em complemento de 2 com 8 bits, mostrando os passos.</li><li>Escreva o mesmo número com 16 bits e em hexadecimal.</li><li>Qual número decimal o byte 1011 0110, em complemento de 2, representa?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> 57 = 32 + 16 + 8 + 1 = 0011 1001 → inverte: 1100 0110 → soma 1: <b>1100 0111</b>. Confere: 199 − 256 = −57.</p><p><b>b)</b> <b>1111 1111 1100 0111</b> = 0xFFC7 (em 8 bits: 0xC7).</p><p><b>c)</b> Começa com 1, é negativo. Inverte: 0100 1001, soma 1: 0100 1010 = 74. Logo <b>−74</b> (ou 182 − 256 = −74).</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>3ª Questão</b><span>Segmentos de memória</span></div><div class="q-body"><ol class="it"><li>Qual a função dos segmentos STACK e HEAP? Dê um exemplo em C de algo que fica em cada um.</li><li>Os segmentos DATA e BSS guardam variáveis globais. Qual a diferença entre eles?</li><li>Desenhe a organização da memória de um processo com os cinco segmentos e indique quais são estáticos e quais são dinâmicos.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> STACK: guarda variáveis locais, parâmetros e endereço de retorno de cada chamada; é criada na chamada e descartada no retorno (ex.: <code>int soma = 0;</code> dentro de uma função). HEAP: memória alocada em tempo de execução com malloc/calloc e liberada com free (ex.: o bloco de <code>malloc(10 * sizeof(int))</code>).</p><p><b>b)</b> O critério é o inicializador. DATA: globais/static com valor ≠ 0, que fica gravado no executável. BSS: globais/static sem valor ou = 0; o SO entrega a área zerada e o executável só registra o tamanho, sem ocupar espaço.</p><p><b>c)</b> TEXT, DATA, BSS, HEAP ↑, livre, STACK ↓ (de baixo para cima). Estáticos: TEXT, DATA, BSS. Dinâmicos: HEAP e STACK.</p><svg class="fig" viewBox="0 0 520 470"></svg></div></div></div></div>
+<div class="q"><div class="q-top"><b>4ª Questão</b><span>Código em C</span></div><div class="q-body"><p>Considere o programa:</p><pre><code>int pedidos[100];
+int limite = 50;
+const double PI = 3.14159;
+
+int calcula(int x, int y) {
+    int r = x * y;
+    static int total = 10;
+    total += r;
+    return total;
+}
+
+int main(void) {
+    char *nome = &quot;Loja&quot;;
+    int *lista = calloc(limite, sizeof(int));
+    /* ... */
+    free(lista);
+    return 0;
+}</code></pre><ol class="it"><li>Em qual segmento ficam <code>pedidos</code>, <code>limite</code> e <code>PI</code>?</li><li>Em qual segmento ficam <code>x</code>, <code>y</code>, <code>r</code> e <code>total</code>?</li><li>Onde ficam <code>nome</code>, o texto <code>"Loja"</code>, <code>lista</code>, o bloco do calloc e o código de <code>calcula</code>?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <span class='seg-BSS'>pedidos → BSS</span> (global sem valor) · <span class='seg-DATA'>limite → DATA</span> (global ≠ 0) · <span class='seg-RO'>PI → DATA RO</span> (const global)</p><p><b>b)</b> <span class='seg-STACK'>x, y e r → STACK</span> (parâmetros e local) · <span class='seg-DATA'>total → DATA</span> (static com valor 10 ≠ 0)</p><p><b>c)</b> <span class='seg-STACK'>nome e lista → STACK</span> (ponteiros locais) · <span class='seg-RO'>"Loja" → DATA RO</span> · <span class='seg-HEAP'>bloco do calloc → HEAP</span> · <span class='seg-TEXT'>código de calcula → TEXT</span></p></div></div></div></div>
+<div class="q"><div class="q-top"><b>5ª Questão</b><span>static, ponteiros e memória</span></div><div class="q-body"><p>Considere o programa:</p><pre><code>int *gera(int n) {
+    int v[10];
+    int *h = malloc(n * sizeof(int));
+    for (int i = 0; i &lt; n; i++) h[i] = i;
+    return h;
+}
+
+int main(void) {
+    for (int k = 0; k &lt; 1000; k++) {
+        int *p = gera(100);
+        printf(&quot;%d\n&quot;, p[5]);
+    }
+    return 0;
+}</code></pre><ol class="it"><li>Em qual segmento ficam <code>v</code>, <code>h</code> e o bloco alocado por <code>malloc</code>?</li><li>O programa tem um problema de memória. Qual é e como corrigir?</li><li>O que aconteceria se <code>gera</code> retornasse <code>v</code> em vez de <code>h</code>?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <span class='seg-STACK'>v e h → STACK</span> (locais) · <span class='seg-HEAP'>bloco do malloc → HEAP</span></p><p><b>b)</b> Vazamento de memória: são 1000 blocos de 100 ints alocados e nunca liberados. Corrige com <code>free(p);</code> depois do printf, dentro do laço.</p><p><b>c)</b> Ponteiro pendente: <code>v</code> fica no stack frame de gera, que é descartado no retorno; o main leria memória inválida (comportamento indefinido).</p></div></div></div></div>
+</article>
+<article class="aula" id="prova3" data-bloco="8" data-titulo="Prova simulada 3">
+<div class="migalha">Provas simuladas</div>
+<h1>Prova simulada 3</h1>
+<p class="caiu">5 questões discursivas com itens a, b e c, no formato da prova. Baixe o PDF, responda no papel e depois mande a foto ou o PDF para correção. As respostas modelo estão abaixo de cada questão.</p>
+<a class="baixar" href="provas/prova-3.pdf" download>⬇ Baixar PDF da prova 3 para responder</a>
+<div class="q"><div class="q-top"><b>1ª Questão</b><span>Conceitos</span></div><div class="q-body"><ol class="it"><li>O que é uma instrução e quais são as suas partes?</li><li>Explique o ciclo de busca, decodificação e execução de uma instrução.</li><li>Por que a arquitetura RISC facilita o uso de pipeline?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> Uma instrução é uma ordem elementar que o processador executa, armazenada em binário (código de máquina). Partes: o <b>opcode</b>, que diz a operação, e os <b>operandos</b>, que dizem os dados e o destino (registradores, imediato, endereço). Ex.: <code>addi x5, x6, 10</code>.</p><p><b>b)</b> <b>Busca</b>: o processador lê da memória a instrução apontada pelo PC e incrementa o PC. <b>Decodificação</b>: a unidade de controle interpreta o opcode e identifica os operandos. <b>Execução</b>: a ULA realiza a operação (ou acessa a memória) e o resultado é gravado no destino. Depois o ciclo se repete.</p><p><b>c)</b> Porque as instruções RISC são simples e de tamanho fixo, levam tempos parecidos e são fáceis de decodificar; e, como só load/store acessam a memória, as etapas ficam uniformes. Assim dá para dividir a execução em estágios e sobrepor várias instruções.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>2ª Questão</b><span>Complemento de 2</span></div><div class="q-body"><ol class="it"><li>Represente −90 em complemento de 2 com 8 bits, mostrando os passos.</li><li>Qual a faixa de valores de um inteiro de 8 bits sem sinal e em complemento de 2?</li><li>Some 90 + 60 em 8 bits com complemento de 2. Houve overflow? Justifique.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> 90 = 64 + 16 + 8 + 2 = 0101 1010 → inverte: 1010 0101 → soma 1: <b>1010 0110</b> (0xA6). Confere: 166 − 256 = −90.</p><p><b>b)</b> Sem sinal: 0 a 255. Complemento de 2: −128 a 127.</p><p><b>c)</b> 0101 1010 + 0011 1100 = <b>1001 0110</b>. Dois positivos deram resultado com bit de sinal 1 (−106): <b>houve overflow</b>, porque 150 passa de 127.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>3ª Questão</b><span>Segmentos de memória</span></div><div class="q-body"><ol class="it"><li>O que fica no segmento TEXT e por que ele é somente leitura?</li><li>Por que o segmento BSS não ocupa espaço no arquivo executável e começa zerado?</li><li>Quais segmentos crescem durante a execução e em que direção? Represente em um diagrama.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> O código de máquina das funções do programa. É só leitura (e execução) para o programa não alterar as próprias instruções por engano e para poder ser compartilhado entre processos do mesmo programa.</p><p><b>b)</b> Porque só contém variáveis globais/static sem valor ou com zero: o executável registra apenas o tamanho, e o SO cria a área já preenchida com zeros ao carregar o programa.</p><p><b>c)</b> HEAP (cresce para endereços maiores, ↑, a cada malloc) e STACK (cresce para endereços menores, ↓, a cada chamada de função). Os dois crescem em direção ao espaço livre entre eles. TEXT, DATA e BSS são estáticos.</p><svg class="fig" viewBox="0 0 520 470"></svg></div></div></div></div>
+<div class="q"><div class="q-top"><b>4ª Questão</b><span>Código em C</span></div><div class="q-body"><p>Considere o programa:</p><pre><code>#include &lt;stdlib.h&gt;
+int visitas = 0;
+int max_usuarios = 200;
+char *titulo = &quot;Painel&quot;;
+
+void registra(int id) {
+    static int ultimo;
+    int tmp = id + 1;
+    float *notas = malloc(5 * sizeof(float));
+    ultimo = tmp;
+    free(notas);
+}</code></pre><ol class="it"><li>Em qual segmento ficam <code>visitas</code>, <code>max_usuarios</code> e <code>titulo</code>? E o texto <code>"Painel"</code>?</li><li>Em qual segmento ficam <code>ultimo</code>, <code>id</code> e <code>tmp</code>?</li><li>Onde ficam <code>notas</code> e os floats alocados? Onde fica o código de <code>registra</code>?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <span class='seg-BSS'>visitas → BSS</span> (= 0) · <span class='seg-DATA'>max_usuarios → DATA</span> (≠ 0) · <span class='seg-DATA'>titulo → DATA</span> (ponteiro global inicializado) · <span class='seg-RO'>"Painel" → DATA RO</span></p><p><b>b)</b> <span class='seg-BSS'>ultimo → BSS</span> (static sem valor) · <span class='seg-STACK'>id e tmp → STACK</span> (parâmetro e local)</p><p><b>c)</b> <span class='seg-STACK'>notas → STACK</span> · <span class='seg-HEAP'>os 5 floats → HEAP</span> (liberados pelo free) · <span class='seg-TEXT'>código de registra → TEXT</span></p></div></div></div></div>
+<div class="q"><div class="q-top"><b>5ª Questão</b><span>static, ponteiros e memória</span></div><div class="q-body"><p>Considere a função abaixo, chamada 3 vezes seguidas:</p><pre><code>int conta(void) {
+    static int c = 5;
+    int d = 5;
+    c++;
+    d++;
+    return c + d;
+}</code></pre><ol class="it"><li>Quais valores a função retorna nas 3 chamadas? Explique.</li><li>Em qual segmento ficam <code>c</code> e <code>d</code>?</li><li>O que mudaria se <code>c</code> não fosse static?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <b>12, 13 e 14</b>. <code>d</code> é recriada com 5 a cada chamada (vira 6). <code>c</code> é static: começa em 5 uma vez só e vai para 6, 7, 8. Somas: 6+6, 7+6, 8+6.</p><p><b>b)</b> <span class='seg-DATA'>c → DATA</span> (static com valor ≠ 0) · <span class='seg-STACK'>d → STACK</span> (local)</p><p><b>c)</b> <code>c</code> passaria a ser local na STACK, recriada com 5 a cada chamada: a função retornaria sempre <b>12</b>.</p></div></div></div></div>
+</article>
+<article class="aula" id="prova4" data-bloco="8" data-titulo="Prova simulada 4">
+<div class="migalha">Provas simuladas</div>
+<h1>Prova simulada 4</h1>
+<p class="caiu">5 questões discursivas com itens a, b e c, no formato da prova. Baixe o PDF, responda no papel e depois mande a foto ou o PDF para correção. As respostas modelo estão abaixo de cada questão.</p>
+<a class="baixar" href="provas/prova-4.pdf" download>⬇ Baixar PDF da prova 4 para responder</a>
+<div class="q"><div class="q-top"><b>1ª Questão</b><span>Conceitos</span></div><div class="q-body"><ol class="it"><li>Compare RISC e CISC quanto ao acesso à memória.</li><li>Compare RISC e CISC quanto ao tamanho das instruções e ao número de registradores.</li><li>Classifique como RISC ou CISC: x86-64, ARM, RISC-V e MIPS.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> RISC é arquitetura load/store: só instruções de carga e armazenamento (lw, sw) acessam a memória, e as operações aritméticas trabalham só com registradores. No CISC, uma instrução aritmética pode ler e escrever direto na memória.</p><p><b>b)</b> RISC: instruções de tamanho fixo (32 bits no RISC-V) e muitos registradores (32). CISC: instruções de tamanho variável (no x86, de 1 a 15 bytes) e poucos registradores.</p><p><b>c)</b> x86-64: CISC. ARM, RISC-V e MIPS: RISC.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>2ª Questão</b><span>Complemento de 2</span></div><div class="q-body"><ol class="it"><li>Represente −77 em complemento de 2 com 8 bits, mostrando os passos.</li><li>Escreva o mesmo número com 16 bits e em hexadecimal.</li><li>O byte 0x9C está em complemento de 2. Qual número decimal ele representa?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> 77 = 64 + 8 + 4 + 1 = 0100 1101 → inverte: 1011 0010 → soma 1: <b>1011 0011</b>. Confere: 179 − 256 = −77.</p><p><b>b)</b> <b>1111 1111 1011 0011</b> = 0xFFB3 (em 8 bits: 0xB3).</p><p><b>c)</b> 0x9C = 1001 1100. Começa com 1, é negativo. Inverte: 0110 0011, soma 1: 0110 0100 = 100. Logo <b>−100</b>.</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>3ª Questão</b><span>Segmentos de memória</span></div><div class="q-body"><ol class="it"><li>Explique, em uma frase cada, a função dos segmentos TEXT, DATA, BSS, HEAP e STACK.</li><li>Desenhe o diagrama da memória de um processo com os cinco segmentos.</li><li>Quais segmentos são estáticos e quais são dinâmicos? Por quê?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> TEXT: código das funções. DATA: globais/static com valor ≠ 0 (e a parte só leitura com const e textos). BSS: globais/static sem valor ou = 0, zeradas pelo SO. HEAP: memória de malloc/free. STACK: locais, parâmetros e endereço de retorno das chamadas.</p><p><b>b)</b> De baixo para cima: TEXT, DATA, BSS, HEAP ↑, espaço livre, STACK ↓.</p><svg class="fig" viewBox="0 0 520 470"></svg><p><b>c)</b> Estáticos: TEXT, DATA e BSS, porque o tamanho é definido na compilação e não muda. Dinâmicos: HEAP e STACK, porque crescem e diminuem durante a execução (malloc/free e chamadas/retornos de função).</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>4ª Questão</b><span>Código em C</span></div><div class="q-body"><p>Considere o programa:</p><pre><code>#include &lt;stdlib.h&gt;
+double saldo = 0.0;
+long acessos;
+const char *banco = &quot;UVV Bank&quot;;
+
+void deposita(double valor) {
+    static int operacoes = 1;
+    double novo = saldo + valor;
+    char *log = malloc(64);
+    saldo = novo;
+    operacoes++;
+}</code></pre><ol class="it"><li>Em qual segmento ficam <code>saldo</code>, <code>acessos</code> e <code>banco</code>? E o texto <code>"UVV Bank"</code>?</li><li>Em qual segmento ficam <code>valor</code>, <code>novo</code> e <code>operacoes</code>?</li><li>Onde ficam <code>log</code> e os 64 bytes alocados? Existe algum problema nessa função?</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> <span class='seg-BSS'>saldo → BSS</span> (= 0.0) · <span class='seg-BSS'>acessos → BSS</span> (sem valor) · <span class='seg-DATA'>banco → DATA</span> (ponteiro global inicializado) · <span class='seg-RO'>"UVV Bank" → DATA RO</span></p><p><b>b)</b> <span class='seg-STACK'>valor e novo → STACK</span> (parâmetro e local) · <span class='seg-DATA'>operacoes → DATA</span> (static com valor 1)</p><p><b>c)</b> <span class='seg-STACK'>log → STACK</span> · <span class='seg-HEAP'>os 64 bytes → HEAP</span>. Problema: não há <code>free(log)</code>, então cada chamada vaza 64 bytes (vazamento de memória).</p></div></div></div></div>
+<div class="q"><div class="q-top"><b>5ª Questão</b><span>static, ponteiros e memória</span></div><div class="q-body"><p>Considere a função:</p><pre><code>int *maior(int a, int b) {
+    int m;
+    if (a &gt; b) m = a; else m = b;
+    return &amp;m;
+}</code></pre><ol class="it"><li>Qual o erro nessa função?</li><li>Em qual segmento <code>m</code> está e por que ela deixa de existir?</li><li>Mostre duas formas de corrigir a função.</li></ol><div class="res"><h5>Resposta modelo</h5><div class="resp"><p><b>a)</b> Retorna o endereço de uma variável local: ponteiro pendente. Quem usar o ponteiro lê memória inválida (comportamento indefinido).</p><p><b>b)</b> <span class='seg-STACK'>m → STACK</span>, no stack frame de <code>maior</code>, que é descartado quando a função retorna.</p><p><b>c)</b> (1) Retornar o valor: <code>int maior(int a, int b)</code> e <code>return m;</code>. (2) Alocar no HEAP: <code>int *m = malloc(sizeof(int));</code>, retornar <code>m</code> e dar <code>free</code> depois. (Também vale <code>static int m;</code>, que vai para o BSS.)</p></div></div></div></div>
+</article>
+<!-- PROVAS:FIM -->
 
 <!-- ================= RESUMO ================= -->
 <article class="aula" id="resumo" data-bloco="9" data-titulo="Resumo de 1 página">
@@ -452,7 +515,7 @@ void processa(int qtd) {
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const BLOCOS={0:'Comece aqui',1:'Conceitos (caiu)',2:'Memória do processo (caiu)',3:'Também pode cair',8:'Simulado',9:'Revisão'};
+const BLOCOS={0:'Comece aqui',1:'Conceitos (caiu)',2:'Memória do processo (caiu)',3:'Também pode cair',8:'Provas simuladas',9:'Revisão'};
 const aulas=$$('article.aula');
 const KEY='arq-foco-entendi';const feito=JSON.parse(localStorage.getItem(KEY)||'{}');
 const contaveis=aulas.filter(a=>['1','2','3'].includes(a.dataset.bloco));
