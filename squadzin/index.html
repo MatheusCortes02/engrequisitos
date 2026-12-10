@@ -111,7 +111,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{text-decoration:none}
 
 /* setup */
-.setup{padding:50px 0 90px;min-height:80vh}
+.setup{padding-top:50px;padding-bottom:90px;min-height:80vh}
 .prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:34px}
 .prog i{display:block;height:100%;background:var(--green-d);width:20%;transition:width .4s}
 .stepq h2{font-size:34px;font-weight:800;margin-bottom:8px}
@@ -135,7 +135,7 @@ footer a{text-decoration:none}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 
 /* relatório */
-.rep{padding:40px 0 90px}
+.rep{padding-top:40px;padding-bottom:90px}
 .rep .kicker{font-size:14px;font-weight:600;color:var(--green-d);margin-bottom:14px;display:flex;gap:8px;align-items:center}
 .rep h1{font-size:clamp(32px,5vw,50px);font-weight:800;margin-bottom:26px}
 .author{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -212,6 +212,56 @@ blockquote .b{font-size:15px}
 .view{display:none}
 .view.on{display:block}
 .mock-note{background:var(--yellow);text-align:center;font-size:13px;padding:7px 12px;color:#6b5a14}
+/* ===== responsivo ===== */
+img,svg{max-width:100%}
+body{overflow-x:hidden}
+p,blockquote,.b,h1,h2,h3{overflow-wrap:anywhere}
+@media(max-width:900px) and (min-width:561px){.g3{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:20px}.stat .num{font-size:34px}}
+@media(max-width:820px){.wall{columns:2 220px}}
+@media(max-width:640px){
+  .wrap,.narrow{padding:0 16px}
+  section.s{padding:52px 0}
+  .hero{padding:40px 0 24px}
+  .hero p.sub{font-size:16.5px;margin:16px auto 24px}
+  .avrow > *{width:44px;height:44px;font-size:20px}
+  .phone{margin-top:36px;border-width:6px;border-radius:26px}
+  .msgs{font-size:13.5px}
+  .s .lead{font-size:16px;margin-bottom:28px}
+  .card{padding:18px}
+  .stat .num{font-size:36px}
+  .cta-end{padding:40px 20px;border-radius:24px}
+  .btn.big{width:100%;justify-content:center}
+  .rep{padding-top:26px;padding-bottom:60px}
+  .rep .kicker{font-size:12.5px;flex-wrap:wrap}
+  .rep h1{font-size:clamp(26px,7.4vw,36px);margin-bottom:20px}
+  .repbar{flex-direction:column;align-items:flex-start}
+  .repbar .btn{width:100%;justify-content:center}
+  .prose p{font-size:16.5px}
+  .prose h2{font-size:clamp(22px,6.4vw,28px);margin:46px 0 18px}
+  .prose h2 .em{font-size:22px}
+  .who-card{padding:18px;border-radius:18px}
+  .who-card p{font-size:16px}
+  .who-head h3{font-size:19px}
+  .mav{width:44px;height:44px;font-size:17px}
+  blockquote{padding:10px;border-radius:14px}
+  blockquote .b{font-size:14.5px;max-width:94%}
+  .chart-card{padding:16px}
+  .hours{gap:2px;height:120px}
+  .mini .c{padding:14px}.mini .c .num{font-size:26px}
+  .final{padding:22px}.final p{font-size:17px!important}
+  .stepq h2{font-size:26px}
+  .counter{font-size:44px}
+  footer .wrap{flex-direction:column}
+}
+@media(max-width:420px){
+  .bar{grid-template-columns:1fr 46px;row-gap:4px}
+  .bar > span:first-child{grid-column:1 / -1;font-weight:600}
+  .wall{columns:1}
+  .mini{grid-template-columns:1fr 1fr;gap:8px}
+  .top .wrap{height:56px}
+}
+@media(max-width:360px){.logo span:not(.av){display:none}.logo{font-size:0}.logo .av{font-size:initial}}
+@media(min-width:1400px){.wrap{max-width:1200px}.narrow{max-width:780px}.prose p{font-size:19px}}
 </style>
 </head>
 <body>
@@ -412,7 +462,7 @@ blockquote .b{font-size:15px}
 
       <div class="who-card">
         <div class="who-head"><span class="mav" style="background:#7C3AED">G</span><div><h3>gago</h3><span>Cortes / O Renegado de Vila Velha</span></div></div>
-        <div class="pill-row"><span class="pill red">20.596 mensagens · 29,7%</span><span class="pill">516 figurinhas</span><span class="pill">16 mensagens apagadas</span></div>
+        <div class="pill-row"><span class="pill red">20.596 mensagens · 29,7%</span><span class="pill">516 figurinhas</span><span class="pill">440 mensagens que são só "gay"</span><span class="pill">expulso por votação em 26/07</span></div>
         <p>O homem que tem 30% das mensagens do grupo e 0% de estabilidade cognitiva. O Cortes é o único ser humano do planeta Terra que consegue justificar perder o semestre inteiro de Engenharia de Software na UVV porque estava faturando R$ 4,80 por hora matando bicho no Rubinot:</p>
         <blockquote>
           <div class="b"><span class="n" style="color:#7C3AED">gago</span>PC GAMER(setup) COMPLETO RODA TUDO. 5800 reais<br>processador: ryzen 5</div>
@@ -421,168 +471,196 @@ blockquote .b{font-size:15px}
           <div class="b"><span class="n" style="color:#7C3AED">gago</span>Vou virar o yuri 22</div>
         </blockquote>
         <p>O Cortes não vive a vida real: ele opera em um servidor pirata da existência. Ele tirou quatro sisos e inventou que tem dois dentes extras nascidos no teto da boca só pra ter assunto com a recepção do hospital; toma um tapão na nuca na festa, quebra o dente na garrafa de Absolut, e jura que vai rastrear o CNPJ do agressor usando Linux Fedora. Seu maior traço de personalidade é a oscilação esquizofrênica: em um intervalo de dez minutos ele quer virar monge budista na Patagônia, votar no Renan Santos para derrubar a República, abrir uma fazenda de impressora 3D com o pai do Cauã e levar um tiro pelo Bolsonaro. Ele é a alma do grupo, mas se vocês deixarem ele sozinho numa sala com um ferro de solda e um roteador, ele derruba a infraestrutura elétrica do Espírito Santo.</p>
-        <div class="verd bad"><b>Veredito:</b> afunda o barco, mas é o barco.</div>
+        <p>E o resto da ficha corrida só piora. Precisava de 2,3 na recuperação de Banco de Dados, tirou 1 e passou por um décimo porque o professor viu ele tremendo tanto que perguntou "se precisava chamar alguém". Ganha 9 reais por hora no trabalho e anunciou publicamente que ia largar o emprego pelo Tibia, que paga 5, numa decisão econômica que faria o Banco Central pedir demissão. O MEI dele está no endereço da avó com o telefone da tia, o celular está no CPF da mãe, e ele tem toque de recolher às 3 da manhã negociado entre a tia e o Paulo Maia como se fosse liberdade condicional. No dia 5 de julho ele mesmo escreveu a própria certidão de óbito:</p>
+        <blockquote>
+          <div class="b"><span class="n" style="color:#7C3AED">gago</span>Brasil fora da copa</div>
+          <div class="b"><span class="n" style="color:#7C3AED">gago</span>-200 por causa de aposta</div>
+          <div class="b"><span class="n" style="color:#7C3AED">gago</span>So solicitação pra seguir recusada e unfollow qnd curto ft</div>
+          <div class="b"><span class="n" style="color:#7C3AED">gago</span>Brutal fml</div>
+          <div class="b"><span class="n" style="color:#7C3AED">gago</span>Sobra nd pro beta</div>
+        </blockquote>
+        <p>No campo afetivo, o currículo é de dar pena até no Montmor: confessou que nunca namorou, levou unfollow da crush no dia em que ela começou a namorar, e mesmo assim pediu pra seguir o namorado dela duas vezes, sendo recusado nas duas. Sua estratégia de conquista para a calourada de odonto era chegar na menina e propor que, se a bunda dele fosse maior que a dela, ela daria um beijo nele. O Merlo resumiu: "antes de vc terminar de falar ela te denunciou". Foi expulso do squadzin por votação popular em 26 de julho (3 votos sim, 3 "rápido ✅⚡️", 1 não, que provavelmente foi ele mesmo) e o grupo passou a se chamar "squadzin sem o balofo do cortes". Voltou no dia seguinte, como sempre volta, igual dívida.</p>
+        <div class="verd bad"><b>Veredito:</b> afunda o barco, perfura o casco, vende a madeira no Rubinot e ainda posta figurinha enquanto afunda.</div>
       </div>
 
       <div class="who-card">
         <div class="who-head"><span class="mav" style="background:#C2410C">M</span><div><h3>Merlo</h3><span>Felipe / O Comissário do Povo da Praia do Canto</span></div></div>
-        <div class="pill-row"><span class="pill">14.695 mensagens · 21,2%</span><span class="pill red">832 "kkk" (recorde)</span><span class="pill">669 mensagens de madrugada</span></div>
-        <p>O Merlo é o único membro do grupo que trata o squadzin como se fosse a bancada da GloboNews. Ele acorda, toma café e abre o WhatsApp com um único objetivo: explicar macroeconomia para um homem que joga Tibia pirata.</p>
+        <div class="pill-row"><span class="pill">14.695 mensagens · 21,2%</span><span class="pill red">832 "kkk" (recorde)</span><span class="pill">99 "bizarro" sozinho</span><span class="pill">expulso por mandar vídeo de slime</span></div>
+        <p>O Merlo é o único homem do Espírito Santo que consegue ser petista de carteirinha, sonhar em andar armado e ser parado na blitz pros policiais verem a arma, e ainda querer virar CAC "porque caçar é massa", tudo isso antes do almoço. Tinha um pôster do Lula colado no guarda-roupa no terceiro ano, segundo testemunho ocular do seven, que ia cochilar no quarto dele e acordava sendo observado pelo presidente. O GW leu o sonho da blitz e respondeu com a frase mais precisa da história do grupo: "o sonho do oprimido é se tornar opressor".</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>FMI ja projetou ate 2027 o Brasil ser a 8 economia do mundo</div>
-          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>eu apoiava o bolsonaro em 2018, até briguei c a professora</div>
-          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>guys, i have an english test today, i hope it goes well</div>
-          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>Vou achar um contato da china p comprar skins de cs e revender aq gay</div>
+          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>preciso da ajuda</div>
+          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>nn consigo terminar o banho pq a maquininha descarregou</div>
+          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>oq fazer</div>
+          <div class="b"><span class="n" style="color:#C2410C">Merlo</span>fiz metade da perna</div>
         </blockquote>
-        <p>Repare na trajetória: bolsonarista em 2018, comissário do povo em 2026, e mesmo assim termina o dia querendo importar skin de CS da China pra revender com margem. O Merlo não é de esquerda nem de direita: ele é de onde tiver lucro e plateia. É também o maior coruja do grupo, com 669 mensagens mandadas entre meia-noite e 5 da manhã, quase todas defendendo a dívida pública. E ainda tem a audácia de dizer que <em>fedora p mim é fedorenta</em> pro único cara que sabe instalar um sistema operacional.</p>
-        <div class="verd"><b>Veredito:</b> salva o barco no debate, afunda no açaí.</div>
+        <p>O Merlo não vive a vida real: ele vive num debate da GloboNews que só ele assiste. Já foi expulso do grupo pelo seven por mandar um vídeo de slime que ele mesmo fez, e a enquete pra trazer ele de volta terminou 0 a 2. Comprou pão de queijo e suco de caixinha pra um morador de rua, o cara devolveu porque era diabético e o suco não era natural, e o Merlo foi pro grupo reclamar do "mal agradecido do krl" como se tivesse sido assaltado. Suas notas no ENEM caem na mesma proporção em que ele estuda (41, depois 38, depois 37), um fenômeno que a física ainda não explicou e que provavelmente tem a ver com a aula de calorimetria. Foi chamado pra Medicina na UVV e respondeu "Mo indeciso eu sou", porque o único compromisso que o Merlo consegue assumir é com uma discussão de política às 3 da manhã. E o golpe final: o homem que fala de economia nacional o dia inteiro fechou 2026 com o plano de negócios "Vou achar um contato da china p comprar skins de cs e revender aq gay / So nn posso ser scammado / Rs". O comunismo dele vai até a margem de lucro da skin.</p>
+        <div class="verd bad"><b>Veredito:</b> afunda o barco depilando metade da perna e culpa o Congresso bolsonarista pela maquininha.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#0F7A5C">S</span><div><h3>seven</h3><span>O Locutor Oficial do Ônibus 508</span></div></div>
-        <div class="pill-row"><span class="pill">11.973 mensagens · 17,3%</span><span class="pill red">418 áudios (recorde)</span><span class="pill">430 mensagens de madrugada</span></div>
-        <p>Se o grupo fosse uma rádio, o seven seria o programa da madrugada que ninguém pediu. São 418 áudios, mais de um terço de todos os áudios do grupo. O resto ele digita num tablet do tamanho de uma geladeira, dentro do 508, enquanto reclama que digitar no tablet cansa.</p>
+        <div class="who-head"><span class="mav" style="background:#0F7A5C">S</span><div><h3>seven</h3><span>Edu / O Locutor Oficial do Ônibus 508</span></div></div>
+        <div class="pill-row"><span class="pill">11.973 mensagens · 17,3%</span><span class="pill red">418 áudios (recorde)</span><span class="pill">110 "nmrl"</span><span class="pill">expulsou 2 membros</span></div>
+        <p>O seven é o único homem que conseguiu perder uma mulher no momento exato em que disse o próprio endereço. Levou a menina da UVV no Havana, falou que morava na Serra e, nas palavras do próprio, "dps q eu falei q morava na serra desandou". Saldo final do encontro, documentado por ele mesmo: "Fiquei sem meus 50 e sem mulher. Pelo menos 30 foi eu q comi". Ela anotou as red flags e levou pra psiquiatra. Ele ficou com medo de ser acusado de assédio. Depois jurou vingança: "Eu vou fazer essa bixinha se arrepender esse ano ainda". O ano acabou. Ela não se arrependeu.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Eu to construindo a maior rede da história</div>
-          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Amanhã eu tenho q entrar para história</div>
-          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Prr digitar no tablet cansa viado</div>
-          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Se ninguém animar eu vou dormir</div>
+          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>uma duvida hipotetica</div>
+          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>vc ta conversando com uma bixinha certo</div>
+          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>ela fala q ta de pm</div>
+          <div class="b"><span class="n" style="color:#0F7A5C">seven</span>vc leva um chocolate ou n</div>
+          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>ela ta de paulo maia ent?</div>
         </blockquote>
-        <p>O seven vive em dois estados: ou ele vai entrar para a história amanhã, ou ele vai dormir porque ninguém animou. Não existe meio-termo. Ele está "construindo a maior rede da história" e, ao mesmo tempo, perdendo uma guerra particular contra o 508 (<em>"Morte ao 508"</em>, 20 de outubro, um grito de guerra que nenhum outro passageiro ouviu). E a menina que anotou as red flags dele? Ela não precisava de caderno. Bastava exportar o squadzin.</p>
-        <div class="verd bad"><b>Veredito:</b> afunda o barco, mas manda áudio narrando o naufrágio.</div>
+        <p>O seven não vive a vida real: ele vive num episódio de reality show que ninguém renovou. Abriu enquete pra decidir se levava chocolate pra uma menina de TPM e perdeu de 4 a 1. Perguntou pra outra se ela tinha feito o devocional do dia e ela respondeu "eu sou da UMBANDA". Mentiu que estava em Vitória porque "a USP tinha emendado o feriado", sendo que ele estuda na UVV com o Cortes, e fechou com "Mentir faz parte". Teve a fase "To focado / Mochila on / Resenha off", que durou exatamente até a próxima mensagem. A estratégia acadêmica dele era ir em 50% das matérias e reprovar em 80%, e em dezembro ele entregou o resultado prometido: "Reprovei de bicho / Só vim fazer pq meu pai ia encher a prr do saco". O robô de sumô dele queimou a ponte H, o 508 virou inimigo de Estado ("Morte ao 508"), e o pai dele entrou no banheiro, viu ele com o celular e concluiu o que qualquer pai concluiria. Ainda assim, é o tirano do squadzin: expulsou o Merlo, expulsou o Cauã e renomeou o grupo pra "squadzin sem o balofo do caua". O homem não consegue comandar um encontro no Havana, mas comanda um grupo de WhatsApp como se fosse a Coreia do Norte.</p>
+        <div class="verd bad"><b>Veredito:</b> afunda o barco mandando um áudio de 4 minutos narrando o naufrágio, de dentro do 508.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#2563EB">P</span><div><h3>Paulo Maia</h3><span>O Fundador Motorizado</span></div></div>
-        <div class="pill-row"><span class="pill green">Criou o grupo em 10/03/2025</span><span class="pill">6.819 mensagens · 9,8%</span><span class="pill">273 imagens</span></div>
-        <p>Foi ele quem criou o squadzin. Ou seja: tudo isso aqui é culpa do Paulo Maia. Ele é o pai fundador de uma nação que não consegue marcar um rolê, e governa como todo pai fundador: some, volta, pergunta da pelada e some de novo.</p>
+        <div class="who-head"><span class="mav" style="background:#2563EB">P</span><div><h3>Paulo Maia</h3><span>pm / O Fundador Motorizado da Emescam</span></div></div>
+        <div class="pill-row"><span class="pill green">criou o grupo em 10/03/2025</span><span class="pill">6.819 mensagens · 9,8%</span><span class="pill red">cobrou milkshake por gole</span><span class="pill">listas de pelada vazias</span></div>
+        <p>Foi ele quem criou o squadzin. Ou seja: tudo isso aqui, cada figurinha, cada "gay", cada banca quebrada, é culpa do Paulo Maia. Ele ganhou um Onix 0 km automático e, na primeira oportunidade de mostrar generosidade de classe, fez regra de três pra cobrar um amigo pelos goles do milkshake. O Cauã jura que já dava pra ver o fundo do copo. Quando questionado, o herdeiro respondeu: "quem tem grana sao meus pais doido / sou pebleu ainda". É o único pobre do Brasil com carro zero e minoxidil na lista de compras.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>saibam que Deus está com vcs, e que dará tudo certo</div>
-          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>eu queria que o squadzin jogasse futebol profissional</div>
-          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>pelo menos eu apostei 4 reais e tava zoando cm vcs</div>
-          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>vamo marcar um rolezinho light ent</div>
+          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>*PELADA CATÓLICA 19:07*<br>-paula maia<br>-<br>-<br>-<br>-<br>-</div>
+          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>7 minutos pro meu GORDINHO CHEGAR!</div>
+          <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>iuuupiii</div>
         </blockquote>
-        <p>O Paulo Maia é o único homem do Brasil que sonha com o squadzin no futebol profissional e, no mesmo grupo, aposta 4 reais "zoando". É o líder espiritual, o motorista e o cético do grupo ao mesmo tempo: abençoa todo mundo com Deus e depois pergunta quem vai acordar às 2 da manhã pra ver a LOUD. E sim, o Onix automático foi citado neste relatório por denúncia de um membro do próprio grupo (<em>"Ele gosta de esfregar o ônix automático dele na cara dos pobres"</em>, Guilherme William, testemunha ocular).</p>
-        <div class="verd"><b>Veredito:</b> salva o barco. Literalmente: é o único com carro.</div>
+        <p>O Paulo Maia não vive a vida real: ele vive numa missa das 17:90. As listas de pelada dele são documentos históricos de solidão: o nome "paula maia" no topo e nove tracinhos vazios embaixo, toda semana, como um cartaz de desaparecido ao contrário. No aniversário dele, escreveu "Eu sei que ninguém me respondeu direito, que ninguém gosta muito da minha pessoa" e implorou a presença de todos no Opa Açaí ao lado da Igreja Sagrada Família, em Jardim Camburi, o que é o equivalente capixaba de ligar chorando pro Faustão. Terminou com a Carol depois de 9 meses, mas antes disso ainda inventou pra ela que uma menina da missa era autista, uma mentira tão elaborada que deveria contar como hora complementar da faculdade de Medicina. No aniversário do Cortes desejou "torço muito pelo seu primeiro sexo sem pagar" e corrigiu pra "pelo seu sucesso*, digitei errado", o erro de digitação mais honesto da história. No 23/06, com a Inglaterra empatando, ele perdeu a fé, a compostura e a gramática: "a filha da puta da arrombada do caralho da inglaterra ta empatando com a porra da desgrama de um time africano arrombado justamente quando a MERDA do squadzin todo aposta". E fechou com "foi mal pessoal desabafei aff". Deus abençoe.</p>
+        <div class="verd"><b>Veredito:</b> salva o barco, porque é o único com carro. Mas cobra o combustível por quilômetro e o milkshake por gole.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#0E7490">C</span><div><h3>Costa</h3><span>O Mediador do Debate que Ninguém Pediu</span></div></div>
-        <div class="pill-row"><span class="pill">4.954 mensagens · 7,1%</span><span class="pill green">só 11 mensagens de madrugada</span><span class="pill">113 figurinhas</span></div>
-        <p>O Costa é o único membro com horário de sono regular: só 11 mensagens de madrugada em quase dois anos. Isso, no squadzin, é praticamente um diagnóstico. Enquanto os outros brigam às 3 da manhã, ele dorme, acorda descansado e chega no grupo pra cobrar resposta como mediador de debate presidencial.</p>
+        <div class="who-head"><span class="mav" style="background:#0E7490">C</span><div><h3>Costa</h3><span>Gabriel Costa / O Bombeiro Botafoguense do Madan</span></div></div>
+        <div class="pill-row"><span class="pill">4.954 mensagens · 7,1%</span><span class="pill green">0 mensagens das 2h às 4h</span><span class="pill">13 "c td respeito"</span><span class="pill">113 figurinhas</span></div>
+        <p>O Costa é o único membro do squadzin com rotina de idoso: zero mensagens entre 2 e 4 da manhã em sete meses, e às 22:29 já está anunciando que vai dormir porque sente "meu cérebro derretendo". Ele dorme cedo porque precisa acordar às 6 pra perder o ônibus do Madan, coisa que faz com tanta frequência que declarou "os motoristas do ônibus já viraram meus amgs esse ano". É o único vestibulando do Brasil com mais intimidade com a frota da Transcol do que com a apostila.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#0E7490">Costa</span>1 minuto de RESPOSTA e o filha da puta não responde nada</div>
-          <div class="b"><span class="n" style="color:#0E7490">Costa</span>quantos foras vc tomou esse ano cortes?</div>
-          <div class="b"><span class="n" style="color:#0E7490">Costa</span>da pra levar a sério esse país não</div>
-          <div class="b"><span class="n" style="color:#0E7490">Costa</span>so merlo e cortes participa do grp</div>
+          <div class="b"><span class="n" style="color:#0E7490">Costa</span>psg ganhou a champions e o botafogo ganhou do psg</div>
+          <div class="b"><span class="n" style="color:#0E7490">Costa</span>logo o botafogo é melhor q todos os times da champions</div>
+          <div class="b"><span class="n" style="color:#0E7490">Costa</span>viado oq o botafogo é de esquerda nn existe</div>
+          <div class="b"><span class="n" style="color:#0E7490">Costa</span>os maiores ídolos usam a camisa 7, 6 e 13 e 7+6=13</div>
         </blockquote>
-        <p>O Costa fez o diagnóstico mais preciso da história do grupo: <em>"so merlo e cortes participa do grp"</em>. E os números dão razão: os dois somam 51% de tudo. Ele é o auditor externo do squadzin, o cara que olha a bagunça, faz a pergunta certa ("quantos foras vc tomou esse ano?") e vai dormir às 23h com a consciência limpa.</p>
-        <div class="verd"><b>Veredito:</b> salva o barco. Pena que dorme no meio da viagem.</div>
+        <p>O Costa não vive a vida real: ele vive num simulado que nunca termina. Admitiu que só quer Medicina por pressão dos pais (e da sogra, que também é engenheira), tem como plano B virar bombeiro "pra ganhar 6k" e como plano C trabalhar no Boticário. Errou uma questão do simulado que era literalmente contar cidades: "era só contar quantas cidades tinha basicamente / eu contei errado". Disse que "pra eu tirar 150 em um simulado eu tenho q quase matar algm". Fez teste ideológico, deu 94% social-desenvolvimentista e concluiu que isso "só prova q somos os mais sensatos". Assinou uma frase de redação com o próprio nome e o ano, "Gabriel Costa 2026", como se fosse Machado de Assis. Quer treinar na academia da namorada sem pagar diária e pediu no grupo uma IA de graça pra mandar foto. É o fiscal de tatuagem alheia, o mediador cansado das brigas de política e o único que tem coragem de perguntar ao Cortes quantos foras ele levou no ano. Também é o único que disse a verdade sobre o grupo: "so merlo e cortes participa do grp". Os dois juntos somam 51% de tudo. O Costa tinha razão. O Costa sempre tem razão. O Costa ainda vai fazer mais um ano de cursinho.</p>
+        <div class="verd"><b>Veredito:</b> salva o barco com c td respeito, mas desce no meio da viagem porque perdeu o ônibus.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#B45309">GW</span><div><h3>Guilherme William</h3><span>GW / O Trader da Fé</span></div></div>
-        <div class="pill-row"><span class="pill">4.369 mensagens · 6,3%</span><span class="pill">só 9 áudios</span><span class="pill green">Encomendou este relatório</span></div>
-        <p>O GW vive num triângulo perfeito: igreja, Betano e frases de efeito. Toca no seminário, sai do culto correndo pra ver o jogo e, entre um e outro, larga uma citação de Paulo Freire no meio da discussão sobre o Vini Jr.</p>
+        <div class="who-head"><span class="mav" style="background:#B45309">GW</span><div><h3>Guilherme William</h3><span>GW / O Trader da Fé de Cariacica</span></div></div>
+        <div class="pill-row"><span class="pill">4.369 mensagens · 6,3%</span><span class="pill red">-35 reais só no 23/06</span><span class="pill">desinstalou a Betano 3 vezes</span><span class="pill green">encomendou este relatório</span></div>
+        <p>O GW é a prova de que é possível passar metade do mês comendo farinha com fubá e, na outra metade, reservar restaurante com vista pro Convento da Penha no Dia dos Namorados. É um homem de contradições financeiras tão violentas que o Costa precisou intervir: "ta quase gabaritando todos os restaurantes renomados de vitória e quer falar q come pão c gelo gw". No dia 1º de julho, às 21:49, ele declarou "agr estou abaixo da linha de pobreza". Às 22:00, onze minutos depois, prometeu "presentear td mundo do squadzin com um relogio diferente". Às 22:41, voltou a ser pobre. Nenhum economista explica esse homem.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>o sonho do oprimido é se tornar opressor</div>
-          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>acabei de desinstalar a betano</div>
-          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>na minha vez de ficar rico tudo acontece</div>
-          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>mlk eu tava indo pra igreja, so vi nego correndo pra assistir</div>
+          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>mlk so faltou um escanteio</div>
+          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>um</div>
+          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>ate os 80 min eu tava ganhando 50 conto</div>
+          <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>sai com 0</div>
         </blockquote>
-        <p>Ele desinstalou a Betano. Ótimo. O problema é que no mesmo grupo ele disse <em>"ou eu saio com 100 ou 20"</em>, que é exatamente a frase que todo mundo fala antes de sair com 20. O GW também é o homem que disse <em>"fui fazer um relatório do nada aqui do squadzin"</em>. Ou seja: foi ele quem me chamou. Ele sabia o que estava fazendo. Ele quis isso.</p>
-        <div class="verd bad"><b>Veredito:</b> afundou o barco de propósito, só pra ver o relatório.</div>
+        <p>O GW não vive a vida real: ele vive entre o culto e a casa de aposta, e nenhum dos dois devolve o dinheiro. Toca bateria na igreja, sai do seminário correndo pra ver o jogo, e quando a aposta não bate ele declara que "aqui pra mim o problema é quase espiritual / vamos de erguei as mãos e dai gloria a Deus?". Desinstalou casa de aposta em série como quem troca de igreja: primeiro desinstalou as outras e ficou "só na betano", depois perdeu 50 reais com o Brasil e desinstalou a Betano. Mora em Cariacica, disse que se o Pazolini ganhasse ia morar debaixo da ponte, o Pazolini ganhou, e no mesmo dia ele estava mandando coração pro prefeito: "Um coração grandao / ja mandei coração pra ele ontem". O seven definiu: "Canalha esse gw". Quis comprar um Fusca pro squadzin, quis vender arte na praia, quis desistir da Vale pra trabalhar com o Cauã, tem a coleção inteira do Thomas e Seus Amigos e está lutando pelo Kit Perfume Cebolinha e Cascão da Jequiti. E foi ele, o próprio GW, quem colou o link e encomendou o relatório que expôs todo mundo. O Cortes avisou que era phishing. O GW respondeu: "Dito isso cade o pix". Ele sabia. Ele quis isso.</p>
+        <div class="verd bad"><b>Veredito:</b> afundou o barco de propósito só pra ler o relatório. E ainda mandou coração pro Pazolini enquanto afundava.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#BE185D">B</span><div><h3>barriga de garagem</h3><span>O Proletário do Shopping</span></div></div>
-        <div class="pill-row"><span class="pill">4.154 mensagens · 6,0%</span><span class="pill red">40 vídeos (recorde)</span><span class="pill">191 áudios</span></div>
-        <p>O barriga de garagem é a classe trabalhadora do squadzin. Enquanto o resto discute FMI e Rubinot, ele está no shopping, ganhando menos que os outros funcionários, brigando com o chefe e mesmo assim sendo o único que pergunta quem vai no Recanto.</p>
+        <div class="who-head"><span class="mav" style="background:#BE185D">B</span><div><h3>barriga de garagem</h3><span>Cauã / O Harvey Specter da Multivix</span></div></div>
+        <div class="pill-row"><span class="pill">4.154 mensagens · 6,0%</span><span class="pill red">40 vídeos (recorde)</span><span class="pill">47 mensagens começando com "bora"</span><span class="pill">saiu com a ex do biel</span></div>
+        <p>O Cauã trabalha das 10 às 22 numa loja de shopping, vigiando a vitrine "igual a um otario", para um chefe que o seven classificou oficialmente como "o anticristo". Ele vendeu três PS5 sozinho, o chefe pagou a comissão dos três, e no quarto o patrão se recusou a pagar alegando que o Cauã estava "atrapalhando ele a comprar outro ps5". Resultado: o funcionário do mês do capitalismo capixaba foi pro grupo dizer "aí eu fiquei de xereca". É a luta de classes mais justa e mais mal escrita da história do Espírito Santo.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>fiquei puto hj já com meu chefe</div>
-          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>solda não é brincadeira não rapaz</div>
-          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>é só parar de apostar que acontece isso</div>
-          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>eu acho que edu namora primeiro que eu ainda</div>
+          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>perguntei mn</div>
+          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>mandei um bora ir no recanto</div>
+          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>os cara não responderam</div>
+          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>e agora vão no recanto</div>
+          <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>bizarro</div>
         </blockquote>
-        <p>Ele deu o melhor conselho financeiro da história do grupo (<em>"é só parar de apostar que acontece isso"</em>) e, dias depois, escreveu <em>"o dedo está coçando pra colocar que o Japão ganha"</em>. O barriga é a prova viva de que o squadzin contamina. Entrou sindicalista, vai sair apostador. É também o cinegrafista oficial: 40 vídeos, mais que qualquer um.</p>
-        <div class="verd"><b>Veredito:</b> salva o barco. Com hora extra não paga.</div>
+        <p>O Cauã não vive a vida real: ele vive num Recanto onde só ele foi convidado por ele mesmo. Faz Direito na Multivix, e o Merlo passou o semestre perguntando se ele já tinha pagado a mensalidade e se sabia quando a Constituição foi feita; ele respondeu "estou em uma faculdade pelo menos", que é a defesa jurídica mais fraca já apresentada em Vitória. Tatuou uma cruz com datas por 500 reais e o Costa acusou de copiar a tatuagem de outro. Saiu com a ex do biel duas semanas seguidas, avisou pro biel que ia faltar o jogo pra isso, e quando o grupo inteiro pediu ban permanente ele mandou um textão sobre "anos de amizades" e que "vcs eu converso todos os dias". Foi expulso pelo seven, bloqueado pelo Edu e rebatizado de "balofo" no nome do grupo. Perguntou se era loucura jogar o salário do mês numa odd 2, depois deu o melhor conselho financeiro da história do grupo ("é só parar de apostar que acontece isso") e dias depois estava com "o dedo coçando pra colocar que o Japão ganha". Na noite da eleição comemorou com "bandido vão fazer a festa agora / saidinha / niceeeeee / vamoooooo", um combo que nenhum cientista político consegue classificar. Começou a autoescola e o GW respondeu em dois minutos: "tem que ver primeiro se vc cabe no carro". Ainda não jurou bandeira.</p>
+        <div class="verd"><b>Veredito:</b> salva o barco, porque é o único que trabalha. Mas afunda a amizade com o biel junto.</div>
       </div>
 
       <div class="who-card">
-        <div class="who-head"><span class="mav" style="background:#64748B">b</span><div><h3>biel</h3><span>O Fantasma dos 2,6%</span></div></div>
-        <div class="pill-row"><span class="pill">1.805 mensagens · 2,6%</span><span class="pill">o menos ativo</span><span class="pill">10 figurinhas</span></div>
-        <p>O biel é um mistério. Ele aparece, dá uma opinião sensata, avisa que vai ficar em casa e some por três dias. Mandou menos mensagens em quase dois anos do que o gago manda num mês de Copa.</p>
+        <div class="who-head"><span class="mav" style="background:#64748B">b</span><div><h3>biel</h3><span>Gabriel / O Fantasma dos 2,6% que Zerou a Prova de Plágio</span></div></div>
+        <div class="pill-row"><span class="pill">1.805 mensagens · 2,6%</span><span class="pill red">zerou a prova</span><span class="pill">perdeu o curso pelo fuso horário</span><span class="pill">a ex foi pro Cauã</span></div>
+        <p>O biel mandou menos mensagens em sete meses do que o Cortes manda numa semana de Copa, e mesmo assim conseguiu protagonizar as tragédias acadêmicas mais completas do grupo. No dia 23 de junho, enquanto o squadzin inteiro perdia dinheiro em escanteio, o biel descobriu que tinha zerado uma prova cuja pergunta era, literalmente, a definição de plágio. A principal hipótese dele: ter esquecido de colocar o nome na prova. Mandou e-mail chorando pra professora. Não funcionou.</p>
         <blockquote>
-          <div class="b"><span class="n" style="color:#64748B">biel</span>o cara sumiu 3 minutos pra pesquisar oq é caixa 2</div>
-          <div class="b"><span class="n" style="color:#64748B">biel</span>eu nao to entendendo mais nada</div>
-          <div class="b"><span class="n" style="color:#64748B">biel</span>acho que vou ficar em casa msm</div>
-          <div class="b"><span class="n" style="color:#64748B">biel</span>meu medo é nao ter colocado o nome na prova</div>
+          <div class="b"><span class="n" style="color:#64748B">biel</span>vc tem noção que eu só fiquei pq o fuso do meu bagulho era outro</div>
+          <div class="b"><span class="n" style="color:#64748B">biel</span>curso da oracle tlgd</div>
+          <div class="b"><span class="n" style="color:#64748B">biel</span>faltava as ultimas 50 questões</div>
+          <div class="b"><span class="n" style="color:#64748B">biel</span>eu cheguei pra fazer 22</div>
         </blockquote>
-        <p>O biel é o único observador imparcial do squadzin. Ele viu um membro sumir 3 minutos pra pesquisar o que é caixa 2 no meio de um debate político e registrou em ata. É o cara que fala <em>"ninguém aq vai mudar o voto pelo outro"</em> e tem razão. O problema é que, de tanto ter razão em silêncio, ele virou o NPC do grupo: aparece, entrega uma linha boa e volta pro canto da tela.</p>
-        <div class="verd"><b>Veredito:</b> não afunda nem salva. Ficou em casa.</div>
+        <p>O biel não vive a vida real: ele vive num fuso horário só dele. Perdeu um curso da Oracle porque o prazo estava em outro fuso, perdeu o prazo da prova final e abriu um chamado online, entregou prova em branco com o seven, e quando o Cortes sugeriu colar em todas as provas ele respondeu, com a calma de um monge: "isso daí eu tô fazendo tem um tempo / tá resolvendo não". Inscreveu o próprio time de robô, "Guerreiros de Realengo", chegou nas oitavas e depois declarou "como eu queiria ter fechado o robo". A menina que ele queria pegar avisou a terceiros que tinha exu e que era pra alguém avisar o biel. A ex dele foi pro Cauã, duas semanas seguidas, e o biel ficou vendo jogo com o Matheuzinho. Diz que não aposta, mas tem estratégia de escanteio no primeiro tempo e acompanha odd de eleição. Ganhou dois livros do Augusto Cury da mãe, coleciona carta de Pokémon e prometeu um vlog que nunca existiu. Desempregado de carteirinha, consolou o Cortes, recém-demitido, com a frase mais existencial de 2026: "a única coisa que muda é que vc coça o saco no shopping e eu em casa / história triste ja basta a minha". Às 4:15 da manhã de 26 de setembro, ele redigiu as novas leis da sua vida: "não sair mais com matheuzinho e open bar / e paulo maia".</p>
+        <div class="verd"><b>Veredito:</b> nem salva nem afunda. Ia salvar, mas chegou às 22h e o barco já tinha fechado.</div>
       </div>
 
       <!-- ENCICLOPÉDIA -->
       <h2><span class="em">📚</span>Enciclopédia do Dialeto Squadziano</h2>
-      <p>Para estrangeiros que caírem neste grupo sem aviso.</p>
+      <p>Para estrangeiros, psiquiatras e o Zucoloto, caso algum dia caiam neste grupo sem aviso.</p>
       <div class="dict">
-        <div><b>Dar de Montmor</b><i>verbo · 87 ocorrências</i><p>Fazer algo com uma coragem que ninguém mais tem, ou ser mais quadrado do que o próprio Montmor. Uso: <em>"Esse coragem de montmor eu n tenho"</em> (seven).</p></div>
-        <div><b>Moggado</b><i>adjetivo · 14 ocorrências</i><p>Estado de quem foi humilhado por alguém mais bonito, mais alto ou com Onix automático. Uso: <em>"vc foi moggado fp"</em> (gago).</p></div>
-        <div><b>Quebrar a banca</b><i>expressão · 5 ocorrências, todas do gago</i><p>Perder tudo numa bet às 18:51 de uma terça-feira de Copa. Ver também: "recuperar nossa banca".</p></div>
-        <div><b>Pprt</b><i>advérbio · 348 ocorrências</i><p>"Papo reto". Antecede qualquer afirmação que vai se provar falsa em até 24 horas.</p></div>
-        <div><b>Bizarro</b><i>interjeição · 324 ocorrências, 183 do Merlo</i><p>Reação oficial do Merlo a qualquer notícia, gol, voto ou figurinha.</p></div>
-        <div><b>Bglh</b><i>substantivo universal · 490 ocorrências</i><p>Qualquer coisa. Literalmente qualquer coisa. "O bglh do robô", "o bglh da prova", "o bglh dela".</p></div>
+        <div><b>Montmor</b><i>substantivo próprio · 87 ocorrências</i><p>Unidade de medida de "beta". Pessoa de fora do grupo que virou saco de pancada oficial. "Namorar c quem ficou c montmor é assinar o certificado de beta" (Costa). Também usado como insulto: "o cara é mais quadrado q montmor".</p></div>
+        <div><b>Sobra nd pro beta</b><i>bordão · criado pelo gago, adotado pelo seven</i><p>Diagnóstico aplicado a qualquer situação: Brasil eliminado, banca quebrada, unfollow da crush. Dizer isso não resolve nada, mas confirma tudo.</p></div>
+        <div><b>Moggado</b><i>adjetivo · 14 ocorrências</i><p>Estado de quem foi humilhado por alguém mais bonito, mais alto ou com Onix automático. "vc foi moggado fp" (gago).</p></div>
+        <div><b>Quebrar a banca</b><i>expressão · todas as ocorrências do gago</i><p>Perder tudo numa bet às 17:51 de uma terça-feira de Copa. Pode ser seguido de "N aposto mais na copa" e, sete dias depois, de "eu tenho 23 reais e um sonho".</p></div>
+        <div><b>Vou me defenestrar</b><i>verbo pronominal · uso exclusivo do GW</i><p>Jogar-se pela janela. Usado pelo GW sempre que falta um escanteio ou quando chega em Cariacica.</p></div>
+        <div><b>Recanto?</b><i>convite · 19 ocorrências, quase todas do Cauã</i><p>Pergunta feita ao vácuo. Ninguém responde. Duas horas depois, todos estão no Recanto, menos quem perguntou.</p></div>
+        <div><b>Bizarro</b><i>interjeição · 324 ocorrências, 99 do Merlo sozinho</i><p>Reação oficial do Merlo a qualquer notícia, gol, voto, figurinha ou morador de rua diabético.</p></div>
+        <div><b>Pprt / Nmrl / Bglh</b><i>a santíssima trindade · 348, 309 e 490 ocorrências</i><p>"Papo reto", "na moral" e "bagulho". Juntos, formam 90% de qualquer argumento político do grupo.</p></div>
       </div>
 
       <!-- APOSTAS -->
-      <h2><span class="em">🎰</span>O Grande Desastre das Apostas</h2>
-      <p>No dia <strong>23 de junho de 2026</strong> o squadzin bateu o recorde: <strong>2.418 mensagens em um único dia</strong>. Era dia de Copa. O que se viu foi uma bolsa de valores clandestina operando sem CVM, sem gestão de risco e sem um único adulto na sala.</p>
+      <h2><span class="em">🎰</span>O Grande Desastre das Apostas: O Dia em que Choveu Red</h2>
+      <p>No dia <strong>23 de junho de 2026</strong> o squadzin bateu o recorde da sua existência: <strong>2.418 mensagens em um único dia</strong>. Não foi aniversário, não foi término, não foi morte. Foi escanteio. O grupo inteiro apostou nos mesmos jogos, na mesma linha, com a mesma confiança de quem nunca viu um jogo da Inglaterra, e passou a tarde implorando "Chama escanteio crlh", "escanteio pfv" e "cade escanteio" como se o VAR lesse WhatsApp. O nome do grupo foi trocado três vezes ao longo da tragédia: "squadzin quase sem fp", depois "squadzin escanteios", e por fim, com a aceitação dos cinco estágios do luto, "squadzin do red".</p>
       <blockquote>
-        <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>ou eu saio com 100 ou 20<span class="t">17:27</span></div>
-        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Eu quebrei a banca<span class="t">17:51</span></div>
-        <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Nossa vc tá fudido<span class="t">18:39</span></div>
-        <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>Oportunidade unica<span class="t">19:29</span></div>
+        <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>acabei de perder 30 reais 🤙🏼</div>
+        <div class="b"><span class="n" style="color:#B45309">Guilherme William</span>se n tiver um escanteio em 10 minutos eu vou me defenestrar</div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Eu quebrei a banca</div>
+        <div class="b"><span class="n" style="color:#0F7A5C">seven</span>Nossa vc tá fudido</div>
+        <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>todos os red que eu tomei teve escanteio que não bateu</div>
+        <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>foi mal pessoal desabafei aff</div>
       </blockquote>
-      <p>Repare na ordem dos fatos: o gago quebra a banca às 17:51, o seven confirma o óbito às 18:39 e, 50 minutos depois, o GW anuncia uma <em>"oportunidade única"</em>. Isso não é um grupo de amigos, é um esquema de pirâmide com figurinha. E ainda teve o pedido do século: <em>"Se eu duplicar gw me manda 12 no pix e a gnt recupera nossa banca"</em>. Doze reais. Para recuperar a banca. Doze.</p>
+      <p>A cronologia é de documentário da Netflix. Às 16:26 o Paulo Maia anunciou "mas hj eu ganho 500 reais". Às 17:51 o Cortes quebrou a banca. Às 18:39 o seven atestou o óbito. Às 18:56 o Paulo Maia teve o colapso nervoso mais caprichado da história do grupo, xingando a Inglaterra com uma sequência de palavrões que faria um caminhoneiro pedir desculpas. O GW terminou o dia "-35", prometendo ter pesadelo com o escanteio e jurando tatuar o nome do Bruno Fernandes se ele desse dois chutes no gol. Ele não deu. O Cauã, que vinha avisando pra parar de apostar em escanteio, tinha apostado em escanteio. E o Merlo, que diz que "só apostou aquela vez", estava apostando ali mesmo, renomeando o grupo e ainda tentando dar lição em quem mais apostava. No meio de tudo isso, num canto silencioso do grupo, o biel descobria que tinha zerado a prova de plágio. Ninguém percebeu. Estavam todos ocupados perdendo dinheiro.</p>
+      <p>As consequências se arrastaram pela Copa inteira. O Cortes, que no dia 18 tinha anunciado "Vou viver de aposta" depois de transformar 4 reais em 42, declarou como nova meta de vida "hackear as casas de apostas e devolver o dinheiro q td mundo perdeu", um Robin Hood do Rubinot. No dia 30 resumiu sua situação patrimonial: "eu tenho 23 reais e um sonho". E ainda teve o pedido mais desesperado da história da economia informal: "Se eu duplicar gw me manda 12 no pix e a gnt recupera nossa banca". Doze reais. Pra recuperar a banca. Doze. O seven, ao fim de tudo, chegou à conclusão teológica que o grupo inteiro deveria tatuar: "Aposta é coisa do maligno". O GW respondeu com um banho de sal grosso.</p>
 
       <!-- CONFRONTO -->
-      <h2><span class="em">⚔️</span>O Confronto de Classes: O Comissário vs. O Anarquista do Tibia</h2>
-      <p>A palavra "Lula" aparece <strong>443 vezes</strong>. "Renan Santos", 29. No dia do segundo turno, <strong>25 de outubro</strong>, foram 1.836 mensagens, o segundo dia mais movimentado da história do grupo. Nenhum voto mudou.</p>
+      <h2><span class="em">⚔️</span>O Confronto de Classes: O Comissário da Praia do Canto vs. O Anarquista do Tibia</h2>
+      <p>A palavra "Lula" aparece <strong>443 vezes</strong> no squadzin. "Renan Santos", 29. O Cortes e o Merlo trocaram 213 insultos diretos ao longo do ano, sempre pelos mesmos dois temas: política e aposta, que no squadzin são basicamente o mesmo esporte. Uma discussão sobre o jeito que o Cortes segura o garfo vira "Vlw petista" em 11 segundos, e em 40 segundos já tem acusação de "Bolsominion enrustido", ChatGPT e dívida pública.</p>
+      <p>Mas nada se compara ao dia <strong>25 de outubro, segundo turno</strong>: 1.836 mensagens, o segundo dia mais movimentado da história do grupo. E o grande protagonista foi o Cortes, que conseguiu, num único domingo, ocupar todas as posições do espectro político brasileiro:</p>
       <blockquote>
-        <div class="b"><span class="n" style="color:#C2410C">Merlo</span>olha como o cara come, quase engolindo o prato</div>
-        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Vlw petista</div>
-        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Mas petista gosta de julgar os outros msm</div>
-        <div class="b"><span class="n" style="color:#C2410C">Merlo</span>daq a pc vc tá apoiando o renan santos Kkkkkkkkk</div>
-        <div class="b"><span class="n" style="color:#7C3AED">gago</span>renan santos fl mt bem</div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Dia de apertar 22 nas urnas com força<span class="t">07:31</span></div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Votei 67<br>N voto em bandido n<span class="t">10:41</span></div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>E mt provavelmente vou continuar votando lula durante alguns anos ai<span class="t">10:42</span></div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>O ponto é que eu Matheus Cortes acho que ... deveriam anular o voto<span class="t">13:07</span></div>
+        <div class="b"><span class="n" style="color:#7C3AED">gago</span>Mas eu votei no flavio tbm<span class="t">16:59</span></div>
       </blockquote>
-      <p>Esse é o padrão: o Merlo critica a etiqueta à mesa do gago, o gago responde com "petista", e em 40 segundos uma conversa sobre garfo vira uma CPI. O Merlo profetizou que o gago ia apoiar o Renan Santos. Um mês depois, o gago estava elogiando o Renan Santos. O Merlo não é analista político, é vidente.</p>
+      <p>Bolsonarista às 7h31, terceira via às 10h41, lulista às 10h42, defensor do voto nulo às 13h07 e eleitor do Flávio às 16h59. Em nove horas e meia, o Cortes fez o que o Brasil leva quarenta anos pra fazer. O seven, que já tinha dito que era "anti lula", depois que ia "largar o nulo e votar 13", fechou o dia com "Mas eu votei no 67 tbm" e "Eu to feliz q o Lula ganhou, pq eu tava real preocupado com Felipe mano". O Merlo passou a tarde inteira escrevendo "viado to me cagando / to c mto medo viado". O Paulo Maia fez bolão prevendo 51,8% pro Flávio e errou. O Cauã comemorou o resultado com "bandido vão fazer a festa agora / saidinha / niceeeeee". O GW virou fã do Pazolini depois de jurar que ia morar debaixo da ponte se ele ganhasse. E o biel, observador imparcial da tragédia, profetizou: "hj ta com cara de dia triste / pra quem vai ser triste ja nao sei". No dia seguinte a bolsa travou com circuit breaker, o Tesouro suspendeu leilão e o Cortes renomeou o grupo pra "squadzin do janones". Coube ao Costa, como sempre, devolver o nome original e a sanidade possível. Nenhum voto mudou. Nenhum amigo também.</p>
+
+      <!-- TRIBUNAL -->
+      <h2><span class="em">🔨</span>O Tribunal do Squadzin: Expulsões, Enquetes e Renomeações</h2>
+      <p>O squadzin não tem regras. Tem enquetes. E as enquetes são mais cruéis que o STF. Em sete meses, o grupo expulsou membros por motivos que nenhum regimento interno do planeta aprovaria:</p>
+      <div class="dict">
+        <div><b>30/05 · Merlo expulso</b><i>pelo seven</i><p>Crime: mandar um vídeo de slime que ele mesmo fez. Enquete de retorno: 0 a 2. Voltou mesmo assim.</p></div>
+        <div><b>24/06 · "squadzin sem o balofo do caua"</b><i>pelo seven</i><p>Crime: sair com a ex do biel. Acompanhado do comunicado oficial: "Eu sou contra a permanência de caua nesse grupo."</p></div>
+        <div><b>26/07 · Cortes expulso por votação</b><i>enquete do Paulo Maia</i><p>"expulsar cortes do squadzin de vez": 3 sim, 3 "rápido ✅⚡️", 1 não. Grupo renomeado pra "squadzin sem o balofo do cortes". O balofo voltou.</p></div>
+        <div><b>26/10 · "squadzin do janones"</b><i>pelo Cortes</i><p>Crime: o resultado da eleição. Revogado pelo Costa no mesmo dia, em nome da paz.</p></div>
+      </div>
+      <p>Repare no padrão: todo mundo já foi expulso, todo mundo já voltou, e ninguém nunca saiu por conta própria. Isso não é um grupo de WhatsApp. É uma prisão com porta aberta onde os presos voltam sozinhos porque lá fora não tem ninguém pra mandar figurinha.</p>
 
       <!-- TRÉGUA -->
-      <h2><span class="em">🖤</span>Um Breve Momento de Trégua</h2>
-      <p>Por baixo de 995 "viados" e 2.790 "kkk", existe um grupo que, quando um some, os outros marcam todo mundo pra saber se ele chegou. Que pergunta "como que foram?" depois da prova. Que discute tatuagem do Naruto como se fosse decisão de família. E que tem um fundador que, no meio do caos, escreveu isso:</p>
+      <h2><span class="em">🖤</span>Um Breve Momento de Trégua: As Marcas na Pele</h2>
+      <p>Entre 13 de agosto e 8 de setembro o squadzin viveu sua fase artística. O Cauã apareceu com uma cruz e datas tatuadas no antebraço, 500 reais, com o tatuador Augusto Rosa. O Costa acusou de cópia na hora. O Cortes anunciou que ia tatuar o kanji do Gaara em vermelho por 280, e o Merlo traduziu na hora: "saiu sou viado no braço do cortes / em japones". O Costa sugeriu o símbolo Uchiha nas costas com "renegado" escrito embaixo. O biel ouviu falar que ia ser o selo do Naruto na barriga. O seven chamou a tatuagem do Cauã de "tatuagem de chiclete". Ninguém saiu ileso, mas todo mundo opinou, todo mundo foi ver e todo mundo lembrou.</p>
+      <p>E é aí que o squadzin se entrega. Por baixo de 995 "viados", 2.790 "kkk" e quatro expulsões, existe um grupo que, quando um some, os outros marcam todo mundo pra saber se chegou. Que pergunta "como que foram?" depois da prova. Que ajuda o Merlo quando o PC desliga sozinho. Que fez lista de pelada com todo mundo no diminutivo ("-cauazinho -gwzinho -gabrielzinho -corteszinho"). E que tem um fundador que, no meio do caos, escreveu isso:</p>
       <blockquote>
         <div class="b"><span class="n" style="color:#2563EB">Paulo Maia</span>saibam que Deus está com vcs, e que dará tudo certo</div>
         <div class="b"><span class="n" style="color:#BE185D">barriga de garagem</span>@Merlo @Costa @Guilherme William como que foram?</div>
         <div class="b"><span class="n" style="color:#0F7A5C">seven</span>po me amarro quando meus primos se dao bem na vida</div>
       </blockquote>
-      <p>Não contem pra ninguém que eu falei isso.</p>
+      <p>Não contem pra ninguém que eu falei isso. Vocês vão usar contra mim.</p>
 
       <!-- VEREDITO -->
       <h2><span class="em">⚖️</span>O Grande Veredito do Gervásio</h2>
       <div class="awards">
-        <div><span class="e">🗣️</span><b>Mais falador</b><span>gago · 20.596 mensagens</span></div>
+        <div><span class="e">🗣️</span><b>Mais falador</b><span>gago · 20.596 mensagens, 440 delas só "gay"</span></div>
         <div><span class="e">🦉</span><b>Coruja oficial</b><span>Merlo · 669 mensagens de madrugada</span></div>
         <div><span class="e">🎙️</span><b>Podcaster não solicitado</b><span>seven · 418 áudios</span></div>
-        <div><span class="e">😂</span><b>Rei do kkk</b><span>Merlo · 832 risadas</span></div>
-        <div><span class="e">🃏</span><b>Figurinheiro</b><span>gago · 516 figurinhas</span></div>
-        <div><span class="e">🎬</span><b>Cinegrafista</b><span>barriga de garagem · 40 vídeos</span></div>
-        <div><span class="e">😴</span><b>Único que dorme</b><span>Costa · 11 mensagens de madrugada</span></div>
-        <div><span class="e">👻</span><b>Fantasma</b><span>biel · 2,6% do grupo</span></div>
+        <div><span class="e">🚗</span><b>Uber que cobra por gole</b><span>Paulo Maia · Onix 0 km, milkshake na regra de três</span></div>
+        <div><span class="e">😴</span><b>Único que dorme</b><span>Costa · zero mensagens das 2h às 4h</span></div>
+        <div><span class="e">🙏</span><b>Fé e red</b><span>GW · culto às 19h, Betano às 19h05</span></div>
+        <div><span class="e">🎬</span><b>Cinegrafista e convidador do vácuo</b><span>barriga de garagem · 40 vídeos, 19 "Recanto?"</span></div>
+        <div><span class="e">👻</span><b>Fantasma com fuso próprio</b><span>biel · 2,6% do grupo, 0 na prova de plágio</span></div>
       </div>
       <div class="final">
-        <p>O squadzin é o único lugar do mundo onde oito homens conseguem passar 21 meses combinando uma pelada, um açaí e uma ida ao Recanto, sem que nenhum dos três aconteça. Vocês quebraram bancas, elegeram presidentes no grito, transformaram o 508 em inimigo de Estado e mandaram 1.180 áudios que ninguém ouviu inteiro.</p>
-        <p>Mas quando o relatório caiu no grupo, todo mundo leu. Em dois minutos. Ao mesmo tempo. Ninguém foi trabalhar.</p>
-        <p><strong style="background:none;color:var(--green)">Isso não é um grupo. É uma família disfuncional com plano de dados. Mantenham.</strong></p>
+        <p>O squadzin é o único lugar do mundo onde oito homens conseguem passar 21 meses combinando uma pelada, um açaí e uma ida ao Recanto, sem que nenhum dos três aconteça. Vocês quebraram bancas por escanteio, votaram em quatro candidatos no mesmo dia, expulsaram uns aos outros por slime e por ex-namorada, transformaram o 508 em inimigo de Estado, cobraram milkshake por gole e mandaram 1.180 áudios que ninguém ouviu inteiro.</p>
+        <p>Mas quando o relatório caiu no grupo, todo mundo leu. Em dois minutos. Ao mesmo tempo. O Cortes disse que era phishing e leu mesmo assim. O GW pediu o pix. O seven respondeu "osso". Ninguém foi trabalhar.</p>
+        <p><strong style="background:none;color:var(--green)">Isso não é um grupo de amigos. É uma família disfuncional com plano de dados pré-pago. Mantenham. Mas pelo amor de Deus, parem de apostar em escanteio.</strong></p>
         <div class="sig"><span class="av" data-gerv></span>— Gervásio, que já está com saudade de vocês e com medo do gago</div>
       </div>
 
