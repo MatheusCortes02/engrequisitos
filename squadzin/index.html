@@ -337,16 +337,6 @@ blockquote .b{font-size:15px}
 
     <div class="stepq" id="st1">
       <h2>Que tipo de grupo o Gervásio vai ler?</h2>
-      <p class="lead">Isso muda o tom. Família ele pega mais leve. Mais ou menos.</p>
-      <button class="opt" data-next><span class="e">🍻</span><span>Grupo de amigos<small>galera da facul, da pelada, da escola</small></span></button>
-      <button class="opt" data-next><span class="e">🏡</span><span>Família<small>grupo da família, primos, tios</small></span></button>
-      <button class="opt" data-next><span class="e">🎓</span><span>Facul / estudos<small>trabalho em grupo, turma, TCC</small></span></button>
-      <button class="opt" data-next><span class="e">💼</span><span>Trabalho<small>equipe, sócios, o chefe</small></span></button>
-      <button class="opt" data-next><span class="e">🤷</span><span>Outro<small>república, condomínio, o grupo da rifa</small></span></button>
-    </div>
-
-    <div class="stepq" id="st2" hidden>
-      <h2>Quão sem filtro?</h2>
       <p class="lead">O Gervásio só tem um modo. Você foi avisado.</p>
       <button class="opt" data-next><span class="e">☢️</span><span>Modo squadzin<small>pode acabar amizade. você foi avisado</small></span></button>
     </div>
@@ -640,7 +630,7 @@ function rota(){
 window.addEventListener('hashchange', rota);
 
 // fluxo de envio falso
-const steps = ['st1','st2','st3','st4'];
+const steps = ['st1','st3','st4'];
 let timer;
 function show(i){
   steps.forEach((s,k) => document.getElementById(s).hidden = k !== i);
